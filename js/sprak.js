@@ -19,7 +19,8 @@ const EN_DATA={
     rokeri:['Smokehouse','Cooks food that gives lots of energy.'],
     odl:['Planter box','Grows potatoes again and again.'],
     lykta:['Lantern','Keeps fogkins away and makes the island grow faster.'],
-    brygga:['Jetty','A walkable tile over water.']},
+    brygga:['Jetty','A walkable tile over water.'],
+    vedbod:['Woodshed','Trees on this island give 1 extra wood.'],stenbod:["Stonecutter's hut",'Stone, ore and coal on this island give 1 extra.'],langhus:['Longhouse','+1 heart. Stand close and your energy refills by itself.']},
   /* verktyg från slöjdbänken: [namn, beskrivning] */
   TOOLS:{1:['Iron pick','Twice the strength. Breaks amber.'],2:['Amber pick','Four times the strength.']},
   /* klasser: [klassens namn, [namn, beskrivning] ×8], i samma ordning som SK */
@@ -70,6 +71,8 @@ sv:{
   locked:'Låst. Runorna runt om verkar viktiga',cave:'Krabbgrottan',goalDone:n=>'Mål klart, +'+n+' skärv',
   'use.slojd':'Slöjda','use.assja':'Smid','use.bod':'Handla','use.rokeri':'Laga mat','use.kista':'Öppna','use.skylt':'Läs','use.grotta':'Gå in','use.fyr':'Undersök','use.ut':'Gå ut','use.lykta':'Lykta','use.odl':'Odling','use.nat':'Nät','use.stuga':'Sov','use.troll':'Lyssna',
   unlockWith:'Hemlig ritning. Gömd i något av klassträden',place:'Placera',
+  shortMat:'Du har inte allt material ön kostar',nextIsle:n=>`Nästa ö kostar ${n} skärv och:`,levelOf:n=>'Nivå '+n+' av 3',maxLevel:'Fullt utbyggd',upgrade:n=>'Bygg ut till nivå '+n,
+  upgraded:(b,n)=>b+' är nu nivå '+n+'!',needLevel:n=>'Kräver nivå '+n,lvVerk:n=>['Arbetar i vanlig takt.','Arbetar 1,5 gånger så snabbt.','Arbetar dubbelt så snabbt.'][n-1]+(n<3?' Nästa nivå: snabbare'+(n==1?' och utrustning av järn.':' och utrustning av bärnsten.'):''),lvBod:n=>['Vanliga priser.','Betalar 15 % mer.','Betalar 30 % mer.'][n-1],
   rage:'Bärsärkargång!',valkyrie:'En valkyria räddar dig!',feast:'Skördefest!',ship:n=>`Ett skepp lägger till med ${n} skärv`,
   gear:'Utrustning',makeGear:'Tillverka',materials:'Material',empty:'Tom',putOn:'Ta på',takeOff:'Klicka för att ta av',owned:n=>n+' st',wearing:n=>'Du tog på dig '+n.toLowerCase()+'!',block:'Parerat!',
   gearHint:'Tillverka utrustning vid slöjdbänken och ässjan. Den hamnar här och tas på direkt om platsen är tom.',
@@ -112,6 +115,8 @@ en:{
   locked:'Locked. The runes around it seem important',cave:'The Crab Cave',goalDone:n=>'Goal complete, +'+n+' coins',
   'use.slojd':'Craft','use.assja':'Forge','use.bod':'Trade','use.rokeri':'Cook','use.kista':'Open','use.skylt':'Read','use.grotta':'Enter','use.fyr':'Inspect','use.ut':'Exit','use.lykta':'Lantern','use.odl':'Garden','use.nat':'Net','use.stuga':'Sleep','use.troll':'Listen',
   unlockWith:'Secret blueprint. Hidden in one of the class trees',place:'Place',
+  shortMat:"You don't have all the materials the island costs",nextIsle:n=>`The next island costs ${n} coins and:`,levelOf:n=>'Level '+n+' of 3',maxLevel:'Fully upgraded',upgrade:n=>'Upgrade to level '+n,
+  upgraded:(b,n)=>b+' is now level '+n+'!',needLevel:n=>'Needs level '+n,lvVerk:n=>['Works at normal speed.','Works 1.5 times as fast.','Works twice as fast.'][n-1]+(n<3?' Next level: faster'+(n==1?', and iron equipment.':', and amber equipment.'):''),lvBod:n=>['Normal prices.','Pays 15% more.','Pays 30% more.'][n-1],
   rage:'Berserker rage!',valkyrie:'A valkyrie saves you!',feast:'Harvest feast!',ship:n=>`A ship arrives with ${n} coins`,
   gear:'Equipment',makeGear:'Craft',materials:'Materials',empty:'Empty',putOn:'Put on',takeOff:'Click to take off',owned:n=>n+' owned',wearing:n=>'You put on the '+n.toLowerCase()+'!',block:'Blocked!',
   gearHint:'Craft equipment at the workbench and the forge. It ends up here and is put on right away if the slot is empty.',
