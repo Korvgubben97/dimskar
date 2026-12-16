@@ -4,7 +4,7 @@ const night=()=>{const d=g.day;return cl(min((d-.62)/.1,(1-d)/.08),0,1)};
 function step(dt){
   time+=dt;g.t+=dt;g.day+=dt/240;if(g.day>=1){g.day-=1;const n=min(40,floor(g.c*.05));if(has('ranta')&&n){g.c+=n;dirty=1;msg(tr('interest',n))}}shake=max(0,shake-dt);
   let ix=(keys.d||keys.ArrowRight?1:0)-(keys.a||keys.ArrowLeft?1:0)+joy[0],iy=(keys.s||keys.ArrowDown?1:0)-(keys.w||keys.ArrowUp?1:0)+joy[1];const il=hypot(ix,iy);if(il>1){ix/=il;iy/=il}
-  const sp=78*(has('simmare')?1.25:1)*(P.sw>0?.55:1);P.kx=(P.kx||0)*.86;P.ky=(P.ky||0)*.86;const vx=ix*sp+P.kx,vy=iy*sp+P.ky,nx=P.x+vx*dt,ny=P.y+vy*dt;if(!blocked(nx,P.y))P.x=nx;else if(blocked(P.x,P.y)&&!blocked(P.x,P.y+9))P.y+=1;if(!blocked(P.x,ny))P.y=ny;
+  const sp=78*(has('simmare')?1.25:1)*(1+utr('fart'))*(P.sw>0?.55:1);P.kx=(P.kx||0)*.86;P.ky=(P.ky||0)*.86;const vx=ix*sp+P.kx,vy=iy*sp+P.ky,nx=P.x+vx*dt,ny=P.y+vy*dt;if(!blocked(nx,P.y))P.x=nx;else if(blocked(P.x,P.y)&&!blocked(P.x,P.y+9))P.y+=1;if(!blocked(P.x,ny))P.y=ny;
   if(il>.1){if(P.sw<=0)face(ix,iy);P.an+=dt*9}else P.an=0;P.inv-=dt;
   if((mouse.down||keys[' ']||bs)&&!build)swing();if(P.rytm&&(P.rytmT-=dt)<0)P.rytm=P.full=0;blixtar=blixtar.filter(b=>(b.t-=dt)>0);ringar=ringar.filter(b=>(b.t+=dt)<.45);if(P.sw>0){P.sw-=dt;if(P.hitT>0&&(P.hitT-=dt)<=0)strike()}
   /* öar växer */
