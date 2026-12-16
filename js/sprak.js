@@ -25,7 +25,7 @@ const EN_DATA={
   /* kunskaper: [spaltens namn, [namn, beskrivning] ×3], i samma ordning som SK */
   SK:[
     ['Gatherer',['Picker','+1 of everything you gather'],['Long arms','Items come to you from far away'],['Lucky','Every fourth hit does triple damage']],
-    ['Builder',['Grower','Blueprint: planter box'],['Fisher','Blueprints: fishing net and smokehouse'],['Nimble paws','Workshops work twice as fast']],
+    ['Builder',['Grower','Blueprint: planter box'],['Fisher','Blueprints: fishing net and smokehouse'],['Nimble hands','Workshops work twice as fast']],
     ['Trader',['Haggler','New islands cost 20% less'],['Lamplighter','Blueprint: lantern'],['Merchant','Sell for 50% more']],
     ['Fighter',['Tough','+2 hearts'],['Quick','Run 25% faster'],['Hard hits','Double damage against enemies']]],
   /* mål, i samma ordning som QU */

@@ -47,12 +47,23 @@ const S={
  bubbla:spr(7,7,q=>q.e(3,3,3,3,'#8fd3e6').p('#fff',2,1,1,2)),
  moln:0
 };
-/* Uttern: gul oljerock och sydväst */
-const otter=(dir,f)=>spr(16,20,q=>{const b='#7b5138',l='#e7cda8',y='#f6bd2e',d='#d2921a',o=[0,1,0,-1][f];
-  if(dir==2){q.e(2,15,2.6,1.5,b).r(5,17,3,3-max(0,o),b).r(9,17,3,3-max(0,-o),b).r(4,10,9,8,y).r(4,16,9,2,d).e(9,6,5,4.6,b).e(12,8,2.8,2,l).p(INK,14,7,11,5).r(4,2,10,3,y).r(2,4,10,1,d).r(6,0,6,2,y).r(7+o,11,3,5,d).r(8+o,15,2,2,b)}
-  else{if(dir==1)q.e(12,16,1.6,3,b);q.r(4,17,3,3-max(0,o),b).r(9,17,3,3-max(0,-o),b).r(3,10,10,8,y).r(3,16,10,2,d).r(2,11,2,5-max(0,o),d).r(12,11,2,5-max(0,-o),d).e(8,6,5.6,4.6,b);
-   if(dir==0)q.e(8,8,3.4,2.2,l).p(INK,5,6,10,6,7,7,8,7).r(8,10,1,7,d).r(2,2,12,3,y).r(2,4,12,1,d);else q.r(2,2,12,5,y).r(2,6,12,1,d);q.r(5,0,6,2,y)}});
-const OT=[0,1,2].map(d=>[0,1,2,3].map(f=>otter(d,f)));
+/* Vikingen: hornhjälm, rött skägg, blå kolt och rund sköld på ryggen.
+   dir 0 = mot spelaren, 1 = bortåt, 2 = i profil. f = steg i gången (0 till 3) */
+const viking=(dir,f)=>spr(16,20,q=>{
+  const jarn='#9fb0ba',ljus='#dbe5ea',guld='#e0a93a',horn='#f6ead0',hud='#f0c096',skagg='#c9542a',glans='#ea8440',kolt='#2f74ad',skugga='#22547f',balte='#5a3526',byxa='#75624c',sko='#4a3030',pals='#e3d2b2',o=[0,1,0,-1][f];
+  const ben=(a,b)=>q.r(a,16,3,3-max(0,o),byxa).r(b,16,3,3-max(0,-o),byxa).r(a,18-max(0,o),3,2,sko).r(b,18-max(0,-o),3,2,sko);
+  if(dir==2){
+    ben(5,9);q.r(4,11,9,6,kolt).r(4,11,2,6,skugga).r(4,15,9,1,balte).r(10,15,2,1,guld).r(4,10,9,2,pals);
+    q.r(4,5,4,5,skagg).r(7,5,6,4,hud).r(13,7,1,2,hud).r(6,8,7,3,skagg).r(8,11,5,2,skagg).r(10,13,2,1,skagg).r(9,9,3,1,glans).p(INK,11,6,11,7);
+    q.r(4,2,9,4,jarn).r(6,1,5,1,jarn).r(8,2,3,1,ljus).r(4,5,9,1,guld).r(6,2,2,2,horn).r(5,0,2,2,horn).r(4,-1,1,2,horn);
+    q.r(7+o,12,3,3,skugga).r(8+o,14,2,2,hud)}
+  else{
+    ben(4,9);q.r(3,11,10,6,kolt).r(3,15,10,1,balte).r(2,11,2,4-max(0,o),skugga).r(12,11,2,4-max(0,-o),skugga).r(2,15-max(0,o),2,1,hud).r(12,15-max(0,-o),2,1,hud).r(3,10,10,2,pals);
+    if(dir==0)q.r(7,15,2,1,guld).r(3,5,10,5,hud).r(3,8,10,3,skagg).r(4,11,8,1,skagg).r(5,12,6,1,skagg).r(7,13,2,1,skagg).r(5,9,2,1,glans).r(9,9,2,1,glans).r(7,8,2,1,hud).p(INK,5,6,5,7,10,6,10,7);
+    else{q.r(3,5,10,5,skagg).r(5,7,1,3,glans).r(10,7,1,3,glans).e(8,13,4.4,4,guld).e(8,13,3.4,3,'#c8452f').r(7,10,2,6,pals).r(5,12,6,2,pals).r(7,12,2,2,jarn)}
+    q.r(3,2,10,4,jarn).r(5,1,6,1,jarn).r(5,2,3,1,ljus).r(3,5,10,1,guld);if(dir==0)q.r(7,3,2,4,guld);
+    q.r(1,2,2,2,horn).r(0,0,2,2,horn).r(13,2,2,2,horn).r(14,0,2,2,horn)}});
+const HJALTE=[0,1,2].map(d=>[0,1,2,3].map(f=>viking(d,f)));
 const tool=c=>spr(12,12,q=>{for(let i=0;i<9;i++)q.r(1+i,10-i,2,1,'#8f5a36');q.t(4,0,12,0,12,8,c).on().t(6,0,12,0,9,3,'#ffffff66')}),TOOL=[tool('#a59aa6'),tool('#8fb0c4'),tool('#f0981f')];
 const ic=f=>spr(12,12,f),I={
  ved:ic(q=>q.r(0,4,10,5,'#a86d40').r(0,4,10,1,'#c98a52').e(10,6,1.6,2.4,'#ecc48c').p('#a86d40',10,6)),granit:ic(q=>q.e(6,7,5.6,4,'#8f7f8c').on().e(5,5,4,2.4,'#c9b2b0')),
