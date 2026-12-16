@@ -76,7 +76,7 @@ function nyaPlatser(){
       if(ok){for(let b=0;b<w;b++)for(let a=0;a<w;a++){const o=at(X+a,Y+b,over);if(o)rem(over,o);over.tile[(Y+b)*WW+X+a]||=1}return put(over,X,Y,ob,w)}}};
   const H=plots[12],T=plots.find(p=>p?.k=='t');
   lagg(H,...STUGPLATS,{t:'stuga',id:'stuga'},3);lagg(H,...BRUNNPLATS,{t:'brunn',id:'brunn'},1);
-  lagg(T,...inP(T,8,6).map(round),{t:'troll',id:'troll'},2);lagg(T,...inP(T,5,8).map(round),{t:'skylt',id:'troll'},1);
+  if(!g.fl?.troll)lagg(T,...inP(T,8,6).map(round),{t:'troll',id:'troll'},2);lagg(T,...inP(T,5,8).map(round),{t:'skylt',id:'troll'},1);
   for(const i of STIG){const o=at(i%WW,floor(i/WW),over);if(o&&NODE[o.t])rem(over,o)}
   /* skogen på Trollö är trolltallar, också i sparningar från innan de fanns */
   for(const o of over.obj.values())if(o.t=='tall'&&plotAt(o.x,o.y)==T&&random()<.8){o.t='trolltall';o.hp=NODE.trolltall.hp*o.hp/NODE.tall.hp}}

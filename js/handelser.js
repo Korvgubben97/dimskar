@@ -8,6 +8,7 @@ function dropIt(k,x,y){const a=R(0,6.3),s=R(18,42);drops.push({k,x,y,vx:cos(a)*s
 const TRAD=new Set(['bjork','tall','trolltall']);
 const COL={bjork:'#79bd57',tall:'#2f7c68',trolltall:'#215a50',granit:'#b9a3a4',jarn:'#e88a4a',kolb:'#20242f',barn:'#ffc04a',lingon:'#e23b3b',svamp:'#f0a830',vass:'#b7c267',sand:'#f4e2b0'};
 function hitObj(o,kedja,m=1){
+  if(o.t=='troll'){if(!kedja&&kanVacka(o))slaTroll(o);return}
   const cx=(o.x+o.w/2)*TS,cy=(o.y+o.w/2)*TS;
   if(NODE[o.t]){const n=NODE[o.t];if(n.tier&&g.tool<n.tier){pop(cx,cy-12,tr('needPick'));ton(140,.08);return}
     let d=m*kraft()*(g.en<=0?.5:1)*(TRAD.has(o.t)?1+utr('trad'):1);if(has('tur')&&random()<.25){d*=harKombo('runlycka')?5:3;pop(cx,cy-14,tr('lucky'),'#ffe36b');if(!kedja)stjarna(cx,cy)}o.hp-=d;o.sh=.18;if(harKombo('midas')&&random()<.12)dropIt('skarv',cx,cy);bits(cx,cy-4,COL[o.t]);ton(o.t=='bjork'||o.t=='tall'?170:o.t=='trolltall'?120:300,.07,.12,'square',90);
@@ -27,12 +28,12 @@ const HITTABLE=o=>o&&(NODE[o.t]||o.t=='odl'&&o.gr>=2||o.t=='nat'&&o.n>0||o.t=='r
 const USE={slojd:'Slöjda',assja:'Smid',bod:'Handla',rokeri:'Laga mat',kista:'Öppna',skylt:'Läs',grotta:'Gå in',fyr:'Undersök',ut:'Gå ut',lykta:'Lykta',odl:'Odling',nat:'Nät',stuga:'Sov',troll:'Lyssna'};
 function scan(test,rng){let b=null,bs=1e9;const px=P.x/TS,py=(P.y-4)/TS,dx=[0,0,P.f?-1:1][P.d],dy=[1,-1,0][P.d],n=ceil(rng)+1;for(let y=floor(py)-n;y<=py+n;y++)for(let x=floor(px)-n;x<=px+n;x++){if(x<0||y<0||x>=M.w||y>=M.h)continue;const o=at(x,y);if(!o||!test(o))continue;const ox=o.x+o.w/2-px,oy=o.y+o.w/2-py,d=hypot(ox,oy)-(o.w-1)*.5;if(d>rng)continue;const s=d-.5*(ox*dx+oy*dy)/(d+.5);if(s<bs){bs=s;b=o}}return b}
 const mouseTile=()=>[floor((mouse.x/Z+view.x)/TS),floor((mouse.y/Z+view.y)/TS)];
-function target(){if(mouse.on&&!touch){const[x,y]=mouseTile(),o=x>=0&&y>=0&&x<M.w&&y<M.h&&at(x,y);if(HITTABLE(o)&&hypot(o.x+.5-P.x/TS,o.y+.5-(P.y-4)/TS)<2.4)return o}return scan(HITTABLE,1.75)}
+function target(){if(P.valt&&at(P.valt.x,P.valt.y)==P.valt&&hypot(P.valt.x+1-P.x/TS,P.valt.y+1-(P.y-4)/TS)<2.8)return P.valt;if(mouse.on&&!touch){const[x,y]=mouseTile(),o=x>=0&&y>=0&&x<M.w&&y<M.h&&at(x,y);if(kanVacka(o)&&hypot(o.x+1-P.x/TS,o.y+1-(P.y-4)/TS)<2.8)return o;if(HITTABLE(o)&&hypot(o.x+.5-P.x/TS,o.y+.5-(P.y-4)/TS)<2.4)return o}return scan(HITTABLE,1.75)}
 function swing(){
-  if(P.sw>0||build)return;P.sw=(g.en>0?.3:.5)*(has('vrede')&&g.hp<=2?.6:1)/(1+.06*(P.rytm||0));const ork=(has('uthallig')?.22:.45)*(1-min(.8,utr('ork')));P.hitT=.1;const t=target(),e=M.en.filter(e=>hypot(e.x-P.x,e.y-P.y)<(e.t=='boss'?38:28)).sort((a,b)=>hypot(a.x-P.x,a.y-P.y)-hypot(b.x-P.x,b.y-P.y))[0];P.tg=t;if(e)P.vap=time;else if(t)P.vap=-9;if(e)face(e.x-P.x,e.y-P.y);else if(t){const dx=t.x+t.w/2-P.x/TS,dy=t.y+t.w/2-(P.y-4)/TS;face(dx,dy)}else if(mouse.on&&mouse.down&&!touch)face(mouse.x/Z+view.x-P.x,mouse.y/Z+view.y-P.y+6);if(g.en>0&&g.en<=ork)msg(tr(touch?'tiredTouch':'tired'));g.en=max(0,g.en-ork);ton(700,.05,.03,'sawtooth',300)}
+  if(P.sw>0||build)return;P.sw=(g.en>0?.3:.5)*(has('vrede')&&g.hp<=2?.6:1)/(1+.06*(P.rytm||0));const ork=(has('uthallig')?.22:.45)*(1-min(.8,utr('ork')));P.hitT=.1;const t=target(),e=M.en.filter(e=>hypot(e.x-P.x,e.y-P.y)<(e.t=='boss'||e.t=='troll'?38:28)).sort((a,b)=>hypot(a.x-P.x,a.y-P.y)-hypot(b.x-P.x,b.y-P.y))[0];P.tg=t;if(e)P.vap=time;else if(t)P.vap=-9;if(e)face(e.x-P.x,e.y-P.y);else if(t){const dx=t.x+t.w/2-P.x/TS,dy=t.y+t.w/2-(P.y-4)/TS;face(dx,dy)}else if(mouse.on&&mouse.down&&!touch)face(mouse.x/Z+view.x-P.x,mouse.y/Z+view.y-P.y+6);if(g.en>0&&g.en<=ork)msg(tr(touch?'tiredTouch':'tired'));g.en=max(0,g.en-ork);ton(700,.05,.03,'sawtooth',300)}
 const face=(x,y)=>{if(abs(x)>=abs(y)){P.d=2;P.f=x<0}else P.d=y<0?1:0};
 /* skada en fiende och knuffa den bort från (x,y) */
-function skada(e,d,x,y){e.hp-=d;e.hit=.15;const ex=e.x-x,ey=e.y-y,l=hypot(ex,ey)||1,k=e.t=='boss'?20:130;e.kx=ex/l*k;e.ky=ey/l*k;pop(e.x,e.y-16,''+d,'#ffe36b');ton(220,.08,.14,'square',110);if(e.hp<=0)die(e)}
+function skada(e,d,x,y){e.hp-=d;e.hit=.15;const ex=e.x-x,ey=e.y-y,l=hypot(ex,ey)||1,k=e.t=='boss'?20:e.t=='troll'?6:130;e.kx=ex/l*k;e.ky=ey/l*k;pop(e.x,e.y-16,''+d,'#ffe36b');ton(220,.08,.14,'square',110);if(e.hp<=0)die(e)}
 /* allt som går att slå inom r pixlar: fiender och saker i naturen på egna öar, närmast först */
 function inom(x,y,r){const a=[],n=ceil(r/TS);for(const e of M.en){const d=hypot(e.x-x,e.y-6-y);if(d<r)a.push({e,x:e.x,y:e.y-6,d})}
   const tx=floor(x/TS),ty=floor(y/TS);for(let j=ty-n;j<=ty+n;j++)for(let i=tx-n;i<=tx+n;i++){if(i<0||j<0||i>=M.w||j>=M.h)continue;const o=at(i,j);if(!o||!NODE[o.t]||g.tool<(NODE[o.t].tier||0)||M==over&&!owned(plotAt(i,j)))continue;const X=(i+.5)*TS,Y=(j+.4)*TS,d=hypot(X-x,Y-y);if(d<r)a.push({o,x:X,y:Y,d})}
@@ -48,13 +49,14 @@ function efterSlag(){
   if(has('rytm')){P.rytm=min(10,(P.rytm||0)+1);P.rytmT=1.5;if(P.rytm==10&&!P.full){P.full=1;pop(P.x,P.y-26,tr('rhythm'),'#b9e07a');ton(880,.12,.1,'triangle',1320)}}
   if(has('blixt')&&(random()<.2||harKombo('fenrir')&&raseri())){const t=P.tg&&!M.en.some(e=>e.hit>0)?[(P.tg.x+.5)*TS,(P.tg.y+.4)*TS]:[P.x,P.y-6];kastaBlixt(...t)}
   if(has('ragnarok')&&(P.slag=(P.slag||0)+1)>=10){P.slag=0;ringar.push({x:P.x,y:P.y,t:0});shake=.35;pop(P.x,P.y-28,tr('quake'),'#ffe36b');ton(70,.6,.3,'sawtooth',28);ton(140,.35,.2,'square',40);for(const m of inom(P.x,P.y-4,52))m.o?at(m.o.x,m.o.y)==m.o&&hitObj(m.o,1,3):skada(m.e,vkraft()*3,P.x,P.y)}}
-function strike(){const dx=[0,0,P.f?-1:1][P.d],dy=[1,-1,0][P.d];let any=0;const runt=has('virvel');for(const e of[...M.en]){const r=(e.t=='boss'?36:25)+(runt?9:0),ex=e.x-P.x,ey=e.y-P.y;if(hypot(ex,ey)<r&&(runt||ex*dx+ey*dy>-10)){let d=vkraft()*(has('slag')?2:1);any=1;skada(e,d,P.x,P.y)}}if(!any&&P.tg&&at(P.tg.x,P.tg.y)==P.tg){any=1;hitObj(P.tg);eko(P.tg)}if(any)efterSlag();if(has('stormvind'))vindpust(dx,dy)}
+function strike(){const dx=[0,0,P.f?-1:1][P.d],dy=[1,-1,0][P.d];let any=0;const runt=has('virvel');for(const e of[...M.en]){const r=(e.t=='boss'||e.t=='troll'?36:25)+(runt?9:0),ex=e.x-P.x,ey=e.y-P.y;if(hypot(ex,ey)<r&&(runt||ex*dx+ey*dy>-10)){let d=vkraft()*(has('slag')?2:1);any=1;skada(e,d,P.x,P.y)}}if(!any&&P.tg&&at(P.tg.x,P.tg.y)==P.tg){any=1;hitObj(P.tg);eko(P.tg)}if(any)efterSlag();if(has('stormvind'))vindpust(dx,dy)}
 /* Stormvind: en vindpust tre rutor framåt som träffar träd, sten och fiender. Tromben blåser åt fyra håll, Åskvinden slutar med en blixt */
 function vindpust(dx,dy){const tx=floor(P.x/TS),ty=floor((P.y-4)/TS),dirs=harKombo('tromb')?[[1,0],[-1,0],[0,1],[0,-1]]:[[dx,dy]];
   for(const[a,b]of dirs){for(let k=1;k<=3;k++){const x=tx+a*k,y=ty+b*k,o=at(x,y),px=(x+.5)*TS,py=(y+.5)*TS;if(M==over&&!owned(plotAt(x,y)))break;if(o&&o!=P.tg&&NODE[o.t]&&g.tool>=(NODE[o.t].tier||0))hitObj(o,1);
     for(const e of[...M.en])if(hypot(e.x-px,e.y-py)<14)skada(e,vkraft(),P.x,P.y);for(let i=3;i--;)fx.push({x:px+R(-5,5),y:py+R(-5,5),vx:a*70,vy:b*70-6,c:'#e8f7ff',t:.4,s:2,g:0})}
     if(harKombo('askvind'))kastaBlixt((tx+a*3+.5)*TS,(ty+b*3+.4)*TS)}ton(500,.1,.04,'sawtooth',900)}
 function die(e){const f=FOE[e.t];M.en=M.en.filter(q=>q!=e);bits(e.x,e.y-6,'#fff',14);for(let i=RI(...f.c)*(has('kapare')?2:1);i--;)dropIt('skarv',e.x,e.y);g.st.kills=(g.st.kills||0)+1;if(has('mjod')){g.en=min(100,g.en+15);pop(P.x,P.y-30,tr('energy',15),'#b9f0c4')}if(has('bersark')){if(!raseri())pop(P.x,P.y-36,tr('rage'),'#ff8a5c');P.rus=time}if(has('blodtorst')&&g.st.kills%5==0&&g.hp<maxHp()){g.hp++;pop(P.x,P.y-24,'+1 ♥','#ff9d90')}xp(f.xp);
+  if(e.t=='troll')trollBesegrat(e);
   if(e.t=='boss'){g.fl.boss=1;cave.pr=[];dropIt('lins',e.x,e.y);msg(tr('bossDown'));tune([392,523,659,784,1047])}
   if(M==cave&&!g.fl.g1&&!M.en.some(q=>q.t!='boss')){g.fl.g1=1;gates();msg(tr('gate'))}}
 function hurt(n,x,y){if(P.inv>0)return;if(random()<utr('skydd')+(has('skoldmo')?.25:0)){P.inv=.6;pop(P.x,P.y-24,tr('block'),'#cfe8ff');ton(900,.08,.1,'square',600);return}P.inv=has('taggar')?2:1.1;g.hp-=n;const l=hypot(P.x-x,P.y-y)||1;P.kx=(P.x-x)/l*140;P.ky=(P.y-y)/l*140;ton(200,.25,.16,'sawtooth',70);shake=.25;dirty=1;if(g.hp<=0&&has('valkyria')&&g.t-(g.valk??-999)>180){g.valk=g.t;g.hp=maxHp();P.inv=2;msg(tr('valkyrie'));tune([523,659,784,1047,1319]);bits(P.x,P.y-10,'#eef6ff',24);
@@ -65,8 +67,8 @@ function buy(p){if(owned(p)||!adj(p))return;const c=landCost();if(g.c<c){msg(tr(
 function use(o){
   if(!o)return;if(BLD[o.t]){open(o);return}
   if(o.t=='skylt'){if(o.id=='troll')show(tr('signTroll'),tr('trollText'));else show(tr(o.id=='runor'?'signRunes':'signHome'),o.id=='runor'?tr('runesText',...ORDER.map(i=>GL[i])):tr('homeText'))}
-  if(o.t=='stuga')sova();if(o.t=='troll')msg(tr(night()>.3?'trollNight':'trollDay'));
-  if(o.t=='kista'){if(o.open)return;if(o.lock){msg(tr('locked'));return}o.open=1;const x=(o.x+.5)*TS,y=(o.y+1.2)*TS;for(let i=0;i<(o.id=='rk'?40:25);i++)dropIt('skarv',x,y);for(let i=0;i<(o.id=='rk'?6:3);i++)dropIt('barnsten',x,y);tune([523,659,784,1047])}
+  if(o.t=='stuga')sova();if(o.t=='troll')trollAnvand(o);
+  if(o.t=='kista'){if(o.open)return;if(o.lock){msg(tr('locked'));return}o.open=1;const x=(o.x+.5)*TS,y=(o.y+1.2)*TS;for(let i=0;i<(o.id=='rk'?40:o.id=='troll'?50:25);i++)dropIt('skarv',x,y);for(let i=0;i<(o.id=='rk'?6:o.id=='troll'?4:3);i++)dropIt('barnsten',x,y);if(o.id=='troll')for(let i=0;i<2;i++)dropIt('trollved',x,y);tune([523,659,784,1047])}
   if(o.t=='grotta'){g.x=P.x;g.y=P.y+4;caveSet();M=cave;P.x=10.5*TS;P.y=25.5*TS;drops=[];fx=[];cam.x=P.x;cam.y=P.y;msg(tr('cave'));ton(110,.6,.14,'sine',60)}
   if(o.t=='ut'){M=over;P.x=g.x;P.y=g.y;drops=[];fx=[];cam.x=P.x;cam.y=P.y}
   if(o.t=='fyr')open(o)}
