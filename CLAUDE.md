@@ -10,6 +10,13 @@ Dimskär is a cozy 2D pixel-art game: a little Viking lighthouse keeper buys fog
 
 - Levelling gives a point to spend in one of four classes (Berserker, Ranger, Smith, Merchant). All skills are passive. Slots 4 and 5 in each tree are milestones and slot 8 is legendary: they get a special frame and a full-screen reveal, and should feel like a thrill. A skill stays hidden ("?") until it is chosen, so never reveal names or effects of unchosen skills in the UI. Two milestones can awaken a combination (`KOMBO`, `js/kombo.js`), which also stays secret until found. Players may mix classes; the one with most skills sets the title and the tunic colour.
 
+## Testing
+- Run `python3 tests/genomspel.py` (a bot plays the whole game) and `python3 tests/kombinationer.py` before every merge. They need `pip install playwright && playwright install chromium`.
+- The tests drive the game through `window.__g`, which `js/start.js` exposes only when `window.__test` is set. Keep it when you refactor.
+- Old saves must keep working: never rename skill ids, item keys or the save key `dimskar-1`.
+- What is done and what comes next is in `PLAN.md`. It has spoilers.
+- All art and sound is drawn or generated in code and must be our own.
+
 ## Decided
 - Fun comes first (Cristian, 2026-12-16). Powers should feel strong, and the game should not hold the player back. Don't weaken skills or combinations to balance the game unless William or Cristian asks. If it turns out too easy, they will look at it later.
 - Players choose freely between the classes and may mix them. Never lock a player to one class.

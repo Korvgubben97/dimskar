@@ -1,0 +1,32 @@
+# Plan för Dimskär
+
+Den här filen visar vad som är klart och vad som kommer härnäst. Varning: den avslöjar hemliga krafter, så låt inte testspelare läsa den.
+
+## Klart
+
+- Spelbar resa från första vedträet till tänd fyr: 13 öar, 8 byggnader, rungåta, grotta med boss, natt och dag
+- Svenska och engelska
+- Vikingen som spelfigur
+- Fyra klasser med hemliga träd, milstolpar, legendariska krafter och sex kombinationer
+
+## Idéer härnäst
+
+Cristian och William väljer ordningen. Inget av detta är beslutat.
+
+- [ ] Vikingatema på öarna: långskepp vid bryggan, långhus i stället för handelsboden, runstenar med berättelse
+- [ ] Trippelkombinationer: tre milstolpar väcker något ännu galnare, till exempel åskväder över hela ön
+- [ ] Legendariska kombinationer: till exempel Ragnarök och Skördestorm som röjer en hel ö
+- [ ] Musik och ljud: egen stämning på varje ö, tydligare ljud när krafterna slår till, volymkontroll
+- [ ] Egna händelser på Vilseskär och Kråkskär
+- [ ] En andra grotta med nytt pussel och ny boss
+- [ ] Något att sträva efter när fyren är tänd
+
+## Väntar
+
+- Fler fiender och svårare bossar. Cristian vill ta det senare.
+- Balans. Krafterna ska vara starka. Ses över först om spelet blir för lätt.
+
+## Innan spelet är färdigt
+
+- [ ] Låt tre personer spela i 20 minuter utan hjälp och notera var de fastnar
+- [ ] Spela igenom på dator, iPhone och Android
