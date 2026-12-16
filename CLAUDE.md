@@ -25,6 +25,8 @@ Dimskär is a cozy 2D pixel-art game: a little Viking lighthouse keeper buys fog
 - Players see what a skill does as soon as they can reach it, so they can choose with care. Deeper skills stay hidden (Cristian, 2026-12-16).
 - Bigger trees and faster levels (Cristian, 2026-12-16): 12 skills per class with four milestones each, 16 combinations, and each level needs 16% more experience than the one before (it was 28%).
 
+- Harder gathering (William, 2026-12-16): trees, stones and plants drop about half as much per hit as before, and islands grow back every 5 to 8 seconds (it was 3.2 to 5). Building costs stay the same. Troll wood sells for 30.
+
 ## Not decided yet: ask, don't assume
 - How William and Cristian split work and review changes (branches, pull requests and so on).
 
