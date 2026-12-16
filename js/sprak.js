@@ -32,7 +32,7 @@ const EN_DATA={
   KOMBO:{askmoln:['The thundercloud','A little cloud follows you and strikes random things on the island'],yxvirvel:['The axe whirl','An axe circles you and chops everything it meets'],stjarna:['The lucky star','Every bullseye drops a random item'],stad:['The golden anvil','Everything you make also gives coins'],guldblixt:['Golden lightning','Whatever your lightning hits can drop coins'],eko:['The echo strike','In full rhythm every hit lands twice']},
   /* mål, i samma ordning som QU */
   QU:['Gather 8 wood and 5 granite. Hold the mouse button or space.','Open Build and place a workbench.','Build a trading post.','Sell goods at the trading post and buy your first island on the map.',
-    'Find out where there is iron ore and coal.','Build a forge and smelt 4 pig iron.','Craft an iron pick at the workbench.','Solve the riddle of the runes on Runskär.','Find the lighthouse lens in the cave on Krabbskär.',
+    'Find out where there is iron ore and coal.','Build a forge and smelt 4 pig iron.','Craft an iron pick at the workbench.','Solve the riddle of the runes on Klurskär.','Find the lighthouse lens in the cave on Nypö.',
     'Repair the Great Lighthouse on Fyrskär.','The archipelago shines again. Explore freely!'],
   GL:['triangle','ring','square','cross']};
 
@@ -64,7 +64,7 @@ sv:{
   tool:'Verktyg: ',tools:['Stenhacka','Järnhacka','Bärnstenshacka'],eat:n=>'Ät, +'+n+' ork',bagEmpty:'Tom än så länge. Börja med att hugga en björk.',
   skillPts:n=>`Du har <b>${n}</b> att välja. `,skillNone:'Gå upp i nivå för att lära dig mer. ',skillOrder:'Följ en väg nedåt. Vad du får ser du först när du har valt.',
   classText:['Strid och tålighet','Samla mer och röra sig fritt','Ritningar och hantverk','Handel och rikedom'],hidden:'Okänd',reveal:'Välj för att upptäcka',deep:'Dold',rang:['','Milstolpe','Legendarisk','Kombination'],kombo:'Kombinationer',komboText:(n,m)=>`Vissa milstolpar väcker något nytt tillsammans, även mellan klasser. Du har hittat <b>${n}</b> av ${m}.`,komboDold:'Oupptäckt',komboHalv:'Något saknas',rangWait:['','En stor kraft väntar','Klassens starkaste kraft'],take:'Ta emot kraften',levelMil:n=>'Nivå '+n+'! En milstolpe väntar',doubled:'Dubbelt!',quake:'Ragnarök!',rhythm:'Full rytm!',free:'Gratis!',allDone:'Evig glöd! Hela kön klar',goldRain:n=>'Guldregn! +'+n+' skärv',interest:n=>'God morgon! +'+n+' skärv i ränta',
-  mapText:n=>`Du har <b>${n}</b> skärv. Öar som gränsar till dina kan köpas.`,fog:'Dimma',
+  mapText:n=>`Du har <b>${n}</b> skärv. Öar som gränsar till dina kan köpas.`,fog:'Dimma',tapIsle:'Tryck på en ö för att se vad den heter.',
   menuSave:'Spelet sparas av sig självt i den här webbläsaren.',
   menuKeys:'<b>Gå:</b> WASD eller piltangenter. <b>Slå:</b> håll musknappen eller mellanslag. <b>Använd:</b> E. <b>Ät:</b> Q. <b>Bygg:</b> B. <b>Karta:</b> M.',
   soundOn:'Slå på ljud',soundOff:'Stäng av ljud',wipeSure:'Säker? Tryck igen för att börja om',wipe:'Börja om från början',
@@ -101,7 +101,7 @@ en:{
   tool:'Tool: ',tools:['Stone pick','Iron pick','Amber pick'],eat:n=>'Eat, +'+n+' energy',bagEmpty:'Empty so far. Start by chopping a birch.',
   skillPts:n=>`You have <b>${n}</b> to choose. `,skillNone:'Level up to learn more. ',skillOrder:'Follow a path downwards. You only see what you get once you have chosen.',
   classText:['Combat and toughness','Gather more and roam free','Blueprints and crafting','Trade and wealth'],hidden:'Unknown',reveal:'Choose to discover',deep:'Hidden',rang:['','Milestone','Legendary','Combination'],kombo:'Combinations',komboText:(n,m)=>`Some milestones awaken something new together, even across classes. You have found <b>${n}</b> of ${m}.`,komboDold:'Undiscovered',komboHalv:'Something is missing',rangWait:['','A great power awaits',"The strongest power of the class"],take:'Take the power',levelMil:n=>'Level '+n+'! A milestone awaits',doubled:'Doubled!',quake:'Ragnarok!',rhythm:'Full rhythm!',free:'Free!',allDone:'Eternal embers! The whole queue is done',goldRain:n=>'Golden rain! +'+n+' coins',interest:n=>'Good morning! +'+n+(n==1?' coin':' coins')+' in interest',
-  mapText:n=>`You have <b>${n}</b> ${n==1?'coin':'coins'}. Islands next to yours can be bought.`,fog:'Fog',
+  mapText:n=>`You have <b>${n}</b> ${n==1?'coin':'coins'}. Islands next to yours can be bought.`,fog:'Fog',tapIsle:'Tap an island to see its name.',
   menuSave:'The game saves itself in this browser.',
   menuKeys:'<b>Walk:</b> WASD or arrow keys. <b>Hit:</b> hold the mouse button or space. <b>Use:</b> E. <b>Eat:</b> Q. <b>Build:</b> B. <b>Map:</b> M.',
   soundOn:'Turn sound on',soundOff:'Turn sound off',wipeSure:'Sure? Press again to start over',wipe:'Start over from the beginning',

@@ -6,7 +6,9 @@ const white={};const flash=s=>white[s.__id??=random()]??=tint(s,'#fff');
 function sp(s,cx,by,f=0,hit=0,a=1){const x=round(cx-s.width/2-view.x),y=round(by-s.height-view.y);if(x>VW||y>VH||x<-s.width||y<-s.height)return;const i=hit?flash(s):s;X.globalAlpha=a;if(f){X.save();X.translate(x+s.width,y);X.scale(-1,1);X.drawImage(i,0,0);X.restore()}else X.drawImage(i,x,y);X.globalAlpha=1}
 const shad=(x,y,r)=>{X.fillStyle='#0f2a3440';const a=round(x-view.x),b=round(y-view.y);X.fillRect(a-r,b-1,r*2,3);X.fillRect(a-r+1,b-2,r*2-2,5)};
 function render(){
-  const sx=shake&&!calm?R(-2,2):0;view.x=round(cam.x-VW/2+sx);view.y=round(cam.y-VH/2-4+(shake&&!calm?R(-2,2):0));
+  const sx=shake&&!calm?round(R(-2,2)):0,sy=shake&&!calm?round(R(-2,2)):0;
+  /* Kameran räknas från spelarens avrundade läge. Annars avrundas spelaren och kameran åt olika håll och spelaren skakar när den går. */
+  view.x=round(P.x)-round(P.x-cam.x+VW/2)+sx;view.y=round(P.y)-round(P.y-cam.y+VH/2+4)+sy;
   if(M==over){
     X.fillStyle='#2a8d96';X.fillRect(0,0,VW,VH);
     const t=floor(time*2.2);for(let y=floor(view.y/10);y<=(view.y+VH)/10;y++)for(let x=floor(view.x/22);x<=(view.x+VW)/22;x++){const h=hash(x,y);if(h>.45){const p=(t+floor(h*40))%14;if(p<7){X.fillStyle=h>.8?'#7fd0c8':'#41a6ab';const w=[2,4,6,7,6,4,2][p];X.fillRect(x*22+floor(h*97%16)-view.x-(w>>1),y*10+floor(h*53%7)-view.y,w,1)}}}
@@ -37,17 +39,17 @@ function render(){
   const n=M==cave?.9:night();if(n>0){K.globalCompositeOperation='source-over';K.clearRect(0,0,VW,VH);K.fillStyle=M==cave?`rgba(14,8,30,${.62})`:`rgba(14,22,66,${n*.6})`;K.fillRect(0,0,VW,VH);K.globalCompositeOperation='destination-out';
     const hole=(x,y,r)=>{x=round(x-view.x);y=round(y-view.y);if(x<-r||y<-r||x>VW+r||y>VH+r)return;const q=K.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,'#000d');q.addColorStop(.5,'#0008');q.addColorStop(1,'#0000');K.fillStyle=q;K.fillRect(x-r,y-r,r*2,r*2)};hole(P.x,P.y-8,M==cave?84:56);
     for(const[,o,k]of L)if(!k){if(o.t=='lykta')hole((o.x+.5)*TS,o.y*TS,84);if(o.t=='assja')hole((o.x+1)*TS,(o.y+1.5)*TS,40);if(o.t=='skal'&&o.on)hole((o.x+.5)*TS,o.y*TS,48);if(o.t=='bod')hole((o.x+1)*TS,(o.y+1)*TS,32)}
-    if(g.fl.win&&M==over){const fx_=(2*PW+7)*TS-view.x,fy=(4*PH+1)*TS-view.y,a=calm?-1.8:time*.5;hole(fx_+view.x,fy+view.y,120);K.fillStyle='#000a';for(const q of[a,a+PI]){K.beginPath();K.moveTo(fx_,fy);K.lineTo(fx_+cos(q-.12)*1400,fy+sin(q-.12)*1400);K.lineTo(fx_+cos(q+.12)*1400,fy+sin(q+.12)*1400);K.fill()}}
+    if(g.fl.win&&M==over){const fo=[...over.obj.values()].find(o=>o.t=='fyr'),fx_=(fo.x+1)*TS-view.x,fy=(fo.y-2)*TS-view.y,a=calm?-1.8:time*.5;hole(fx_+view.x,fy+view.y,120);K.fillStyle='#000a';for(const q of[a,a+PI]){K.beginPath();K.moveTo(fx_,fy);K.lineTo(fx_+cos(q-.12)*1400,fy+sin(q-.12)*1400);K.lineTo(fx_+cos(q+.12)*1400,fy+sin(q+.12)*1400);K.fill()}}
     X.drawImage(dk,0,0);if(n>.3)for(const[,o,k]of L)if(!k&&o.t=='lykta'){X.fillStyle='#ffdf7a22';X.beginPath();X.arc((o.x+.5)*TS-view.x,o.y*TS-view.y,26,0,7);X.fill()}}
   else if(M==over){const d=g.day,w=cl(min((d-.5)/.1,(.72-d)/.1),0,1);if(w>0){X.fillStyle=`rgba(255,120,60,${w*.14})`;X.fillRect(0,0,VW,VH)}}
   ritaBlixt();
   /* dimma */
-  if(M==over)for(const p of plots)if(p&&p.fog>0){const a=p.x*PW*TS-view.x,b=p.y*PH*TS-view.y,w=PW*TS,h=PH*TS;if(a>VW+20||b>VH+20||a+w<-20||b+h<-20)continue;X.globalAlpha=p.fog*(p.thin?.45:.95);X.fillStyle='#c3d8d8';const pu=[];for(let i=0;i<18;i++)pu.push([a+i*w/17,b+4],[a+i*w/17,b+h-4]);for(let i=1;i<15;i++)pu.push([a+4,b+i*h/15],[a+w-4,b+i*h/15]);X.beginPath();X.rect(a+4,b+4,w-8,h-8);for(const[i,q]of pu.entries()){const r=9+3*sin(time*.8+i*1.9);X.moveTo(q[0]+r,q[1]);X.arc(round(q[0]),round(q[1]),r,0,7)}X.fill('nonzero');
-    X.fillStyle='#d8e7e4';for(let i=0;i<9;i++){const r=14+hash(i,p.i)*16,q=a+24+hash(p.i,i)*(w-50)+sin(time*.25+i)*8,z=b+22+hash(i+3,p.i)*(h-44);X.beginPath();X.ellipse(round(q),round(z),r*1.5,r*.6,0,0,7);X.fill()}X.globalAlpha=1}
+  if(M==over)for(const p of plots)if(p&&p.fog>0){const a=p.x*PW*TS-view.x,b=p.y*PH*TS-view.y,w=PW*TS,h=PH*TS;if(a>VW+20||b>VH+20||a+w<-20||b+h<-20)continue;X.globalAlpha=p.fog*(p.thin?.45:.95);X.fillStyle='#c3d8d8';const pu=[];const nx=17*OS,ny=15*OS;for(let i=0;i<=nx;i++)pu.push([a+i*w/nx,b+4],[a+i*w/nx,b+h-4]);for(let i=1;i<ny;i++)pu.push([a+4,b+i*h/ny],[a+w-4,b+i*h/ny]);X.beginPath();X.rect(a+4,b+4,w-8,h-8);for(const[i,q]of pu.entries()){const r=9+3*sin(time*.8+i*1.9);X.moveTo(q[0]+r,q[1]);X.arc(round(q[0]),round(q[1]),r,0,7)}X.fill('nonzero');
+    X.fillStyle='#d8e7e4';for(let i=0;i<9*OS*OS;i++){const r=14+hash(i,p.i)*16,q=a+24+hash(p.i,i)*(w-50)+sin(time*.25+i)*8,z=b+22+hash(i+3,p.i)*(h-44);X.beginPath();X.ellipse(round(q),round(z),r*1.5,r*.6,0,0,7);X.fill()}X.globalAlpha=1}
   /* text i full upplösning */
   Y.setTransform(dpr,0,0,dpr,0,0);Y.clearRect(0,0,innerWidth,innerHeight);Y.textAlign='center';Y.lineJoin='round';
   const tx=(s,x,y,c,z,a=1)=>{Y.globalAlpha=a;Y.font=`700 ${z}px "Pixelify Sans","Atkinson Hyperlegible",sans-serif`;Y.lineWidth=5;Y.strokeStyle=INK;x=(x-view.x)*Z;y=(y-view.y)*Z;Y.strokeText(s,x,y);Y.fillStyle=c;Y.fillText(s,x,y);Y.globalAlpha=1};
-  if(started){if(M==over)for(const p of plots)if(p&&!owned(p)&&adj(p)){tx(p.n,(p.x+.5)*PW*TS,(p.y+.47)*PH*TS,'#fff',24);tx(tr('cost',landCost()),(p.x+.5)*PW*TS,(p.y+.47)*PH*TS+26/Z,g.c>=landCost()?'#ffe36b':'#d6e4e4',19)}
+  if(started){if(M==over)for(const p of plots)if(p&&!owned(p)&&adj(p)){tx(p.n.replace(/\u00ad/g,''),(p.x+.5)*PW*TS,(p.y+.47)*PH*TS,'#fff',24);tx(tr('cost',landCost()),(p.x+.5)*PW*TS,(p.y+.47)*PH*TS+26/Z,g.c>=landCost()?'#ffe36b':'#d6e4e4',19)}
     for(const f of fl)tx(f.s,f.x,f.y-f.t*12,f.c,17,min(1,(1.3-f.t)*3));
     if(!panel&&!build){const o=scan(o=>USE[o.t]&&!(o.t=='kista'&&o.open)&&!['odl','nat','lykta'].includes(o.t),2.1);if(o)tx((touch?'':'E  ')+tr('use.'+o.t),(o.x+o.w/2)*TS,(o.y+o.w)*TS+14,'#ffe36b',17)}}
 }

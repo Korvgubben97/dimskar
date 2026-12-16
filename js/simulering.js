@@ -22,7 +22,7 @@ function step(dt){
 }
 function foes(dt){
   const n=night();if(M==over&&!g.fl.win&&n>.6&&over.en.filter(e=>e.t=='dimling').length<min(5,1+floor(g.own.length/2))&&random()<dt*.22&&g.lv>1){const a=R(0,6.3),x=P.x+cos(a)*150,y=P.y+sin(a)*120;foe(over,'dimling',x,y)}
-  if(M==over&&random()<dt*.02){const p=plots.find(p=>p&&owned(p)&&p.k==pick(['b','d']));if(p&&over.en.filter(e=>e.t=='krabba').length<4)foe(over,'krabba',(p.x*PW+RI(5,10)+.5)*TS,(p.y*PH+RI(5,9)+.5)*TS)}
+  if(M==over&&random()<dt*.02){const p=plots.find(p=>p&&owned(p)&&p.k==pick(['b','d']));if(p&&over.en.filter(e=>e.t=='krabba').length<4)foe(over,'krabba',...inP(p,RI(5,10)+.5,RI(5,9)+.5).map(v=>v*TS))}
   const lam=M==over?[...over.obj.values()].filter(o=>o.t=='lykta'):[];
   for(const e of[...M.en]){const f=FOE[e.t];e.hit-=dt;e.cd-=dt;e.b+=dt;const dx=P.x-e.x,dy=P.y-e.y,l=hypot(dx,dy)||1;let vx=0,vy=0;
     if(e.t=='krabba'){if(l<66){vx=dx/l*f.sp*1.25;vy=dy/l*f.sp*1.25}else{if(e.cd<0){e.cd=R(1,2.6);e.a=R(0,6.3);e.go=random()<.6}if(e.go){vx=cos(e.a)*f.sp;vy=sin(e.a)*f.sp*.4}}}
