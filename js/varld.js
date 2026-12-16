@@ -45,7 +45,8 @@ const has=s=>g.sk.includes(s),count=k=>g.inv[k]||0,can=c=>Object.keys(c).every(k
 const kraft=()=>[1,2,4][g.tool]+(has('mastare')?1:0),matork=k=>round(FOOD[k][0]*(has('matglad')?1.5:1));
 /* spelarens klass = den man har valt flest kunskaper i. Vid lika vinner den man började med. -1 = ingen än */
 function klass(){let b=-1,m=0;SK.forEach((c,i)=>{const ids=c.slice(1).map(k=>k[0]),n=ids.filter(has).length,f=g.sk.findIndex(s=>ids.includes(s));if(n>m||n&&n==m&&f<g.sk.findIndex(s=>SK[b].slice(1).some(k=>k[0]==s))){m=n;b=i}});return b}
-const kanVelja=(c,i)=>g.sp>0&&!has(SK[c][i][0])&&(!KRAV[i].length||KRAV[i].some(j=>has(SK[c][j][0])));
+/* nås: vägen dit är öppen, så spelaren får se vad kunskapen gör. kanVelja: nås och det finns en poäng att lägga */
+const nas=(c,i)=>!has(SK[c][i][0])&&(!KRAV[i].length||KRAV[i].some(j=>has(SK[c][j][0]))),kanVelja=(c,i)=>g.sp>0&&nas(c,i);
 /* finns det en milstolpe eller legendarisk kunskap att välja just nu? */
 const storVantar=()=>SK.some((c,i)=>c.some((k,j)=>j&&RANG[j]&&kanVelja(i,j)));
 const maxHp=()=>5+(has('seg')?2:0),need=()=>round(14*1.28**(g.lv-1)),landCost=()=>round((LAND[g.own.length-1]||999)*(has('prutare')?.8:1));

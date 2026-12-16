@@ -23,14 +23,14 @@ function valjKunskap(c,i){const s=SK[c][i];g.sk.push(s[0]);g.sp--;nyss=s[0];if(s
 function komboHtml(){const n=KOMBO.filter(k=>harKombo(k[0])).length;
   return`<h3 class="kh">${tr('kombo')}</h3><p class="kinfo">${tr('komboText',n,KOMBO.length)}</p><div class="kombo">${KOMBO.map(([id,a,b,namn,t])=>{const p=x=>has(x)?img(kunskap(x)[3]):'<em>?</em>',h=harKombo(id),d=has(a)||has(b);return`<div class="${h?'hel':d?'halv':''}"><span>${p(a)}+${p(b)}</span><b>${h?namn:tr(d?'komboHalv':'komboDold')}</b>${h?`<small>${t}</small>`:''}</div>`}).join('')}</div>`}
 $('fira').onclick=slutaFira;
-/* Klassträdet. Bara valda kunskaper visar namn, ikon och text. Resten är dolda */
+/* Klassträdet. Valda kunskaper och de man kan nå härnäst visar namn, ikon och text. Resten är dolda */
 let valdKlass=-1,nyss='';const kFig={},kUrl={};
 const klassfigur=i=>i<0?HJALTE:kFig[i]??=figurer(...KFARG[i]),klassbild=i=>kUrl[i]??=klassfigur(i)[0][0].toDataURL();
 function tradHtml(){
   if(valdKlass<0)valdKlass=max(0,klass());const c=valdKlass,[namn,...ks]=SK[c],x=[,50,25,75,25,75,25,75,50],y=[,10,30,30,50,50,70,70,90];
   const kort=SK.map(([n,...s],i)=>`<button data-a="klass" data-k="${i}" aria-pressed="${i==c}" style="--k:${KFARG[i][0]};--m:${KFARG[i][1]}"><img alt="" src="${klassbild(i)}"><b>${n}</b><span class="prick" aria-label="${s.filter(k=>has(k[0])).length}/8">${s.map((k,j)=>`<i class="${has(k[0])?'p':''} ${RANG[j+1]?'m':''}"></i>`).join('')}</span></button>`).join('');
   const streck=KRAV.flatMap((f,i)=>(f||[]).map(j=>`<line x1="${x[j]}" y1="${y[j]}" x2="${x[i]}" y2="${y[i]}" class="${has(ks[j-1][0])&&has(ks[i-1][0])?'p':''}"/>`)).join('');
-  const nod=ks.map((k,j)=>{const i=j+1,kan=kanVelja(c,i),q=RANG[i],rk=q?' rang r'+q:'';return has(k[0])?`<div class="nod har${rk} ${k[0]==nyss?'ny':''}">${img(k[3])}<span><b>${k[1]}</b><small>${k[2]}</small></span></div>`:`<button class="nod ${kan?'kan':'dold'}${rk}" data-a="skill" data-k="${i}" ${kan?'':'disabled'}><em>?</em><span><b>${q?tr('rang')[q]:tr(kan?'hidden':'deep')}</b>${q?`<small>${tr('rangWait')[q]}</small>`:kan?`<small>${tr('reveal')}</small>`:''}</span></button>`}).join('');
+  const nod=ks.map((k,j)=>{const i=j+1,kan=kanVelja(c,i),q=RANG[i],rk=q?' rang r'+q:'';return has(k[0])?`<div class="nod har${rk} ${k[0]==nyss?'ny':''}">${img(k[3])}<span><b>${k[1]}</b><small>${k[2]}</small></span></div>`:nas(c,i)?`<button class="nod ${kan?'kan':'syns'}${rk}" data-a="skill" data-k="${i}" ${kan?'':'disabled'}>${img(k[3])}<span><b>${k[1]}</b><small>${q?tr('rang')[q]+': ':''}${k[2]}</small></span></button>`:`<div class="nod dold${rk}"><em>?</em><span><b>${q?tr('rang')[q]:tr('deep')}</b>${q?`<small>${tr('rangWait')[q]}</small>`:''}</span></div>`}).join('');
   return`<div class="klasser">${kort}</div><p class="kinfo"><b>${namn}:</b> ${tr('classText')[c]}. ${g.sp?tr('skillPts',g.sp):tr('skillNone')}${tr('skillOrder')}</p><div class="trad" style="--k:${KFARG[c][0]};--m:${KFARG[c][1]}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${streck}</svg>${nod}</div>${komboHtml()}`}
 function draw(){
   let t='',h='';const p=panel;if(!p||p=='info')return;

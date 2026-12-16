@@ -51,11 +51,11 @@ img.i{width:28px;height:28px;image-rendering:pixelated;vertical-align:middle;fle
 .trad .nod:nth-child(2),.trad .nod:last-child{grid-column:1/-1}
 .nod em{font:700 30px/1 "Pixelify Sans",sans-serif;width:28px;text-align:center;flex:none}
 .har{background:#fff;border:3px solid #ffd65c;color:var(--ink)}.trad .kan{background:var(--k);color:#fff;border:3px solid #fff;animation:puls 1.5s infinite alternate}.trad .kan:hover{background:var(--k);filter:brightness(1.15)}
-.trad .dold{background:var(--m);color:#ffffffb8;border:3px dashed #ffffff55}.prick .m{transform:rotate(45deg)}
+.trad .syns{background:var(--k);color:#fff;border:3px solid #ffffff99}.trad .syns:disabled{opacity:1;cursor:default}.trad .dold{background:var(--m);color:#ffffffb8;border:3px dashed #ffffff55}.prick .m{transform:rotate(45deg)}
 /* milstolpar: guldram med hörnnitar. Legendariska: isblå ram som lyser */
 .trad .rang{--g:#ffcf4a;--h:#8a5508;border:3px solid var(--g);box-shadow:0 0 0 3px var(--h),0 0 0 5px var(--g);border-radius:4px}.trad .r2{--g:#a8f0ff;--h:#1c5f86}
 .rang::before{content:"";position:absolute;inset:-10px;pointer-events:none;background:conic-gradient(var(--g) 0 0) 0 0/11px 11px,conic-gradient(var(--g) 0 0) 100% 0/11px 11px,conic-gradient(var(--g) 0 0) 0 100%/11px 11px,conic-gradient(var(--g) 0 0) 100% 100%/11px 11px;background-repeat:no-repeat}
-.trad .rang.dold{opacity:1;color:#fff}.trad .rang em,.trad .rang.dold b,.trad .rang.kan b{color:var(--g)}
+.trad .rang.dold{opacity:1;color:#fff}.trad .rang em,.trad .rang.dold b,.trad .rang.kan b,.trad .rang.syns b{color:var(--g)}
 .trad .rang.kan{animation:glod 1s infinite alternate}@keyframes glod{to{box-shadow:0 0 0 3px var(--h),0 0 0 5px var(--g),0 0 26px 8px var(--g)}}
 #nav em.mil{background:#ffcf4a;color:var(--ink);box-shadow:0 0 0 2px #8a5508;animation:hopp .5s infinite alternate}@keyframes hopp{to{transform:translateY(-4px) scale(1.15)}}
 #fira{--g:#ffcf4a;--h:#8a5508;position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#071a1ed9;overflow:hidden;cursor:pointer}#fira.r2{--g:#a8f0ff;--h:#1c5f86}

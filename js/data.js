@@ -19,7 +19,7 @@ const REC={slojd:[{o:'rep',n:1,c:{vass:3},s:2},{tool:1,c:{tackjarn:4,rep:2,ved:8
  assja:[{o:'tackjarn',n:1,c:{malm:2,kol:1},s:5},{o:'glas',n:1,c:{sand:2,kol:1},s:5},{o:'kol',n:1,c:{ved:3},s:4}],rokeri:[{o:'rokt',n:1,c:{fisk:1,ved:1},s:5},{o:'paj',n:1,c:{lingon:4,potatis:1,ved:1},s:7}]};
 /* Klasser: [namn, åtta passiva kunskaper som [id, namn, beskrivning, ikon]].
    Trädet är lika för alla klasser. Plats 4 och 5 är milstolpar och plats 8 är legendarisk (se RANG).
-   Spelaren ser inte vad en kunskap är förrän den är vald. Id:n sparas, så byt inte namn på dem. */
+   Spelaren ser vad en kunskap gör när den går att nå (vägen dit är öppen). Resten är dolda. Id:n sparas, så byt inte namn på dem. */
 const SK=[
  ['Bärsärk',['seg','Seglivad','+2 hjärtan','hj'],['slag','Hårda slag','Dubbel skada mot fiender','yxa'],['vrede','Vrede','Slår fortare när du har 2 hjärtan eller färre','flamma'],
   ['blixt','Tors blixt','Slag kan kasta en blixt som hoppar mellan allt i närheten','blixt'],['virvel','Virvelslag','Slår alla fiender runt om dig','yxa2'],
