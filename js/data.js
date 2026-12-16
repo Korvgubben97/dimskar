@@ -16,7 +16,7 @@ const BLD={slojd:{n:'Slöjdbänk',w:2,c:{ved:8,granit:5},t:'Gör rep och bättre
 const REC={slojd:[{o:'rep',n:1,c:{vass:3},s:2},{tool:1,c:{tackjarn:4,rep:2,ved:8},n:'Järnhacka',t:'Dubbel kraft. Rår på bärnsten.'},{tool:2,c:{barnsten:6,tackjarn:4,rep:3},n:'Bärnstenshacka',t:'Fyra gånger kraften.'}],
  assja:[{o:'tackjarn',n:1,c:{malm:2,kol:1},s:5},{o:'glas',n:1,c:{sand:2,kol:1},s:5},{o:'kol',n:1,c:{ved:3},s:4}],rokeri:[{o:'rokt',n:1,c:{fisk:1,ved:1},s:5},{o:'paj',n:1,c:{lingon:4,potatis:1,ved:1},s:7}]};
 const SK=[['Samlare',['plockare','Plockare','+1 av allt du samlar'],['magnet','Långa armar','Saker dras till dig på långt håll'],['tur','Tursam','Var fjärde träff gör trippel skada']],
- ['Byggare',['odlare','Odlare','Ritning: odlingslåda'],['fiskare','Fiskare','Ritningar: fiskenät och rökeri'],['flink','Flinka tassar','Verkstäder arbetar dubbelt så snabbt']],
+ ['Byggare',['odlare','Odlare','Ritning: odlingslåda'],['fiskare','Fiskare','Ritningar: fiskenät och rökeri'],['flink','Flinka händer','Verkstäder arbetar dubbelt så snabbt']],
  ['Handlare',['prutare','Prutare','Nya öar kostar 20 % mindre'],['tandare','Lykttändare','Ritning: lykta'],['kramare','Krämare','Sälj för 50 % mer']],
  ['Kämpe',['seg','Seglivad','+2 hjärtan'],['simmare','Snabb','Spring 25 % fortare'],['slag','Hårda slag','Dubbel skada mot fiender']]];
 const QU=[['Samla 8 ved och 5 granit. Håll ned musknappen eller mellanslag.',()=>g.inv.ved>=8&&g.inv.granit>=5||g.st.slojd,5],['Öppna Bygg och ställ ut en slöjdbänk.',()=>g.st.slojd,5],['Bygg en handelsbod.',()=>g.st.bod,8],['Sälj varor i boden och köp din första ö på kartan.',()=>g.own.length>1,10],

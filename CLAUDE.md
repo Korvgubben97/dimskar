@@ -1,6 +1,6 @@
 # Dimskär: notes for Claude Code
 
-Dimskär is a cozy 2D pixel-art game: an otter lighthouse keeper buys fog-covered islets, gathers, crafts, builds and explores. William (Korvgubben97) and Cristian make it together. They decide what the game should be, so ask before you change direction.
+Dimskär is a cozy 2D pixel-art game: a little Viking lighthouse keeper buys fog-covered islets, gathers, crafts, builds and explores. William (Korvgubben97) and Cristian make it together. They decide what the game should be, so ask before you change direction.
 
 ## How the code works (facts, not rules)
 - Plain HTML, CSS and JavaScript. No build step. Open `index.html` to run it.

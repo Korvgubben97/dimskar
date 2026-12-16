@@ -1,6 +1,6 @@
 # Dimskär
 
-Ett 2D-spel i pixelgrafik där en utter väcker en slocknad skärgård, ö för ö.
+Ett 2D-spel i pixelgrafik där en liten viking väcker en slocknad skärgård, ö för ö.
 
 ## Spela
 
