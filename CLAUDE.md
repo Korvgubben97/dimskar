@@ -6,10 +6,9 @@ Dimskär is a cozy 2D pixel-art game: an otter lighthouse keeper buys fog-covere
 - Plain HTML, CSS and JavaScript. No build step. Open `index.html` to run it.
 - The scripts in `index.html` load in order, and each file uses the ones above it. Keep that order working.
 - The file table in `README.md` says what lives where. Balance lives in `js/data.js`, art (drawn in code) in `js/pixelkonst.js`, and saves (browser localStorage) in `js/spara.js`.
-- Player text is currently in Swedish.
+- Player text comes in Swedish and English. The player picks SWE or ENG on the start screen, and the choice is saved in the browser. English text, and every piece of player text outside `js/data.js`, lives in `js/sprak.js`; code gets it with `tr('key')`. Island names and Dimskär stay Swedish in both languages.
 
 ## Not decided yet: ask, don't assume
-- Language: an English version is planned. How to handle Swedish and English hasn't been decided.
 - How William and Cristian split work and review changes (branches, pull requests and so on).
 
 When a decision is made, write it into this file.

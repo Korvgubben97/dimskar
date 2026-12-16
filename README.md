@@ -24,6 +24,7 @@ Spelet sparas i webbläsaren. En sparning från webbversionen följer inte med h
 | `js/bas.js` | Korta hjälpfunktioner |
 | `js/pixelkonst.js` | All grafik, ritad i kod |
 | `js/data.js` | Material, priser, öar, byggnader, recept, kunskaper och mål |
+| `js/sprak.js` | Språkval och all text på svenska och engelska |
 | `js/varld.js` | Öarnas form, grottan, kollision och var saker växer |
 | `js/spara.js` | Ny resa, spara och ladda |
 | `js/ljud.js` | Ljudeffekter och havsbrus |
@@ -55,6 +56,14 @@ Fiendernas liv och fart står i `FOE` i `js/varld.js`. Dygnets längd är talet 
 1. Rita en ikon i `I` i `js/pixelkonst.js`.
 2. Ge det ett namn i `NAME` och ett pris i `PRICE` i `js/data.js`.
 3. Låt något ge materialet: ett recept i `REC` eller en sak i naturen i `NODE`.
+
+### Ändra eller lägga till text
+
+Spelet finns på svenska och engelska. Spelaren väljer SWE eller ENG på startskärmen.
+
+- Namn på material, byggnader, kunskaper och mål står på svenska i `js/data.js`. Samma sak på engelska står i `EN_DATA` i `js/sprak.js`.
+- All annan text står i `TEXT` i `js/sprak.js`, med samma nyckel under `sv` och `en`. I koden hämtas den med `tr('nyckel')`.
+- Lägger du till ett material eller en byggnad, ge den ett engelskt namn i `EN_DATA` också.
 
 ## Jobba tillsammans
 

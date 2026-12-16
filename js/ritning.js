@@ -43,7 +43,7 @@ function render(){
   /* text i full upplösning */
   Y.setTransform(dpr,0,0,dpr,0,0);Y.clearRect(0,0,innerWidth,innerHeight);Y.textAlign='center';Y.lineJoin='round';
   const tx=(s,x,y,c,z,a=1)=>{Y.globalAlpha=a;Y.font=`700 ${z}px "Pixelify Sans","Atkinson Hyperlegible",sans-serif`;Y.lineWidth=5;Y.strokeStyle=INK;x=(x-view.x)*Z;y=(y-view.y)*Z;Y.strokeText(s,x,y);Y.fillStyle=c;Y.fillText(s,x,y);Y.globalAlpha=1};
-  if(started){if(M==over)for(const p of plots)if(p&&!owned(p)&&adj(p)){tx(p.n,(p.x+.5)*PW*TS,(p.y+.47)*PH*TS,'#fff',24);tx(landCost()+' skärv',(p.x+.5)*PW*TS,(p.y+.47)*PH*TS+26/Z,g.c>=landCost()?'#ffe36b':'#d6e4e4',19)}
+  if(started){if(M==over)for(const p of plots)if(p&&!owned(p)&&adj(p)){tx(p.n,(p.x+.5)*PW*TS,(p.y+.47)*PH*TS,'#fff',24);tx(tr('cost',landCost()),(p.x+.5)*PW*TS,(p.y+.47)*PH*TS+26/Z,g.c>=landCost()?'#ffe36b':'#d6e4e4',19)}
     for(const f of fl)tx(f.s,f.x,f.y-f.t*12,f.c,17,min(1,(1.3-f.t)*3));
-    if(!panel&&!build){const o=scan(o=>USE[o.t]&&!(o.t=='kista'&&o.open)&&!['odl','nat','lykta'].includes(o.t),2.1);if(o)tx((touch?'':'E  ')+USE[o.t],(o.x+o.w/2)*TS,(o.y+o.w)*TS+14,'#ffe36b',17)}}
+    if(!panel&&!build){const o=scan(o=>USE[o.t]&&!(o.t=='kista'&&o.open)&&!['odl','nat','lykta'].includes(o.t),2.1);if(o)tx((touch?'':'E  ')+tr('use.'+o.t),(o.x+o.w/2)*TS,(o.y+o.w)*TS+14,'#ffe36b',17)}}
 }

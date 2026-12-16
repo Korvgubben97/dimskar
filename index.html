@@ -9,21 +9,29 @@
 <canvas id="c" aria-label="Spelvärlden Dimskär"></canvas><canvas id="o"></canvas>
 
 <div id="hud" hidden>
-  <div id="stat"><div id="hp"></div><div class="bar"><i id="en" style="background:#7ed49a"></i></div>Ork<div class="bar"><i id="xp" style="background:#ffd65c"></i></div><span id="lv">Nivå 1</span></div>
-  <div id="quest"><b>Mål</b><span id="qt"></span></div>
+  <div id="stat"><div id="hp"></div><div class="bar"><i id="en" style="background:#7ed49a"></i></div><span data-t="hud.energy">Ork</span><div class="bar"><i id="xp" style="background:#ffd65c"></i></div><span id="lv">Nivå 1</span></div>
+  <div id="quest"><b data-t="hud.goal">Mål</b><span id="qt"></span></div>
   <div id="tr"><div id="coin" class="px"></div><div id="mini"></div></div>
   <div id="msg" class="px" aria-live="polite"></div><div id="hint" hidden><span></span></div>
-  <div id="stick"><i></i></div><div id="tb"><button id="bE">Använd</button><button id="bS">Slå</button></div>
-  <div id="nav"><button data-tab="bygg">Bygg</button><button data-tab="vaska">Väska</button><button data-tab="kunskap">Kunskap<em id="pts" hidden></em></button><button data-tab="karta">Karta</button><button data-tab="meny">Meny</button></div>
+  <div id="stick"><i></i></div><div id="tb"><button id="bE" data-t="btn.use">Använd</button><button id="bS" data-t="btn.hit">Slå</button></div>
+  <div id="nav"><button data-tab="bygg" data-t="nav.bygg">Bygg</button><button data-tab="vaska" data-t="nav.vaska">Väska</button><button data-tab="kunskap"><span data-t="nav.kunskap">Kunskap</span><em id="pts" hidden></em></button><button data-tab="karta" data-t="nav.karta">Karta</button><button data-tab="meny" data-t="nav.meny">Meny</button></div>
 </div>
 
-<div id="panel" role="dialog" aria-labelledby="ph" hidden><header><h2 id="ph"></h2><button data-a="close">Stäng</button></header><div id="pb"></div></div>
-<div id="start"><h1>Dimskär</h1><section><div><div><h2>Skärgården har slocknat</h2><p>Samla, bygg och handla. Köp öarna en efter en så lättar dimman, och tänd till sist Stora fyren.</p></div><div class="b"><button id="cont" hidden>Fortsätt</button><button id="new">Ny resa</button></div></div></section></div>
+<div id="panel" role="dialog" aria-labelledby="ph" hidden><header><h2 id="ph"></h2><button data-a="close" data-t="btn.close">Stäng</button></header><div id="pb"></div></div>
+<div id="start"><h1>Dimskär</h1><section><div>
+  <div id="lang" role="group" aria-label="Språk / Language">
+    <button data-lang="sv" lang="sv" aria-label="SWE, Svenska" aria-pressed="false"><svg viewBox="0 0 16 10" aria-hidden="true"><rect width="16" height="10" fill="#006aa7"/><rect x="5" width="2" height="10" fill="#fecc02"/><rect y="4" width="16" height="2" fill="#fecc02"/></svg>SWE</button>
+    <button data-lang="en" lang="en" aria-label="ENG, English" aria-pressed="false"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="uk-t"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-t)" stroke="#c8102e" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#c8102e" stroke-width="6"/></svg>ENG</button>
+  </div>
+  <div><h2 data-t="start.title">Skärgården har slocknat</h2><p data-t="start.text">Samla, bygg och handla. Köp öarna en efter en så lättar dimman, och tänd till sist Stora fyren.</p></div>
+  <div class="b"><button id="cont" hidden data-t="start.cont">Fortsätt</button><button id="new" data-t="start.new">Ny resa</button></div>
+</div></section></div>
 
 <!-- Ordningen är viktig: varje fil bygger på dem ovanför -->
 <script src="js/bas.js"></script>
 <script src="js/pixelkonst.js"></script>
 <script src="js/data.js"></script>
+<script src="js/sprak.js"></script>
 <script src="js/varld.js"></script>
 <script src="js/spara.js"></script>
 <script src="js/ljud.js"></script>
