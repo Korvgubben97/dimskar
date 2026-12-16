@@ -20,7 +20,7 @@ function hitObj(o,kedja,m=1){
 function gates(){for(const o of cave.obj.values())if(o.t=='grind')o.open=g.fl['g'+o.id];tune([196,262,330],'square')}
 const HITTABLE=o=>o&&(NODE[o.t]||o.t=='odl'&&o.gr>=2||o.t=='nat'&&o.n>0||o.t=='runa'&&!g.fl.runes||o.t=='skal'&&!g.fl.g2);
 /* Saker man kan använda. Texten som visas står i sprak.js (use.…) */
-const USE={slojd:'Slöjda',assja:'Smid',bod:'Handla',rokeri:'Laga mat',kista:'Öppna',skylt:'Läs',grotta:'Gå in',fyr:'Undersök',ut:'Gå ut',lykta:'Lykta',odl:'Odling',nat:'Nät'};
+const USE={slojd:'Slöjda',assja:'Smid',bod:'Handla',rokeri:'Laga mat',kista:'Öppna',skylt:'Läs',grotta:'Gå in',fyr:'Undersök',ut:'Gå ut',lykta:'Lykta',odl:'Odling',nat:'Nät',stuga:'Sov',troll:'Lyssna'};
 function scan(test,rng){let b=null,bs=1e9;const px=P.x/TS,py=(P.y-4)/TS,dx=[0,0,P.f?-1:1][P.d],dy=[1,-1,0][P.d],n=ceil(rng)+1;for(let y=floor(py)-n;y<=py+n;y++)for(let x=floor(px)-n;x<=px+n;x++){if(x<0||y<0||x>=M.w||y>=M.h)continue;const o=at(x,y);if(!o||!test(o))continue;const ox=o.x+o.w/2-px,oy=o.y+o.w/2-py,d=hypot(ox,oy)-(o.w-1)*.5;if(d>rng)continue;const s=d-.5*(ox*dx+oy*dy)/(d+.5);if(s<bs){bs=s;b=o}}return b}
 const mouseTile=()=>[floor((mouse.x/Z+view.x)/TS),floor((mouse.y/Z+view.y)/TS)];
 function target(){if(mouse.on&&!touch){const[x,y]=mouseTile(),o=x>=0&&y>=0&&x<M.w&&y<M.h&&at(x,y);if(HITTABLE(o)&&hypot(o.x+.5-P.x/TS,o.y+.5-(P.y-4)/TS)<2.4)return o}return scan(HITTABLE,1.75)}
@@ -53,10 +53,15 @@ function eat(k){const list=k?[k]:['lingon','potatis','rokt','paj'];k=list.find(q
 function buy(p){if(owned(p)||!adj(p))return;const c=landCost();if(g.c<c){msg(tr('short',c-g.c));ton(140,.12);return}g.c-=c;g.own.push(p.i);bridge(p);p.fade=1;msg(tr('rises',p.n));tune([330,440,554,659]);dirty=1;if(p.k=='b')for(let i=0;i<2;i++)foe(over,'krabba',...inP(p,8+i*2,9).map(v=>v*TS));if(p.k=='d')for(let i=0;i<3;i++)foe(over,'krabba',...inP(p,6+i*2,8).map(v=>v*TS));save()}
 function use(o){
   if(!o)return;if(BLD[o.t]){open(o);return}
-  if(o.t=='skylt'){show(tr(o.id=='runor'?'signRunes':'signHome'),o.id=='runor'?tr('runesText',...ORDER.map(i=>GL[i])):tr('homeText'))}
+  if(o.t=='skylt'){if(o.id=='troll')show(tr('signTroll'),tr('trollText'));else show(tr(o.id=='runor'?'signRunes':'signHome'),o.id=='runor'?tr('runesText',...ORDER.map(i=>GL[i])):tr('homeText'))}
+  if(o.t=='stuga')sova();if(o.t=='troll')msg(tr(night()>.3?'trollNight':'trollDay'));
   if(o.t=='kista'){if(o.open)return;if(o.lock){msg(tr('locked'));return}o.open=1;const x=(o.x+.5)*TS,y=(o.y+1.2)*TS;for(let i=0;i<(o.id=='rk'?40:25);i++)dropIt('skarv',x,y);for(let i=0;i<(o.id=='rk'?6:3);i++)dropIt('barnsten',x,y);tune([523,659,784,1047])}
   if(o.t=='grotta'){g.x=P.x;g.y=P.y+4;caveSet();M=cave;P.x=10.5*TS;P.y=25.5*TS;drops=[];fx=[];cam.x=P.x;cam.y=P.y;msg(tr('cave'));ton(110,.6,.14,'sine',60)}
   if(o.t=='ut'){M=over;P.x=g.x;P.y=g.y;drops=[];fx=[];cam.x=P.x;cam.y=P.y}
   if(o.t=='fyr')open(o)}
 function leaveCheck(){if(M==cave&&P.y>27*TS)use({t:'ut'})}
 const FYR={lins:1,glas:6,tackjarn:8,rep:4};
+/* Sova i stugan: hoppar över natten. Går bara på kvällen och natten. Man vaknar utvilad. */
+let sover=0;
+function sova(){if(sover)return;if(g.day<.6){msg(tr('sleepDay'));return}sover=1;const e=$('sov');e.hidden=false;e.offsetWidth;e.classList.add('on');tune([392,330,262],'sine');
+  setTimeout(()=>{g.day=.05;g.en=100;g.hp=maxHp();over.en=over.en.filter(e=>e.t!='dimling');dirty=1;save();e.classList.remove('on');setTimeout(()=>{e.hidden=true;sover=0;msg(tr('morning'));tune([523,659,784])},900)},1600)}

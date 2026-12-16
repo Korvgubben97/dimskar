@@ -82,3 +82,11 @@ img.i{width:28px;height:28px;image-rendering:pixelated;vertical-align:middle;fle
 .lang button{display:flex;align-items:center;gap:10px;background:#fff8e0;color:var(--ink);border:3px solid var(--ink);border-bottom-width:5px;min-height:56px;padding:0 16px 0 10px;font:700 22px/1 "Pixelify Sans","Atkinson Hyperlegible",sans-serif;letter-spacing:.04em}
 .lang button:hover{background:#fff}.lang button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:#071a1e}
 .lang svg{width:auto;height:26px;display:block;outline:2px solid #071a1e;shape-rendering:crispEdges}
+/* Sparplatser på startskärmen */
+#slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex-basis:100%}
+.slot{background:#fff8e0;border:3px solid var(--ink);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.slot b{font:700 20px/1 "Pixelify Sans","Atkinson Hyperlegible",sans-serif}.slot small{font-size:14px;color:#33575c;min-height:1.3em}
+.slot .sb{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}#start .slot button{min-height:44px;font-size:16px;padding:0 16px}#start .slot .del{background:#fff;color:var(--ink);border-color:#b5d3cb}
+@media(max-width:560px){#slots{grid-template-columns:1fr}.slot{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:10px}.slot .sb{margin:0 0 0 auto}}
+/* Att sova: skärmen blir mörk en stund */
+#sov{position:fixed;inset:0;background:#0b1424;opacity:0;transition:opacity .9s;display:flex;align-items:center;justify-content:center;color:#dfeef0;font:700 48px "Pixelify Sans",sans-serif;z-index:5}#sov.on{opacity:1}

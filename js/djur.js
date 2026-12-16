@@ -1,4 +1,4 @@
-/* ========== DJUR: ankor på Kvackholmen ==========
+/* ========== DJUR: ankor på Kvackholmen och trollstenen på Trollö ==========
    Ankorna sitter där det växer mest vass. Kommer spelaren nära reser de sig,
    kvackar och springer till närmaste vatten. När spelaren har gått därifrån
    simmar de tillbaka och sätter sig vid vassen igen.
@@ -20,7 +20,7 @@ function skapaAnkor(){const p=plots.find(p=>p?.k=='a');ankor=[];if(!p)return;con
   for(let i=0;i<ANKOR;i++){const[x,y]=landNara(hx,hy,2.5);ankor.push({p,x,y,tx:x,ty:y,st:'sitt',t:R(1,5),f:random()<.5,b:random()*9,sort:i%2})}}
 const gaMot=(a,x,y,fart,dt)=>{const dx=x-a.x,dy=y-a.y,l=hypot(dx,dy);if(l<1)return true;const s=min(l,fart*dt);a.x+=dx/l*s;a.y+=dy/l*s;if(abs(dx)>.5)a.f=dx<0;return l<=s+.5};
 function djur(dt){
-  if(M!=over)return;if(!ankor.length)skapaAnkor();
+  trollSnark(dt);if(M!=over)return;if(!ankor.length)skapaAnkor();
   for(const a of ankor){a.b+=dt;a.t-=dt;const d=hypot(P.x-a.x,P.y-a.y),simmar=vatten(a.x,a.y);
     if(a.st!='fly'&&a.st!='sim'&&d<SKRAMS&&owned(a.p)){const v=narVatten(a.x,a.y);if(v){a.st='fly';[a.tx,a.ty]=v;a.f=v[0]<a.x;if(started)kvack()}}
     if(a.st=='sitt'&&a.t<0){a.st='ga';[a.tx,a.ty]=landNara(...vassHem(a.p),2.5);a.t=R(4,9)}
@@ -34,3 +34,9 @@ function djur(dt){
     else if(a.st=='hem'){if(gaMot(a,a.tx,a.ty,14,dt)){a.st='sitt';a.t=R(3,8)}}}}
 function ritaAnka(a){const s=ANKA[a.sort],v=vatten(a.x,a.y),spring=a.st=='fly'||a.st=='hem'&&!v||a.st=='ga';
   const bild=v?s[3]:spring?s[1+floor(a.b*(a.st=='fly'?10:5))%2]:s[0];if(!v)shad(a.x,a.y,4);sp(bild,a.x,a.y+2+(v?sin(a.b*3)*.6:0),a.f)}
+/* Trollstenen snarkar på natten: z stiger upp, och står man nära hörs snarkningen */
+let trollZ=0,trollet=null;
+function trollSnark(dt){if(M!=over||night()<.3)return;if(!trollet||at(trollet.x,trollet.y,over)!=trollet)trollet=[...over.obj.values()].find(o=>o.t=='troll');if(!trollet)return;
+  const x=(trollet.x+1)*TS,y=trollet.y*TS,d=hypot(P.x-x,P.y-y);if(d>14*TS||(trollZ-=dt)>0)return;trollZ=2.2;
+  fl.push({x:x+6,y:y+2,s:'z',c:'#dfeef0',t:0});setTimeout(()=>fl.push({x:x+12,y:y-4,s:'Z',c:'#dfeef0',t:0}),450);
+  if(d<7*TS&&started){const v=.06*(1-d/(7*TS));ton(85,1,v,'sawtooth',60);ton(70,.8,v*.8,'triangle',55,1.1)}}

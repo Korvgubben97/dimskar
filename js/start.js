@@ -6,10 +6,16 @@ let last=0;
 function tick(dt){if(started&&!panel)step(dt);else time+=dt;const f=min(1,dt*7);const tx=started?P.x:P.x+sin(time*.12)*30,ty=started?P.y:P.y+(VH*.1);cam.x+=(tx-cam.x)*f;cam.y+=(ty-cam.y)*f;if(M==cave){cam.x=VW>=CV.w*TS?CV.w*TS/2:cl(cam.x,VW/2,CV.w*TS-VW/2);cam.y=VH>=CV.h*TS?CV.h*TS/2:cl(cam.y,VH/2-16,CV.h*TS-VH/2+16)}hud();$('en').style.width=g.en+'%';if(panel?.q)draw()}
 function frame(t){requestAnimationFrame(frame);const dt=cl((t-last)/1000,0,.05);last=t;tick(dt||.016);render()}
 function go(){audio();started=true;$('start').hidden=true;$('hud').hidden=false;dirty=1;if(!g.q&&!g.t)msg('Hemskär')}
-const old=load();if(!old)fresh();$('cont').hidden=!old;
-$('cont').onclick=go;let sure=0;$('new').onclick=()=>{if(old&&!sure){sure=1;$('new').textContent=tr('start.sure');return}fresh();go()};
+/* Startskärmen: tre sparplatser. Den senast spelade laddas i bakgrunden. */
+const VALD='dimskar-plats',info=n=>{try{return JSON.parse(localStorage.getItem(nyckel(n)))?.g||null}catch(e){return null}};
+let laddad=0,radera=0;
+function visaPlatser(){$('slots').innerHTML=[1,2,3].map(n=>{const s=info(n);return`<div class="slot"><b>${tr('slot',n)}</b><small>${s?tr('slotInfo',s.lv,s.own.length,round(s.t/60)):tr('slotEmpty')}</small><div class="sb"><button id="plats${n}" data-p="${n}">${tr(s?'start.cont':'start.new')}</button>${s?`<button class="del" data-del="${n}">${tr(radera==n?'slotSure':'slotDelete')}</button>`:''}</div></div>`}).join('')}
+$('slots').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.del){const n=+b.dataset.del;if(radera!=n){radera=n;visaPlatser();return}radera=0;try{localStorage.removeItem(nyckel(n))}catch(x){}if(laddad==n){laddad=0;fresh()}visaPlatser();return}
+  const n=+b.dataset.p;plats=n;try{localStorage.setItem(VALD,n)}catch(x){}if(!info(n))fresh();else if(laddad!=n&&!load())fresh();laddad=n;go()};
+plats=[1,2,3].includes(+localStorage.getItem(VALD))?+localStorage.getItem(VALD):1;if(info(plats)&&load())laddad=plats;else fresh();visaPlatser();
 /* språkval på startskärmen */
-$('lang').onclick=e=>{const b=e.target.closest('[data-lang]');if(!b)return;sure=0;setLang(b.dataset.lang);dirty=1};
+$('lang').onclick=e=>{const b=e.target.closest('[data-lang]');if(!b)return;radera=0;setLang(b.dataset.lang);visaPlatser();dirty=1};
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden){save();ac?.suspend?.()}else ac?.resume()});
 size();
 if(window.__test)window.__g={get g(){return g},get P(){return P},get M(){return M},set M(m){M=m},over,cave,plots,keys,mouse,tick,render,step,place,use,buy,scan,open,close,at,put,blocked,hitObj,HITTABLE,okBuild,save,load,NODE,TS,set build(b){build=b},caveSet,key,gain};
