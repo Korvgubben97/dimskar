@@ -20,12 +20,13 @@ Spelet sparas i webbläsaren. En sparning från webbversionen följer inte med h
 | `css/style.css` | Färger, typsnitt och layout |
 | `js/bas.js` | Korta hjälpfunktioner |
 | `js/pixelkonst.js` | All grafik, ritad i kod |
-| `js/data.js` | Material, priser, öar, byggnader, recept, kunskaper och mål |
+| `js/data.js` | Material, priser, öar, byggnader, recept, klasser, kunskaper och mål |
 | `js/sprak.js` | Språkval och all text på svenska och engelska |
 | `js/varld.js` | Öarnas form, grottan, kollision och var saker växer |
 | `js/spara.js` | Ny resa, spara och ladda |
 | `js/ljud.js` | Ljudeffekter och havsbrus |
 | `js/handelser.js` | Slå, samla, strida, äta, köpa öar |
+| `js/kombo.js` | Kombinationer av två milstolpar, till exempel åskmolnet |
 | `js/paneler.js` | Bygg, Väska, Kunskap, Karta, Meny och verkstäder |
 | `js/inmatning.js` | Tangentbord, mus och pekskärm |
 | `js/simulering.js` | Det som händer varje ögonblick: rörelse, tillväxt, fiender |
@@ -50,6 +51,14 @@ Hur stora öarna är står i `OS` i `js/varld.js` (1 = små, 2 = dubbelt så sto
 
 Fiendernas liv och fart står i `FOE` i `js/varld.js`. Dygnets längd är talet 240 (sekunder) i `js/simulering.js`.
 
+### Klasser och kunskaper
+
+`SK` i `js/data.js` har fyra klasser med åtta passiva kunskaper var. `KRAV` styr vilka som öppnar nästa, `RANG` vilka platser som är milstolpar eller legendariska, och `KFARG` ger klassens färger. Engelska namn står i `EN_DATA.SK` i `js/sprak.js`, i samma ordning.
+
+`KOMBO` i `js/data.js` listar vilka två milstolpar som väcker en kombination. Effekten skrivs i `js/kombo.js` och den engelska texten i `EN_DATA.KOMBO`.
+
+Vad en kunskap gör ligger där effekten händer. Sök efter `has('id')`, till exempel `has('virvel')`. Byt inte id på en kunskap, för de sparas i spelarnas resor.
+
 ### Lägga till ett nytt material
 
 1. Rita en ikon i `I` i `js/pixelkonst.js`.
@@ -64,9 +73,13 @@ Spelet finns på svenska och engelska. Spelaren väljer SWE eller ENG på starts
 - All annan text står i `TEXT` i `js/sprak.js`, med samma nyckel under `sv` och `en`. I koden hämtas den med `tr('nyckel')`.
 - Lägger du till ett material eller en byggnad, ge den ett engelskt namn i `EN_DATA` också.
 
+## Testa
+
+`python3 tests/genomspel.py` låter en robot spela igenom hela spelet, och `python3 tests/kombinationer.py` provar kombinationerna. Installera först med `pip install playwright` och `playwright install chromium`.
+
 ## Jobba tillsammans
 
-Koden ligger på GitHub i `Korvgubben97/dimskar`. Hur ni delar upp arbetet bestämmer ni själva.
+Koden ligger på GitHub i `Korvgubben97/dimskar`. Vad som är klart och vad som kommer härnäst står i `PLAN.md`. Hur ni delar upp arbetet bestämmer ni själva.
 
 ## Kontroller
 
