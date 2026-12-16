@@ -32,7 +32,7 @@ function render(){
   }
   for(const b of M==cave?cave.pr:[])sp(S.bubbla,b.x,b.y+4);
   for(const f of fx){X.fillStyle=f.c;X.fillRect(round(f.x-view.x),round(f.y-view.y),f.s,f.s)}
-  for(const b of ringar){const k=b.t/.45;X.strokeStyle=`rgba(255,227,107,${1-k})`;X.lineWidth=3;X.beginPath();X.ellipse(round(b.x-view.x),round(b.y-view.y),8+46*k,(8+46*k)*.62,0,0,7);X.stroke()}
+  for(const b of ringar){const k=b.t/.45;const r=8+(b.r||46)*k;X.strokeStyle=`rgba(${b.c||'255,227,107'},${1-k})`;X.lineWidth=3;X.beginPath();X.ellipse(round(b.x-view.x),round(b.y-view.y),r,r*.62,0,0,7);X.stroke()}
   ritaKombo();
   const ritaBlixt=()=>{for(const b of blixtar)for(const[c,s]of[['#49c7f2',3],['#ffffff',1]]){X.fillStyle=c;for(let i=1;i<b.v.length;i++){const[ax,ay]=b.v[i-1],[bx,by]=b.v[i],n=ceil(hypot(bx-ax,by-ay));for(let j=0;j<=n;j++)X.fillRect(round(ax+(bx-ax)*j/n-view.x)-(s>>1),round(ay+(by-ay)*j/n-view.y)-(s>>1),s,s)}}};
   if(build){const[x,y]=touch?front():mouse.on?mouseTile():front(),b=BLD[build],ok=okBuild(build,x,y);X.globalAlpha=.4;X.fillStyle=ok?'#b9f0c4':'#e2463a';X.fillRect(x*TS-view.x,y*TS-view.y,b.w*TS,b.w*TS);X.globalAlpha=1;const s=S[build];if(s)sp(Array.isArray(s)?s[0]:s,(x+b.w/2)*TS,(y+b.w)*TS,0,0,.75)}

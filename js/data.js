@@ -26,7 +26,7 @@ const SK=[
   ['blodtorst','Segerrus','Var femte besegrad fiende ger 1 hjärta','hj'],['taggar','Järnskinn','Skyddad längre efter en träff','skold'],['ragnarok','Ragnarök','Vart tionde slag skakar marken och krossar allt omkring dig','vag']],
  ['Strövare',['plockare','Plockare','Chans till +1 av allt du samlar','ved'],['magnet','Långa armar','Saker dras till dig på långt håll','magnet'],['simmare','Snabb','Spring 25 % fortare','stovel'],
   ['rytm','Arbetsrytm','Varje träff gör nästa slag lite snabbare','rytm'],['tur','Fullträff','Var fjärde träff gör trippel skada','klover'],
-  ['uthallig','Uthållig','Varje slag kostar halva orken','rokt'],['gava','Skogens gåva','Det du fäller ger ibland ork tillbaka','lingon'],['skordare','Skördestorm','Det du fäller skadar allt som står intill','yxa1']],
+  ['uthallig','Uthållig','Varje slag kostar halva orken','rokt'],['gava','Skogens gåva','Det du fäller ger ibland ork tillbaka','lingon'],['skordare','Skördestorm','När ett träd eller en sten går sönder får träd och stenar upp till två rutor bort en dubbel träff','yxa1']],
  ['Smed',['odlare','Odlare','Ritning: odlingslåda','potatis'],['fiskare','Fiskare','Ritningar: fiskenät och rökeri','fisk'],['tandare','Lykttändare','Ritning: lykta','glas'],
   ['dubbel','Säker hand','Chans att få en extra när du tillverkar något','rep'],['mastare','Mästersmed','Din hacka slår 1 hårdare','hammare'],
   ['flink','Flinka händer','Verkstäder arbetar dubbelt så snabbt','tackjarn'],['atervinn','Inget spill','Ibland kostar en tillverkning ingenting','granit'],['eldglod','Evig glöd','En färdig sak kan göra klart hela kön på en gång','flamma']],
