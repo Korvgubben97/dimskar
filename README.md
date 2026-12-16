@@ -58,25 +58,7 @@ Fiendernas liv och fart står i `FOE` i `js/varld.js`. Dygnets längd är talet 
 
 ## Jobba tillsammans
 
-Koden ligger på GitHub i `Korvgubben97/dimskar`. Grenen `main` är alltid den spelbara versionen.
-
-**Spela på webben:** när GitHub Pages är påslaget finns spelet på `https://korvgubben97.github.io/dimskar/`. Det uppdateras en minut efter varje ändring i `main`.
-
-### Så gör vi en ändring
-
-1. Hämta det senaste: `git pull`.
-2. Gör en egen gren för det du ska göra: `git switch -c krabbboss`.
-3. Ändra, testa genom att öppna `index.html`, och spara: `git add .` och `git commit -m "Krabbbossen får en tredje attack"`.
-4. Skicka upp: `git push -u origin krabbboss`.
-5. Öppna en pull request på GitHub. Den andra tittar och slår ihop den till `main`.
-
-### Regler som sparar bråk
-
-- Jobba aldrig direkt i `main`.
-- En gren per sak. Små pull requests är lättare att slå ihop.
-- Säg till vilken fil du jobbar i. Ändrar ni samma rader samtidigt får ni välja vems som gäller.
-- Balans (priser, recept, liv) ligger i `js/data.js`. Den filen ändras ofta, så slå ihop den snabbt.
-- Vill ni skriva i samma fil samtidigt: öppna mappen i VS Code och använd tillägget Live Share.
+Koden ligger på GitHub i `Korvgubben97/dimskar`. Hur ni delar upp arbetet bestämmer ni själva.
 
 ## Kontroller
 
