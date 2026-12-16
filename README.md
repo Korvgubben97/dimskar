@@ -23,16 +23,16 @@ Spelet sparas i webbläsaren. En sparning från webbversionen följer inte med h
 | `js/data.js` | Material, priser, öar, byggnader, recept, utrustning, klasser, kunskaper och mål |
 | `js/sprak.js` | Språkval och all text på svenska och engelska |
 | `js/varld.js` | Öarnas form, grottan, kollision och var saker växer |
-| `js/spara.js` | Ny resa, spara och ladda |
+| `js/spara.js` | Ny resa, spara och ladda, tre sparplatser |
 | `js/ljud.js` | Ljudeffekter och havsbrus |
 | `js/handelser.js` | Slå, samla, strida, äta, köpa öar |
 | `js/kombo.js` | Kombinationer av två milstolpar, till exempel åskmolnet |
-| `js/djur.js` | Ankorna på Kvackholmen |
+| `js/djur.js` | Ankorna på Kvackholmen och den snarkande trollstenen på Trollö |
 | `js/paneler.js` | Bygg, Väska, Kunskap, Karta, Meny och verkstäder |
 | `js/inmatning.js` | Tangentbord, mus och pekskärm |
 | `js/simulering.js` | Det som händer varje ögonblick: rörelse, tillväxt, fiender |
 | `js/ritning.js` | Ritar världen, mörkret och dimman |
-| `js/start.js` | Mätare, spelloop och uppstart |
+| `js/start.js` | Mätare, spelloop, uppstart och sparplatserna på startskärmen |
 
 Filerna laddas i den ordning som står i `index.html`. Behåll den ordningen.
 

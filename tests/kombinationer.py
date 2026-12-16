@@ -13,7 +13,7 @@ def kolla(namn,ok,varde=''):
     if not ok: fel.append(namn)
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1100,'height':760});pg.on('pageerror',lambda e:kolla('inga skriptfel',False,e));pg.route('https://**',lambda r:r.abort());pg.add_init_script('window.__test=1;localStorage["dimskar-sprak"]="sv"')
-    pg.goto(SIDA);pg.click('#new');T='()=>{for(let i=0;i<10;i++)__g.tick(.0167);__g.render()}'
+    pg.goto(SIDA);pg.click('#plats1');T='()=>{for(let i=0;i<10;i++)__g.tick(.0167);__g.render()}'
     pg.evaluate('()=>{__g.g.sp=1;__g.g.sk=["seg","slag","blixt","plockare","magnet"];valdKlass=1}');pg.evaluate(T);pg.click('[data-tab=kunskap]')
     lack=(pg.evaluate('()=>KOMBO.filter(k=>document.getElementById("pb").innerHTML.includes(k[3])||document.getElementById("pb").innerHTML.includes(k[4])).map(k=>k[0])'))
     kolla('hemliga kombinationer läcker inte',lack==[],lack)

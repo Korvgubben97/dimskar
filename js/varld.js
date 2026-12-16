@@ -7,6 +7,9 @@ const inP=(p,dx,dy)=>[p.x*PW+MX+(dx-8)*OS,p.y*PH+MY+(dy-7)*OS];
 const plots=[...ISL].map((k,i)=>k=='.'?null:{i,k,x:i%5,y:floor(i/5),...DEF[k],fog:1});
 const pIdx=(tx,ty)=>tx<0||ty<0||tx>=WW||ty>=WH?-1:floor(ty/PH)*5+floor(tx/PW),plotAt=(tx,ty)=>plots[pIdx(tx,ty)]||null;
 const land=new Uint8Array(WW*WH);
+/* Hemskär: stugan (3×3 rutor), brunnen och stigen från stugans dörr till startplatsen */
+const STUGPLATS=inP(plots[12],11,4).map(round),BRUNNPLATS=inP(plots[12],10,6.5).map(round);
+const STIG=(()=>{const[sx,sy]=STUGPLATS,[px,py]=inP(plots[12],8,7).map(floor),s=new Set(),ad=(x,y)=>s.add(y*WW+x);let x=sx+1,y=sy+3;ad(x,y);y++;ad(x,y);while(x!=px){x+=sign(px-x);ad(x,y)}while(y!=py){y+=sign(py-y);ad(x,y)}return s})();
 for(const p of plots)if(p){const cx=p.x*PW+(PW-1)/2,cy=p.y*PH+(PH-1)/2,s=p.i*1.7;for(let y=1;y<PH-1;y++)for(let x=1;x<PW-1;x++){const dx=p.x*PW+x-cx,dy=p.y*PH+y-cy,a=atan2(dy,dx),n=1+.13*sin(a*3+s)+.1*sin(a*5+s*2.3);if((dx/(6.1*OS*n))**2+(dy/(4.9*OS*n))**2<1)land[(p.y*PH+y)*WW+p.x*PW+x]=1}}
 const over={w:WW,h:WH,tile:land.slice(),obj:new Map(),en:[],id:'over'};
 let terrain;{
@@ -24,6 +27,9 @@ let terrain;{
     else if('lk'.includes(q)){for(const o of[0,2,-W+1,-W*2,-W*2+3,-W+3])set(i+o,o%2?[176,92,156]:[203,124,180])}
     else if('brz'.includes(q)){if(n%3==0)for(const o of[0,1,2,-W,-W+1,-W+2,-W*2+1])set(i+o,[250,232,214])}else for(const o of[0,1,W+1,W+2])set(i+o,p.rgb[2])}
   G.putImageData(im,0,0);
+  /* stigen på Hemskär: grus med lite småsten, kanterna lite ojämna */
+  for(const i of STIG){const tx=i%WW,ty=floor(i/WW),X=tx*TS,Y=ty*TS,n=(dx,dy)=>STIG.has(i+dy*WW+dx);
+    for(let y=0;y<TS;y++)for(let x=0;x<TS;x++){const e=min(n(-1,0)?9:x,n(1,0)?9:TS-1-x,n(0,-1)?9:y,n(0,1)?9:TS-1-y);if(e<2+hash(X+x,Y+y)*2)continue;const h=hash(X+x+7,Y+y+3);G.fillStyle=h>.93?'#e6d2a6':h<.08?'#a8895a':'#cdb07c';G.fillRect(X+x,Y+y,1,1)}}
 }
 /* grottan */
 const CV={w:21,h:29};const cave={...CV,id:'cave',tile:new Uint8Array(CV.w*CV.h),obj:new Map(),en:[],pr:[]};
@@ -55,11 +61,22 @@ const maxHp=()=>5+(has('seg')?2:0)+utr('hj'),need=()=>round(14*1.28**(g.lv-1)),l
 const adj=p=>plots.some(q=>q&&owned(q)&&abs(q.x-p.x)+abs(q.y-p.y)==1);
 
 function spawn(p,n=1){const tot=Object.values(p.c).reduce((a,b)=>a+b,0);let c=0;for(let y=0;y<PH;y++)for(let x=0;x<PW;x++){const o=over.obj.get((p.y*PH+y)*WW+p.x*PW+x);if(o&&NODE[o.t])c++}
-  for(let a=0;a<n*8&&n>0;a++){if(c>=tot*1.25*OS*OS)return;const x=p.x*PW+RI(1,PW-2),y=p.y*PH+RI(1,PH-2);if(land[y*WW+x]!=1||over.obj.has(y*WW+x))continue;const mx=abs(x-(p.x*PW+MX))<1||abs(y-(p.y*PH+MY))<1;if(mx&&random()<.85)continue;if(P&&M==over&&hypot(P.x/TS-x-.5,P.y/TS-y-.5)<1.6)continue;
+  for(let a=0;a<n*8&&n>0;a++){if(c>=tot*1.25*OS*OS)return;const x=p.x*PW+RI(1,PW-2),y=p.y*PH+RI(1,PH-2);if(land[y*WW+x]!=1||over.obj.has(y*WW+x)||STIG.has(y*WW+x))continue;const mx=abs(x-(p.x*PW+MX))<1||abs(y-(p.y*PH+MY))<1;if(mx&&random()<.85)continue;if(P&&M==over&&hypot(P.x/TS-x-.5,P.y/TS-y-.5)<1.6)continue;
     let r=random()*tot,k;for(k in p.c)if((r-=p.c[k])<0)break;put(over,x,y,{t:k,hp:NODE[k].hp,born:time});c++;n--}}
 function bridge(p){for(const q of plots)if(q&&owned(q)&&abs(q.x-p.x)+abs(q.y-p.y)==1){let x=p.x*PW+MX,y=p.y*PH+MY;const X=q.x*PW+MX,Y=q.y*PH+MY;while(x!=X||y!=Y){x+=sign(X-x);y+=sign(Y-y);if(!over.tile[y*WW+x])over.tile[y*WW+x]=2}}}
 function fixed(){const pl=k=>plots.find(p=>p?.k==k),o=(k,dx,dy,ob,w=1)=>{const p=pl(k),[x,y]=inP(p,dx,dy).map(round);for(let j=0;j<w;j++)for(let i=0;i<w;i++)over.tile[(y+j)*WW+x+i]||=1;return put(over,x,y,ob,w)};
-  o('d',6,3,{t:'grotta'},2);o('z',6,3,{t:'fyr'},2);/* runorna står tätt runt kistan, hur stor ön än är */[0,1,2,3].forEach(n=>o('s',7+([4,6,9,11][n]-7)/OS,5+([5,3,3,5][n]-5)/OS,{t:'runa',n}));o('s',7,5,{t:'kista',id:'rk',lock:1});o('k',8,4,{t:'skylt',id:'runor'});o('H',9,5,{t:'skylt',id:'hem'});o('v',4,4,{t:'granit',hp:NODE.granit.hp*3,secret:1})}
+  o('d',6,3,{t:'grotta'},2);o('z',6,3,{t:'fyr'},2);/* runorna står tätt runt kistan, hur stor ön än är */[0,1,2,3].forEach(n=>o('s',7+([4,6,9,11][n]-7)/OS,5+([5,3,3,5][n]-5)/OS,{t:'runa',n}));o('s',7,5,{t:'kista',id:'rk',lock:1});o('k',8,4,{t:'skylt',id:'runor'});o('H',9,5,{t:'skylt',id:'hem'});o('v',4,4,{t:'granit',hp:NODE.granit.hp*3,secret:1});nyaPlatser()}
+/* Platser som kom till senare. De läggs också till i gamla sparningar när de laddas.
+   Står något annat än träd och sten i vägen flyttas platsen till närmaste lediga ställe. */
+function nyaPlatser(){
+  const lagg=(p,x,y,ob,w)=>{for(const v of over.obj.values()){const o=v.ref||v;if(o.t==ob.t&&o.id==ob.id)return}
+    for(let r=0;r<7;r++)for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){if(max(abs(i),abs(j))!=r)continue;const X=x+i,Y=y+j;let ok=true;
+      for(let b=0;b<w&&ok;b++)for(let a=0;a<w&&ok;a++){const o=at(X+a,Y+b,over);if(o&&!NODE[o.t]||plotAt(X+a,Y+b)!=p||STIG.has((Y+b)*WW+X+a))ok=false}
+      if(ok){for(let b=0;b<w;b++)for(let a=0;a<w;a++){const o=at(X+a,Y+b,over);if(o)rem(over,o);over.tile[(Y+b)*WW+X+a]||=1}return put(over,X,Y,ob,w)}}};
+  const H=plots[12],T=plots.find(p=>p?.k=='t');
+  lagg(H,...STUGPLATS,{t:'stuga',id:'stuga'},3);lagg(H,...BRUNNPLATS,{t:'brunn',id:'brunn'},1);
+  lagg(T,...inP(T,8,6).map(round),{t:'troll',id:'troll'},2);lagg(T,...inP(T,5,8).map(round),{t:'skylt',id:'troll'},1);
+  for(const i of STIG){const o=at(i%WW,floor(i/WW),over);if(o&&NODE[o.t])rem(over,o)}}
 function caveSet(){cave.obj.clear();cave.en=[];cave.pr=[];put(cave,10,27,{t:'ut'});put(cave,10,18,{t:'grind',id:1,open:g.fl.g1});put(cave,10,10,{t:'grind',id:2,open:g.fl.g2});[7,9,11,13].forEach((x,n)=>put(cave,x,13,{t:'skal',n,on:!!g.fl.g2||n==1}));
   if(!g.fl.g1)for(const[t,x,y]of[['krabba',5,21],['krabba',15,21],['fladdra',8,20],['fladdra',13,20],['krabba',10,20]])foe(cave,t,x*TS+8,y*TS+8);if(!g.fl.boss)foe(cave,'boss',10.5*TS,5*TS)}
 const FOE={krabba:{hp:4,sp:24,xp:4,c:[1,3]},dimling:{hp:4,sp:25,xp:5,c:[2,4],fly:1},fladdra:{hp:3,sp:44,xp:4,c:[1,3],fly:1},boss:{hp:46,sp:20,xp:60,c:[60,60]}};

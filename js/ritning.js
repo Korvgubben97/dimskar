@@ -21,9 +21,9 @@ function render(){
   for(const d of drops)L.push([d.y,d,1]);for(const e of M.en)L.push([e.y+2,e,2]);if(M==over)for(const a of ankor)L.push([a.y+2,a,4]);L.push([P.y+2,P,3]);L.sort((a,b)=>a[0]-b[0]);
   const tg=!panel&&!build&&started?target():null;
   for(const[,o,k]of L){
-    if(!k){const cx=(o.x+o.w/2)*TS+(o.sh>0?sin(o.sh*70)*1.5:0),by=(o.y+o.w)*TS;let s=S[o.t];if(o.t=='odl')s=s[o.gr];else if(o.t=='nat')s=s[o.n>0?1:0];else if(o.t=='kista')s=s[o.open?1:0];else if(o.t=='runa')s=s[o.n][g.fl.runes||g.fl.rs?.includes(o.n)?1:0];else if(o.t=='fyr')s=s[g.fl.win?1:0];else if(o.t=='skal')s=s[o.on?1:0];else if(o.t=='grind'&&o.open)continue;
-      if(NODE[o.t]?.s||['runa','skylt','lykta','kista'].includes(o.t))shad(cx,by-2,o.t=='bjork'||o.t=='tall'?8:7);else if(o.w==2)shad(cx,by-1,15);
-      const ag=o.born?min(1,(time-o.born)*3):1;if(ag<1){X.save();X.translate(round(cx-view.x),round(by-view.y));X.scale(ag,ag);X.drawImage(s,-s.width/2,-s.height);X.restore()}else{const behind=(o.t=='bjork'||o.t=='tall'||o.t=='fyr')&&P.y<by-4&&P.y>by-s.height+6&&abs(P.x-cx)<s.width/2;sp(s,cx,by,0,0,behind?.55:1)}
+    if(!k){const cx=(o.x+o.w/2)*TS+(o.sh>0?sin(o.sh*70)*1.5:0),by=(o.y+o.w)*TS;let s=S[o.t];if(o.t=='odl')s=s[o.gr];else if(o.t=='nat')s=s[o.n>0?1:0];else if(o.t=='kista')s=s[o.open?1:0];else if(o.t=='runa')s=s[o.n][g.fl.runes||g.fl.rs?.includes(o.n)?1:0];else if(o.t=='fyr')s=s[g.fl.win?1:0];else if(o.t=='skal')s=s[o.on?1:0];else if(o.t=='stuga')s=STUGA[night()>.15?1:0];else if(o.t=='brunn')s=BRUNN;else if(o.t=='troll')s=TROLL[night()>.3&&floor(time/1.1)%2?1:0];else if(o.t=='grind'&&o.open)continue;
+      if(NODE[o.t]?.s||['runa','skylt','lykta','kista','brunn'].includes(o.t))shad(cx,by-2,o.t=='bjork'||o.t=='tall'?8:7);else if(o.w==2)shad(cx,by-1,15);else if(o.w==3)shad(cx,by-1,23);
+      const ag=o.born?min(1,(time-o.born)*3):1;if(ag<1){X.save();X.translate(round(cx-view.x),round(by-view.y));X.scale(ag,ag);X.drawImage(s,-s.width/2,-s.height);X.restore()}else{const behind=(o.t=='bjork'||o.t=='tall'||o.t=='fyr'||o.t=='stuga')&&P.y<by-4&&P.y>by-s.height+6&&abs(P.x-cx)<s.width/2;sp(s,cx,by,0,0,behind?.55:1)}
       if(o==tg){const a=round(o.x*TS-view.x),b=round(o.y*TS-view.y),w=o.w*TS-1;X.fillStyle='#fff';for(const[i,j,u,v]of[[0,0,1,1],[w,0,-1,1],[0,w,1,-1],[w,w,-1,-1]]){X.fillRect(a+i+(u<0?-3:0),b+j,4,1);X.fillRect(a+i,b+j+(v<0?-3:0),1,4)}const n=NODE[o.t];if(n&&o.hp<n.hp){X.fillStyle=INK;X.fillRect(a+1,b+18,14,3);X.fillStyle='#ffd65c';X.fillRect(a+2,b+19,max(1,round(12*min(1,o.hp/n.hp))),1)}}}
     else if(k==1){shad(o.x,o.y+1,3);sp(I[o.k],o.x,o.y+2-o.z-(o.t>.8?abs(sin(o.t*4))*2:0))}
     else if(k==4)ritaAnka(o);
@@ -39,9 +39,10 @@ function render(){
   /* mörker */
   const n=M==cave?.9:night();if(n>0){K.globalCompositeOperation='source-over';K.clearRect(0,0,VW,VH);K.fillStyle=M==cave?`rgba(14,8,30,${.62})`:`rgba(14,22,66,${n*.6})`;K.fillRect(0,0,VW,VH);K.globalCompositeOperation='destination-out';
     const hole=(x,y,r)=>{x=round(x-view.x);y=round(y-view.y);if(x<-r||y<-r||x>VW+r||y>VH+r)return;const q=K.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,'#000d');q.addColorStop(.5,'#0008');q.addColorStop(1,'#0000');K.fillStyle=q;K.fillRect(x-r,y-r,r*2,r*2)};hole(P.x,P.y-8,M==cave?84:56);
-    for(const[,o,k]of L)if(!k){if(o.t=='lykta')hole((o.x+.5)*TS,o.y*TS,84);if(o.t=='assja')hole((o.x+1)*TS,(o.y+1.5)*TS,40);if(o.t=='skal'&&o.on)hole((o.x+.5)*TS,o.y*TS,48);if(o.t=='bod')hole((o.x+1)*TS,(o.y+1)*TS,32)}
+    for(const[,o,k]of L)if(!k){if(o.t=='lykta')hole((o.x+.5)*TS,o.y*TS,84);if(o.t=='assja')hole((o.x+1)*TS,(o.y+1.5)*TS,40);if(o.t=='skal'&&o.on)hole((o.x+.5)*TS,o.y*TS,48);if(o.t=='bod')hole((o.x+1)*TS,(o.y+1)*TS,32);if(o.t=='stuga')for(const[wx,wy]of STUGFONSTER)hole((o.x+1.5)*TS-25+wx,(o.y+3)*TS-51+wy+6,40)}
     if(g.fl.win&&M==over){const fo=[...over.obj.values()].find(o=>o.t=='fyr'),fx_=(fo.x+1)*TS-view.x,fy=(fo.y-2)*TS-view.y,a=calm?-1.8:time*.5;hole(fx_+view.x,fy+view.y,120);K.fillStyle='#000a';for(const q of[a,a+PI]){K.beginPath();K.moveTo(fx_,fy);K.lineTo(fx_+cos(q-.12)*1400,fy+sin(q-.12)*1400);K.lineTo(fx_+cos(q+.12)*1400,fy+sin(q+.12)*1400);K.fill()}}
-    X.drawImage(dk,0,0);if(n>.3)for(const[,o,k]of L)if(!k&&o.t=='lykta'){X.fillStyle='#ffdf7a22';X.beginPath();X.arc((o.x+.5)*TS-view.x,o.y*TS-view.y,26,0,7);X.fill()}}
+    X.drawImage(dk,0,0);if(n>.3)for(const[,o,k]of L)if(!k&&o.t=='lykta'){X.fillStyle='#ffdf7a22';X.beginPath();X.arc((o.x+.5)*TS-view.x,o.y*TS-view.y,26,0,7);X.fill()}
+    /* varmt sken från stugans fönster */if(n>.15)for(const[,o,k]of L)if(!k&&o.t=='stuga')for(const[wx,wy]of STUGFONSTER){X.fillStyle=`rgba(255,200,90,${.16*n})`;X.beginPath();X.ellipse(round((o.x+1.5)*TS-25+wx-view.x),round((o.y+3)*TS-51+wy+8-view.y),14,7,0,0,7);X.fill()}}
   else if(M==over){const d=g.day,w=cl(min((d-.5)/.1,(.72-d)/.1),0,1);if(w>0){X.fillStyle=`rgba(255,120,60,${w*.14})`;X.fillRect(0,0,VW,VH)}}
   ritaBlixt();
   /* dimma */

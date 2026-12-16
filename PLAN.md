@@ -8,6 +8,9 @@ Den här filen visar vad som är klart och vad som kommer härnäst. Varning: de
 - Svenska och engelska
 - Vikingen som spelfigur
 - Fyra klasser med hemliga träd, milstolpar, legendariska krafter och sex kombinationer
+- Tre sparplatser
+- Stuga med stig och brunn på Hemskär. Sov i stugan för att hoppa över natten
+- Ankor på Kvackholmen och en snarkande trollsten på Trollö
 
 ## Idéer härnäst
 

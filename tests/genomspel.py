@@ -20,7 +20,7 @@ with sync_playwright() as p:
     pg.goto(SIDA)
     def shot(n): pg.evaluate('()=>{__g.tick(.016);__g.render()}'); pg.screenshot(path=BILD/(n+'.png'))
     pg.evaluate('()=>{for(let i=0;i<40;i++)__g.tick(.02)}'); shot('s1')
-    pg.click('#new'); prova('gather',lambda v:v[1].get('ved',0)>=24 and v[1].get('granit',0)>=16,pg.evaluate('''()=>{const G=__g,g=G.g,k=G.keys;let n=0;const clr=()=>{for(const i in k)k[i]=0};
+    pg.click('#plats1'); prova('gather',lambda v:v[1].get('ved',0)>=24 and v[1].get('granit',0)>=16,pg.evaluate('''()=>{const G=__g,g=G.g,k=G.keys;let n=0;const clr=()=>{for(const i in k)k[i]=0};
       // riktig bot: gå till närmaste nod och slå
       while((g.inv.ved||0)<24||(g.inv.granit||0)<16){if(++n>9000)break;clr();const t=G.scan(G.HITTABLE,1.5);if(t)k[' ']=1;else{let b=null,bd=1e9;for(const o of G.over.obj.values()){if(!G.NODE[o.t])continue;const p=G.plots[Math.floor(o.y/PH)*5+Math.floor(o.x/PW)];if(!p||!g.own.includes(p.i))continue;const d=Math.hypot(o.x*16+8-G.P.x,o.y*16+8-G.P.y);if(d<bd&&!(o.skip>n)){bd=d;b=o}}if(b){const dx=b.x*16+8-G.P.x,dy=b.y*16+12-G.P.y;if(Math.abs(dx)>3)k[dx>0?'d':'a']=1;if(Math.abs(dy)>3)k[dy>0?'s':'w']=1;b.tr=(b.tr||0)+1;if(b.tr>240){b.skip=n+600;b.tr=0}}}G.tick(.0167)}clr();return [n/60,g.inv,g.lv,g.q,g.en]}'''))
     shot('s2')
@@ -45,7 +45,7 @@ with sync_playwright() as p:
     prova('win',lambda v:v[0].get('win') and v[1]==13,pg.evaluate('''()=>{const G=__g;G.use({t:"ut"});for(const c of "zsvkrm"){G.g.c=5000;G.buy(G.plots.find(p=>p&&p.k==c))}const rs=[...G.over.obj.values()].filter(o=>o.t=='runa');for(const n of [2,0,3,1])G.hitObj(rs.find(r=>r.n==n));Object.assign(G.g.inv,{glas:9,tackjarn:9,rep:9});const f=[...G.over.obj.values()].find(o=>o.t=='fyr');G.P.x=(f.x+1)*16;G.P.y=(f.y+3.4)*16;for(let i=0;i<200;i++)G.tick(.0167);G.use(f);document.querySelector('[data-a=win]').click();for(let i=0;i<100;i++)G.tick(.0167);return [G.g.fl,G.g.own.length,G.g.q]}''')); shot('s11')
     prova('save',lambda v:v[0] and v[1]==v[2],pg.evaluate('''()=>{const G=__g,a=[...G.over.obj.values()].filter(o=>!o.ref).length;G.save();const ok=G.load();return [ok,a,[...G.over.obj.values()].filter(o=>!o.ref).length,JSON.stringify(G.g).length]}'''))
     pg.set_viewport_size({'width':390,'height':780}); pg.evaluate('()=>{for(let i=0;i<30;i++)__g.tick(.0167)}'); shot('s12'); pg.click('[data-tab=kunskap]'); shot('s13')
-    c=b.new_context(viewport={'width':390,'height':780},has_touch=True,is_mobile=True,device_scale_factor=2);q=c.new_page();q.on('pageerror',lambda e:kolla('inga skriptfel',False,e));q.route('https://**',lambda r:r.abort());q.goto(SIDA);q.tap('#new');q.wait_for_timeout(700)
+    c=b.new_context(viewport={'width':390,'height':780},has_touch=True,is_mobile=True,device_scale_factor=2);q=c.new_page();q.on('pageerror',lambda e:kolla('inga skriptfel',False,e));q.route('https://**',lambda r:r.abort());q.goto(SIDA);q.tap('#plats1');q.wait_for_timeout(700)
     q.dispatch_event('#bS','pointerdown',{'pointerId':5});q.wait_for_timeout(900);q.screenshot(path=BILD/'s14.png');b.close()
 print('Allt fungerar' if not fel else 'Fel i: '+', '.join(fel))
 raise SystemExit(bool(fel))
