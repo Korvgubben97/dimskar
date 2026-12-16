@@ -2,12 +2,9 @@
 
 Ett 2D-spel i pixelgrafik där en utter väcker en slocknad skärgård, ö för ö.
 
-## Länkar
+## Spela
 
-- Spelet på webben: https://claude.ai/artifact/K8tT4UK9Tz1vqod6ZUKHAJ
-- Speldesign och plan: https://claude.ai/artifact/7ze7rT9KYm8VjpFp4DCMnh
-
-Länkarna öppnas bara av den som har fått tillgång.
+Spelet ligger på https://korvgubben97.github.io/dimskar/ när GitHub Pages är påslaget (Settings → Pages → Branch: main, / (root)). Sidan uppdateras ungefär en minut efter varje ändring i `main`.
 
 ## Starta spelet
 
