@@ -20,12 +20,13 @@ Spelet sparas i webbläsaren. En sparning från webbversionen följer inte med h
 | `css/style.css` | Färger, typsnitt och layout |
 | `js/bas.js` | Korta hjälpfunktioner |
 | `js/pixelkonst.js` | All grafik, ritad i kod |
-| `js/data.js` | Material, priser, öar, byggnader, recept, kunskaper och mål |
+| `js/data.js` | Material, priser, öar, byggnader, recept, klasser, kunskaper och mål |
 | `js/sprak.js` | Språkval och all text på svenska och engelska |
 | `js/varld.js` | Öarnas form, grottan, kollision och var saker växer |
 | `js/spara.js` | Ny resa, spara och ladda |
 | `js/ljud.js` | Ljudeffekter och havsbrus |
 | `js/handelser.js` | Slå, samla, strida, äta, köpa öar |
+| `js/kombo.js` | Kombinationer av två milstolpar, till exempel åskmolnet |
 | `js/paneler.js` | Bygg, Väska, Kunskap, Karta, Meny och verkstäder |
 | `js/inmatning.js` | Tangentbord, mus och pekskärm |
 | `js/simulering.js` | Det som händer varje ögonblick: rörelse, tillväxt, fiender |
@@ -47,6 +48,14 @@ Nästan all balans ligger i `js/data.js`:
 - **Vad som växer på varje ö:** `c` i `DEF`.
 
 Fiendernas liv och fart står i `FOE` i `js/varld.js`. Dygnets längd är talet 240 (sekunder) i `js/simulering.js`.
+
+### Klasser och kunskaper
+
+`SK` i `js/data.js` har fyra klasser med åtta passiva kunskaper var. `KRAV` styr vilka som öppnar nästa, `RANG` vilka platser som är milstolpar eller legendariska, och `KFARG` ger klassens färger. Engelska namn står i `EN_DATA.SK` i `js/sprak.js`, i samma ordning.
+
+`KOMBO` i `js/data.js` listar vilka två milstolpar som väcker en kombination. Effekten skrivs i `js/kombo.js` och den engelska texten i `EN_DATA.KOMBO`.
+
+Vad en kunskap gör ligger där effekten händer. Sök efter `has('id')`, till exempel `has('virvel')`. Byt inte id på en kunskap, för de sparas i spelarnas resor.
 
 ### Lägga till ett nytt material
 

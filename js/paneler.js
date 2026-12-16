@@ -6,11 +6,35 @@ function show(t,h){panel='info';$('ph').textContent=t;$('pb').innerHTML=h;$('pan
 const focusIn=()=>$('panel').querySelector('header button').focus({preventScroll:true});
 function open(p){const n=$('panel').hidden;panel=p;$('pb').scrollTop=0;draw();$('panel').hidden=false;clearIn();if(n)focusIn();ton(600,.05,.06,'triangle')}
 function close(){panel=null;$('panel').hidden=true;document.activeElement?.blur?.()}
+/* Firandet när man väljer en milstolpe eller legendarisk kunskap, eller väcker en kombination. Flera ställs i kö */
+let firaKo=[];
+function fira(q,ikoner,namn,text,farg,farg2){firaKo.push([q,ikoner,namn,text,farg,farg2]);if(firaKo.length==1)visaFira()}
+function visaFira(){const[q,ikoner,namn,text,f,f2]=firaKo[0],e=$('fira');e.className='r'+q;e.style.setProperty('--k',f);e.style.setProperty('--k2',f2||f);
+  e.innerHTML=`<div class="stralar"></div><div class="kort"><p>${tr('rang')[q]}</p><div>${ikoner.map(img).join('<em>+</em>')}</div><h2 id="fh">${namn}</h2><span>${text}</span><button>${tr('take')}</button></div>`;e.hidden=false;e.querySelector('button').focus({preventScroll:true});
+  ton(70,.5,.25,'sawtooth',140);tune(q>2?[330,415,494,659,831,988,1319]:q>1?[262,392,523,659,784,1047,1319,1568]:[392,523,659,784,1047]);navigator.vibrate?.(q>1?[60,40,120]:60)}
+function slutaFira(){firaKo.shift();if(firaKo.length){visaFira();return}$('fira').hidden=true;$('panel').querySelector('header button').focus({preventScroll:true})}
+/* väljer kunskap i i klass c och firar det som är värt att fira */
+function valjKunskap(c,i){const s=SK[c][i];g.sk.push(s[0]);g.sp--;nyss=s[0];if(s[0]=='seg')g.hp+=2;
+  if(RANG[i])fira(RANG[i],[s[3]],s[1],s[2],KFARG[c][0]);else tune([523,659,880,1175]);
+  const farg=id=>KFARG[SK.findIndex(c=>c.some(k=>k[0]==id))][0];
+  for(const[id,a,b,n,t]of KOMBO)if((s[0]==a||s[0]==b)&&harKombo(id))fira(3,[kunskap(a)[3],kunskap(b)[3]],n,t,farg(a),farg(b))}
+function komboHtml(){const n=KOMBO.filter(k=>harKombo(k[0])).length;
+  return`<h3 class="kh">${tr('kombo')}</h3><p class="kinfo">${tr('komboText',n,KOMBO.length)}</p><div class="kombo">${KOMBO.map(([id,a,b,namn,t])=>{const p=x=>has(x)?img(kunskap(x)[3]):'<em>?</em>',h=harKombo(id),d=has(a)||has(b);return`<div class="${h?'hel':d?'halv':''}"><span>${p(a)}+${p(b)}</span><b>${h?namn:tr(d?'komboHalv':'komboDold')}</b>${h?`<small>${t}</small>`:''}</div>`}).join('')}</div>`}
+$('fira').onclick=slutaFira;
+/* Klassträdet. Bara valda kunskaper visar namn, ikon och text. Resten är dolda */
+let valdKlass=-1,nyss='';const kFig={},kUrl={};
+const klassfigur=i=>i<0?HJALTE:kFig[i]??=figurer(...KFARG[i]),klassbild=i=>kUrl[i]??=klassfigur(i)[0][0].toDataURL();
+function tradHtml(){
+  if(valdKlass<0)valdKlass=max(0,klass());const c=valdKlass,[namn,...ks]=SK[c],x=[,50,25,75,25,75,25,75,50],y=[,10,30,30,50,50,70,70,90];
+  const kort=SK.map(([n,...s],i)=>`<button data-a="klass" data-k="${i}" aria-pressed="${i==c}" style="--k:${KFARG[i][0]};--m:${KFARG[i][1]}"><img alt="" src="${klassbild(i)}"><b>${n}</b><span class="prick" aria-label="${s.filter(k=>has(k[0])).length}/8">${s.map((k,j)=>`<i class="${has(k[0])?'p':''} ${RANG[j+1]?'m':''}"></i>`).join('')}</span></button>`).join('');
+  const streck=KRAV.flatMap((f,i)=>(f||[]).map(j=>`<line x1="${x[j]}" y1="${y[j]}" x2="${x[i]}" y2="${y[i]}" class="${has(ks[j-1][0])&&has(ks[i-1][0])?'p':''}"/>`)).join('');
+  const nod=ks.map((k,j)=>{const i=j+1,kan=kanVelja(c,i),q=RANG[i],rk=q?' rang r'+q:'';return has(k[0])?`<div class="nod har${rk} ${k[0]==nyss?'ny':''}">${img(k[3])}<span><b>${k[1]}</b><small>${k[2]}</small></span></div>`:`<button class="nod ${kan?'kan':'dold'}${rk}" data-a="skill" data-k="${i}" ${kan?'':'disabled'}><em>?</em><span><b>${q?tr('rang')[q]:tr(kan?'hidden':'deep')}</b>${q?`<small>${tr('rangWait')[q]}</small>`:kan?`<small>${tr('reveal')}</small>`:''}</span></button>`}).join('');
+  return`<div class="klasser">${kort}</div><p class="kinfo"><b>${namn}:</b> ${tr('classText')[c]}. ${g.sp?tr('skillPts',g.sp):tr('skillNone')}${tr('skillOrder')}</p><div class="trad" style="--k:${KFARG[c][0]};--m:${KFARG[c][1]}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${streck}</svg>${nod}</div>${komboHtml()}`}
 function draw(){
   let t='',h='';const p=panel;if(!p||p=='info')return;
-  if(p=='bygg'){t=tr('nav.bygg');h=Object.entries(BLD).map(([k,b])=>{const l=b.sk&&!has(b.sk);return`<div class="row">${bimg(k)}<div><b>${b.n}</b><small>${l?tr('unlockWith',SK.flat().find(s=>s[0]==b.sk)[1]):b.t}</small>${cost(b.c)}</div><div class="acts"><button data-a="build" data-k="${k}" ${l||!can(b.c)||M!=over?'disabled':''}>${tr('place')}</button></div></div>`}).join('')}
-  if(p=='vaska'){t=tr('nav.vaska');const a=Object.keys(NAME).filter(k=>count(k));h=`<p>${tr('tool')}<b>${tr('tools')[g.tool]}</b></p>`+(a.length?'<div class="inv">'+a.map(k=>`<div>${img(k)}<b>${count(k)}</b>${NAME[k]}${FOOD[k]?`<button data-a="eat" data-k="${k}">${tr('eat',FOOD[k][0])}</button>`:''}</div>`).join('')+'</div>':`<p>${tr('bagEmpty')}</p>`)}
-  if(p=='kunskap'){t=tr('nav.kunskap');h=`<p>${g.sp?tr('skillPts',g.sp):tr('skillNone')}${tr('skillOrder')}</p><div class="sk">`+SK.map(([n,...s])=>`<div><h3>${n}</h3>`+s.map((k,i)=>`<button data-a="skill" data-k="${k[0]}" class="${has(k[0])?'has':''}" ${has(k[0])||!g.sp||i&&!has(s[i-1][0])?'disabled':''}>${k[1]}<small>${k[2]}</small></button>`).join('')+'</div>').join('')+'</div>'}
+  if(p=='bygg'){t=tr('nav.bygg');h=Object.entries(BLD).map(([k,b])=>{const l=b.sk&&!has(b.sk);return`<div class="row">${bimg(k)}<div><b>${b.n}</b><small>${l?tr('unlockWith'):b.t}</small>${cost(b.c)}</div><div class="acts"><button data-a="build" data-k="${k}" ${l||!can(b.c)||M!=over?'disabled':''}>${tr('place')}</button></div></div>`}).join('')}
+  if(p=='vaska'){t=tr('nav.vaska');const a=Object.keys(NAME).filter(k=>count(k));h=`<p>${tr('tool')}<b>${tr('tools')[g.tool]}</b></p>`+(a.length?'<div class="inv">'+a.map(k=>`<div>${img(k)}<b>${count(k)}</b>${NAME[k]}${FOOD[k]?`<button data-a="eat" data-k="${k}">${tr('eat',matork(k))}</button>`:''}</div>`).join('')+'</div>':`<p>${tr('bagEmpty')}</p>`)}
+  if(p=='kunskap'){t=tr('nav.kunskap');h=tradHtml()}
   if(p=='karta'){t=tr('nav.karta');const c=landCost(),he=plotAt(floor((M==over?P.x:g.x)/TS),floor((M==over?P.y:g.y)/TS));h=`<p>${tr('mapText',g.c)}</p><div class="map">`+[...ISL].map((k,i)=>{const q=plots[i];if(!q)return'<span class="sea"></span>';if(owned(q))return`<span class="own ${q==he?'here':''}">${q.n}</span>`;if(adj(q))return`<button data-a="land" data-k="${i}" ${g.c<c?'disabled':''}>${q.n}<br>${tr('cost',c)}</button>`;return`<span class="fog">${tr('fog')}</span>`}).join('')+'</div>'}
   if(p=='meny'){t=tr('nav.meny');h=`<div class="lang" role="group" aria-label="Språk / Language" style="margin-bottom:14px">${langButtons('data-a="lang" data-k="$"')}</div><p>${tr('menuSave')}</p><p>${tr('menuKeys')}</p><div class="acts" style="justify-content:flex-start"><button data-a="mute">${tr(mute?'soundOn':'soundOff')}</button><button data-a="wipe">${tr(wipe?'wipeSure':'wipe')}</button></div>`}
   if(p.t){t=p.t=='fyr'?tr('lighthouse'):BLD[p.t].n;
@@ -23,10 +47,10 @@ function draw(){
   $('ph').textContent=t;if(h!=html||$('pb').dataset.p!=t){$('pb').innerHTML=h;html=h;$('pb').dataset.p=t}}
 let wipe=0;
 $('panel').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const k=b.dataset.k,n=+b.dataset.n,a=b.dataset.a;if(a!='wipe')wipe=0;
-  if(a=='close')return close();if(a=='build'){build=k;close();hint(tr(touch?'placeTouch':'placeMouse'));return}if(a=='eat')eat(k);if(a=='skill'){g.sk.push(k);g.sp--;if(k=='seg')g.hp+=2;tune([659,880])}if(a=='land'){buy(plots[k]);close();return}
+  if(a=='close')return close();if(a=='build'){build=k;close();hint(tr(touch?'placeTouch':'placeMouse'));return}if(a=='eat')eat(k);if(a=='klass')valdKlass=+k;if(a=='skill'&&kanVelja(valdKlass,+k))valjKunskap(valdKlass,+k);if(a!='skill')nyss='';if(a=='land'){buy(plots[k]);close();return}
   if(a=='lang')setLang(k);if(a=='mute'){mute=!mute;if(mg)mg.gain.value=mute?0:.5}if(a=='wipe'){if(!wipe)wipe=1;else{wipe=0;fresh();close();save();return}}
-  if(a=='sell'){const c=min(n,count(k)),v=ceil(PRICE[k]*(has('kramare')?1.5:1)*c);g.inv[k]-=c;g.c+=v;g.st.sold=(g.st.sold||0)+v;ton(900,.08,.1,'triangle',1300)}
-  if(a=='make'){const r=REC[panel.t][k];for(let i=0;i<n&&can(r.c);i++){pay(r.c);(panel.q||=[]).push(+k)}ton(400,.08)}
+  if(a=='sell'){const c=min(n,count(k)),regn=has('guldregn')&&random()<.2,v=ceil(PRICE[k]*(has('kramare')?1.5:1)*c)*(regn?2:1);if(regn){msg(tr('goldRain',v));tune([784,988,1175,1568])}g.inv[k]-=c;g.c+=v;g.st.sold=(g.st.sold||0)+v;ton(900,.08,.1,'triangle',1300)}
+  if(a=='make'){const r=REC[panel.t][k];for(let i=0;i<n&&can(r.c);i++){if(has('atervinn')&&random()<.2){msg(tr('free'));ton(1000,.15,.1,'triangle',1500)}else pay(r.c);(panel.q||=[]).push(+k)}ton(400,.08)}
   if(a=='tool'){const r=REC[panel.t][k];pay(r.c);g.tool=r.tool;msg(r.n+'!');tune([523,784,1047])}
   if(a=='raze'){const o=panel,c=BLD[o.t].c;for(const r of(o.q||[]))for(const[i,m]of Object.entries(REC[o.t][r].c))g.inv[i]=count(i)+m;for(const i in c)g.inv[i]=count(i)+floor(c[i]/2);rem(over,o);close();dirty=1;return}
   if(a=='win'){pay(FYR);g.fl.win=1;g.day=.8;over.en=[];close();msg(tr('winMsg'));tune([392,523,659,784,1047,1319]);for(const p of plots)if(p&&!owned(p))p.thin=1;save();const m=round(g.t/60);setTimeout(()=>show(tr('winTitle'),tr('winText',m,g.lv,g.own.length,g.st.kills||0)),3500)}

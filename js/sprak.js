@@ -22,12 +22,14 @@ const EN_DATA={
     brygga:['Jetty','A walkable tile over water.']},
   /* verktyg från slöjdbänken: [namn, beskrivning] */
   TOOLS:{1:['Iron pick','Twice the strength. Breaks amber.'],2:['Amber pick','Four times the strength.']},
-  /* kunskaper: [spaltens namn, [namn, beskrivning] ×3], i samma ordning som SK */
+  /* klasser: [klassens namn, [namn, beskrivning] ×8], i samma ordning som SK */
   SK:[
-    ['Gatherer',['Picker','+1 of everything you gather'],['Long arms','Items come to you from far away'],['Lucky','Every fourth hit does triple damage']],
-    ['Builder',['Grower','Blueprint: planter box'],['Fisher','Blueprints: fishing net and smokehouse'],['Nimble hands','Workshops work twice as fast']],
-    ['Trader',['Haggler','New islands cost 20% less'],['Lamplighter','Blueprint: lantern'],['Merchant','Sell for 50% more']],
-    ['Fighter',['Tough','+2 hearts'],['Quick','Run 25% faster'],['Hard hits','Double damage against enemies']]],
+    ['Berserker',['Tough','+2 hearts'],['Hard hits','Double damage against enemies'],['Fury','Hit faster when you have 2 hearts or less'],["Thor's lightning",'Hits can throw lightning that leaps between everything nearby'],['Whirlwind','Hit every enemy around you'],['Victory rush','Every fifth enemy you defeat gives 1 heart'],['Iron skin','Protected for longer after being hit'],['Ragnarok','Every tenth hit shakes the ground and crushes everything around you']],
+    ['Ranger',['Picker','Chance of +1 of everything you gather'],['Long arms','Items come to you from far away'],['Quick','Run 25% faster'],['Work rhythm','Each hit makes the next one a little faster'],['Bullseye','Every fourth hit does triple damage'],['Tireless','Each hit costs half the energy'],['Gift of the forest','What you fell sometimes gives energy back'],['Harvest storm','What you fell damages everything next to it']],
+    ['Smith',['Grower','Blueprint: planter box'],['Fisher','Blueprints: fishing net and smokehouse'],['Lamplighter','Blueprint: lantern'],['Steady hand','Chance of one extra when you make something'],['Master smith','Your pick hits 1 harder'],['Nimble hands','Workshops work twice as fast'],['No waste','Sometimes making something costs nothing'],['Eternal embers','A finished item can complete the whole queue at once']],
+    ['Merchant',['Haggler','New islands cost 20% less'],['Trader','Sell for 50% more'],['Treasure nose','Sometimes there are coins in trees and stones'],['Twin luck','Items you pick up can be doubled'],['Golden rain','A sale can pay double'],['Interest','Your coins grow a little every morning'],['Packed lunch','Food gives 50% more energy'],['Jarl','Everything on your islands grows faster']]],
+  /* kombinationer: id: [namn, beskrivning] */
+  KOMBO:{askmoln:['The thundercloud','A little cloud follows you and strikes random things on the island'],yxvirvel:['The axe whirl','An axe circles you and chops everything it meets'],stjarna:['The lucky star','Every bullseye drops a random item'],stad:['The golden anvil','Everything you make also gives coins'],guldblixt:['Golden lightning','Whatever your lightning hits can drop coins'],eko:['The echo strike','In full rhythm every hit lands twice']},
   /* mål, i samma ordning som QU */
   QU:['Gather 8 wood and 5 granite. Hold the mouse button or space.','Open Build and place a workbench.','Build a trading post.','Sell goods at the trading post and buy your first island on the map.',
     'Find out where there is iron ore and coal.','Build a forge and smelt 4 pig iron.','Craft an iron pick at the workbench.','Solve the riddle of the runes on Runskär.','Find the lighthouse lens in the cave on Krabbskär.',
@@ -38,7 +40,7 @@ const TEXT={
 sv:{
   locale:'sv-SE',
   canvas:'Spelvärlden Dimskär',
-  'hud.energy':'Ork','hud.goal':'Mål','hud.level':n=>'Nivå '+n,
+  'hud.energy':'Ork','hud.goal':'Mål','hud.level':(n,k)=>'Nivå '+n+(k?', '+k:''),
   'btn.use':'Använd','btn.hit':'Slå','btn.close':'Stäng',
   'nav.bygg':'Bygg','nav.vaska':'Väska','nav.kunskap':'Kunskap','nav.karta':'Karta','nav.meny':'Meny',
   'start.title':'Skärgården har slocknat','start.text':'Samla, bygg och handla. Köp öarna en efter en så lättar dimman, och tänd till sist Stora fyren.',
@@ -58,9 +60,10 @@ sv:{
   homeText:'<p>Välkommen till Hemskär. Stora fyren i söder slocknade när linsen stals, och sedan dess ligger dimman tät.</p><p>Köp öar från Karta. Broar byggs av sig själva. Vakta dig för dimlingar om natten.</p>',
   locked:'Låst. Runorna runt om verkar viktiga',cave:'Krabbgrottan',goalDone:n=>'Mål klart, +'+n+' skärv',
   'use.slojd':'Slöjda','use.assja':'Smid','use.bod':'Handla','use.rokeri':'Laga mat','use.kista':'Öppna','use.skylt':'Läs','use.grotta':'Gå in','use.fyr':'Undersök','use.ut':'Gå ut','use.lykta':'Lykta','use.odl':'Odling','use.nat':'Nät',
-  unlockWith:s=>'Lås upp med kunskapen '+s,place:'Placera',
+  unlockWith:'Hemlig ritning. Gömd i något av klassträden',place:'Placera',
   tool:'Verktyg: ',tools:['Stenhacka','Järnhacka','Bärnstenshacka'],eat:n=>'Ät, +'+n+' ork',bagEmpty:'Tom än så länge. Börja med att hugga en björk.',
-  skillPts:n=>`Du har <b>${n}</b> att välja. `,skillNone:'Gå upp i nivå för att lära dig mer. ',skillOrder:'Varje spalt läses uppifrån och ned.',
+  skillPts:n=>`Du har <b>${n}</b> att välja. `,skillNone:'Gå upp i nivå för att lära dig mer. ',skillOrder:'Följ en väg nedåt. Vad du får ser du först när du har valt.',
+  classText:['Strid och tålighet','Samla mer och röra sig fritt','Ritningar och hantverk','Handel och rikedom'],hidden:'Okänd',reveal:'Välj för att upptäcka',deep:'Dold',rang:['','Milstolpe','Legendarisk','Kombination'],kombo:'Kombinationer',komboText:(n,m)=>`Vissa milstolpar väcker något nytt tillsammans, även mellan klasser. Du har hittat <b>${n}</b> av ${m}.`,komboDold:'Oupptäckt',komboHalv:'Något saknas',rangWait:['','En stor kraft väntar','Klassens starkaste kraft'],take:'Ta emot kraften',levelMil:n=>'Nivå '+n+'! En milstolpe väntar',doubled:'Dubbelt!',quake:'Ragnarök!',rhythm:'Full rytm!',free:'Gratis!',allDone:'Evig glöd! Hela kön klar',goldRain:n=>'Guldregn! +'+n+' skärv',interest:n=>'God morgon! +'+n+' skärv i ränta',
   mapText:n=>`Du har <b>${n}</b> skärv. Öar som gränsar till dina kan köpas.`,fog:'Dimma',
   menuSave:'Spelet sparas av sig självt i den här webbläsaren.',
   menuKeys:'<b>Gå:</b> WASD eller piltangenter. <b>Slå:</b> håll musknappen eller mellanslag. <b>Använd:</b> E. <b>Ät:</b> Q. <b>Bygg:</b> B. <b>Karta:</b> M.',
@@ -74,7 +77,7 @@ sv:{
 en:{
   locale:'en-GB',
   canvas:'The world of Dimskär',
-  'hud.energy':'Energy','hud.goal':'Goal','hud.level':n=>'Level '+n,
+  'hud.energy':'Energy','hud.goal':'Goal','hud.level':(n,k)=>'Level '+n+(k?', '+k:''),
   'btn.use':'Use','btn.hit':'Hit','btn.close':'Close',
   'nav.bygg':'Build','nav.vaska':'Bag','nav.kunskap':'Skills','nav.karta':'Map','nav.meny':'Menu',
   'start.title':'The archipelago has gone dark','start.text':'Gather, build and trade. Buy the islands one by one to lift the fog, and at last light the Great Lighthouse.',
@@ -94,9 +97,10 @@ en:{
   homeText:'<p>Welcome to Hemskär. The Great Lighthouse in the south went dark when its lens was stolen, and the fog has lain thick ever since.</p><p>Buy islands from the Map. Bridges build themselves. Beware of fogkins at night.</p>',
   locked:'Locked. The runes around it seem important',cave:'The Crab Cave',goalDone:n=>'Goal complete, +'+n+' coins',
   'use.slojd':'Craft','use.assja':'Forge','use.bod':'Trade','use.rokeri':'Cook','use.kista':'Open','use.skylt':'Read','use.grotta':'Enter','use.fyr':'Inspect','use.ut':'Exit','use.lykta':'Lantern','use.odl':'Garden','use.nat':'Net',
-  unlockWith:s=>'Unlock with the skill '+s,place:'Place',
+  unlockWith:'Secret blueprint. Hidden in one of the class trees',place:'Place',
   tool:'Tool: ',tools:['Stone pick','Iron pick','Amber pick'],eat:n=>'Eat, +'+n+' energy',bagEmpty:'Empty so far. Start by chopping a birch.',
-  skillPts:n=>`You have <b>${n}</b> to choose. `,skillNone:'Level up to learn more. ',skillOrder:'Each column unlocks from top to bottom.',
+  skillPts:n=>`You have <b>${n}</b> to choose. `,skillNone:'Level up to learn more. ',skillOrder:'Follow a path downwards. You only see what you get once you have chosen.',
+  classText:['Combat and toughness','Gather more and roam free','Blueprints and crafting','Trade and wealth'],hidden:'Unknown',reveal:'Choose to discover',deep:'Hidden',rang:['','Milestone','Legendary','Combination'],kombo:'Combinations',komboText:(n,m)=>`Some milestones awaken something new together, even across classes. You have found <b>${n}</b> of ${m}.`,komboDold:'Undiscovered',komboHalv:'Something is missing',rangWait:['','A great power awaits',"The strongest power of the class"],take:'Take the power',levelMil:n=>'Level '+n+'! A milestone awaits',doubled:'Doubled!',quake:'Ragnarok!',rhythm:'Full rhythm!',free:'Free!',allDone:'Eternal embers! The whole queue is done',goldRain:n=>'Golden rain! +'+n+' coins',interest:n=>'Good morning! +'+n+(n==1?' coin':' coins')+' in interest',
   mapText:n=>`You have <b>${n}</b> ${n==1?'coin':'coins'}. Islands next to yours can be bought.`,fog:'Fog',
   menuSave:'The game saves itself in this browser.',
   menuKeys:'<b>Walk:</b> WASD or arrow keys. <b>Hit:</b> hold the mouse button or space. <b>Use:</b> E. <b>Eat:</b> Q. <b>Build:</b> B. <b>Map:</b> M.',
@@ -121,9 +125,9 @@ function tr(k,...a){const s=TEXT[lang][k]??TEXT.sv[k];return typeof s=='function
 
 /* Svenskan ur data.js sparas här, så att man kan byta fram och tillbaka */
 const SV_DATA={NAME:{...NAME},BLD:Object.fromEntries(Object.entries(BLD).map(([k,b])=>[k,[b.n,b.t]])),TOOLS:Object.fromEntries(REC.slojd.filter(r=>r.tool).map(r=>[r.tool,[r.n,r.t]])),
-  SK:SK.map(([n,...s])=>[n,...s.map(k=>[k[1],k[2]])]),QU:QU.map(q=>q[0]),GL:[...GL]};
+  SK:SK.map(([n,...s])=>[n,...s.map(k=>[k[1],k[2]])]),QU:QU.map(q=>q[0]),GL:[...GL],KOMBO:Object.fromEntries(KOMBO.map(k=>[k[0],[k[3],k[4]]]))};
 function useData(d){Object.assign(NAME,d.NAME);for(const k in d.BLD)[BLD[k].n,BLD[k].t]=d.BLD[k];for(const r of REC.slojd)if(r.tool)[r.n,r.t]=d.TOOLS[r.tool];
-  SK.forEach((c,i)=>{c[0]=d.SK[i][0];for(let j=1;j<c.length;j++)[c[j][1],c[j][2]]=d.SK[i][j]});QU.forEach((q,i)=>q[0]=d.QU[i]);d.GL.forEach((w,i)=>GL[i]=w)}
+  SK.forEach((c,i)=>{c[0]=d.SK[i][0];for(let j=1;j<c.length;j++)[c[j][1],c[j][2]]=d.SK[i][j]});QU.forEach((q,i)=>q[0]=d.QU[i]);d.GL.forEach((w,i)=>GL[i]=w);for(const k of KOMBO)[k[3],k[4]]=d.KOMBO[k[0]]}
 function setLang(l){lang=l;try{localStorage.setItem(SPRAK,l)}catch(e){}useData(l=='en'?EN_DATA:SV_DATA);document.documentElement.lang=l;
   for(const e of document.querySelectorAll('[data-t]'))e.textContent=tr(e.dataset.t);$('c').setAttribute('aria-label',tr('canvas'));
   for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',b.dataset.lang==l)}
