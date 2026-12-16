@@ -71,9 +71,13 @@ Spelet finns på svenska och engelska. Spelaren väljer SWE eller ENG på starts
 - All annan text står i `TEXT` i `js/sprak.js`, med samma nyckel under `sv` och `en`. I koden hämtas den med `tr('nyckel')`.
 - Lägger du till ett material eller en byggnad, ge den ett engelskt namn i `EN_DATA` också.
 
+## Testa
+
+`python3 tests/genomspel.py` låter en robot spela igenom hela spelet, och `python3 tests/kombinationer.py` provar kombinationerna. Installera först med `pip install playwright` och `playwright install chromium`.
+
 ## Jobba tillsammans
 
-Koden ligger på GitHub i `Korvgubben97/dimskar`. Hur ni delar upp arbetet bestämmer ni själva.
+Koden ligger på GitHub i `Korvgubben97/dimskar`. Vad som är klart och vad som kommer härnäst står i `PLAN.md`. Hur ni delar upp arbetet bestämmer ni själva.
 
 ## Kontroller
 
