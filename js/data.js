@@ -17,26 +17,39 @@ const BLD={slojd:{n:'Slöjdbänk',w:2,c:{ved:8,granit:5},t:'Gör rep och bättre
  lykta:{n:'Lykta',w:1,c:{tackjarn:1,glas:1,ved:2},t:'Håller dimlingar borta och får ön att växa snabbare.',sk:'tandare'},brygga:{n:'Brygga',w:1,c:{ved:3},t:'En gångbar ruta över vatten.',water:1}};
 const REC={slojd:[{o:'rep',n:1,c:{vass:3},s:2},{tool:1,c:{tackjarn:4,rep:2,ved:8},n:'Järnhacka',t:'Dubbel kraft. Rår på bärnsten.'},{tool:2,c:{barnsten:6,tackjarn:4,rep:3},n:'Bärnstenshacka',t:'Fyra gånger kraften.'}],
  assja:[{o:'tackjarn',n:1,c:{malm:2,kol:1},s:5},{o:'glas',n:1,c:{sand:2,kol:1},s:5},{o:'kol',n:1,c:{ved:3},s:4}],rokeri:[{o:'rokt',n:1,c:{fisk:1,ved:1},s:5},{o:'paj',n:1,c:{lingon:4,potatis:1,ved:1},s:7}]};
-/* Klasser: [namn, åtta passiva kunskaper som [id, namn, beskrivning, ikon]].
-   Trädet är lika för alla klasser. Plats 4 och 5 är milstolpar och plats 8 är legendarisk (se RANG).
+/* Klasser: [namn, tolv passiva kunskaper som [id, namn, beskrivning, ikon]].
+   Trädet är lika för alla klasser. Plats 4, 5, 10 och 11 är milstolpar och plats 12 är legendarisk (se RANG).
+   Platserna 8 till 11 kom till senare. Den legendariska låg förut på plats 8, men id:t är detsamma.
    Spelaren ser vad en kunskap gör när den går att nå (vägen dit är öppen). Resten är dolda. Id:n sparas, så byt inte namn på dem. */
 const SK=[
  ['Bärsärk',['seg','Seglivad','+2 hjärtan','hj'],['slag','Hårda slag','Dubbel skada mot fiender','yxa'],['vrede','Vrede','Slår fortare när du har 2 hjärtan eller färre','flamma'],
   ['blixt','Tors blixt','Slag kan kasta en blixt som hoppar mellan allt i närheten','blixt'],['virvel','Virvelslag','Slår alla fiender runt om dig','yxa2'],
-  ['blodtorst','Segerrus','Var femte besegrad fiende ger 1 hjärta','hj'],['taggar','Järnskinn','Skyddad längre efter en träff','skold'],['ragnarok','Ragnarök','Vart tionde slag skakar marken och krossar allt omkring dig','vag']],
+  ['blodtorst','Segerrus','Var femte besegrad fiende ger 1 hjärta','hj'],['taggar','Järnskinn','Skyddad längre efter en träff','skold'],
+  ['mjod','Mjödhornet','Varje besegrad fiende ger 15 ork','horn'],['skoldmo','Sköldmö','25 % chans att parera en träff','skold'],
+  ['bersark','Bärsärkargång','Besegrar du en fiende slår du dubbelt så hårt i 6 sekunder','flamma'],['valkyria','Valkyrian','En valkyria räddar dig när du svimmar. Högst en gång var tredje minut','vinge'],
+ ['ragnarok','Ragnarök','Vart tionde slag skakar marken och krossar allt omkring dig','vag']],
  ['Strövare',['plockare','Plockare','Chans till +1 av allt du samlar','ved'],['magnet','Långa armar','Saker dras till dig på långt håll','magnet'],['simmare','Snabb','Spring 25 % fortare','stovel'],
   ['rytm','Arbetsrytm','Varje träff gör nästa slag lite snabbare','rytm'],['tur','Fullträff','Var fjärde träff gör trippel skada','klover'],
-  ['uthallig','Uthållig','Varje slag kostar halva orken','rokt'],['gava','Skogens gåva','Det du fäller ger ibland ork tillbaka','lingon'],['skordare','Skördestorm','När ett träd eller en sten går sönder får träd och stenar upp till två rutor bort en dubbel träff','yxa1']],
+  ['uthallig','Uthållig','Varje slag kostar halva orken','rokt'],['gava','Skogens gåva','Det du fäller ger ibland ork tillbaka','lingon'],
+  ['lattfot','Lätta fötter','Du saktar inte ned när du slår','stovel'],['ekorre','Ekorrens flit','Allt du plockar upp ger 1 erfarenhet','ved'],
+  ['stormvind','Stormvind','Varje slag blåser en vindpust tre rutor framåt som träffar allt i vägen','vind'],['skordefest','Skördefest','Var femtonde sak du fäller släpper tre gånger så mycket','potatis'],
+ ['skordare','Skördestorm','När ett träd eller en sten går sönder får träd och stenar upp till två rutor bort en dubbel träff','yxa1']],
  ['Smed',['odlare','Odlare','Ritning: odlingslåda','potatis'],['fiskare','Fiskare','Ritningar: fiskenät och rökeri','fisk'],['tandare','Lykttändare','Ritning: lykta','glas'],
   ['dubbel','Säker hand','Chans att få en extra när du tillverkar något','rep'],['mastare','Mästersmed','Din hacka slår 1 hårdare','hammare'],
-  ['flink','Flinka händer','Verkstäder arbetar dubbelt så snabbt','tackjarn'],['atervinn','Inget spill','Ibland kostar en tillverkning ingenting','granit'],['eldglod','Evig glöd','En färdig sak kan göra klart hela kön på en gång','flamma']],
+  ['flink','Flinka händer','Verkstäder arbetar dubbelt så snabbt','tackjarn'],['atervinn','Inget spill','Ibland kostar en tillverkning ingenting','granit'],
+  ['gesall','Gesällprov','Utrustning kostar hälften så mycket att tillverka','tackjarn'],['hardat','Härdat stål','Utrustningens bonusar blir 50 % starkare','skold'],
+  ['runsmed','Runsmed','Varje sak du har på dig gör dina slag 1 hårdare','runa'],['mastarverk','Mästerverk','Var femte sak från en verkstad blir tre','lins'],
+ ['eldglod','Evig glöd','En färdig sak kan göra klart hela kön på en gång','flamma']],
  ['Köpman',['prutare','Prutare','Nya öar kostar 20 % mindre','skarv'],['kramare','Krämare','Sälj för 50 % mer','skarv'],['fynd','Skattletare','Ibland ligger det skärv i träd och stenar','barnsten'],
   ['tvilling','Tvillinglycka','Saker du plockar upp kan dubbleras','tvilling'],['guldregn','Guldregn','En försäljning kan ge dubbelt betalt','guld'],
-  ['ranta','Ränta','Varje morgon växer dina skärv lite','skarv'],['matglad','Matsäck','Mat ger 50 % mer ork','paj'],['jarl','Jarl','Allt på dina öar växer fortare','krona']]];
+  ['ranta','Ränta','Varje morgon växer dina skärv lite','skarv'],['matglad','Matsäck','Mat ger 50 % mer ork','paj'],
+  ['kapare','Kaparbrev','Fiender tappar dubbelt så mycket skärv','skarv'],['tull','Tullfrihet','Byggnader kostar 25 % mindre','guld'],
+  ['handelsflotta','Handelsflottan','Varje morgon kommer ett skepp med 10 skärv för varje ö du äger','skepp'],['guldfeber','Guldfeber','Dina slag blir 1 hårdare för varje 100 skärv du har, upp till 5','guld'],
+ ['jarl','Jarl','Allt på dina öar växer fortare','krona']]];
 /* vilka kunskaper som öppnar varje plats i trädet (nummer i listan ovan, tomt = från start) */
-const KRAV=[,[],[1],[1],[2],[3],[4],[5],[6,7]];
+const KRAV=[,[],[1],[1],[2],[3],[4],[5],[6],[7],[8],[9],[10,11]];
 /* platsens rang: 0 = vanlig, 1 = milstolpe, 2 = legendarisk. Styr ramen och firandet */
-const RANG=[,0,0,0,1,1,0,0,2];
+const RANG=[,0,0,0,1,1,0,0,0,0,1,1,2];
 /* Kombinationer: [id, kunskap, kunskap, namn, beskrivning]. Vaknar när spelaren har båda milstolparna.
    Effekterna finns i kombo.js */
 const KOMBO=[
@@ -45,7 +58,17 @@ const KOMBO=[
  ['stjarna','tur','tvilling','Lyckostjärnan','Varje fullträff släpper ett slumpat föremål'],
  ['stad','dubbel','guldregn','Gyllene städet','Allt du tillverkar ger också skärv'],
  ['guldblixt','blixt','guldregn','Guldblixten','Det dina blixtar träffar kan släppa skärv'],
- ['eko','rytm','tvilling','Ekoslaget','I full rytm träffar varje slag två gånger']];
+ ['eko','rytm','tvilling','Ekoslaget','I full rytm träffar varje slag två gånger'],
+ ['fenrir','bersark','blixt','Fenrisulven','Under bärsärkargång kastar varje slag en blixt'],
+ ['valhall','valkyria','virvel','Valhalls port','När valkyrian räddar dig slår en storm ned alla fiender omkring dig'],
+ ['tromb','stormvind','virvel','Tromben','Vindpusten blåser åt alla fyra håll'],
+ ['askvind','stormvind','blixt','Åskvinden','Vindpusten slutar med en blixt'],
+ ['skordemane','skordefest','rytm','Skördemånen','I full rytm blir var femte sak du fäller en skördefest'],
+ ['guldskord','skordefest','guldregn','Gyllene skörden','Skördefesten släpper också en hög skärv'],
+ ['runlycka','runsmed','tur','Runornas lycka','Fullträffar gör fem gånger skadan i stället för tre'],
+ ['volund','mastarverk','mastare','Völunds smedja','Verkstäder arbetar fyra gånger så snabbt'],
+ ['tvillingskepp','handelsflotta','tvilling','Tvillingskeppen','Två skepp kommer varje morgon'],
+ ['midas','guldfeber','guldregn','Midasslaget','Varje slag mot träd och sten kan släppa skärv']];
 /* klassens färger: [ljus, mörk]. Vikingen får samma färg på kolten */
 const KFARG=[['#a83246','#6b1c2e'],['#3d7f49','#245433'],['#9a5f26','#633a14'],['#6d4ca6','#452d73']];
 const QU=[['Samla 8 ved och 5 granit. Håll ned musknappen eller mellanslag.',()=>g.inv.ved>=8&&g.inv.granit>=5||g.st.slojd,5],['Öppna Bygg och ställ ut en slöjdbänk.',()=>g.st.slojd,5],['Bygg en handelsbod.',()=>g.st.bod,8],['Sälj varor i boden och köp din första ö på kartan.',()=>g.own.length>1,10],

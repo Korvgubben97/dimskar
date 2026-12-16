@@ -7,7 +7,7 @@ Den här filen visar vad som är klart och vad som kommer härnäst. Varning: de
 - Spelbar resa från första vedträet till tänd fyr: 13 öar, 8 byggnader, rungåta, grotta med boss, natt och dag
 - Svenska och engelska
 - Vikingen som spelfigur
-- Fyra klasser med hemliga träd, milstolpar, legendariska krafter och sex kombinationer
+- Fyra klasser med tolv kunskaper var: fyra milstolpar och en legendarisk kraft per klass, och sexton kombinationer
 - Tre sparplatser
 - Långhus med torvtak, drakhuvuden, stig och brunn på Hemskär. Sov i långhuset för att hoppa över natten
 - Ankor på Kvackholmen. På Trollö sover ett mossigt troll som ser ut som en sten, i en tät skog av trolltallar som är svåra att fälla. Kantareller växer i mossan. Ungefär en trolltall av hundra ger trollved till trollutrustning, som gör att träd faller fortare

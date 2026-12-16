@@ -48,16 +48,17 @@ function solid(tx,ty){if(tx<0||ty<0||tx>=M.w||ty>=M.h||!M.tile[key(tx,ty)])retur
 const blocked=(x,y,r=4)=>solid(floor((x-r)/TS),floor((y-3)/TS))||solid(floor((x+r)/TS),floor((y-3)/TS))||solid(floor((x-r)/TS),floor((y+1)/TS))||solid(floor((x+r)/TS),floor((y+1)/TS));
 const has=s=>g.sk.includes(s),count=k=>g.inv[k]||0,can=c=>Object.keys(c).every(k=>count(k)>=c[k]),pay=c=>{for(const k in c)g.inv[k]-=c[k]};
 /* passiva kunskaper som används på flera ställen */
-const kraft=()=>[1,2,4][g.tool]+(has('mastare')?1:0),matork=k=>round(FOOD[k][0]*(has('matglad')?1.5:1)*(1+utr('mat')));
+/* slagets kraft: hackan, Mästersmed, Runsmed (en per sak man har på sig) och Guldfeber. Bärsärkargång dubblar */
+const raseri=()=>has('bersark')&&time-(P.rus??-99)<6,kraft=()=>([1,2,4][g.tool]+(has('mastare')?1:0)+(has('runsmed')?Object.values(g.eq||{}).filter(Boolean).length:0)+(has('guldfeber')?min(5,floor(g.c/100)):0))*(raseri()?2:1),matork=k=>round(FOOD[k][0]*(has('matglad')?1.5:1)*(1+utr('mat')));
 /* utrustning: summan av bonusen b över allt vikingen har på sig. vkraft = skada mot fiender, med vapnet */
-const utr=b=>{let s=0;for(const p in g.eq||{})s+=UTR[g.eq[p]]?.b[b]||0;return s},vkraft=()=>kraft()+utr('skada');
+const hardat=(b,v)=>has('hardat')?(b=='hj'?ceil(v*1.5):v*1.5):v,utr=b=>{let s=0;for(const p in g.eq||{})s+=hardat(b,UTR[g.eq[p]]?.b[b]||0);return s},vkraft=()=>kraft()+utr('skada');
 /* spelarens klass = den man har valt flest kunskaper i. Vid lika vinner den man började med. -1 = ingen än */
 function klass(){let b=-1,m=0;SK.forEach((c,i)=>{const ids=c.slice(1).map(k=>k[0]),n=ids.filter(has).length,f=g.sk.findIndex(s=>ids.includes(s));if(n>m||n&&n==m&&f<g.sk.findIndex(s=>SK[b].slice(1).some(k=>k[0]==s))){m=n;b=i}});return b}
 /* nås: vägen dit är öppen, så spelaren får se vad kunskapen gör. kanVelja: nås och det finns en poäng att lägga */
 const nas=(c,i)=>!has(SK[c][i][0])&&(!KRAV[i].length||KRAV[i].some(j=>has(SK[c][j][0]))),kanVelja=(c,i)=>g.sp>0&&nas(c,i);
 /* finns det en milstolpe eller legendarisk kunskap att välja just nu? */
 const storVantar=()=>SK.some((c,i)=>c.some((k,j)=>j&&RANG[j]&&kanVelja(i,j)));
-const maxHp=()=>5+(has('seg')?2:0)+utr('hj'),need=()=>round(14*1.28**(g.lv-1)),landCost=()=>round((LAND[g.own.length-1]||999)*(has('prutare')?.8:1));
+const maxHp=()=>5+(has('seg')?2:0)+utr('hj'),need=()=>round(12*1.16**(g.lv-1)),landCost=()=>round((LAND[g.own.length-1]||999)*(has('prutare')?.8:1));
 const adj=p=>plots.some(q=>q&&owned(q)&&abs(q.x-p.x)+abs(q.y-p.y)==1);
 
 function spawn(p,n=1){const tot=Object.values(p.c).reduce((a,b)=>a+b,0);let c=0;for(let y=0;y<PH;y++)for(let x=0;x<PW;x++){const o=over.obj.get((p.y*PH+y)*WW+p.x*PW+x);if(o&&NODE[o.t])c++}
