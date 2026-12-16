@@ -3,7 +3,7 @@ const cost=c=>'<div class="cost">'+Object.keys(c).map(k=>`<span class="${count(k
 const bimg=k=>{const s=k=='brygga'?null:S[k];return s?`<img class="b" alt="" src="${sprURL[k]??=(Array.isArray(s)?s[s.length-1]:s).toDataURL()}">`:img('ved')};
 let html=null,mapPick=null;
 /* Liten bild av en ö, klippt ur terrängen. Visas på kartan i mobilen i stället för namnet. */
-const ISLE={},islePic=q=>`<img class="isle" alt="" src="${ISLE[q.i]??=(()=>{const c=document.createElement('canvas');c.width=PW*4;c.height=PH*4;const x=c.getContext('2d');x.fillStyle='#2a8d96';x.fillRect(0,0,c.width,c.height);x.drawImage(terrain,q.x*PW*TS,q.y*PH*TS,PW*TS,PH*TS,0,0,c.width,c.height);return c.toDataURL()})()}">`;
+const ISLE={},islePic=q=>`<img class="isle" alt="" src="${ISLE[q.i]??=(()=>{const c=document.createElement('canvas');c.width=64;c.height=56;const x=c.getContext('2d');x.fillStyle='#2a8d96';x.fillRect(0,0,c.width,c.height);x.drawImage(terrain,q.x*PW*TS,q.y*PH*TS,PW*TS,PH*TS,0,0,c.width,c.height);return c.toDataURL()})()}">`;
 function show(t,h){panel='info';$('ph').textContent=t;$('pb').innerHTML=h;$('panel').hidden=false;clearIn();focusIn()}
 const focusIn=()=>$('panel').querySelector('header button').focus({preventScroll:true});
 function open(p){const n=$('panel').hidden;panel=p;$('pb').scrollTop=0;draw();$('panel').hidden=false;clearIn();if(n)focusIn();ton(600,.05,.06,'triangle')}

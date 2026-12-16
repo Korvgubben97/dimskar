@@ -46,6 +46,8 @@ Nästan all balans ligger i `js/data.js`:
 - **Recept och tillverkningstid:** `REC`, där `s` är sekunder.
 - **Vad som växer på varje ö:** `c` i `DEF`.
 
+Hur stora öarna är står i `OS` i `js/varld.js` (1 = små, 2 = dubbelt så stora). Ändras storleken, byt nummer på `SAVE` i `js/spara.js`, för gamla sparningar passar inte längre.
+
 Fiendernas liv och fart står i `FOE` i `js/varld.js`. Dygnets längd är talet 240 (sekunder) i `js/simulering.js`.
 
 ### Lägga till ett nytt material
