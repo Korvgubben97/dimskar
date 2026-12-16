@@ -26,7 +26,7 @@ $('fira').onclick=slutaFira;
 /* Utrustning: bilder, text och vad som syns på vikingen */
 const uBild={},vBild={},uImg=id=>`<img class="i" alt="" src="${uBild[id]??=utrBild(UTR[id].p.replace(/\d/,''),UTR[id].f,id.endsWith('yxa')).toDataURL()}">`,
   vapenBild=id=>vBild[id]??=utrBild('hand',UTR[id].f,id.endsWith('yxa')),
-  bonusText=b=>Object.entries(b).map(([k,v])=>{v=hardat(k,v);return tr('bon')[k](v<1?round(v*100):round(v*10)/10)}).join(', '),
+  bonusText=b=>Object.entries(b).map(([k,v])=>{v=hardat(k,v);return tr('bon')[k](k=='skada'||k=='hj'?round(v*10)/10:round(v*100))}).join(', '),
   uKost=u=>has('gesall')?Object.fromEntries(Object.entries(u.c).map(([k,v])=>[k,ceil(v/2)])):u.c,bKost=c=>has('tull')?Object.fromEntries(Object.entries(c).map(([k,v])=>[k,ceil(v*.75)])):c,
   utseende=()=>{const u={};for(const p of['hjalm','kropp','mantel','off'])if(g.eq?.[p])u[p]=UTR[g.eq[p]].f;return Object.keys(u).length?u:null};
 function dockaHtml(){

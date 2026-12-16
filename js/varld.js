@@ -62,7 +62,7 @@ const maxHp=()=>5+(has('seg')?2:0)+utr('hj'),need=()=>round(12*1.16**(g.lv-1)),l
 const adj=p=>plots.some(q=>q&&owned(q)&&abs(q.x-p.x)+abs(q.y-p.y)==1);
 
 function spawn(p,n=1){const tot=Object.values(p.c).reduce((a,b)=>a+b,0);let c=0;for(let y=0;y<PH;y++)for(let x=0;x<PW;x++){const o=over.obj.get((p.y*PH+y)*WW+p.x*PW+x);if(o&&NODE[o.t])c++}
-  for(let a=0;a<n*8&&n>0;a++){if(c>=tot*1.25*OS*OS)return;const x=p.x*PW+RI(1,PW-2),y=p.y*PH+RI(1,PH-2);if(land[y*WW+x]!=1||over.obj.has(y*WW+x)||STIG.has(y*WW+x))continue;const mx=abs(x-(p.x*PW+MX))<1||abs(y-(p.y*PH+MY))<1;if(mx&&random()<.85)continue;if(P&&M==over&&hypot(P.x/TS-x-.5,P.y/TS-y-.5)<1.6)continue;
+  for(let a=0;a<n*8&&n>0;a++){if(c>=tot*1.25*OS*OS*(p.k=='t'?1.3:1))return;const x=p.x*PW+RI(1,PW-2),y=p.y*PH+RI(1,PH-2);if(land[y*WW+x]!=1||over.obj.has(y*WW+x)||STIG.has(y*WW+x))continue;const mx=abs(x-(p.x*PW+MX))<1||abs(y-(p.y*PH+MY))<1;if(mx&&random()<.85)continue;if(P&&M==over&&hypot(P.x/TS-x-.5,P.y/TS-y-.5)<1.6)continue;
     let r=random()*tot,k;for(k in p.c)if((r-=p.c[k])<0)break;put(over,x,y,{t:k,hp:NODE[k].hp,born:time});c++;n--}}
 function bridge(p){for(const q of plots)if(q&&owned(q)&&abs(q.x-p.x)+abs(q.y-p.y)==1){let x=p.x*PW+MX,y=p.y*PH+MY;const X=q.x*PW+MX,Y=q.y*PH+MY;while(x!=X||y!=Y){x+=sign(X-x);y+=sign(Y-y);if(!over.tile[y*WW+x])over.tile[y*WW+x]=2}}}
 function fixed(){const pl=k=>plots.find(p=>p?.k==k),o=(k,dx,dy,ob,w=1)=>{const p=pl(k),[x,y]=inP(p,dx,dy).map(round);for(let j=0;j<w;j++)for(let i=0;i<w;i++)over.tile[(y+j)*WW+x+i]||=1;return put(over,x,y,ob,w)};
@@ -77,7 +77,9 @@ function nyaPlatser(){
   const H=plots[12],T=plots.find(p=>p?.k=='t');
   lagg(H,...STUGPLATS,{t:'stuga',id:'stuga'},3);lagg(H,...BRUNNPLATS,{t:'brunn',id:'brunn'},1);
   lagg(T,...inP(T,8,6).map(round),{t:'troll',id:'troll'},2);lagg(T,...inP(T,5,8).map(round),{t:'skylt',id:'troll'},1);
-  for(const i of STIG){const o=at(i%WW,floor(i/WW),over);if(o&&NODE[o.t])rem(over,o)}}
+  for(const i of STIG){const o=at(i%WW,floor(i/WW),over);if(o&&NODE[o.t])rem(over,o)}
+  /* skogen på Trollö är trolltallar, också i sparningar från innan de fanns */
+  for(const o of over.obj.values())if(o.t=='tall'&&plotAt(o.x,o.y)==T&&random()<.8){o.t='trolltall';o.hp=NODE.trolltall.hp*o.hp/NODE.tall.hp}}
 function caveSet(){cave.obj.clear();cave.en=[];cave.pr=[];put(cave,10,27,{t:'ut'});put(cave,10,18,{t:'grind',id:1,open:g.fl.g1});put(cave,10,10,{t:'grind',id:2,open:g.fl.g2});[7,9,11,13].forEach((x,n)=>put(cave,x,13,{t:'skal',n,on:!!g.fl.g2||n==1}));
   if(!g.fl.g1)for(const[t,x,y]of[['krabba',5,21],['krabba',15,21],['fladdra',8,20],['fladdra',13,20],['krabba',10,20]])foe(cave,t,x*TS+8,y*TS+8);if(!g.fl.boss)foe(cave,'boss',10.5*TS,5*TS)}
 const FOE={krabba:{hp:4,sp:24,xp:4,c:[1,3]},dimling:{hp:4,sp:25,xp:5,c:[2,4],fly:1},fladdra:{hp:3,sp:44,xp:4,c:[1,3],fly:1},boss:{hp:46,sp:20,xp:60,c:[60,60]}};

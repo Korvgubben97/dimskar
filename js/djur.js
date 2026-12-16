@@ -38,5 +38,5 @@ function ritaAnka(a){const s=ANKA[a.sort],v=vatten(a.x,a.y),spring=a.st=='fly'||
 let trollZ=0,trollet=null;
 function trollSnark(dt){if(M!=over||night()<.3)return;if(!trollet||at(trollet.x,trollet.y,over)!=trollet)trollet=[...over.obj.values()].find(o=>o.t=='troll');if(!trollet)return;
   const x=(trollet.x+1)*TS,y=trollet.y*TS,d=hypot(P.x-x,P.y-y);if(d>14*TS||(trollZ-=dt)>0)return;trollZ=2.2;
-  fl.push({x:x+6,y:y+2,s:'z',c:'#dfeef0',t:0});setTimeout(()=>fl.push({x:x+12,y:y-4,s:'Z',c:'#dfeef0',t:0}),450);
+  fl.push({x:x-12,y:y+8,s:'z',c:'#dfeef0',t:0});setTimeout(()=>fl.push({x:x-6,y:y+2,s:'Z',c:'#dfeef0',t:0}),450);
   if(d<7*TS&&started){const v=.06*(1-d/(7*TS));ton(85,1,v,'sawtooth',60);ton(70,.8,v*.8,'triangle',55,1.1)}}

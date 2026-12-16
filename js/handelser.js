@@ -5,12 +5,14 @@ const bits=(x,y,c,n=6)=>{for(let i=0;i<n;i++)fx.push({x,y,vx:R(-45,45),vy:R(-70,
 function gain(k,n){g.inv[k]=count(k)+n;g.st[k]=(g.st[k]||0)+n;dirty=1}
 function xp(n){g.xp+=n*(1+utr('xp'));while(g.xp>=need()){g.xp-=need();g.lv++;g.sp++;g.hp=maxHp();msg(tr(storVantar()?'levelMil':'levelUp',g.lv));tune([523,659,784,1047])}dirty=1}
 function dropIt(k,x,y){const a=R(0,6.3),s=R(18,42);drops.push({k,x,y,vx:cos(a)*s,vy:sin(a)*s*.7,z:4,vz:R(50,80),t:0,m:M})}
-const COL={bjork:'#79bd57',tall:'#2f7c68',granit:'#b9a3a4',jarn:'#e88a4a',kolb:'#20242f',barn:'#ffc04a',lingon:'#e23b3b',vass:'#b7c267',sand:'#f4e2b0'};
+const TRAD=new Set(['bjork','tall','trolltall']);
+const COL={bjork:'#79bd57',tall:'#2f7c68',trolltall:'#215a50',granit:'#b9a3a4',jarn:'#e88a4a',kolb:'#20242f',barn:'#ffc04a',lingon:'#e23b3b',svamp:'#f0a830',vass:'#b7c267',sand:'#f4e2b0'};
 function hitObj(o,kedja,m=1){
   const cx=(o.x+o.w/2)*TS,cy=(o.y+o.w/2)*TS;
   if(NODE[o.t]){const n=NODE[o.t];if(n.tier&&g.tool<n.tier){pop(cx,cy-12,tr('needPick'));ton(140,.08);return}
-    let d=m*kraft()*(g.en<=0?.5:1);if(has('tur')&&random()<.25){d*=harKombo('runlycka')?5:3;pop(cx,cy-14,tr('lucky'),'#ffe36b');if(!kedja)stjarna(cx,cy)}o.hp-=d;o.sh=.18;if(harKombo('midas')&&random()<.12)dropIt('skarv',cx,cy);bits(cx,cy-4,COL[o.t]);ton(o.t=='bjork'||o.t=='tall'?170:300,.07,.12,'square',90);
+    let d=m*kraft()*(g.en<=0?.5:1)*(TRAD.has(o.t)?1+utr('trad'):1);if(has('tur')&&random()<.25){d*=harKombo('runlycka')?5:3;pop(cx,cy-14,tr('lucky'),'#ffe36b');if(!kedja)stjarna(cx,cy)}o.hp-=d;o.sh=.18;if(harKombo('midas')&&random()<.12)dropIt('skarv',cx,cy);bits(cx,cy-4,COL[o.t]);ton(o.t=='bjork'||o.t=='tall'?170:o.t=='trolltall'?120:300,.07,.12,'square',90);
     if(o.hp<=0){rem(M,o);for(const k in n.d){const c=RI(...n.d[k])+(has('plockare')&&random()<.5?1:0)+(random()<utr('samla')?1:0);for(let i=0;i<c;i++)dropIt(k,cx,cy)}
+      for(const k in n.sall||{})if(random()<n.sall[k]){dropIt(k,cx,cy);bits(cx,cy-8,'#b9f0c4',18);pop(cx,cy-22,NAME[k]+'!','#b9f0c4');tune([659,880,1175])}
       if(has('skordefest')&&(g.st.fall=(g.st.fall||0)+1)%(harKombo('skordemane')&&P.full?5:15)==0){for(const k in n.d)for(let i=RI(...n.d[k])*2;i--;)dropIt(k,cx,cy);if(harKombo('guldskord'))for(let i=6;i--;)dropIt('skarv',cx,cy);pop(cx,cy-22,tr('feast'),'#ffd65c');tune([523,659,784,1047]);ringar.push({x:cx,y:cy,t:0,r:22,c:'255,214,92'})}
       xp(n.xp);if(has('fynd')&&random()<.1)for(let i=2;i--;)dropIt('skarv',cx,cy);if(has('gava')&&random()<.15){g.en=min(100,g.en+6);pop(cx,cy-20,tr('energy',6),'#b9f0c4')}if(has('skordare')&&!kedja){ringar.push({x:cx,y:cy,t:0,r:30,c:'150,225,110'});ton(260,.18,.12,'triangle',120);for(let j=-2;j<3;j++)for(let i=-2;i<3;i++){const q=at(o.x+i,o.y+j);if(q&&q!=o&&NODE[q.t]&&g.tool>=(NODE[q.t].tier||0))hitObj(q,1,2)}}bits(cx,cy-6,COL[o.t],12);ton(420,.12,.1,'triangle',700);
       if(o.secret){put(M,o.x,o.y,{t:'kista',id:'hem2'});msg(tr('secret'));tune([392,523,659])}}}
@@ -58,7 +60,7 @@ function die(e){const f=FOE[e.t];M.en=M.en.filter(q=>q!=e);bits(e.x,e.y-6,'#fff'
 function hurt(n,x,y){if(P.inv>0)return;if(random()<utr('skydd')+(has('skoldmo')?.25:0)){P.inv=.6;pop(P.x,P.y-24,tr('block'),'#cfe8ff');ton(900,.08,.1,'square',600);return}P.inv=has('taggar')?2:1.1;g.hp-=n;const l=hypot(P.x-x,P.y-y)||1;P.kx=(P.x-x)/l*140;P.ky=(P.y-y)/l*140;ton(200,.25,.16,'sawtooth',70);shake=.25;dirty=1;if(g.hp<=0&&has('valkyria')&&g.t-(g.valk??-999)>180){g.valk=g.t;g.hp=maxHp();P.inv=2;msg(tr('valkyrie'));tune([523,659,784,1047,1319]);bits(P.x,P.y-10,'#eef6ff',24);
     if(harKombo('valhall')){ringar.push({x:P.x,y:P.y,t:0,r:70,c:'200,230,255'});for(const e of[...M.en])if(hypot(e.x-P.x,e.y-P.y)<100)skada(e,40,P.x,P.y)}}
   if(g.hp<=0){const c=floor(g.c*.1);g.c-=c;g.hp=maxHp();g.en=60;[g.x,g.y]=home();enter();over.en=[];P.inv=2;msg(c?tr('faintLost',c):tr('faintHome'))}}
-function eat(k){const list=k?[k]:['lingon','potatis','rokt','paj'];k=list.find(q=>count(q)>0);if(!k){msg(tr('noFood'));return}const h=FOOD[k][1],e=matork(k);if(g.en>=99&&(!h||g.hp>=maxHp())){msg(tr('full'));return}g.inv[k]--;g.en=min(100,g.en+e);g.hp=min(maxHp(),g.hp+h);ton(500,.08,.1,'triangle',800);pop(P.x,P.y-22,tr('energy',e),'#b9f0c4');dirty=1}
+function eat(k){const list=k?[k]:['lingon','potatis','svamp','rokt','paj'];k=list.find(q=>count(q)>0);if(!k){msg(tr('noFood'));return}const h=FOOD[k][1],e=matork(k);if(g.en>=99&&(!h||g.hp>=maxHp())){msg(tr('full'));return}g.inv[k]--;g.en=min(100,g.en+e);g.hp=min(maxHp(),g.hp+h);ton(500,.08,.1,'triangle',800);pop(P.x,P.y-22,tr('energy',e),'#b9f0c4');dirty=1}
 function buy(p){if(owned(p)||!adj(p))return;const c=landCost();if(g.c<c){msg(tr('short',c-g.c));ton(140,.12);return}g.c-=c;g.own.push(p.i);bridge(p);p.fade=1;msg(tr('rises',p.n));tune([330,440,554,659]);dirty=1;if(p.k=='b')for(let i=0;i<2;i++)foe(over,'krabba',...inP(p,8+i*2,9).map(v=>v*TS));if(p.k=='d')for(let i=0;i<3;i++)foe(over,'krabba',...inP(p,6+i*2,8).map(v=>v*TS));save()}
 function use(o){
   if(!o)return;if(BLD[o.t]){open(o);return}

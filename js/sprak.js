@@ -9,7 +9,7 @@ const SPRAK='dimskar-sprak';
 let lang=(()=>{try{const s=localStorage.getItem(SPRAK);if(s=='sv'||s=='en')return s}catch(e){}return /^sv/i.test(navigator.language||'')?'sv':'en'})();
 
 const EN_DATA={
-  NAME:{ved:'Wood',granit:'Granite',lingon:'Lingonberries',vass:'Reeds',malm:'Iron ore',kol:'Coal',sand:'Sand',barnsten:'Amber',potatis:'Potatoes',fisk:'Fish',tackjarn:'Pig iron',glas:'Glass',rep:'Rope',rokt:'Smoked fish',paj:'Lingonberry pie',lins:'Lighthouse lens'},
+  NAME:{ved:'Wood',trollved:'Troll wood',granit:'Granite',lingon:'Lingonberries',svamp:'Chanterelles',vass:'Reeds',malm:'Iron ore',kol:'Coal',sand:'Sand',barnsten:'Amber',potatis:'Potatoes',fisk:'Fish',tackjarn:'Pig iron',glas:'Glass',rep:'Rope',rokt:'Smoked fish',paj:'Lingonberry pie',lins:'Lighthouse lens'},
   /* byggnad: [namn, beskrivning] */
   BLD:{
     slojd:['Workbench','Makes rope and better tools.'],
@@ -30,7 +30,7 @@ const EN_DATA={
     ['Merchant',['Haggler','New islands cost 20% less'],['Trader','Sell for 50% more'],['Treasure nose','Sometimes there are coins in trees and stones'],['Twin luck','Items you pick up can be doubled'],['Golden rain','A sale can pay double'],['Interest','Your coins grow a little every morning'],['Packed lunch','Food gives 50% more energy'],['Letter of marque','Enemies drop twice as many coins'],['Toll-free','Buildings cost 25% less'],['Trade fleet','Every morning a ship brings 10 coins for each island you own'],['Gold fever','Your hits get 1 harder for every 100 coins you have, up to 5'],['Jarl','Everything on your islands grows faster']]],
   /* utrustning: platser och saker, samma nycklar som PNAMN och UTR i data.js */
   PNAMN:{hand:'Main hand',off:'Off hand',hjalm:'Helmet',kropp:'Body armour',mantel:'Cape',balte:'Belt',skor:'Boots',ring1:'Ring',ring2:'Ring',amulett:'Amulet'},
-  UTR:{trasvard:'Wooden sword',traskold:'Wooden shield',repbalte:'Rope belt',vasskappa:'Reed cloak',naverskor:'Birch bark shoes',lingonband:'Lingonberry necklace',jarnsvard:'Iron sword',jarnskold:'Iron shield',jarnhjalm:'Iron helmet',brynja:'Chain mail',jarnskor:'Iron boots',spanne:'Iron buckle belt',glasring:'Glass ring',barnring:'Amber ring',barnamulett:'Amber amulet',barnyxa:'Amber axe',barnhjalm:'Amber helmet',jarlskappa:"Jarl's cape"},
+  UTR:{trollskold:'Troll shield',lavkappa:'Lichen cloak',trollamulett:'Troll amulet',rotring:'Root ring',trollyxa:'Troll axe',trasvard:'Wooden sword',traskold:'Wooden shield',repbalte:'Rope belt',vasskappa:'Reed cloak',naverskor:'Birch bark shoes',lingonband:'Lingonberry necklace',jarnsvard:'Iron sword',jarnskold:'Iron shield',jarnhjalm:'Iron helmet',brynja:'Chain mail',jarnskor:'Iron boots',spanne:'Iron buckle belt',glasring:'Glass ring',barnring:'Amber ring',barnamulett:'Amber amulet',barnyxa:'Amber axe',barnhjalm:'Amber helmet',jarlskappa:"Jarl's cape"},
   /* kombinationer: id: [namn, beskrivning] */
   KOMBO:{askmoln:['The thundercloud','A little cloud follows you and strikes random things on the island'],yxvirvel:['The axe whirl','An axe circles you and chops everything it meets'],stjarna:['The lucky star','Every bullseye drops a random item'],stad:['The golden anvil','Everything you make also gives coins'],guldblixt:['Golden lightning','Whatever your lightning hits can drop coins'],eko:['The echo strike','In full rhythm every hit lands twice'],
     fenrir:['The Fenris wolf','During berserker rage every hit throws lightning'],valhall:["Valhalla's gate",'When the valkyrie saves you, a storm strikes down every enemy around you'],
@@ -53,7 +53,7 @@ sv:{
   'nav.bygg':'Bygg','nav.vaska':'Väska','nav.kunskap':'Kunskap','nav.karta':'Karta','nav.meny':'Meny',
   'start.title':'Skärgården har slocknat','start.text':'Samla, bygg och handla. Köp öarna en efter en så lättar dimman, och tänd till sist Stora fyren.',
   'start.cont':'Fortsätt','start.new':'Ny resa','start.lang':'Språk',slot:n=>'Plats '+n,slotEmpty:'Tom',slotInfo:(lv,n,m)=>`Nivå ${lv} · ${n} öar · ${m} min`,slotDelete:'Radera',slotSure:'Säker? Radera',toStart:'Till startskärmen',
-  sleepDay:'Du är inte trött än. Kom tillbaka när det blir kväll.',morning:'God morgon!',trollDay:'Stenen sover tungt.',trollNight:'Stenen snarkar. Bäst att inte väcka den.',signTroll:'Varningsskylt',trollText:'<p class="px" style="font-size:24px">Väck inte stenen.</p>',
+  sleepDay:'Du är inte trött än. Kom tillbaka när det blir kväll.',morning:'God morgon!',trollDay:'Stenen sover tungt. Är det där … en näsa?',trollNight:'Stenen snarkar. Bäst att inte väcka den.',signTroll:'Varningsskylt',trollText:'<p class="px" style="font-size:24px">Väck inte stenen.</p>',
   holdMouse:'Håll ned musknappen eller mellanslag.',holdTouch:'Håll ned Slå.',
   coins:n=>'skärv',cost:n=>n+' skärv',
   levelUp:n=>'Nivå '+n+'! Ny kunskap att välja',
@@ -73,7 +73,7 @@ sv:{
   rage:'Bärsärkargång!',valkyrie:'En valkyria räddar dig!',feast:'Skördefest!',ship:n=>`Ett skepp lägger till med ${n} skärv`,
   gear:'Utrustning',makeGear:'Tillverka',materials:'Material',empty:'Tom',putOn:'Ta på',takeOff:'Klicka för att ta av',owned:n=>n+' st',wearing:n=>'Du tog på dig '+n.toLowerCase()+'!',block:'Parerat!',
   gearHint:'Tillverka utrustning vid slöjdbänken och ässjan. Den hamnar här och tas på direkt om platsen är tom.',
-  bon:{skada:v=>'+'+v+' skada mot fiender',hj:v=>'+'+v+(v>1?' hjärtan':' hjärta'),skydd:v=>v+' % chans att parera',fart:v=>'+'+v+' % fart',ork:v=>'slag kostar '+v+' % mindre ork',samla:v=>v+' % chans till +1 när du samlar',salj:v=>'sälj för '+v+' % mer',xp:v=>'+'+v+' % erfarenhet',mat:v=>'mat ger '+v+' % mer ork'},
+  bon:{skada:v=>'+'+v+' skada mot fiender',hj:v=>'+'+v+(v>1?' hjärtan':' hjärta'),skydd:v=>v+' % chans att parera',fart:v=>'+'+v+' % fart',ork:v=>'slag kostar '+v+' % mindre ork',samla:v=>v+' % chans till +1 när du samlar',salj:v=>'sälj för '+v+' % mer',xp:v=>'+'+v+' % erfarenhet',mat:v=>'mat ger '+v+' % mer ork',trad:v=>'träd tar '+v+' % mer skada'},
   tool:'Verktyg: ',tools:['Stenhacka','Järnhacka','Bärnstenshacka'],eat:n=>'Ät, +'+n+' ork',bagEmpty:'Tom än så länge. Börja med att hugga en björk.',
   skillPts:n=>`Du har <b>${n}</b> att välja. `,skillNone:'Gå upp i nivå för att lära dig mer. ',skillOrder:'Följ en väg nedåt. Du ser vad en kunskap gör när du kan nå den.',
   classText:['Strid och tålighet','Samla mer och röra sig fritt','Ritningar och hantverk','Handel och rikedom'],deep:'Dold',rang:['','Milstolpe','Legendarisk','Kombination'],kombo:'Kombinationer',komboText:(n,m)=>`Vissa milstolpar väcker något nytt tillsammans, även mellan klasser. Du har hittat <b>${n}</b> av ${m}.`,komboDold:'Oupptäckt',komboHalv:'Något saknas',rangWait:['','En stor kraft väntar','Klassens starkaste kraft'],take:'Ta emot kraften',levelMil:n=>'Nivå '+n+'! En milstolpe väntar',doubled:'Dubbelt!',quake:'Ragnarök!',rhythm:'Full rytm!',free:'Gratis!',allDone:'Evig glöd! Hela kön klar',goldRain:n=>'Guldregn! +'+n+' skärv',interest:n=>'God morgon! +'+n+' skärv i ränta',
@@ -95,7 +95,7 @@ en:{
   'nav.bygg':'Build','nav.vaska':'Bag','nav.kunskap':'Skills','nav.karta':'Map','nav.meny':'Menu',
   'start.title':'The archipelago has gone dark','start.text':'Gather, build and trade. Buy the islands one by one to lift the fog, and at last light the Great Lighthouse.',
   'start.cont':'Continue','start.new':'New journey','start.lang':'Language',slot:n=>'Slot '+n,slotEmpty:'Empty',slotInfo:(lv,n,m)=>`Level ${lv} · ${n} ${n==1?'island':'islands'} · ${m} min`,slotDelete:'Delete',slotSure:'Sure? Delete',toStart:'Back to start screen',
-  sleepDay:"You're not sleepy yet. Come back in the evening.",morning:'Good morning!',trollDay:'The stone is fast asleep.',trollNight:'The stone is snoring. Best not to wake it.',signTroll:'Warning sign',trollText:'<p class="px" style="font-size:24px">Do not wake the stone.</p>',
+  sleepDay:"You're not sleepy yet. Come back in the evening.",morning:'Good morning!',trollDay:'The stone is fast asleep. Is that… a nose?',trollNight:'The stone is snoring. Best not to wake it.',signTroll:'Warning sign',trollText:'<p class="px" style="font-size:24px">Do not wake the stone.</p>',
   holdMouse:'Hold the mouse button or space.',holdTouch:'Hold Hit.',
   coins:n=>n==1?'coin':'coins',cost:n=>n+(n==1?' coin':' coins'),
   levelUp:n=>'Level '+n+'! New skill to choose',
@@ -115,7 +115,7 @@ en:{
   rage:'Berserker rage!',valkyrie:'A valkyrie saves you!',feast:'Harvest feast!',ship:n=>`A ship arrives with ${n} coins`,
   gear:'Equipment',makeGear:'Craft',materials:'Materials',empty:'Empty',putOn:'Put on',takeOff:'Click to take off',owned:n=>n+' owned',wearing:n=>'You put on the '+n.toLowerCase()+'!',block:'Blocked!',
   gearHint:'Craft equipment at the workbench and the forge. It ends up here and is put on right away if the slot is empty.',
-  bon:{skada:v=>'+'+v+' damage against enemies',hj:v=>'+'+v+(v>1?' hearts':' heart'),skydd:v=>v+'% chance to block',fart:v=>'+'+v+'% speed',ork:v=>'hits cost '+v+'% less energy',samla:v=>v+'% chance of +1 when gathering',salj:v=>'sell for '+v+'% more',xp:v=>'+'+v+'% experience',mat:v=>'food gives '+v+'% more energy'},
+  bon:{skada:v=>'+'+v+' damage against enemies',hj:v=>'+'+v+(v>1?' hearts':' heart'),skydd:v=>v+'% chance to block',fart:v=>'+'+v+'% speed',ork:v=>'hits cost '+v+'% less energy',samla:v=>v+'% chance of +1 when gathering',salj:v=>'sell for '+v+'% more',xp:v=>'+'+v+'% experience',mat:v=>'food gives '+v+'% more energy',trad:v=>'trees take '+v+'% more damage'},
   tool:'Tool: ',tools:['Stone pick','Iron pick','Amber pick'],eat:n=>'Eat, +'+n+' energy',bagEmpty:'Empty so far. Start by chopping a birch.',
   skillPts:n=>`You have <b>${n}</b> to choose. `,skillNone:'Level up to learn more. ',skillOrder:'Follow a path downwards. You see what a skill does once you can reach it.',
   classText:['Combat and toughness','Gather more and roam free','Blueprints and crafting','Trade and wealth'],deep:'Hidden',rang:['','Milestone','Legendary','Combination'],kombo:'Combinations',komboText:(n,m)=>`Some milestones awaken something new together, even across classes. You have found <b>${n}</b> of ${m}.`,komboDold:'Undiscovered',komboHalv:'Something is missing',rangWait:['','A great power awaits',"The strongest power of the class"],take:'Take the power',levelMil:n=>'Level '+n+'! A milestone awaits',doubled:'Doubled!',quake:'Ragnarok!',rhythm:'Full rhythm!',free:'Free!',allDone:'Eternal embers! The whole queue is done',goldRain:n=>'Golden rain! +'+n+' coins',interest:n=>'Good morning! +'+n+(n==1?' coin':' coins')+' in interest',
