@@ -38,7 +38,8 @@ function tral(t,hem,dt){
     for(const k in n.d){const c=RI(...n.d[k])+(bod[k]&&!(o.t=='jarn'&&k=='granit')?1:0);for(let i=0;i<c;i++)dropIt(k,x,y)}bits(x,y-6,COL[o.t],12)}
 }
 
-function ritaTral(t){shad(t.x,t.y+1,4);sp(S.tral[floor(t.b*6)%2],t.x,t.y+2,t.f);if(t.bar.length)sp(I[t.bar[t.bar.length-1]],t.x,t.y-14)}
+/* yxbilden syns en kort stund efter varje hugg. Det trälen bär ligger på axeln */
+function ritaTral(t){shad(t.x,t.y+1,6);const hugg=t.mal&&t.cd>TRALSLAG-.28;sp(S.tral[hugg?2:floor(t.b*6)%2],t.x,t.y+2,t.f);if(t.bar.length)sp(I[t.bar[t.bar.length-1]],t.x+(t.f?5:-5),t.y-13)}
 
 /* Utkikstornet: ikoner för malm, bärnsten och kistor ovanpå dimman på öarna runt tornet */
 function ritaUtkik(){

@@ -18,5 +18,5 @@ plats=[1,2,3].includes(+localStorage.getItem(VALD))?+localStorage.getItem(VALD):
 $('lang').onclick=e=>{const b=e.target.closest('[data-lang]');if(!b)return;radera=0;setLang(b.dataset.lang);visaPlatser();dirty=1};
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden){save();ac?.suspend?.()}else ac?.resume()});
 size();
-if(window.__test)window.__g={get g(){return g},get P(){return P},get M(){return M},set M(m){M=m},over,cave,plots,keys,mouse,tick,render,step,place,use,buy,scan,open,close,at,put,blocked,hitObj,HITTABLE,okBuild,save,load,NODE,TS,set build(b){build=b},caveSet,key,gain};
+if(window.__test)window.__g={get g(){return g},get P(){return P},get M(){return M},set M(m){M=m},over,cave,plots,keys,mouse,tick,render,step,place,use,buy,scan,open,close,at,put,blocked,hitObj,HITTABLE,okBuild,save,load,NODE,TS,set build(b){build=b},caveSet,key,gain,get drops(){return drops}};
 else requestAnimationFrame(frame);
