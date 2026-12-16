@@ -108,6 +108,15 @@ en:{
   winMsg:'The Great Lighthouse shines again!',winTitle:'The Great Lighthouse shines',
   winText:(m,lv,n,k)=>`<p>You have woken Dimskär. The fogkins are gone and the light can be seen on every island.</p><p><b>${m}</b> minutes, level <b>${lv}</b>, <b>${n}</b> of 13 islands and <b>${k}</b> enemies defeated.</p><p>You can keep playing for as long as you like.</p>`}};
 
+/* Knapparna för språkval, med flaggor. Används på startskärmen och i Meny.
+   a är extra attribut till varje knapp, till exempel data-a="lang" i Meny. */
+let flagN=0;
+const FLAG={
+  sv:()=>'<svg viewBox="0 0 16 10" aria-hidden="true"><rect width="16" height="10" fill="#006aa7"/><rect x="5" width="2" height="10" fill="#fecc02"/><rect y="4" width="16" height="2" fill="#fecc02"/></svg>',
+  en:()=>{const id='uk'+(++flagN);return`<svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="${id}"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#${id})" stroke="#c8102e" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#c8102e" stroke-width="6"/></svg>`}};
+const langButtons=(a='')=>[['sv','SWE','Svenska'],['en','ENG','English']].map(([l,k,n])=>`<button data-lang="${l}" lang="${l}" aria-label="${k}, ${n}" aria-pressed="${l==lang}" ${a.replace('$',l)}>${FLAG[l]()}${k}</button>`).join('');
+$('lang').innerHTML=langButtons();
+
 function tr(k,...a){const s=TEXT[lang][k]??TEXT.sv[k];return typeof s=='function'?s(...a):s}
 
 /* Svenskan ur data.js sparas här, så att man kan byta fram och tillbaka */

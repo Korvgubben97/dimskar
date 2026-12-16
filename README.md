@@ -59,7 +59,7 @@ Fiendernas liv och fart står i `FOE` i `js/varld.js`. Dygnets längd är talet 
 
 ### Ändra eller lägga till text
 
-Spelet finns på svenska och engelska. Spelaren väljer SWE eller ENG på startskärmen.
+Spelet finns på svenska och engelska. Spelaren väljer SWE eller ENG på startskärmen eller i Meny.
 
 - Namn på material, byggnader, kunskaper och mål står på svenska i `js/data.js`. Samma sak på engelska står i `EN_DATA` i `js/sprak.js`.
 - All annan text står i `TEXT` i `js/sprak.js`, med samma nyckel under `sv` och `en`. I koden hämtas den med `tr('nyckel')`.
