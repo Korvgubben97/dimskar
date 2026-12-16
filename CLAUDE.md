@@ -13,11 +13,12 @@ Dimskär is a cozy 2D pixel-art game: a little Viking lighthouse keeper buys fog
 ## Testing
 - Run `python3 tests/genomspel.py` (a bot plays the whole game) and `python3 tests/kombinationer.py` before every merge. They need `pip install playwright && playwright install chromium`.
 - The tests drive the game through `window.__g`, which `js/start.js` exposes only when `window.__test` is set. Keep it when you refactor.
-- Old saves must keep working: never rename skill ids, item keys or the save key `dimskar-1`.
+- Old saves must keep working: never rename skill ids, item keys or the save key `dimskar-2`.
 - What is done and what comes next is in `PLAN.md`. It has spoilers.
 - All art and sound is drawn or generated in code and must be our own.
 
 ## Decided
+- The islands became twice as big, and old saves start fresh (William, 2026-12-16). The save key went from `dimskar-1` to `dimskar-2`, and the game deletes `dimskar-1`. Only change the save key again if William or Cristian decides to drop old saves.
 - Fun comes first (Cristian, 2026-12-16). Powers should feel strong, and the game should not hold the player back. Don't weaken skills or combinations to balance the game unless William or Cristian asks. If it turns out too easy, they will look at it later.
 - Players choose freely between the classes and may mix them. Never lock a player to one class.
 - Players see what a skill does as soon as they can reach it, so they can choose with care. Deeper skills stay hidden (Cristian, 2026-12-16).
