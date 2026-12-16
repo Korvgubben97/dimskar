@@ -8,6 +8,8 @@ Dimskär is a cozy 2D pixel-art game: a little Viking lighthouse keeper buys fog
 - The file table in `README.md` says what lives where. Balance lives in `js/data.js`, art (drawn in code) in `js/pixelkonst.js`, and saves (browser localStorage) in `js/spara.js`.
 - Player text comes in Swedish and English. The player picks SWE or ENG on the start screen or in Menu, and the choice is saved in the browser. English text, and every piece of player text outside `js/data.js`, lives in `js/sprak.js`; code gets it with `tr('key')`. Island names and Dimskär stay Swedish in both languages.
 
+- Levelling gives a point to spend in one of four classes (Berserker, Ranger, Smith, Merchant). All skills are passive. A skill stays hidden ("?") until it is chosen, so never reveal names or effects of unchosen skills in the UI. Players may mix classes; the one with most skills sets the title and the tunic colour.
+
 ## Not decided yet: ask, don't assume
 - How William and Cristian split work and review changes (branches, pull requests and so on).
 

@@ -49,8 +49,8 @@ const S={
 };
 /* Vikingen: hornhjälm, rött skägg, blå kolt och rund sköld på ryggen.
    dir 0 = mot spelaren, 1 = bortåt, 2 = i profil. f = steg i gången (0 till 3) */
-const viking=(dir,f)=>spr(16,20,q=>{
-  const jarn='#9fb0ba',ljus='#dbe5ea',guld='#e0a93a',horn='#f6ead0',hud='#f0c096',skagg='#c9542a',glans='#ea8440',kolt='#2f74ad',skugga='#22547f',balte='#5a3526',byxa='#75624c',sko='#4a3030',pals='#e3d2b2',o=[0,1,0,-1][f];
+const viking=(dir,f,kolt='#2f74ad',skugga='#22547f')=>spr(16,20,q=>{
+  const jarn='#9fb0ba',ljus='#dbe5ea',guld='#e0a93a',horn='#f6ead0',hud='#f0c096',skagg='#c9542a',glans='#ea8440',balte='#5a3526',byxa='#75624c',sko='#4a3030',pals='#e3d2b2',o=[0,1,0,-1][f];
   const ben=(a,b)=>q.r(a,16,3,3-max(0,o),byxa).r(b,16,3,3-max(0,-o),byxa).r(a,18-max(0,o),3,2,sko).r(b,18-max(0,-o),3,2,sko);
   if(dir==2){
     ben(5,9);q.r(4,11,9,6,kolt).r(4,11,2,6,skugga).r(4,15,9,1,balte).r(10,15,2,1,guld).r(4,10,9,2,pals);
@@ -63,7 +63,9 @@ const viking=(dir,f)=>spr(16,20,q=>{
     else{q.r(3,5,10,5,skagg).r(5,7,1,3,glans).r(10,7,1,3,glans).e(8,13,4.4,4,guld).e(8,13,3.4,3,'#c8452f').r(7,10,2,6,pals).r(5,12,6,2,pals).r(7,12,2,2,jarn)}
     q.r(3,2,10,4,jarn).r(5,1,6,1,jarn).r(5,2,3,1,ljus).r(3,5,10,1,guld);if(dir==0)q.r(7,3,2,4,guld);
     q.r(1,2,2,2,horn).r(0,0,2,2,horn).r(13,2,2,2,horn).r(14,0,2,2,horn)}});
-const HJALTE=[0,1,2].map(d=>[0,1,2,3].map(f=>viking(d,f)));
+/* figurer[riktning][steg] i grundfärg. Klassernas färger görs i klassfigur() i paneler.js */
+const figurer=(...farg)=>[0,1,2].map(d=>[0,1,2,3].map(f=>viking(d,f,...farg)));
+const HJALTE=figurer();
 const tool=c=>spr(12,12,q=>{for(let i=0;i<9;i++)q.r(1+i,10-i,2,1,'#8f5a36');q.t(4,0,12,0,12,8,c).on().t(6,0,12,0,9,3,'#ffffff66')}),TOOL=[tool('#a59aa6'),tool('#8fb0c4'),tool('#f0981f')];
 const ic=f=>spr(12,12,f),I={
  ved:ic(q=>q.r(0,4,10,5,'#a86d40').r(0,4,10,1,'#c98a52').e(10,6,1.6,2.4,'#ecc48c').p('#a86d40',10,6)),granit:ic(q=>q.e(6,7,5.6,4,'#8f7f8c').on().e(5,5,4,2.4,'#c9b2b0')),
@@ -74,6 +76,10 @@ const ic=f=>spr(12,12,f),I={
  tackjarn:ic(q=>q.t(3,3,0,10,3,10,'#7f97a6').r(3,3,6,7,'#9db4c2').t(9,3,12,10,9,10,'#7f97a6').r(3,3,6,2,'#dbe8ee')),glas:ic(q=>q.r(1,1,10,10,'#a8e0e6').p('#fff',2,4,3,3,4,2,3,6,4,5,5,4,6,3)),
  rep:ic(q=>q.e(6,6,5,5,'#d9b878').e(6,6,2,2,INK).p('#a88246',2,4,4,2,8,2,10,5,9,9,5,10,2,8)),rokt:ic(q=>q.e(5,6,4.6,2.8,'#c9803c').t(8,6,12,2,12,10,'#a35f26').p(INK,2,5).on().r(0,4,9,1,'#f2b56b')),
  paj:ic(q=>q.e(6,6,5.6,3.4,'#e6b075').e(6,5,4.2,2,'#b52a36').r(1,7,10,4,'#b9c9cf').p('#e6b075',4,4,6,6,8,4)),lins:ic(q=>q.e(6,6,5.4,5.4,'#8fe0e6').e(6,6,3.4,3.4,'#d6fbff').p('#fff',4,4,5,3).p('#f6bd2e',0,6,11,6,6,0,6,11)),
+ flamma:ic(q=>q.e(6,7.5,4,4,'#d8432a').t(6,-1,2,7,10,7,'#d8432a').t(3,2,2,7,5,7,'#d8432a').e(6,8.5,2.4,2.6,'#f6a02e').t(6,4,4,9,8,9,'#f6a02e').r(5,9,2,2,'#ffe58a')),skold:ic(q=>q.e(6,6,5.5,5.5,'#e0a93a').e(6,6,4.4,4.4,'#c8452f').on().r(5,0,2,12,'#e3d2b2').r(0,5,12,2,'#e3d2b2').e(6,6,1.5,1.5,'#9fb0ba')),
+ magnet:ic(q=>q.r(1,1,3,8,'#d8432a').r(8,1,3,8,'#d8432a').r(2,8,8,3,'#d8432a').r(4,7,4,2,'#d8432a').r(1,1,3,2,'#e8eef0').r(8,1,3,2,'#e8eef0')),stovel:ic(q=>q.r(3,0,5,9,'#8f5a36').r(3,7,8,4,'#8f5a36').r(3,0,5,2,'#e3d2b2').r(3,10,9,2,'#4a3030')),
+ klover:ic(q=>q.r(6,6,1,6,'#2f7a4c').e(3.5,3.5,2.6,2.6,'#4f9f5c').e(8.5,3.5,2.6,2.6,'#4f9f5c').e(3.5,7.5,2.4,2.2,'#4f9f5c').e(8.5,7.5,2.4,2.2,'#4f9f5c').p('#aada6a',3,3,8,3,3,7,8,7)),hammare:ic(q=>q.r(5,4,2,8,'#8f5a36').r(1,0,10,5,'#8fa2ad').r(1,0,10,1,'#dbe5ea').r(1,4,10,1,'#5f717c')),krona:ic(q=>q.r(1,6,10,5,'#e0a93a').t(1,1,1,7,5,7,'#e0a93a').t(6,0,3,7,9,7,'#e0a93a').t(11,1,7,7,11,7,'#e0a93a').r(1,9,10,1,'#b57c10').p('#c8452f',3,7,9,7).p('#8fd3e6',6,7)),
  skarv:ic(q=>q.e(6,6,5,5,'#d2921a').e(5.6,5.6,4,4,'#ffd65c').r(5,3,2,6,'#b57c10')),hj:ic(q=>q.e(3.4,4,3,3,'#e2463a').e(8.4,4,3,3,'#e2463a').t(0,5,12,5,6,12,'#e2463a').p('#ffb5a8',3,3,2,4)),hjt:ic(q=>q.e(3.4,4,3,3,'#4b6066').e(8.4,4,3,3,'#4b6066').t(0,5,12,5,6,12,'#4b6066'))};
+I.yxa=TOOL[0];I.yxa1=TOOL[1];I.yxa2=TOOL[2];
 const URL_={};for(const k in I)URL_[k]=I[k].toDataURL();const img=k=>`<img class="i" alt="" src="${URL_[k]}">`;
 const sprURL={};

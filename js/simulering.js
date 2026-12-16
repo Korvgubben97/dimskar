@@ -2,14 +2,14 @@
 let dirty=1,shake=0,saveT=0;const cam={x:0,y:0},view={x:0,y:0};
 const night=()=>{const d=g.day;return cl(min((d-.62)/.1,(1-d)/.08),0,1)};
 function step(dt){
-  time+=dt;g.t+=dt;g.day=(g.day+dt/240)%1;shake=max(0,shake-dt);
+  time+=dt;g.t+=dt;g.day+=dt/240;if(g.day>=1){g.day-=1;const n=min(40,floor(g.c*.05));if(has('ranta')&&n){g.c+=n;dirty=1;msg(tr('interest',n))}}shake=max(0,shake-dt);
   let ix=(keys.d||keys.ArrowRight?1:0)-(keys.a||keys.ArrowLeft?1:0)+joy[0],iy=(keys.s||keys.ArrowDown?1:0)-(keys.w||keys.ArrowUp?1:0)+joy[1];const il=hypot(ix,iy);if(il>1){ix/=il;iy/=il}
   const sp=78*(has('simmare')?1.25:1)*(P.sw>0?.55:1);P.kx=(P.kx||0)*.86;P.ky=(P.ky||0)*.86;const vx=ix*sp+P.kx,vy=iy*sp+P.ky,nx=P.x+vx*dt,ny=P.y+vy*dt;if(!blocked(nx,P.y))P.x=nx;else if(blocked(P.x,P.y)&&!blocked(P.x,P.y+9))P.y+=1;if(!blocked(P.x,ny))P.y=ny;
   if(il>.1){if(P.sw<=0)face(ix,iy);P.an+=dt*9}else P.an=0;P.inv-=dt;
   if((mouse.down||keys[' ']||bs)&&!build)swing();if(P.sw>0){P.sw-=dt;if(P.hitT>0&&(P.hitT-=dt)<=0)strike()}
   /* öar växer */
-  for(const p of plots)if(p){if(p.fade){p.fog=max(0,p.fog-dt*.7);if(!p.fog)p.fade=0}if(owned(p)&&(p.tm-=dt*(p.lit?1.8:1))<0){p.tm=R(3.2,5);spawn(p,1);p.lit=[...over.obj.values()].some(o=>o.t=='lykta'&&plotAt(o.x,o.y)==p)}}
-  for(const o of over.obj.values())if(!o.ref){if(o.sh>0)o.sh-=dt;if(o.q?.length){o.tm=(o.tm||0)+dt*(has('flink')?2:1);const r=REC[o.t][o.q[0]];if(random()<dt*5)fx.push({x:(o.x+(o.t=='assja'?1.45:1.3))*TS,y:(o.y)*TS,vx:R(-4,4),vy:-18,c:'#e8eeee',t:.9,s:2,g:0});if(o.tm>=r.s){o.tm=0;o.q.shift();const d={k:r.o,x:(o.x+1)*TS,y:(o.y+2.3)*TS,vx:R(-20,20),vy:R(4,18),z:6,vz:60,t:0,m:over};if(M==over)drops.push(d);else gain(r.o,1);g.st['gjort_'+r.o]=1;if(M==over)ton(660,.1,.06,'triangle',990);dirty=1}}
+  for(const p of plots)if(p){if(p.fade){p.fog=max(0,p.fog-dt*.7);if(!p.fog)p.fade=0}if(owned(p)&&(p.tm-=dt*(p.lit?1.8:1)*(has('jarl')?1.5:1))<0){p.tm=R(3.2,5);spawn(p,1);p.lit=[...over.obj.values()].some(o=>o.t=='lykta'&&plotAt(o.x,o.y)==p)}}
+  for(const o of over.obj.values())if(!o.ref){if(o.sh>0)o.sh-=dt;if(o.q?.length){o.tm=(o.tm||0)+dt*(has('flink')?2:1);const r=REC[o.t][o.q[0]];if(random()<dt*5)fx.push({x:(o.x+(o.t=='assja'?1.45:1.3))*TS,y:(o.y)*TS,vx:R(-4,4),vy:-18,c:'#e8eeee',t:.9,s:2,g:0});if(o.tm>=r.s){o.tm=0;o.q.shift();for(let i=has('dubbel')&&random()<.3?2:1;i--;){const d={k:r.o,x:(o.x+1)*TS,y:(o.y+2.3)*TS,vx:R(-20,20),vy:R(4,18),z:6,vz:60,t:0,m:over};if(M==over)drops.push(d);else gain(r.o,1)}g.st['gjort_'+r.o]=1;if(M==over)ton(660,.1,.06,'triangle',990);dirty=1}}
     if(o.t=='odl'&&o.gr<2){o.tm+=dt;if(o.tm>22){o.tm=0;o.gr++}}if(o.t=='nat'&&o.n<4){o.tm+=dt;if(o.tm>18){o.tm=0;o.n++}}}
   if(M==cave)for(const o of cave.obj.values())if(o.sh>0)o.sh-=dt;
   /* saker på marken */

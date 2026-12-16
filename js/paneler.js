@@ -6,11 +6,20 @@ function show(t,h){panel='info';$('ph').textContent=t;$('pb').innerHTML=h;$('pan
 const focusIn=()=>$('panel').querySelector('header button').focus({preventScroll:true});
 function open(p){const n=$('panel').hidden;panel=p;$('pb').scrollTop=0;draw();$('panel').hidden=false;clearIn();if(n)focusIn();ton(600,.05,.06,'triangle')}
 function close(){panel=null;$('panel').hidden=true;document.activeElement?.blur?.()}
+/* Klassträdet. Bara valda kunskaper visar namn, ikon och text. Resten är dolda */
+let valdKlass=-1,nyss='';const kFig={},kUrl={};
+const klassfigur=i=>i<0?HJALTE:kFig[i]??=figurer(...KFARG[i]),klassbild=i=>kUrl[i]??=klassfigur(i)[0][0].toDataURL();
+function tradHtml(){
+  if(valdKlass<0)valdKlass=max(0,klass());const c=valdKlass,[namn,...ks]=SK[c],x=[,50,25,75,25,75,50],y=[,12.5,37.5,37.5,62.5,62.5,87.5];
+  const kort=SK.map(([n,...s],i)=>`<button data-a="klass" data-k="${i}" aria-pressed="${i==c}" style="--k:${KFARG[i][0]};--m:${KFARG[i][1]}"><img alt="" src="${klassbild(i)}"><b>${n}</b><span class="prick" aria-label="${s.filter(k=>has(k[0])).length}/6">${s.map(k=>`<i class="${has(k[0])?'p':''}"></i>`).join('')}</span></button>`).join('');
+  const streck=KRAV.flatMap((f,i)=>(f||[]).map(j=>`<line x1="${x[j]}" y1="${y[j]}" x2="${x[i]}" y2="${y[i]}" class="${has(ks[j-1][0])&&has(ks[i-1][0])?'p':''}"/>`)).join('');
+  const nod=ks.map((k,j)=>{const i=j+1,kan=kanVelja(c,i);return has(k[0])?`<div class="nod har ${k[0]==nyss?'ny':''}">${img(k[3])}<span><b>${k[1]}</b><small>${k[2]}</small></span></div>`:`<button class="nod ${kan?'kan':'dold'}" data-a="skill" data-k="${i}" ${kan?'':'disabled'}><em>?</em><span><b>${tr(kan?'hidden':'deep')}</b>${kan?`<small>${tr('reveal')}</small>`:''}</span></button>`}).join('');
+  return`<div class="klasser">${kort}</div><p class="kinfo"><b>${namn}:</b> ${tr('classText')[c]}. ${g.sp?tr('skillPts',g.sp):tr('skillNone')}${tr('skillOrder')}</p><div class="trad" style="--k:${KFARG[c][0]};--m:${KFARG[c][1]}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${streck}</svg>${nod}</div>`}
 function draw(){
   let t='',h='';const p=panel;if(!p||p=='info')return;
-  if(p=='bygg'){t=tr('nav.bygg');h=Object.entries(BLD).map(([k,b])=>{const l=b.sk&&!has(b.sk);return`<div class="row">${bimg(k)}<div><b>${b.n}</b><small>${l?tr('unlockWith',SK.flat().find(s=>s[0]==b.sk)[1]):b.t}</small>${cost(b.c)}</div><div class="acts"><button data-a="build" data-k="${k}" ${l||!can(b.c)||M!=over?'disabled':''}>${tr('place')}</button></div></div>`}).join('')}
-  if(p=='vaska'){t=tr('nav.vaska');const a=Object.keys(NAME).filter(k=>count(k));h=`<p>${tr('tool')}<b>${tr('tools')[g.tool]}</b></p>`+(a.length?'<div class="inv">'+a.map(k=>`<div>${img(k)}<b>${count(k)}</b>${NAME[k]}${FOOD[k]?`<button data-a="eat" data-k="${k}">${tr('eat',FOOD[k][0])}</button>`:''}</div>`).join('')+'</div>':`<p>${tr('bagEmpty')}</p>`)}
-  if(p=='kunskap'){t=tr('nav.kunskap');h=`<p>${g.sp?tr('skillPts',g.sp):tr('skillNone')}${tr('skillOrder')}</p><div class="sk">`+SK.map(([n,...s])=>`<div><h3>${n}</h3>`+s.map((k,i)=>`<button data-a="skill" data-k="${k[0]}" class="${has(k[0])?'has':''}" ${has(k[0])||!g.sp||i&&!has(s[i-1][0])?'disabled':''}>${k[1]}<small>${k[2]}</small></button>`).join('')+'</div>').join('')+'</div>'}
+  if(p=='bygg'){t=tr('nav.bygg');h=Object.entries(BLD).map(([k,b])=>{const l=b.sk&&!has(b.sk);return`<div class="row">${bimg(k)}<div><b>${b.n}</b><small>${l?tr('unlockWith'):b.t}</small>${cost(b.c)}</div><div class="acts"><button data-a="build" data-k="${k}" ${l||!can(b.c)||M!=over?'disabled':''}>${tr('place')}</button></div></div>`}).join('')}
+  if(p=='vaska'){t=tr('nav.vaska');const a=Object.keys(NAME).filter(k=>count(k));h=`<p>${tr('tool')}<b>${tr('tools')[g.tool]}</b></p>`+(a.length?'<div class="inv">'+a.map(k=>`<div>${img(k)}<b>${count(k)}</b>${NAME[k]}${FOOD[k]?`<button data-a="eat" data-k="${k}">${tr('eat',matork(k))}</button>`:''}</div>`).join('')+'</div>':`<p>${tr('bagEmpty')}</p>`)}
+  if(p=='kunskap'){t=tr('nav.kunskap');h=tradHtml()}
   if(p=='karta'){t=tr('nav.karta');const c=landCost(),he=plotAt(floor((M==over?P.x:g.x)/TS),floor((M==over?P.y:g.y)/TS));h=`<p>${tr('mapText',g.c)}</p><div class="map">`+[...ISL].map((k,i)=>{const q=plots[i];if(!q)return'<span class="sea"></span>';if(owned(q))return`<span class="own ${q==he?'here':''}">${q.n}</span>`;if(adj(q))return`<button data-a="land" data-k="${i}" ${g.c<c?'disabled':''}>${q.n}<br>${tr('cost',c)}</button>`;return`<span class="fog">${tr('fog')}</span>`}).join('')+'</div>'}
   if(p=='meny'){t=tr('nav.meny');h=`<div class="lang" role="group" aria-label="Språk / Language" style="margin-bottom:14px">${langButtons('data-a="lang" data-k="$"')}</div><p>${tr('menuSave')}</p><p>${tr('menuKeys')}</p><div class="acts" style="justify-content:flex-start"><button data-a="mute">${tr(mute?'soundOn':'soundOff')}</button><button data-a="wipe">${tr(wipe?'wipeSure':'wipe')}</button></div>`}
   if(p.t){t=p.t=='fyr'?tr('lighthouse'):BLD[p.t].n;
@@ -23,7 +32,7 @@ function draw(){
   $('ph').textContent=t;if(h!=html||$('pb').dataset.p!=t){$('pb').innerHTML=h;html=h;$('pb').dataset.p=t}}
 let wipe=0;
 $('panel').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const k=b.dataset.k,n=+b.dataset.n,a=b.dataset.a;if(a!='wipe')wipe=0;
-  if(a=='close')return close();if(a=='build'){build=k;close();hint(tr(touch?'placeTouch':'placeMouse'));return}if(a=='eat')eat(k);if(a=='skill'){g.sk.push(k);g.sp--;if(k=='seg')g.hp+=2;tune([659,880])}if(a=='land'){buy(plots[k]);close();return}
+  if(a=='close')return close();if(a=='build'){build=k;close();hint(tr(touch?'placeTouch':'placeMouse'));return}if(a=='eat')eat(k);if(a=='klass')valdKlass=+k;if(a=='skill'&&kanVelja(valdKlass,+k)){const s=SK[valdKlass][k];g.sk.push(s[0]);g.sp--;nyss=s[0];if(s[0]=='seg')g.hp+=2;tune([523,659,880,1175])}if(a!='skill')nyss='';if(a=='land'){buy(plots[k]);close();return}
   if(a=='lang')setLang(k);if(a=='mute'){mute=!mute;if(mg)mg.gain.value=mute?0:.5}if(a=='wipe'){if(!wipe)wipe=1;else{wipe=0;fresh();close();save();return}}
   if(a=='sell'){const c=min(n,count(k)),v=ceil(PRICE[k]*(has('kramare')?1.5:1)*c);g.inv[k]-=c;g.c+=v;g.st.sold=(g.st.sold||0)+v;ton(900,.08,.1,'triangle',1300)}
   if(a=='make'){const r=REC[panel.t][k];for(let i=0;i<n&&can(r.c);i++){pay(r.c);(panel.q||=[]).push(+k)}ton(400,.08)}

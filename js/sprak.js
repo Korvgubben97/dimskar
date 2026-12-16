@@ -22,12 +22,12 @@ const EN_DATA={
     brygga:['Jetty','A walkable tile over water.']},
   /* verktyg från slöjdbänken: [namn, beskrivning] */
   TOOLS:{1:['Iron pick','Twice the strength. Breaks amber.'],2:['Amber pick','Four times the strength.']},
-  /* kunskaper: [spaltens namn, [namn, beskrivning] ×3], i samma ordning som SK */
+  /* klasser: [klassens namn, [namn, beskrivning] ×6], i samma ordning som SK */
   SK:[
-    ['Gatherer',['Picker','+1 of everything you gather'],['Long arms','Items come to you from far away'],['Lucky','Every fourth hit does triple damage']],
-    ['Builder',['Grower','Blueprint: planter box'],['Fisher','Blueprints: fishing net and smokehouse'],['Nimble hands','Workshops work twice as fast']],
-    ['Trader',['Haggler','New islands cost 20% less'],['Lamplighter','Blueprint: lantern'],['Merchant','Sell for 50% more']],
-    ['Fighter',['Tough','+2 hearts'],['Quick','Run 25% faster'],['Hard hits','Double damage against enemies']]],
+    ['Berserker',['Tough','+2 hearts'],['Hard hits','Double damage against enemies'],['Fury','Hit faster when you have 2 hearts or less'],['Victory rush','Every fifth enemy you defeat gives 1 heart'],['Iron skin','Protected for longer after being hit'],['Whirlwind','Hit every enemy around you']],
+    ['Ranger',['Picker','+1 of everything you gather'],['Long arms','Items come to you from far away'],['Quick','Run 25% faster'],['Lucky','Every fourth hit does triple damage'],['Tireless','Each hit costs half the energy'],['Harvest storm','What you fell also damages what is next to it']],
+    ['Smith',['Grower','Blueprint: planter box'],['Fisher','Blueprints: fishing net and smokehouse'],['Lamplighter','Blueprint: lantern'],['Nimble hands','Workshops work twice as fast'],['Steady hand','Sometimes you make one extra'],['Master smith','Your pick hits 1 harder']],
+    ['Merchant',['Haggler','New islands cost 20% less'],['Trader','Sell for 50% more'],['Treasure nose','Sometimes there are coins in trees and stones'],['Interest','Your coins grow a little every morning'],['Packed lunch','Food gives 50% more energy'],['Jarl','Everything on your islands grows faster']]],
   /* mål, i samma ordning som QU */
   QU:['Gather 8 wood and 5 granite. Hold the mouse button or space.','Open Build and place a workbench.','Build a trading post.','Sell goods at the trading post and buy your first island on the map.',
     'Find out where there is iron ore and coal.','Build a forge and smelt 4 pig iron.','Craft an iron pick at the workbench.','Solve the riddle of the runes on Runskär.','Find the lighthouse lens in the cave on Krabbskär.',
@@ -38,7 +38,7 @@ const TEXT={
 sv:{
   locale:'sv-SE',
   canvas:'Spelvärlden Dimskär',
-  'hud.energy':'Ork','hud.goal':'Mål','hud.level':n=>'Nivå '+n,
+  'hud.energy':'Ork','hud.goal':'Mål','hud.level':(n,k)=>'Nivå '+n+(k?', '+k:''),
   'btn.use':'Använd','btn.hit':'Slå','btn.close':'Stäng',
   'nav.bygg':'Bygg','nav.vaska':'Väska','nav.kunskap':'Kunskap','nav.karta':'Karta','nav.meny':'Meny',
   'start.title':'Skärgården har slocknat','start.text':'Samla, bygg och handla. Köp öarna en efter en så lättar dimman, och tänd till sist Stora fyren.',
@@ -58,9 +58,10 @@ sv:{
   homeText:'<p>Välkommen till Hemskär. Stora fyren i söder slocknade när linsen stals, och sedan dess ligger dimman tät.</p><p>Köp öar från Karta. Broar byggs av sig själva. Vakta dig för dimlingar om natten.</p>',
   locked:'Låst. Runorna runt om verkar viktiga',cave:'Krabbgrottan',goalDone:n=>'Mål klart, +'+n+' skärv',
   'use.slojd':'Slöjda','use.assja':'Smid','use.bod':'Handla','use.rokeri':'Laga mat','use.kista':'Öppna','use.skylt':'Läs','use.grotta':'Gå in','use.fyr':'Undersök','use.ut':'Gå ut','use.lykta':'Lykta','use.odl':'Odling','use.nat':'Nät',
-  unlockWith:s=>'Lås upp med kunskapen '+s,place:'Placera',
+  unlockWith:'Hemlig ritning. Gömd i något av klassträden',place:'Placera',
   tool:'Verktyg: ',tools:['Stenhacka','Järnhacka','Bärnstenshacka'],eat:n=>'Ät, +'+n+' ork',bagEmpty:'Tom än så länge. Börja med att hugga en björk.',
-  skillPts:n=>`Du har <b>${n}</b> att välja. `,skillNone:'Gå upp i nivå för att lära dig mer. ',skillOrder:'Varje spalt läses uppifrån och ned.',
+  skillPts:n=>`Du har <b>${n}</b> att välja. `,skillNone:'Gå upp i nivå för att lära dig mer. ',skillOrder:'Följ en väg nedåt. Vad du får ser du först när du har valt.',
+  classText:['Strid och tålighet','Samla mer och röra sig fritt','Ritningar och hantverk','Handel och rikedom'],hidden:'Okänd',reveal:'Välj för att upptäcka',deep:'Dold',learned:(n,d)=>n+'! '+d,interest:n=>'God morgon! +'+n+' skärv i ränta',
   mapText:n=>`Du har <b>${n}</b> skärv. Öar som gränsar till dina kan köpas.`,fog:'Dimma',
   menuSave:'Spelet sparas av sig självt i den här webbläsaren.',
   menuKeys:'<b>Gå:</b> WASD eller piltangenter. <b>Slå:</b> håll musknappen eller mellanslag. <b>Använd:</b> E. <b>Ät:</b> Q. <b>Bygg:</b> B. <b>Karta:</b> M.',
@@ -74,7 +75,7 @@ sv:{
 en:{
   locale:'en-GB',
   canvas:'The world of Dimskär',
-  'hud.energy':'Energy','hud.goal':'Goal','hud.level':n=>'Level '+n,
+  'hud.energy':'Energy','hud.goal':'Goal','hud.level':(n,k)=>'Level '+n+(k?', '+k:''),
   'btn.use':'Use','btn.hit':'Hit','btn.close':'Close',
   'nav.bygg':'Build','nav.vaska':'Bag','nav.kunskap':'Skills','nav.karta':'Map','nav.meny':'Menu',
   'start.title':'The archipelago has gone dark','start.text':'Gather, build and trade. Buy the islands one by one to lift the fog, and at last light the Great Lighthouse.',
@@ -94,9 +95,10 @@ en:{
   homeText:'<p>Welcome to Hemskär. The Great Lighthouse in the south went dark when its lens was stolen, and the fog has lain thick ever since.</p><p>Buy islands from the Map. Bridges build themselves. Beware of fogkins at night.</p>',
   locked:'Locked. The runes around it seem important',cave:'The Crab Cave',goalDone:n=>'Goal complete, +'+n+' coins',
   'use.slojd':'Craft','use.assja':'Forge','use.bod':'Trade','use.rokeri':'Cook','use.kista':'Open','use.skylt':'Read','use.grotta':'Enter','use.fyr':'Inspect','use.ut':'Exit','use.lykta':'Lantern','use.odl':'Garden','use.nat':'Net',
-  unlockWith:s=>'Unlock with the skill '+s,place:'Place',
+  unlockWith:'Secret blueprint. Hidden in one of the class trees',place:'Place',
   tool:'Tool: ',tools:['Stone pick','Iron pick','Amber pick'],eat:n=>'Eat, +'+n+' energy',bagEmpty:'Empty so far. Start by chopping a birch.',
-  skillPts:n=>`You have <b>${n}</b> to choose. `,skillNone:'Level up to learn more. ',skillOrder:'Each column unlocks from top to bottom.',
+  skillPts:n=>`You have <b>${n}</b> to choose. `,skillNone:'Level up to learn more. ',skillOrder:'Follow a path downwards. You only see what you get once you have chosen.',
+  classText:['Combat and toughness','Gather more and roam free','Blueprints and crafting','Trade and wealth'],hidden:'Unknown',reveal:'Choose to discover',deep:'Hidden',learned:(n,d)=>n+'! '+d,interest:n=>'Good morning! +'+n+(n==1?' coin':' coins')+' in interest',
   mapText:n=>`You have <b>${n}</b> ${n==1?'coin':'coins'}. Islands next to yours can be bought.`,fog:'Fog',
   menuSave:'The game saves itself in this browser.',
   menuKeys:'<b>Walk:</b> WASD or arrow keys. <b>Hit:</b> hold the mouse button or space. <b>Use:</b> E. <b>Eat:</b> Q. <b>Build:</b> B. <b>Map:</b> M.',
