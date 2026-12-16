@@ -11,7 +11,7 @@ Den här filen visar vad som är klart och vad som kommer härnäst. Varning: de
 - Tre sparplatser
 - Öar kostar skärv och material. Vedbod, stenhuggarbod och långhus ger bonusar, och verkstäder och handelsbod kan byggas ut till nivå 3
 - Långhus med torvtak, drakhuvuden, stig och brunn på Hemskär. Sov i långhuset för att hoppa över natten
-- Ankor på Kvackholmen. På Trollö sover ett mossigt troll som ser ut som en sten, i en tät skog av trolltallar som är svåra att fälla. Kantareller växer i mossan. Ungefär en trolltall av hundra ger trollved till trollutrustning, som gör att träd faller fortare
+- Ankor på Kvackholmen. På Trollö sover ett mossigt troll som ser ut som en sten, i en tät skog av trolltallar som är svåra att fälla. Kantareller växer i mossan. Ungefär en trolltall av hundra ger trollved till trollutrustning, som gör att träd faller fortare. Väck trollet för en svår strid och en kista, eller mata det med 50 kantareller så blir det en vän som slåss med en gren. Spindlar i trollskogen
 
 ## Idéer härnäst
 

@@ -1,8 +1,8 @@
 /* ========== DATA ========== */
 const NAME={ved:'Ved',trollved:'Trollved',granit:'Granit',lingon:'Lingon',svamp:'Kantareller',vass:'Vass',malm:'Järnmalm',kol:'Kol',sand:'Sand',barnsten:'Bärnsten',potatis:'Potatis',fisk:'Fisk',tackjarn:'Tackjärn',glas:'Glas',rep:'Rep',rokt:'Rökt fisk',paj:'Lingonpaj',lins:'Fyrlins'};
-const PRICE={ved:1,trollved:6,granit:1,lingon:2,svamp:4,vass:2,malm:4,kol:3,sand:2,barnsten:14,potatis:3,fisk:5,tackjarn:12,glas:10,rep:7,rokt:14,paj:20};
+const PRICE={ved:1,trollved:30,granit:1,lingon:2,svamp:4,vass:2,malm:4,kol:3,sand:2,barnsten:14,potatis:3,fisk:5,tackjarn:12,glas:10,rep:7,rokt:14,paj:20};
 const FOOD={lingon:[8,0],svamp:[14,0],potatis:[12,0],rokt:[45,1],paj:[70,2]};
-const NODE={bjork:{hp:4,d:{ved:[1,2]},xp:2,s:1},tall:{hp:6,d:{ved:[2,3]},xp:3,s:1},trolltall:{hp:14,d:{ved:[3,5]},xp:7,s:1,sall:{trollved:.01}},granit:{hp:5,d:{granit:[1,2]},xp:2,s:1},lingon:{hp:1,d:{lingon:[1,2]},xp:1},svamp:{hp:1,d:{svamp:[1,2]},xp:1},vass:{hp:2,d:{vass:[1,2]},xp:1},jarn:{hp:8,d:{malm:[1,1],granit:[0,1]},xp:5,s:1},kolb:{hp:7,d:{kol:[1,2]},xp:4,s:1},sand:{hp:3,d:{sand:[1,2]},xp:2},barn:{hp:16,d:{barnsten:[1,1]},xp:12,s:1,tier:1}};
+const NODE={bjork:{hp:5,d:{ved:[1,2]},xp:2,s:1},tall:{hp:7,d:{ved:[2,3]},xp:3,s:1},trolltall:{hp:16,d:{ved:[3,5]},xp:7,s:1,sall:{trollved:.01}},granit:{hp:6,d:{granit:[1,2]},xp:2,s:1},lingon:{hp:1,d:{lingon:[1,2]},xp:1},svamp:{hp:1,d:{svamp:[1,2]},xp:1},vass:{hp:2,d:{vass:[1,2]},xp:1},jarn:{hp:10,d:{malm:[1,1],granit:[0,1]},xp:5,s:1},kolb:{hp:8,d:{kol:[1,2]},xp:4,s:1},sand:{hp:3,d:{sand:[1,2]},xp:2},barn:{hp:18,d:{barnsten:[1,1]},xp:12,s:1,tier:1}};
 /* \u00ad i öarnas namn är osynliga brytpunkter, så att långa namn kan delas på kartan */
 const ISL='..r...gls.dtHbk.vam...z..',DEF={
  H:{n:'Hem\u00adskär',g:['#7fb56a','#93c679','#6aa45c'],c:{bjork:5,granit:5,lingon:3,vass:1}},t:{n:'Trollö',g:['#5f9a67','#6fac72','#4f8a5c'],c:{trolltall:16,tall:3,granit:2,lingon:2,svamp:3}},
@@ -98,7 +98,7 @@ const PNAMN={hand:'Huvudhand',off:'Andra handen',hjalm:'Hjälm',kropp:'Rustning'
 const UTR={
  trasvard:{n:'Träsvärd',p:'hand',w:'slojd',c:{ved:8,rep:1},b:{skada:1},f:'#c08a52'},
  traskold:{n:'Träsköld',p:'off',w:'slojd',c:{ved:10,rep:2},b:{skydd:.15},f:'#a8703f'},
- repbalte:{n:'Repbälte',p:'balte',w:'slojd',c:{rep:3,vass:4},b:{ork:.2},f:'#b48a5a'},
+ repbalte:{n:'Repbälte',p:'balte',w:'slojd',c:{rep:3,vass:4},b:{ork:.1},f:'#b48a5a'},
  vasskappa:{n:'Vasskappa',p:'mantel',w:'slojd',c:{vass:12,rep:2},b:{fart:.1},f:'#b7a557'},
  naverskor:{n:'Näverskor',p:'skor',w:'slojd',c:{ved:6,vass:6,rep:1},b:{fart:.1},f:'#c9a77a'},
  lingonband:{n:'Lingonband',p:'amulett',w:'slojd',c:{lingon:10,rep:2},b:{mat:.3},f:'#d8433a'},
@@ -117,6 +117,6 @@ const UTR={
  trollskold:{n:'Trollsköld',p:'off',w:'slojd',c:{trollved:1,ved:10,rep:2},b:{skydd:.25,hj:1},f:'#4e6a44'},
  lavkappa:{n:'Lavkappa',p:'mantel',w:'slojd',c:{trollved:1,vass:8,rep:2},b:{fart:.15,ork:.15},f:'#8fa28a'},
  trollamulett:{n:'Trollamulett',p:'amulett',w:'slojd',c:{trollved:1,lingon:6,rep:1},b:{trad:.5},f:'#5f8f4a'},
- rotring:{n:'Rotring',p:'ring',w:'slojd',c:{trollved:1,glas:1},b:{samla:.15,trad:.25},f:'#6b4a30'},
+ rotring:{n:'Rotring',p:'ring',w:'slojd',c:{trollved:1,glas:1},b:{samla:.2,trad:.25},f:'#6b4a30'},
  trollyxa:{n:'Trollyxa',p:'hand',w:'assja',c:{trollved:2,tackjarn:4},b:{skada:4,trad:1},f:'#4e6a44'},
  jarlskappa:{lv:3,n:'Jarlens mantel',p:'mantel',w:'assja',c:{barnsten:3,glas:2,rep:4},b:{fart:.15,salj:.15},f:'#8a2f9a'}};
