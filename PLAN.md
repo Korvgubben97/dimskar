@@ -7,7 +7,7 @@ Den här filen visar vad som är klart och vad som kommer härnäst. Varning: de
 - Spelbar resa från första vedträet till tänd fyr: 13 öar, 8 byggnader, rungåta, grotta med boss, natt och dag
 - Svenska och engelska
 - Vikingen som spelfigur
-- Fyra klasser med hemliga träd, milstolpar, legendariska krafter och sex kombinationer
+- Fyra klasser med tolv kunskaper var: fyra milstolpar och en legendarisk kraft per klass, och sexton kombinationer
 - Tre sparplatser
 - Stuga med stig och brunn på Hemskär. Sov i stugan för att hoppa över natten
 - Ankor på Kvackholmen och en snarkande trollsten på Trollö

@@ -50,7 +50,7 @@ Nästan all balans ligger i `js/data.js`:
 
 Hur stora öarna är står i `OS` i `js/varld.js` (1 = små, 2 = dubbelt så stora). Ändras storleken, byt nummer på `SAVE` i `js/spara.js`, för gamla sparningar passar inte längre.
 
-Fiendernas liv och fart står i `FOE` i `js/varld.js`. Dygnets längd är talet 240 (sekunder) i `js/simulering.js`.
+Fiendernas liv och fart står i `FOE` i `js/varld.js`. Dygnets längd är talet 240 (sekunder) i `js/simulering.js`. Hur mycket erfarenhet en nivå kräver står i `need` i `js/varld.js`.
 
 ### Utrustning
 
@@ -58,7 +58,7 @@ Vikingen har tio platser: huvudhand, andra handen, hjälm, rustning, mantel, bä
 
 ### Klasser och kunskaper
 
-`SK` i `js/data.js` har fyra klasser med åtta passiva kunskaper var. `KRAV` styr vilka som öppnar nästa, `RANG` vilka platser som är milstolpar eller legendariska, och `KFARG` ger klassens färger. Engelska namn står i `EN_DATA.SK` i `js/sprak.js`, i samma ordning.
+`SK` i `js/data.js` har fyra klasser med tolv passiva kunskaper var. Plats 4, 5, 10 och 11 är milstolpar och plats 12 är legendarisk. `KRAV` styr vilka som öppnar nästa, `RANG` vilka platser som är milstolpar eller legendariska, och `KFARG` ger klassens färger. Engelska namn står i `EN_DATA.SK` i `js/sprak.js`, i samma ordning.
 
 `KOMBO` i `js/data.js` listar vilka två milstolpar som väcker en kombination. Effekten skrivs i `js/kombo.js` och den engelska texten i `EN_DATA.KOMBO`.
 
