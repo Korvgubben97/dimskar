@@ -12,9 +12,19 @@ const ISL='..r...gls.dtHbk.vam...z..',DEF={
  k:{n:'Skvaller\u00adskär',g:['#9fb07a','#b0c089','#8b9d69'],c:{barn:2,jarn:3,bjork:3}},z:{n:'Fyr\u00adskär',g:['#b39d98','#c3aea6','#9f8985'],c:{granit:5,barn:1,vass:2}}};
 /* Priserna är 10 % högre sedan öarna blev dubbelt så stora (OS=2), så att spelet går lika fort som förut */
 const LAND=[15,35,60,100,150,210,285,375,475,585,715,880];
+/* material som varje ö kostar utöver skärv, i samma ordning som LAND. Tackjärn, glas och bärnsten krävs först när
+   man har fått tag i dem någon gång. Innan dess kostar ön granit i stället (se landMat i varld.js) */
+const LANDMAT=[{ved:10},{ved:15,granit:8},{ved:20,granit:12,vass:6},{ved:25,granit:15,rep:3},{granit:20,rep:5,tackjarn:2},{ved:35,rep:6,tackjarn:4},
+ {granit:30,tackjarn:6,glas:2},{ved:45,rep:8,glas:4},{tackjarn:10,glas:4,rep:8},{granit:40,tackjarn:12,barnsten:2},{ved:60,glas:6,barnsten:4},{tackjarn:16,glas:8,barnsten:6}];
 const BLD={slojd:{n:'Slöjdbänk',w:2,c:{ved:8,granit:5},t:'Gör rep och bättre verktyg.'},bod:{n:'Handelsbod',w:2,c:{ved:12,granit:8},t:'Sälj det du samlat för skärv.'},assja:{n:'Ässja',w:2,c:{granit:18,ved:8},t:'Smälter malm, bränner kol och blåser glas.'},
  nat:{n:'Fiskenät',w:1,c:{rep:2,ved:4},t:'Ställs i vattnet. Fångar fisk på egen hand.',sk:'fiskare',water:1},rokeri:{n:'Rökeri',w:2,c:{ved:16,granit:8,tackjarn:2},t:'Lagar mat som ger mycket ork.',sk:'fiskare'},odl:{n:'Odlingslåda',w:1,c:{ved:6,vass:4},t:'Ger potatis om och om igen.',sk:'odlare'},
- lykta:{n:'Lykta',w:1,c:{tackjarn:1,glas:1,ved:2},t:'Håller dimlingar borta och får ön att växa snabbare.',sk:'tandare'},brygga:{n:'Brygga',w:1,c:{ved:3},t:'En gångbar ruta över vatten.',water:1}};
+ lykta:{n:'Lykta',w:1,c:{tackjarn:1,glas:1,ved:2},t:'Håller dimlingar borta och får ön att växa snabbare.',sk:'tandare'},brygga:{n:'Brygga',w:1,c:{ved:3},t:'En gångbar ruta över vatten.',water:1},
+ vedbod:{n:'Vedbod',w:2,c:{ved:20,granit:6},t:'Träd på den här ön ger 1 ved extra.'},stenbod:{n:'Stenhuggarbod',w:2,c:{granit:20,ved:10},t:'Sten, malm och kol på den här ön ger 1 extra.'},
+ langhus:{n:'Långhus',w:2,c:{ved:40,granit:20,rep:4},t:'+1 hjärta. Står du nära fylls orken på av sig själv.'}};
+/* Verkstäder kan byggas ut till nivå 3. NIVA[byggnad] = [kostnad för nivå 2, kostnad för nivå 3].
+   Verkstäder arbetar 1,5 och 2 gånger så snabbt, boden betalar 15 och 30 % mer. Utrustning av järn kräver ässja nivå 2 och av bärnsten nivå 3 */
+const NIVA={slojd:[{ved:25,granit:10,rep:4},{ved:40,tackjarn:6,rep:8}],assja:[{granit:30,ved:10,tackjarn:4},{granit:50,tackjarn:10,glas:4}],
+ rokeri:[{ved:30,granit:15,tackjarn:3},{ved:40,tackjarn:6,glas:3}],bod:[{ved:30,granit:20,rep:4},{ved:40,tackjarn:6,glas:4}]},NFART=[1,1.5,2],NPRIS=[1,1.15,1.3];
 const REC={slojd:[{o:'rep',n:1,c:{vass:3},s:2},{tool:1,c:{tackjarn:4,rep:2,ved:8},n:'Järnhacka',t:'Dubbel kraft. Rår på bärnsten.'},{tool:2,c:{barnsten:6,tackjarn:4,rep:3},n:'Bärnstenshacka',t:'Fyra gånger kraften.'}],
  assja:[{o:'tackjarn',n:1,c:{malm:2,kol:1},s:5},{o:'glas',n:1,c:{sand:2,kol:1},s:5},{o:'kol',n:1,c:{ved:3},s:4}],rokeri:[{o:'rokt',n:1,c:{fisk:1,ved:1},s:5},{o:'paj',n:1,c:{lingon:4,potatis:1,ved:1},s:7}]};
 /* Klasser: [namn, tolv passiva kunskaper som [id, namn, beskrivning, ikon]].
@@ -91,21 +101,21 @@ const UTR={
  vasskappa:{n:'Vasskappa',p:'mantel',w:'slojd',c:{vass:12,rep:2},b:{fart:.1},f:'#b7a557'},
  naverskor:{n:'Näverskor',p:'skor',w:'slojd',c:{ved:6,vass:6,rep:1},b:{fart:.1},f:'#c9a77a'},
  lingonband:{n:'Lingonband',p:'amulett',w:'slojd',c:{lingon:10,rep:2},b:{mat:.3},f:'#d8433a'},
- jarnsvard:{n:'Järnsvärd',p:'hand',w:'assja',c:{tackjarn:4,ved:2},b:{skada:3},f:'#c9d6dd'},
- jarnskold:{n:'Järnsköld',p:'off',w:'assja',c:{tackjarn:4,ved:4},b:{skydd:.3},f:'#8796a0'},
- jarnhjalm:{n:'Järnhjälm',p:'hjalm',w:'assja',c:{tackjarn:3},b:{hj:1},f:'#7d8f9b'},
- brynja:{n:'Ringbrynja',p:'kropp',w:'assja',c:{tackjarn:6,rep:2},b:{hj:2},f:'#8e9ca6'},
- jarnskor:{n:'Järnstövlar',p:'skor',w:'assja',c:{tackjarn:3,rep:1},b:{fart:.15,hj:1},f:'#7d8f9b'},
- spanne:{n:'Järnspänne',p:'balte',w:'assja',c:{tackjarn:2,rep:2},b:{ork:.35},f:'#9fb0ba'},
- glasring:{n:'Glasring',p:'ring',w:'assja',c:{glas:2,tackjarn:1},b:{samla:.2},f:'#8fd3e6'},
- barnring:{n:'Bärnstensring',p:'ring',w:'assja',c:{barnsten:3,tackjarn:1},b:{salj:.25},f:'#f0981f'},
- barnamulett:{n:'Bärnstensamulett',p:'amulett',w:'assja',c:{barnsten:5,rep:1},b:{xp:.3},f:'#f0981f'},
- barnyxa:{n:'Bärnstensyxa',p:'hand',w:'assja',c:{barnsten:6,tackjarn:4},b:{skada:6},f:'#f0981f'},
- barnhjalm:{n:'Bärnstenshjälm',p:'hjalm',w:'assja',c:{barnsten:4,tackjarn:2},b:{hj:2},f:'#e9a23a'},
+ jarnsvard:{lv:2,n:'Järnsvärd',p:'hand',w:'assja',c:{tackjarn:4,ved:2},b:{skada:3},f:'#c9d6dd'},
+ jarnskold:{lv:2,n:'Järnsköld',p:'off',w:'assja',c:{tackjarn:4,ved:4},b:{skydd:.3},f:'#8796a0'},
+ jarnhjalm:{lv:2,n:'Järnhjälm',p:'hjalm',w:'assja',c:{tackjarn:3},b:{hj:1},f:'#7d8f9b'},
+ brynja:{lv:2,n:'Ringbrynja',p:'kropp',w:'assja',c:{tackjarn:6,rep:2},b:{hj:2},f:'#8e9ca6'},
+ jarnskor:{lv:2,n:'Järnstövlar',p:'skor',w:'assja',c:{tackjarn:3,rep:1},b:{fart:.15,hj:1},f:'#7d8f9b'},
+ spanne:{lv:2,n:'Järnspänne',p:'balte',w:'assja',c:{tackjarn:2,rep:2},b:{ork:.35},f:'#9fb0ba'},
+ glasring:{lv:2,n:'Glasring',p:'ring',w:'assja',c:{glas:2,tackjarn:1},b:{samla:.2},f:'#8fd3e6'},
+ barnring:{lv:3,n:'Bärnstensring',p:'ring',w:'assja',c:{barnsten:3,tackjarn:1},b:{salj:.25},f:'#f0981f'},
+ barnamulett:{lv:3,n:'Bärnstensamulett',p:'amulett',w:'assja',c:{barnsten:5,rep:1},b:{xp:.3},f:'#f0981f'},
+ barnyxa:{lv:3,n:'Bärnstensyxa',p:'hand',w:'assja',c:{barnsten:6,tackjarn:4},b:{skada:6},f:'#f0981f'},
+ barnhjalm:{lv:3,n:'Bärnstenshjälm',p:'hjalm',w:'assja',c:{barnsten:4,tackjarn:2},b:{hj:2},f:'#e9a23a'},
  /* trollved: ungefär en trolltall av hundra ger en bit (sall i NODE) */
  trollskold:{n:'Trollsköld',p:'off',w:'slojd',c:{trollved:1,ved:10,rep:2},b:{skydd:.25,hj:1},f:'#4e6a44'},
  lavkappa:{n:'Lavkappa',p:'mantel',w:'slojd',c:{trollved:1,vass:8,rep:2},b:{fart:.15,ork:.15},f:'#8fa28a'},
  trollamulett:{n:'Trollamulett',p:'amulett',w:'slojd',c:{trollved:1,lingon:6,rep:1},b:{trad:.5},f:'#5f8f4a'},
  rotring:{n:'Rotring',p:'ring',w:'slojd',c:{trollved:1,glas:1},b:{samla:.2,trad:.25},f:'#6b4a30'},
  trollyxa:{n:'Trollyxa',p:'hand',w:'assja',c:{trollved:2,tackjarn:4},b:{skada:4,trad:1},f:'#4e6a44'},
- jarlskappa:{n:'Jarlens mantel',p:'mantel',w:'assja',c:{barnsten:3,glas:2,rep:4},b:{fart:.15,salj:.15},f:'#8a2f9a'}};
+ jarlskappa:{lv:3,n:'Jarlens mantel',p:'mantel',w:'assja',c:{barnsten:3,glas:2,rep:4},b:{fart:.15,salj:.15},f:'#8a2f9a'}};

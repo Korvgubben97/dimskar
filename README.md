@@ -41,7 +41,9 @@ Filerna laddas i den ordning som står i `index.html`. Behåll den ordningen.
 
 Nästan all balans ligger i `js/data.js`:
 
-- **Vad öarna kostar:** `LAND`, från första till sista köpet.
+- **Vad öarna kostar:** `LAND` (skärv) och `LANDMAT` (material), från första till sista köpet.
+- **Hur mycket träd och sten ger:** `d` i `NODE`.
+- **Verkstädernas nivåer:** `NIVA` (kostnad), `NFART` (fart) och `NPRIS` (bodens priser). Vedbod, stenhuggarbod och långhus står i `BLD`, och deras effekt finns där de används: sök efter `finns(`.
 - **Vad varor är värda:** `PRICE`.
 - **Hur mycket ork mat ger:** `FOOD`, som [ork, hjärtan].
 - **Hur sega träd och stenar är:** `hp` i `NODE`.
