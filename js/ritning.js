@@ -6,7 +6,9 @@ const white={};const flash=s=>white[s.__id??=random()]??=tint(s,'#fff');
 function sp(s,cx,by,f=0,hit=0,a=1){const x=round(cx-s.width/2-view.x),y=round(by-s.height-view.y);if(x>VW||y>VH||x<-s.width||y<-s.height)return;const i=hit?flash(s):s;X.globalAlpha=a;if(f){X.save();X.translate(x+s.width,y);X.scale(-1,1);X.drawImage(i,0,0);X.restore()}else X.drawImage(i,x,y);X.globalAlpha=1}
 const shad=(x,y,r)=>{X.fillStyle='#0f2a3440';const a=round(x-view.x),b=round(y-view.y);X.fillRect(a-r,b-1,r*2,3);X.fillRect(a-r+1,b-2,r*2-2,5)};
 function render(){
-  const sx=shake&&!calm?R(-2,2):0;view.x=round(cam.x-VW/2+sx);view.y=round(cam.y-VH/2-4+(shake&&!calm?R(-2,2):0));
+  const sx=shake&&!calm?round(R(-2,2)):0,sy=shake&&!calm?round(R(-2,2)):0;
+  /* Kameran räknas från spelarens avrundade läge. Annars avrundas spelaren och kameran åt olika håll och spelaren skakar när den går. */
+  view.x=round(P.x)-round(P.x-cam.x+VW/2)+sx;view.y=round(P.y)-round(P.y-cam.y+VH/2+4)+sy;
   if(M==over){
     X.fillStyle='#2a8d96';X.fillRect(0,0,VW,VH);
     const t=floor(time*2.2);for(let y=floor(view.y/10);y<=(view.y+VH)/10;y++)for(let x=floor(view.x/22);x<=(view.x+VW)/22;x++){const h=hash(x,y);if(h>.45){const p=(t+floor(h*40))%14;if(p<7){X.fillStyle=h>.8?'#7fd0c8':'#41a6ab';const w=[2,4,6,7,6,4,2][p];X.fillRect(x*22+floor(h*97%16)-view.x-(w>>1),y*10+floor(h*53%7)-view.y,w,1)}}}
