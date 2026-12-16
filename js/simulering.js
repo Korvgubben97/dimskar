@@ -8,7 +8,7 @@ function step(dt){
   if(il>.1){if(P.sw<=0)face(ix,iy);P.an+=dt*9}else P.an=0;P.inv-=dt;
   if((mouse.down||keys[' ']||bs)&&!build)swing();if(P.rytm&&(P.rytmT-=dt)<0)P.rytm=P.full=0;blixtar=blixtar.filter(b=>(b.t-=dt)>0);ringar=ringar.filter(b=>(b.t+=dt)<.45);if(P.sw>0){P.sw-=dt;if(P.hitT>0&&(P.hitT-=dt)<=0)strike()}
   /* öar växer */
-  for(const p of plots)if(p){if(p.fade){p.fog=max(0,p.fog-dt*.7);if(!p.fog)p.fade=0}if(owned(p)&&(p.tm-=dt*(p.lit?1.8:1)*(has('jarl')?1.5:1))<0){p.tm=R(3.2,5);spawn(p,1);p.lit=[...over.obj.values()].some(o=>o.t=='lykta'&&plotAt(o.x,o.y)==p)}}
+  for(const p of plots)if(p){if(p.fade){p.fog=max(0,p.fog-dt*.7);if(!p.fog)p.fade=0}if(owned(p)&&(p.tm-=dt*(p.lit?1.8:1)*(has('jarl')?1.5:1))<0){p.tm=R(5,8);spawn(p,1);p.lit=[...over.obj.values()].some(o=>o.t=='lykta'&&plotAt(o.x,o.y)==p)}}
   for(const o of over.obj.values())if(!o.ref){if(o.sh>0)o.sh-=dt;if(o.q?.length){o.tm=(o.tm||0)+dt*NFART[(o.lv||1)-1]*(has('flink')?2:1)*(harKombo('volund')?4:1);let r=REC[o.t][o.q[0]];if(random()<dt*5)fx.push({x:(o.x+(o.t=='assja'?1.45:1.3))*TS,y:(o.y)*TS,vx:R(-4,4),vy:-18,c:'#e8eeee',t:.9,s:2,g:0});if(o.tm>=r.s){o.tm=0;o.q.shift();const klara=[r];if(has('eldglod')&&o.q.length&&random()<.15){klara.push(...o.q.splice(0).map(i=>REC[o.t][i]));msg(tr('allDone'));tune([523,784,1047])}for(r of klara)stad(o);for(r of klara)for(let i=has('mastarverk')&&(g.st.verk=(g.st.verk||0)+1)%5==0?3:has('dubbel')&&random()<.3?2:1;i--;){const d={k:r.o,x:(o.x+1)*TS,y:(o.y+2.3)*TS,vx:R(-20,20),vy:R(4,18),z:6,vz:60,t:0,m:over};if(M==over)drops.push(d);else gain(r.o,1)}g.st['gjort_'+r.o]=1;if(M==over)ton(660,.1,.06,'triangle',990);dirty=1}}
     if(o.t=='odl'&&o.gr<2){o.tm+=dt;if(o.tm>22){o.tm=0;o.gr++}}if(o.t=='nat'&&o.n<4){o.tm+=dt;if(o.tm>18){o.tm=0;o.n++}}}
   if(M==cave)for(const o of cave.obj.values())if(o.sh>0)o.sh-=dt;
@@ -32,7 +32,8 @@ function foes(dt){
       if(e.st=='w'){vx=dx/l*f.sp*(rage?1.5:1);vy=dy/l*f.sp*(rage?1.5:1);if(e.cd<0){e.st=random()<.5?'t':'s';e.cd=e.st=='t'?.75:.5;e.dx=dx/l;e.dy=dy/l;ton(120,.4,.14,'sawtooth',200)}}
       else if(e.st=='t'){e.hit=sin(e.b*40)>0?.05:0;if(e.cd<0){e.st='c';e.cd=.75}}else if(e.st=='c'){vx=e.dx*150;vy=e.dy*150;if(e.cd<0){e.st='z';e.cd=rage?.7:1.2}}
       else if(e.st=='s'){if(e.cd<0){const c=rage?12:8;for(let i=0;i<c;i++){const a=i/c*6.283+e.b;cave.pr.push({x:e.x,y:e.y-8,vx:cos(a)*62,vy:sin(a)*62,t:2.6})}ton(500,.2,.12,'square',200);e.st='z';e.cd=.8}}else if(e.cd<0){e.st='w';e.cd=R(1,1.8)}}
-    vx+=e.kx;vy+=e.ky;e.kx*=.87;e.ky*=.87;const bl=(x,y)=>{if(f.fly&&M==over)return false;if(e.t=='boss')return x<3.4*TS||x>17.6*TS||y<3.6*TS||y>9.8*TS;return blocked(x,y,5)};if(!bl(e.x+vx*dt,e.y))e.x+=vx*dt;else e.a+=2;if(!bl(e.x,e.y+vy*dt))e.y+=vy*dt;e.f=dx<0;
-    if(hypot(dx,dy)<(e.t=='boss'?19:10))hurt(1,e.x,e.y)}
+    if(e.t=='troll')[vx,vy]=trollAI(e,dt,dx,dy,l);if(e.t=='spindel')[vx,vy]=spindelAI(e,dt,dx,dy,l);
+    vx+=e.kx;vy+=e.ky;e.kx*=.87;e.ky*=.87;const bl=(x,y)=>{if(f.fly&&M==over)return false;if(e.t=='troll')return trollStopp(x,y);if(e.t=='spindel')return spindelStopp(x,y);if(e.t=='boss')return x<3.4*TS||x>17.6*TS||y<3.6*TS||y>9.8*TS;return blocked(x,y,5)};if(!bl(e.x+vx*dt,e.y))e.x+=vx*dt;else e.a+=2;if(!bl(e.x,e.y+vy*dt))e.y+=vy*dt;e.f=dx<0;
+    if(hypot(dx,dy)<(e.t=='boss'?19:e.t=='troll'?16:10)&&!(e.t=='troll'&&e.st=='j'))hurt(1,e.x,e.y)}
   if(M==cave)cave.pr=cave.pr.filter(b=>{b.t-=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;if(hypot(P.x-b.x,P.y-6-b.y)<8){hurt(1,b.x,b.y);return false}return b.t>0&&!!cave.tile[key(floor(b.x/TS),floor(b.y/TS),cave)]});
 }

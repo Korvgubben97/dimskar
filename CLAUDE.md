@@ -26,6 +26,8 @@ Dimskär is a cozy 2D pixel-art game: a little Viking lighthouse keeper buys fog
 - Less material, buildings that matter, islands cost materials (Cristian, 2026-12-16): trees and stones give about half as much, new buildings give bonuses (woodshed, stonecutter's hut, longhouse), workshops and the trading post can be upgraded to level 3, and each island costs coins plus materials.
 - Bigger trees and faster levels (Cristian, 2026-12-16): 12 skills per class with four milestones each, 16 combinations, and each level needs 16% more experience than the one before (it was 28%).
 
+- Harder gathering (William, 2026-12-16): on top of the halved drops above, trees and stones have a little more health (birch 5, pine 7, troll pine 16, granite 6, iron 10, coal 8, amber 18), and islands grow back every 5 to 8 seconds (it was 3.2 to 5). Troll wood sells for 30.
+
 ## Not decided yet: ask, don't assume
 - How William and Cristian split work and review changes (branches, pull requests and so on).
 

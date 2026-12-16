@@ -161,6 +161,29 @@ const TROLL=[0,1].map(in_=>spr(52,40,q=>{const b=in_?.8:0,st='#7d8a7a',sk='#5f6a
   /* en liten tall och en svamp på ryggen */q.r(38,1,1,8,'#7a5236').t(38,-1,35,4,41,4,'#2f7c68').t(38,2,34,7,42,7,'#287063').r(28,7,3,1,'#c8452f').p('#e8e0d0',29,7).r(29,8,1,1,'#e8e0d0');
   /* gräs som växer upp runt kanten, så att trollet ser ut att vara en del av marken */
   for(let x=1;x<52;x+=2){const h=1+((x*7)%3);q.r(x,39-h,1,h,x%4?'#4f8a5c':'#6fac72')}q.p('#e85a7a',13,38,35,38).p('#ffd65c',26,38)}));
+/* Trollet när det står upp. trollFigur(vän, ben, lyft): vän bär en stor gren och ler, det arga trollet har gula ögon och huggtänder.
+   ben växlar när det går, lyft = armarna uppe inför ett slag. */
+const trollFigur=(van,ben,lyft)=>spr(46,54,q=>{const st='#7d8a7a',sk='#5f6a5e',lj='#97a392',sp='#4c564b',mo='#5f8f4a',gr='#7a5236';
+  q.r(35,3,1,10,gr).t(35,1,32,7,38,7,'#2f7c68').t(35,4,31,10,39,10,'#287063');
+  const a=ben?2:0,b=ben?0:2;q.r(13,40-a,8,10+a,sk).r(25,40-b,8,10+b,sk).e(16,51-a,6,2.6,sp).e(30,51-b,6,2.6,sp);
+  lyft?q.e(9,17,4,10,sk).e(9,7,4.4,3.6,sp):q.e(8,32,4.4,10,sk).e(8,42,4.6,3.6,sp);
+  q.e(23,32,15,13,st).on().e(23,35,9,8,lj).e(23,44,15,3,sk).e(30,28,4,3,lj).off().p('#c8c28a',17,29,29,37,26,26).p('#a8b26a',18,30,30,38);
+  q.on().e(23,20,15,4,mo).e(31,21,5,2,'#79b25a').off().p('#4f8a3f',12,20,16,18,30,18,34,20);
+  q.e(13,14,3,4,sk).e(33,14,3,4,sk).e(23,15,10,8.5,sp).e(23,15,9,8,st).on().e(21,10,7,3,lj).off();
+  q.r(16,11,6,2,mo).r(25,11,6,2,mo).p('#79b25a',17,11,26,11);
+  van?q.r(18,14,2,2,INK).r(27,14,2,2,INK).p('#fff',18,14,27,14):q.r(17,14,3,2,'#ffd65c').r(26,14,3,2,'#ffd65c').p(INK,18,14,27,14);
+  q.e(23,19,4,3.6,sp).e(23,19,3.4,3,lj).p('#b8c2b2',22,17).p('#7a8676',25,20);
+  van?q.p(sp,18,23,19,24,27,24,28,23).r(20,25,7,1,sp):q.r(18,24,10,1,'#2e3430').p('#e8e0d0',19,23,19,22,27,23,27,22);
+  lyft?q.e(37,17,4,10,sk).e(37,7,4.4,3.6,sp):q.e(38,32,4.4,10,sk).e(38,42,4.6,3.6,sp);
+  if(van){if(lyft){q.r(1,4,44,3,gr).r(1,4,44,1,'#8f5a36').e(3,3,3,3,'#4f8a3f').e(43,3,3,3,'#4f8a3f').p('#6aa04e',2,2,44,2);q.e(9,7,4.4,3.6,sp).e(37,7,4.4,3.6,sp)}
+    else{for(let i=0;i<30;i++)q.r(37+round(i*.2),44-i,3,1,gr);q.e(43,14,3,3.4,'#4f8a3f').e(41,17,2,2,'#6aa04e');q.e(38,42,4.6,3.6,sp)}}});
+const TROLLV={arg:[0,1].map(b=>trollFigur(0,b,0)),argLyft:trollFigur(0,0,1),van:[0,1].map(b=>trollFigur(1,b,0)),vanLyft:trollFigur(1,0,1)};
+/* trollet som besegrats blir sten på riktigt: samma bild som det sovande trollet, utan färg */
+const TROLLSTEN=(()=>{const c=document.createElement('canvas');c.width=TROLL[0].width;c.height=TROLL[0].height;const x=c.getContext('2d');x.filter='grayscale(1) brightness(.92)';x.drawImage(TROLL[0],0,0);return c})();
+/* Spindlar i trollskogen. [benen åt ena hållet, åt andra] */
+S.spindel=[0,1].map(f=>spr(22,14,q=>{const b='#2a2230';for(let i=0;i<4;i++){const y=5+i*2,o=(i+f)%2;
+    for(const m of[-1,1]){const X=x=>11+m*x;q.p(b,X(4),y,X(5),y-1,X(6),y-2,X(7),y-2,X(8),y-1,X(9),y-o,X(9),y+1-o,X(10),y+2-o)}}
+  q.e(11,8,4.6,3.8,'#3a2f44').e(11,4.4,3.2,2.6,'#4a3d56').on().e(10,7,2,1.4,'#5a4d66').off().p('#ff5a4a',10,4,12,4).p('#ffd65c',11,9,10,10,12,10)},0));
 /* Trolltallar: täta, mörka och knotiga, med skägglav på grenarna. Svåra att fälla. Bara på Trollö. */
 S.trolltall=spr(30,46,q=>{q.r(12,34,6,10,'#5a3a2a').r(16,34,2,10,'#46301f').r(9,42,12,2,'#5a3a2a').r(8,43,3,1,'#5a3a2a').r(19,43,3,1,'#5a3a2a').p('#46301f',13,37,14,40,12,41).p('#7a5236',13,35);
   const T=[[17,21,15,'#153a35','#1e4c44'],[10,16,12,'#1a4540','#255a50'],[3,13,9,'#20504a','#2d6a5c'],[-3,10,6,'#27604f','#3a7d66']];
