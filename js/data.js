@@ -1,11 +1,11 @@
 /* ========== DATA ========== */
-const NAME={ved:'Ved',trollved:'Trollved',granit:'Granit',lingon:'Lingon',vass:'Vass',malm:'Järnmalm',kol:'Kol',sand:'Sand',barnsten:'Bärnsten',potatis:'Potatis',fisk:'Fisk',tackjarn:'Tackjärn',glas:'Glas',rep:'Rep',rokt:'Rökt fisk',paj:'Lingonpaj',lins:'Fyrlins'};
-const PRICE={ved:1,trollved:6,granit:1,lingon:2,vass:2,malm:4,kol:3,sand:2,barnsten:14,potatis:3,fisk:5,tackjarn:12,glas:10,rep:7,rokt:14,paj:20};
-const FOOD={lingon:[8,0],potatis:[12,0],rokt:[45,1],paj:[70,2]};
-const NODE={bjork:{hp:4,d:{ved:[2,3]},xp:2,s:1},tall:{hp:6,d:{ved:[3,5]},xp:3,s:1},trolltall:{hp:14,d:{ved:[5,8]},xp:7,s:1,sall:{trollved:.01}},granit:{hp:5,d:{granit:[2,3]},xp:2,s:1},lingon:{hp:1,d:{lingon:[1,3]},xp:1},vass:{hp:2,d:{vass:[1,3]},xp:1},jarn:{hp:8,d:{malm:[1,2],granit:[0,1]},xp:5,s:1},kolb:{hp:7,d:{kol:[2,3]},xp:4,s:1},sand:{hp:3,d:{sand:[2,3]},xp:2},barn:{hp:16,d:{barnsten:[1,2]},xp:12,s:1,tier:1}};
+const NAME={ved:'Ved',trollved:'Trollved',granit:'Granit',lingon:'Lingon',svamp:'Kantareller',vass:'Vass',malm:'Järnmalm',kol:'Kol',sand:'Sand',barnsten:'Bärnsten',potatis:'Potatis',fisk:'Fisk',tackjarn:'Tackjärn',glas:'Glas',rep:'Rep',rokt:'Rökt fisk',paj:'Lingonpaj',lins:'Fyrlins'};
+const PRICE={ved:1,trollved:6,granit:1,lingon:2,svamp:4,vass:2,malm:4,kol:3,sand:2,barnsten:14,potatis:3,fisk:5,tackjarn:12,glas:10,rep:7,rokt:14,paj:20};
+const FOOD={lingon:[8,0],svamp:[14,0],potatis:[12,0],rokt:[45,1],paj:[70,2]};
+const NODE={bjork:{hp:4,d:{ved:[2,3]},xp:2,s:1},tall:{hp:6,d:{ved:[3,5]},xp:3,s:1},trolltall:{hp:14,d:{ved:[5,8]},xp:7,s:1,sall:{trollved:.01}},granit:{hp:5,d:{granit:[2,3]},xp:2,s:1},lingon:{hp:1,d:{lingon:[1,3]},xp:1},svamp:{hp:1,d:{svamp:[1,3]},xp:1},vass:{hp:2,d:{vass:[1,3]},xp:1},jarn:{hp:8,d:{malm:[1,2],granit:[0,1]},xp:5,s:1},kolb:{hp:7,d:{kol:[2,3]},xp:4,s:1},sand:{hp:3,d:{sand:[2,3]},xp:2},barn:{hp:16,d:{barnsten:[1,2]},xp:12,s:1,tier:1}};
 /* \u00ad i öarnas namn är osynliga brytpunkter, så att långa namn kan delas på kartan */
 const ISL='..r...gls.dtHbk.vam...z..',DEF={
- H:{n:'Hem\u00adskär',g:['#7fb56a','#93c679','#6aa45c'],c:{bjork:5,granit:5,lingon:3,vass:1}},t:{n:'Trollö',g:['#5f9a67','#6fac72','#4f8a5c'],c:{trolltall:16,tall:3,granit:2,lingon:2}},
+ H:{n:'Hem\u00adskär',g:['#7fb56a','#93c679','#6aa45c'],c:{bjork:5,granit:5,lingon:3,vass:1}},t:{n:'Trollö',g:['#5f9a67','#6fac72','#4f8a5c'],c:{trolltall:16,tall:3,granit:2,lingon:2,svamp:3}},
  l:{n:'Sylt\u00adtoppen',g:['#8fa868','#a3b877','#7b9659'],c:{lingon:7,granit:2,bjork:2,vass:3}},b:{n:'Sand\u00adlådan',g:['#ead7a0','#f3e4b6','#dcc68b'],c:{sand:8,vass:2,granit:2}},a:{n:'Kvack\u00adholmen',g:['#86b86c','#99c97b','#70a55f'],c:{vass:8,bjork:4,lingon:1}},
  g:{n:'Gruvliga skäret',g:['#a89a94','#b7aaa2','#958783'],c:{jarn:6,kolb:5,granit:4}},m:{n:'Skrot\u00adhögen',g:['#a39096','#b3a1a4','#8f7d85'],c:{jarn:7,kolb:4,granit:3}},s:{n:'Klur\u00adskär',g:['#7fa88a','#90b898','#6c967b'],c:{granit:4,bjork:3,lingon:2}},
  v:{n:'Var\u00adär\u00adjag',g:['#679f62','#78b06d','#578f57'],c:{tall:6,lingon:4,granit:2}},r:{n:'Glitter\u00adbyxan',g:['#d8c08e','#e4cf9f','#c6ac7a'],c:{barn:4,sand:5,granit:3}},d:{n:'Nypö',g:['#8d8796','#9d97a4','#7b7586'],c:{granit:5,kolb:3,tall:1}},

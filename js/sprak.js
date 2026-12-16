@@ -9,7 +9,7 @@ const SPRAK='dimskar-sprak';
 let lang=(()=>{try{const s=localStorage.getItem(SPRAK);if(s=='sv'||s=='en')return s}catch(e){}return /^sv/i.test(navigator.language||'')?'sv':'en'})();
 
 const EN_DATA={
-  NAME:{ved:'Wood',trollved:'Troll wood',granit:'Granite',lingon:'Lingonberries',vass:'Reeds',malm:'Iron ore',kol:'Coal',sand:'Sand',barnsten:'Amber',potatis:'Potatoes',fisk:'Fish',tackjarn:'Pig iron',glas:'Glass',rep:'Rope',rokt:'Smoked fish',paj:'Lingonberry pie',lins:'Lighthouse lens'},
+  NAME:{ved:'Wood',trollved:'Troll wood',granit:'Granite',lingon:'Lingonberries',svamp:'Chanterelles',vass:'Reeds',malm:'Iron ore',kol:'Coal',sand:'Sand',barnsten:'Amber',potatis:'Potatoes',fisk:'Fish',tackjarn:'Pig iron',glas:'Glass',rep:'Rope',rokt:'Smoked fish',paj:'Lingonberry pie',lins:'Lighthouse lens'},
   /* byggnad: [namn, beskrivning] */
   BLD:{
     slojd:['Workbench','Makes rope and better tools.'],
