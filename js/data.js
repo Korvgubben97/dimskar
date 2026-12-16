@@ -3,12 +3,13 @@ const NAME={ved:'Ved',granit:'Granit',lingon:'Lingon',vass:'Vass',malm:'Järnmal
 const PRICE={ved:1,granit:1,lingon:2,vass:2,malm:4,kol:3,sand:2,barnsten:14,potatis:3,fisk:5,tackjarn:12,glas:10,rep:7,rokt:14,paj:20};
 const FOOD={lingon:[8,0],potatis:[12,0],rokt:[45,1],paj:[70,2]};
 const NODE={bjork:{hp:4,d:{ved:[2,3]},xp:2,s:1},tall:{hp:6,d:{ved:[3,5]},xp:3,s:1},granit:{hp:5,d:{granit:[2,3]},xp:2,s:1},lingon:{hp:1,d:{lingon:[1,3]},xp:1},vass:{hp:2,d:{vass:[1,3]},xp:1},jarn:{hp:8,d:{malm:[1,2],granit:[0,1]},xp:5,s:1},kolb:{hp:7,d:{kol:[2,3]},xp:4,s:1},sand:{hp:3,d:{sand:[2,3]},xp:2},barn:{hp:16,d:{barnsten:[1,2]},xp:12,s:1,tier:1}};
+/* \u00ad i öarnas namn är osynliga brytpunkter, så att långa namn kan delas på kartan */
 const ISL='..r...gls.dtHbk.vam...z..',DEF={
- H:{n:'Hemskär',g:['#7fb56a','#93c679','#6aa45c'],c:{bjork:5,granit:5,lingon:3,vass:1}},t:{n:'Tallskär',g:['#5f9a67','#6fac72','#4f8a5c'],c:{tall:9,granit:2,lingon:2}},
- l:{n:'Ljungskär',g:['#8fa868','#a3b877','#7b9659'],c:{lingon:7,granit:2,bjork:2,vass:3}},b:{n:'Sandskär',g:['#ead7a0','#f3e4b6','#dcc68b'],c:{sand:8,vass:2,granit:2}},a:{n:'Vassholmen',g:['#86b86c','#99c97b','#70a55f'],c:{vass:8,bjork:4,lingon:1}},
- g:{n:'Gruvskär',g:['#a89a94','#b7aaa2','#958783'],c:{jarn:6,kolb:5,granit:4}},m:{n:'Malmgrund',g:['#a39096','#b3a1a4','#8f7d85'],c:{jarn:7,kolb:4,granit:3}},s:{n:'Runskär',g:['#7fa88a','#90b898','#6c967b'],c:{granit:4,bjork:3,lingon:2}},
- v:{n:'Vilseskär',g:['#679f62','#78b06d','#578f57'],c:{tall:6,lingon:4,granit:2}},r:{n:'Ravgrund',g:['#d8c08e','#e4cf9f','#c6ac7a'],c:{barn:4,sand:5,granit:3}},d:{n:'Krabbskär',g:['#8d8796','#9d97a4','#7b7586'],c:{granit:5,kolb:3,tall:1}},
- k:{n:'Kråkskär',g:['#9fb07a','#b0c089','#8b9d69'],c:{barn:2,jarn:3,bjork:3}},z:{n:'Fyrskär',g:['#b39d98','#c3aea6','#9f8985'],c:{granit:5,barn:1,vass:2}}};
+ H:{n:'Hem\u00adskär',g:['#7fb56a','#93c679','#6aa45c'],c:{bjork:5,granit:5,lingon:3,vass:1}},t:{n:'Trollö',g:['#5f9a67','#6fac72','#4f8a5c'],c:{tall:9,granit:2,lingon:2}},
+ l:{n:'Sylt\u00adtoppen',g:['#8fa868','#a3b877','#7b9659'],c:{lingon:7,granit:2,bjork:2,vass:3}},b:{n:'Sand\u00adlådan',g:['#ead7a0','#f3e4b6','#dcc68b'],c:{sand:8,vass:2,granit:2}},a:{n:'Kvack\u00adholmen',g:['#86b86c','#99c97b','#70a55f'],c:{vass:8,bjork:4,lingon:1}},
+ g:{n:'Gruvliga skäret',g:['#a89a94','#b7aaa2','#958783'],c:{jarn:6,kolb:5,granit:4}},m:{n:'Skrot\u00adhögen',g:['#a39096','#b3a1a4','#8f7d85'],c:{jarn:7,kolb:4,granit:3}},s:{n:'Klur\u00adskär',g:['#7fa88a','#90b898','#6c967b'],c:{granit:4,bjork:3,lingon:2}},
+ v:{n:'Var\u00adär\u00adjag',g:['#679f62','#78b06d','#578f57'],c:{tall:6,lingon:4,granit:2}},r:{n:'Glitter\u00adbyxan',g:['#d8c08e','#e4cf9f','#c6ac7a'],c:{barn:4,sand:5,granit:3}},d:{n:'Nypö',g:['#8d8796','#9d97a4','#7b7586'],c:{granit:5,kolb:3,tall:1}},
+ k:{n:'Skvaller\u00adskär',g:['#9fb07a','#b0c089','#8b9d69'],c:{barn:2,jarn:3,bjork:3}},z:{n:'Fyr\u00adskär',g:['#b39d98','#c3aea6','#9f8985'],c:{granit:5,barn:1,vass:2}}};
 const LAND=[15,30,55,90,135,190,260,340,430,530,650,800];
 const BLD={slojd:{n:'Slöjdbänk',w:2,c:{ved:8,granit:5},t:'Gör rep och bättre verktyg.'},bod:{n:'Handelsbod',w:2,c:{ved:12,granit:8},t:'Sälj det du samlat för skärv.'},assja:{n:'Ässja',w:2,c:{granit:18,ved:8},t:'Smälter malm, bränner kol och blåser glas.'},
  nat:{n:'Fiskenät',w:1,c:{rep:2,ved:4},t:'Ställs i vattnet. Fångar fisk på egen hand.',sk:'fiskare',water:1},rokeri:{n:'Rökeri',w:2,c:{ved:16,granit:8,tackjarn:2},t:'Lagar mat som ger mycket ork.',sk:'fiskare'},odl:{n:'Odlingslåda',w:1,c:{ved:6,vass:4},t:'Ger potatis om och om igen.',sk:'odlare'},
@@ -20,6 +21,6 @@ const SK=[['Samlare',['plockare','Plockare','+1 av allt du samlar'],['magnet','L
  ['Handlare',['prutare','Prutare','Nya öar kostar 20 % mindre'],['tandare','Lykttändare','Ritning: lykta'],['kramare','Krämare','Sälj för 50 % mer']],
  ['Kämpe',['seg','Seglivad','+2 hjärtan'],['simmare','Snabb','Spring 25 % fortare'],['slag','Hårda slag','Dubbel skada mot fiender']]];
 const QU=[['Samla 8 ved och 5 granit. Håll ned musknappen eller mellanslag.',()=>g.inv.ved>=8&&g.inv.granit>=5||g.st.slojd,5],['Öppna Bygg och ställ ut en slöjdbänk.',()=>g.st.slojd,5],['Bygg en handelsbod.',()=>g.st.bod,8],['Sälj varor i boden och köp din första ö på kartan.',()=>g.own.length>1,10],
- ['Ta reda på var det finns järnmalm och kol.',()=>g.st.malm>0,15],['Bygg en ässja och smält 4 tackjärn.',()=>g.st.tackjarn>=4,20],['Slöjda en järnhacka vid slöjdbänken.',()=>g.tool>0,30],['Lös runornas gåta på Runskär.',()=>g.fl.runes,50],['Hitta fyrlinsen i grottan på Krabbskär.',()=>g.fl.boss,80],
+ ['Ta reda på var det finns järnmalm och kol.',()=>g.st.malm>0,15],['Bygg en ässja och smält 4 tackjärn.',()=>g.st.tackjarn>=4,20],['Slöjda en järnhacka vid slöjdbänken.',()=>g.tool>0,30],['Lös runornas gåta på Klurskär.',()=>g.fl.runes,50],['Hitta fyrlinsen i grottan på Nypö.',()=>g.fl.boss,80],
  ['Laga Stora fyren på Fyrskär.',()=>g.fl.win,0],['Skärgården lyser igen. Utforska fritt!',()=>0,0]];
 const ORDER=[2,0,3,1],GL=['trekant','ring','fyrkant','kryss'];

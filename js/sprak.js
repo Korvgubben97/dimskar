@@ -30,7 +30,7 @@ const EN_DATA={
     ['Fighter',['Tough','+2 hearts'],['Quick','Run 25% faster'],['Hard hits','Double damage against enemies']]],
   /* mål, i samma ordning som QU */
   QU:['Gather 8 wood and 5 granite. Hold the mouse button or space.','Open Build and place a workbench.','Build a trading post.','Sell goods at the trading post and buy your first island on the map.',
-    'Find out where there is iron ore and coal.','Build a forge and smelt 4 pig iron.','Craft an iron pick at the workbench.','Solve the riddle of the runes on Runskär.','Find the lighthouse lens in the cave on Krabbskär.',
+    'Find out where there is iron ore and coal.','Build a forge and smelt 4 pig iron.','Craft an iron pick at the workbench.','Solve the riddle of the runes on Klurskär.','Find the lighthouse lens in the cave on Nypö.',
     'Repair the Great Lighthouse on Fyrskär.','The archipelago shines again. Explore freely!'],
   GL:['triangle','ring','square','cross']};
 
