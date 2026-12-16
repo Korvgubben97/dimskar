@@ -1,0 +1,130 @@
+/* ========== SPRÅK: svenska och engelska ==========
+   Spelaren väljer språk på startskärmen, och valet sparas i webbläsaren.
+   - Namn och texter i data.js står på svenska. Samma saker på engelska står i EN_DATA.
+   - All annan text står i TEXT, med samma nyckel på båda språken.
+   - I koden hämtas text med tr('nyckel'), eller tr('nyckel', tal) när texten tar ett värde.
+   - I index.html har element med text attributet data-t="nyckel".
+   Öarnas namn och Dimskär är egennamn och står på svenska i båda språken. */
+const SPRAK='dimskar-sprak';
+let lang=(()=>{try{const s=localStorage.getItem(SPRAK);if(s=='sv'||s=='en')return s}catch(e){}return /^sv/i.test(navigator.language||'')?'sv':'en'})();
+
+const EN_DATA={
+  NAME:{ved:'Wood',granit:'Granite',lingon:'Lingonberries',vass:'Reeds',malm:'Iron ore',kol:'Coal',sand:'Sand',barnsten:'Amber',potatis:'Potatoes',fisk:'Fish',tackjarn:'Pig iron',glas:'Glass',rep:'Rope',rokt:'Smoked fish',paj:'Lingonberry pie',lins:'Lighthouse lens'},
+  /* byggnad: [namn, beskrivning] */
+  BLD:{
+    slojd:['Workbench','Makes rope and better tools.'],
+    bod:['Trading post','Sell what you have gathered for coins.'],
+    assja:['Forge','Smelts ore, burns coal and blows glass.'],
+    nat:['Fishing net','Placed in the water. Catches fish on its own.'],
+    rokeri:['Smokehouse','Cooks food that gives lots of energy.'],
+    odl:['Planter box','Grows potatoes again and again.'],
+    lykta:['Lantern','Keeps fogkins away and makes the island grow faster.'],
+    brygga:['Jetty','A walkable tile over water.']},
+  /* verktyg från slöjdbänken: [namn, beskrivning] */
+  TOOLS:{1:['Iron pick','Twice the strength. Breaks amber.'],2:['Amber pick','Four times the strength.']},
+  /* kunskaper: [spaltens namn, [namn, beskrivning] ×3], i samma ordning som SK */
+  SK:[
+    ['Gatherer',['Picker','+1 of everything you gather'],['Long arms','Items come to you from far away'],['Lucky','Every fourth hit does triple damage']],
+    ['Builder',['Grower','Blueprint: planter box'],['Fisher','Blueprints: fishing net and smokehouse'],['Nimble paws','Workshops work twice as fast']],
+    ['Trader',['Haggler','New islands cost 20% less'],['Lamplighter','Blueprint: lantern'],['Merchant','Sell for 50% more']],
+    ['Fighter',['Tough','+2 hearts'],['Quick','Run 25% faster'],['Hard hits','Double damage against enemies']]],
+  /* mål, i samma ordning som QU */
+  QU:['Gather 8 wood and 5 granite. Hold the mouse button or space.','Open Build and place a workbench.','Build a trading post.','Sell goods at the trading post and buy your first island on the map.',
+    'Find out where there is iron ore and coal.','Build a forge and smelt 4 pig iron.','Craft an iron pick at the workbench.','Solve the riddle of the runes on Runskär.','Find the lighthouse lens in the cave on Krabbskär.',
+    'Repair the Great Lighthouse on Fyrskär.','The archipelago shines again. Explore freely!'],
+  GL:['triangle','ring','square','cross']};
+
+const TEXT={
+sv:{
+  locale:'sv-SE',
+  canvas:'Spelvärlden Dimskär',
+  'hud.energy':'Ork','hud.goal':'Mål','hud.level':n=>'Nivå '+n,
+  'btn.use':'Använd','btn.hit':'Slå','btn.close':'Stäng',
+  'nav.bygg':'Bygg','nav.vaska':'Väska','nav.kunskap':'Kunskap','nav.karta':'Karta','nav.meny':'Meny',
+  'start.title':'Skärgården har slocknat','start.text':'Samla, bygg och handla. Köp öarna en efter en så lättar dimman, och tänd till sist Stora fyren.',
+  'start.cont':'Fortsätt','start.new':'Ny resa','start.sure':'Säker? Det sparade försvinner','start.lang':'Språk',
+  holdMouse:'Håll ned musknappen eller mellanslag.',holdTouch:'Håll ned Slå.',
+  coins:n=>'skärv',cost:n=>n+' skärv',
+  levelUp:n=>'Nivå '+n+'! Ny kunskap att välja',
+  needPick:'Kräver järnhacka',lucky:'Träff!',secret:'Något gömde sig under stenen!',
+  runesOff:'Runorna slocknar',runesOn:'Runorna svarar. Kistan är öppen!',gate:'Grinden öppnas',
+  tired:'Du är trött. Ät med Q',tiredTouch:'Du är trött. Ät något ur väskan',
+  boss:'Gammelkrabban',bossDown:'Gammelkrabban är besegrad!',
+  faintLost:n=>'Du svimmade och tappade '+n+' skärv',faintHome:'Du svimmade och vaknar hemma',
+  noFood:'Du har ingen mat',full:'Du är mätt',energy:n=>'+'+n+' ork',
+  short:n=>'Det fattas '+n+' skärv',rises:s=>s+' stiger ur dimman',
+  signRunes:'Vittrad skylt',signHome:'Fyrvaktarens skylt',
+  runesText:(a,b,c,d)=>`<p>Någon har ristat i träet:</p><p class="px" style="font-size:24px">Först ${a}, sedan ${b}, så ${c} och sist ${d}.</p>`,
+  homeText:'<p>Välkommen till Hemskär. Stora fyren i söder slocknade när linsen stals, och sedan dess ligger dimman tät.</p><p>Köp öar från Karta. Broar byggs av sig själva. Vakta dig för dimlingar om natten.</p>',
+  locked:'Låst. Runorna runt om verkar viktiga',cave:'Krabbgrottan',goalDone:n=>'Mål klart, +'+n+' skärv',
+  'use.slojd':'Slöjda','use.assja':'Smid','use.bod':'Handla','use.rokeri':'Laga mat','use.kista':'Öppna','use.skylt':'Läs','use.grotta':'Gå in','use.fyr':'Undersök','use.ut':'Gå ut','use.lykta':'Lykta','use.odl':'Odling','use.nat':'Nät',
+  unlockWith:s=>'Lås upp med kunskapen '+s,place:'Placera',
+  tool:'Verktyg: ',tools:['Stenhacka','Järnhacka','Bärnstenshacka'],eat:n=>'Ät, +'+n+' ork',bagEmpty:'Tom än så länge. Börja med att hugga en björk.',
+  skillPts:n=>`Du har <b>${n}</b> att välja. `,skillNone:'Gå upp i nivå för att lära dig mer. ',skillOrder:'Varje spalt läses uppifrån och ned.',
+  mapText:n=>`Du har <b>${n}</b> skärv. Öar som gränsar till dina kan köpas.`,fog:'Dimma',
+  menuSave:'Spelet sparas av sig självt i den här webbläsaren.',
+  menuKeys:'<b>Gå:</b> WASD eller piltangenter. <b>Slå:</b> håll musknappen eller mellanslag. <b>Använd:</b> E. <b>Ät:</b> Q. <b>Bygg:</b> B. <b>Karta:</b> M.',
+  soundOn:'Slå på ljud',soundOff:'Stäng av ljud',wipeSure:'Säker? Tryck igen för att börja om',wipe:'Börja om från början',
+  lighthouse:'Stora fyren',each:(n,v)=>n+' st, '+v+' skärv styck',sell:n=>'Sälj '+n,nothingToSell:'Du har inget att sälja just nu.',
+  fyrLit:'<p>Fyren lyser över hela Dimskär. Dimlingarna vågar sig inte längre hit.</p>',fyrDark:'<p>Lyktan är mörk och sockeln sprucken. Med rätt delar kan den lysa igen.</p>',fyrFix:'Laga och tänd fyren',
+  done:'Klar',craft:'Slöjda',make:n=>'Gör '+n,working:(s,n)=>`Arbetar med ${s.toLowerCase()}, ${n} kvar i kön.`,queueEmpty:'Kön är tom.',raze:'Riv, få tillbaka hälften',
+  placeTouch:'Tryck där det ska stå',placeMouse:'Klicka där det ska stå. Esc avbryter',cantBuild:'Går inte här',
+  winMsg:'Stora fyren lyser igen!',winTitle:'Stora fyren lyser',
+  winText:(m,lv,n,k)=>`<p>Du har väckt Dimskär. Dimlingarna är borta och ljuset syns på varje ö.</p><p><b>${m}</b> minuter, nivå <b>${lv}</b>, <b>${n}</b> av 13 öar och <b>${k}</b> besegrade fiender.</p><p>Du kan fortsätta spela så länge du vill.</p>`},
+en:{
+  locale:'en-GB',
+  canvas:'The world of Dimskär',
+  'hud.energy':'Energy','hud.goal':'Goal','hud.level':n=>'Level '+n,
+  'btn.use':'Use','btn.hit':'Hit','btn.close':'Close',
+  'nav.bygg':'Build','nav.vaska':'Bag','nav.kunskap':'Skills','nav.karta':'Map','nav.meny':'Menu',
+  'start.title':'The archipelago has gone dark','start.text':'Gather, build and trade. Buy the islands one by one to lift the fog, and at last light the Great Lighthouse.',
+  'start.cont':'Continue','start.new':'New journey','start.sure':'Sure? Your save will be lost','start.lang':'Language',
+  holdMouse:'Hold the mouse button or space.',holdTouch:'Hold Hit.',
+  coins:n=>n==1?'coin':'coins',cost:n=>n+(n==1?' coin':' coins'),
+  levelUp:n=>'Level '+n+'! New skill to choose',
+  needPick:'Needs an iron pick',lucky:'Lucky hit!',secret:'Something was hiding under the stone!',
+  runesOff:'The runes go dark',runesOn:'The runes answer. The chest is open!',gate:'The gate opens',
+  tired:"You're tired. Eat with Q",tiredTouch:"You're tired. Eat something from your bag",
+  boss:'The Old Crab',bossDown:'The Old Crab is defeated!',
+  faintLost:n=>'You fainted and dropped '+n+(n==1?' coin':' coins'),faintHome:'You fainted and woke up at home',
+  noFood:'You have no food',full:"You're full",energy:n=>'+'+n+' energy',
+  short:n=>'You need '+n+(n==1?' more coin':' more coins'),rises:s=>s+' rises from the fog',
+  signRunes:'Weathered sign',signHome:"The keeper's sign",
+  runesText:(a,b,c,d)=>`<p>Someone has carved into the wood:</p><p class="px" style="font-size:24px">First ${a}, then ${b}, then ${c} and last ${d}.</p>`,
+  homeText:'<p>Welcome to Hemskär. The Great Lighthouse in the south went dark when its lens was stolen, and the fog has lain thick ever since.</p><p>Buy islands from the Map. Bridges build themselves. Beware of fogkins at night.</p>',
+  locked:'Locked. The runes around it seem important',cave:'The Crab Cave',goalDone:n=>'Goal complete, +'+n+' coins',
+  'use.slojd':'Craft','use.assja':'Forge','use.bod':'Trade','use.rokeri':'Cook','use.kista':'Open','use.skylt':'Read','use.grotta':'Enter','use.fyr':'Inspect','use.ut':'Exit','use.lykta':'Lantern','use.odl':'Garden','use.nat':'Net',
+  unlockWith:s=>'Unlock with the skill '+s,place:'Place',
+  tool:'Tool: ',tools:['Stone pick','Iron pick','Amber pick'],eat:n=>'Eat, +'+n+' energy',bagEmpty:'Empty so far. Start by chopping a birch.',
+  skillPts:n=>`You have <b>${n}</b> to choose. `,skillNone:'Level up to learn more. ',skillOrder:'Each column unlocks from top to bottom.',
+  mapText:n=>`You have <b>${n}</b> ${n==1?'coin':'coins'}. Islands next to yours can be bought.`,fog:'Fog',
+  menuSave:'The game saves itself in this browser.',
+  menuKeys:'<b>Walk:</b> WASD or arrow keys. <b>Hit:</b> hold the mouse button or space. <b>Use:</b> E. <b>Eat:</b> Q. <b>Build:</b> B. <b>Map:</b> M.',
+  soundOn:'Turn sound on',soundOff:'Turn sound off',wipeSure:'Sure? Press again to start over',wipe:'Start over from the beginning',
+  lighthouse:'The Great Lighthouse',each:(n,v)=>n+' in bag, '+v+(v==1?' coin':' coins')+' each',sell:n=>'Sell '+n,nothingToSell:'You have nothing to sell right now.',
+  fyrLit:'<p>The lighthouse shines over all of Dimskär. The fogkins no longer dare to come here.</p>',fyrDark:'<p>The lamp is dark and the base is cracked. With the right parts it can shine again.</p>',fyrFix:'Repair and light the lighthouse',
+  done:'Done',craft:'Craft',make:n=>'Make '+n,working:(s,n)=>`Working on ${s.toLowerCase()}, ${n} left in the queue.`,queueEmpty:'The queue is empty.',raze:'Demolish, get half back',
+  placeTouch:'Tap where it should go',placeMouse:'Click where it should go. Esc cancels',cantBuild:"Can't build here",
+  winMsg:'The Great Lighthouse shines again!',winTitle:'The Great Lighthouse shines',
+  winText:(m,lv,n,k)=>`<p>You have woken Dimskär. The fogkins are gone and the light can be seen on every island.</p><p><b>${m}</b> minutes, level <b>${lv}</b>, <b>${n}</b> of 13 islands and <b>${k}</b> enemies defeated.</p><p>You can keep playing for as long as you like.</p>`}};
+
+/* Knapparna för språkval, med flaggor. Används på startskärmen och i Meny.
+   a är extra attribut till varje knapp, till exempel data-a="lang" i Meny. */
+let flagN=0;
+const FLAG={
+  sv:()=>'<svg viewBox="0 0 16 10" aria-hidden="true"><rect width="16" height="10" fill="#006aa7"/><rect x="5" width="2" height="10" fill="#fecc02"/><rect y="4" width="16" height="2" fill="#fecc02"/></svg>',
+  en:()=>{const id='uk'+(++flagN);return`<svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="${id}"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#${id})" stroke="#c8102e" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#c8102e" stroke-width="6"/></svg>`}};
+const langButtons=(a='')=>[['sv','SWE','Svenska'],['en','ENG','English']].map(([l,k,n])=>`<button data-lang="${l}" lang="${l}" aria-label="${k}, ${n}" aria-pressed="${l==lang}" ${a.replace('$',l)}>${FLAG[l]()}${k}</button>`).join('');
+$('lang').innerHTML=langButtons();
+
+function tr(k,...a){const s=TEXT[lang][k]??TEXT.sv[k];return typeof s=='function'?s(...a):s}
+
+/* Svenskan ur data.js sparas här, så att man kan byta fram och tillbaka */
+const SV_DATA={NAME:{...NAME},BLD:Object.fromEntries(Object.entries(BLD).map(([k,b])=>[k,[b.n,b.t]])),TOOLS:Object.fromEntries(REC.slojd.filter(r=>r.tool).map(r=>[r.tool,[r.n,r.t]])),
+  SK:SK.map(([n,...s])=>[n,...s.map(k=>[k[1],k[2]])]),QU:QU.map(q=>q[0]),GL:[...GL]};
+function useData(d){Object.assign(NAME,d.NAME);for(const k in d.BLD)[BLD[k].n,BLD[k].t]=d.BLD[k];for(const r of REC.slojd)if(r.tool)[r.n,r.t]=d.TOOLS[r.tool];
+  SK.forEach((c,i)=>{c[0]=d.SK[i][0];for(let j=1;j<c.length;j++)[c[j][1],c[j][2]]=d.SK[i][j]});QU.forEach((q,i)=>q[0]=d.QU[i]);d.GL.forEach((w,i)=>GL[i]=w)}
+function setLang(l){lang=l;try{localStorage.setItem(SPRAK,l)}catch(e){}useData(l=='en'?EN_DATA:SV_DATA);document.documentElement.lang=l;
+  for(const e of document.querySelectorAll('[data-t]'))e.textContent=tr(e.dataset.t);$('c').setAttribute('aria-label',tr('canvas'));
+  for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',b.dataset.lang==l)}
+setLang(lang);

@@ -46,4 +46,8 @@ img.i{width:28px;height:28px;image-rendering:pixelated;vertical-align:middle;fle
 #start{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
 #start h1{font-size:clamp(64px,15vw,150px);color:#fff;text-align:center;margin-top:6vh;text-shadow:0 6px 0 var(--ink),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 -4px 0 var(--ink)}
 #start section{background:var(--oil);pointer-events:auto;padding:20px max(5vw,18px) max(20px,env(safe-area-inset-bottom))}#start section>div{max-width:1000px;margin:auto;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between}#start p{margin:6px 0 0;max-width:58ch}
-#start button{background:var(--ink);color:#fff;border-color:#071a1e;min-height:56px;font-size:18px;padding:0 26px}#start .b{display:flex;gap:10px;flex-wrap:wrap}
+#start .b button{background:var(--ink);color:#fff;border-color:#071a1e;min-height:56px;font-size:18px;padding:0 26px}#start .b{display:flex;gap:10px;flex-wrap:wrap}
+.lang{display:flex;gap:10px;flex-wrap:wrap}#lang{flex-basis:100%}
+.lang button{display:flex;align-items:center;gap:10px;background:#fff8e0;color:var(--ink);border:3px solid var(--ink);border-bottom-width:5px;min-height:56px;padding:0 16px 0 10px;font:700 22px/1 "Pixelify Sans","Atkinson Hyperlegible",sans-serif;letter-spacing:.04em}
+.lang button:hover{background:#fff}.lang button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:#071a1e}
+.lang svg{width:auto;height:26px;display:block;outline:2px solid #071a1e;shape-rendering:crispEdges}
