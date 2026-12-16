@@ -47,7 +47,7 @@ function kastaBlixt(x,y){const tagna=new Set();for(let n=0;n<4;n++){const m=inom
 /* det som kan hända efter varje träff */
 function efterSlag(){
   if(has('rytm')){P.rytm=min(10,(P.rytm||0)+1);P.rytmT=1.5;if(P.rytm==10&&!P.full){P.full=1;pop(P.x,P.y-26,tr('rhythm'),'#b9e07a');ton(880,.12,.1,'triangle',1320)}}
-  if(has('blixt')&&(random()<.2||harKombo('fenrir')&&raseri())){const t=P.tg&&!M.en.some(e=>e.hit>0)?[(P.tg.x+.5)*TS,(P.tg.y+.4)*TS]:[P.x,P.y-6];kastaBlixt(...t)}
+  if(has('blixt')&&random()<.2||harKombo('fenrir')&&raseri()){const t=P.tg&&!M.en.some(e=>e.hit>0)?[(P.tg.x+.5)*TS,(P.tg.y+.4)*TS]:[P.x,P.y-6];kastaBlixt(...t)}
   if(has('ragnarok')&&(P.slag=(P.slag||0)+1)>=10){P.slag=0;ringar.push({x:P.x,y:P.y,t:0});shake=.35;pop(P.x,P.y-28,tr('quake'),'#ffe36b');ton(70,.6,.3,'sawtooth',28);ton(140,.35,.2,'square',40);for(const m of inom(P.x,P.y-4,52))m.o?at(m.o.x,m.o.y)==m.o&&hitObj(m.o,1,3):skada(m.e,vkraft()*3,P.x,P.y)}}
 function strike(){const dx=[0,0,P.f?-1:1][P.d],dy=[1,-1,0][P.d];let any=0;const runt=has('virvel');for(const e of[...M.en]){const r=(e.t=='boss'?36:25)+(runt?9:0),ex=e.x-P.x,ey=e.y-P.y;if(hypot(ex,ey)<r&&(runt||ex*dx+ey*dy>-10)){let d=vkraft()*(has('slag')?2:1);any=1;skada(e,d,P.x,P.y)}}if(!any&&P.tg&&at(P.tg.x,P.tg.y)==P.tg){any=1;hitObj(P.tg);eko(P.tg)}if(any)efterSlag();if(has('stormvind'))vindpust(dx,dy)}
 /* Stormvind: en vindpust tre rutor framåt som träffar träd, sten och fiender. Tromben blåser åt fyra håll, Åskvinden slutar med en blixt */

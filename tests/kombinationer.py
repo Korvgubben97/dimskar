@@ -14,7 +14,7 @@ def kolla(namn,ok,varde=''):
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1100,'height':760});pg.on('pageerror',lambda e:kolla('inga skriptfel',False,e));pg.route('https://**',lambda r:r.abort());pg.add_init_script('window.__test=1;localStorage["dimskar-sprak"]="sv"')
     pg.goto(SIDA);pg.click('#plats1');T='()=>{for(let i=0;i<10;i++)__g.tick(.0167);__g.render()}'
-    pg.evaluate('()=>{__g.g.sp=1;__g.g.sk=["seg","slag","blixt","plockare","magnet"];valdKlass=1}');pg.evaluate(T);pg.click('[data-tab=kunskap]')
+    pg.evaluate('()=>{__g.g.sp=1;__g.g.sk=["seg","slag","blixt","odlare","tandare"];valdKlass=2}');pg.evaluate(T);pg.click('[data-tab=kunskap]')
     lack=(pg.evaluate('()=>KOMBO.filter(k=>document.getElementById("pb").innerHTML.includes(k[3])||document.getElementById("pb").innerHTML.includes(k[4])).map(k=>k[0])'))
     kolla('hemliga kombinationer läcker inte',lack==[],lack)
     pg.evaluate('()=>document.getElementById("pb").scrollTop=999');pg.screenshot(path=BILD/'o1.png');pg.click('.rang.kan');print(pg.inner_text('.kort').split('\n')[:3]);pg.keyboard.press('Enter');pg.wait_for_timeout(900);print(pg.inner_text('.kort').split('\n'));pg.screenshot(path=BILD/'o2.png');pg.keyboard.press('Enter');print('stängt',not pg.is_visible('#fira'));pg.evaluate('()=>document.getElementById("pb").scrollTop=999');pg.screenshot(path=BILD/'o3.png');pg.click('[data-a=close]')
@@ -24,7 +24,7 @@ with sync_playwright() as p:
       r.guldblixt=[0,1].map(v=>{g.sk=v?['blixt','guldregn']:['blixt'];let n=0;for(let i=0;i<200;i++){tom();drops=[];put(over,x+3,y,{t:'tall',hp:99});blixtFran(P.x,P.y-40,at(x+3,y));n+=drops.filter(d=>d.k=='skarv').length}return n});
       r.stjarna=[0,1].map(v=>{g.sk=v?['tur','tvilling']:['tur'];tom();drops=[];const o=put(over,x+2,y,{t:'tall',hp:1e6});for(let i=0;i<400;i++)hitObj(o);return drops.length});
       r.stad=[0,1].map(v=>{g.sk=v?['dubbel','guldregn']:['dubbel'];tom();drops=[];const o=put(over,x+2,y,{t:'slojd',q:[0]},2);o.tm=9;step(.0001);rem(over,o);return drops.filter(d=>d.k=='skarv').length});
-      r.eko=[0,1].map(v=>{g.sk=v?['rytm','tvilling']:['rytm'];tom();const o=put(over,x+1,y,{t:'tall',hp:100});P.tg=o;P.rytm=10;P.rytmT=1;over.en=[];strike();return 100-o.hp});
+      r.eko=[0,1].map(v=>{g.sk=v?['rytm','dubbel']:['rytm'];tom();const o=put(over,x+1,y,{t:'tall',hp:100});P.tg=o;P.rytm=10;P.rytmT=1;over.en=[];strike();return 100-o.hp});
       r.yxa=[0,1].map(v=>{g.sk=v?['virvel','mastare']:['virvel'];tom();over.en=[];const o=put(over,x+2,y,{t:'tall',hp:100});for(let i=0;i<300;i++)step(1/60);return 100-o.hp});drops=[];blixtar=[];return r}''')
     kolla('åskmolnet slår ned',r['moln60s']>=6 and r['maxPerGang']<=2 and r['utanfor']==0,r)
     for n in ('guldblixt','stjarna','stad','eko','yxa'): kolla('kombination '+n,r[n][1]>r[n][0],r[n])

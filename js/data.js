@@ -61,24 +61,25 @@ const KRAV=[,[],[1],[1],[2],[3],[4],[5],[6],[7],[8],[9],[10,11]];
 /* platsens rang: 0 = vanlig, 1 = milstolpe, 2 = legendarisk. Styr ramen och firandet */
 const RANG=[,0,0,0,1,1,0,0,0,0,1,1,2];
 /* Kombinationer: [id, kunskap, kunskap, namn, beskrivning]. Vaknar när spelaren har båda milstolparna.
+   Varje milstolpe ingår i högst två kombinationer, så att det inte vaknar många på en gång (Cristian, 2026-12-16).
    Effekterna finns i kombo.js */
 const KOMBO=[
- ['askmoln','blixt','rytm','Åskmolnet','Ett litet moln följer dig och slår ned i slumpade saker på ön'],
+ ['askmoln','blixt','mastare','Åskmolnet','Ett litet moln följer dig och slår ned i slumpade saker på ön'],
  ['yxvirvel','virvel','mastare','Yxvirveln','En yxa kretsar runt dig och hugger allt den möter'],
  ['stjarna','tur','tvilling','Lyckostjärnan','Varje fullträff släpper ett slumpat föremål'],
  ['stad','dubbel','guldregn','Gyllene städet','Allt du tillverkar ger också skärv'],
  ['guldblixt','blixt','guldregn','Guldblixten','Det dina blixtar träffar kan släppa skärv'],
- ['eko','rytm','tvilling','Ekoslaget','I full rytm träffar varje slag två gånger'],
- ['fenrir','bersark','blixt','Fenrisulven','Under bärsärkargång kastar varje slag en blixt'],
+ ['eko','rytm','dubbel','Ekoslaget','I full rytm träffar varje slag två gånger'],
+ ['fenrir','bersark','runsmed','Fenrisulven','Under bärsärkargång kastar varje slag en blixt'],
  ['valhall','valkyria','virvel','Valhalls port','När valkyrian räddar dig slår en storm ned alla fiender omkring dig'],
- ['tromb','stormvind','virvel','Tromben','Vindpusten blåser åt alla fyra håll'],
- ['askvind','stormvind','blixt','Åskvinden','Vindpusten slutar med en blixt'],
+ ['tromb','stormvind','bersark','Tromben','Vindpusten blåser åt alla fyra håll'],
+ ['askvind','stormvind','valkyria','Åskvinden','Vindpusten slutar med en blixt'],
  ['skordemane','skordefest','rytm','Skördemånen','I full rytm blir var femte sak du fäller en skördefest'],
- ['guldskord','skordefest','guldregn','Gyllene skörden','Skördefesten släpper också en hög skärv'],
+ ['guldskord','skordefest','guldfeber','Gyllene skörden','Skördefesten släpper också en hög skärv'],
  ['runlycka','runsmed','tur','Runornas lycka','Fullträffar gör fem gånger skadan i stället för tre'],
- ['volund','mastarverk','mastare','Völunds smedja','Verkstäder arbetar fyra gånger så snabbt'],
+ ['volund','mastarverk','handelsflotta','Völunds smedja','Verkstäder arbetar fyra gånger så snabbt'],
  ['tvillingskepp','handelsflotta','tvilling','Tvillingskeppen','Två skepp kommer varje morgon'],
- ['midas','guldfeber','guldregn','Midasslaget','Varje slag mot träd och sten kan släppa skärv']];
+ ['midas','guldfeber','mastarverk','Midasslaget','Varje slag mot träd och sten kan släppa skärv']];
 /* klassens färger: [ljus, mörk]. Vikingen får samma färg på kolten */
 const KFARG=[['#a83246','#6b1c2e'],['#3d7f49','#245433'],['#9a5f26','#633a14'],['#6d4ca6','#452d73']];
 const QU=[['Samla 8 ved och 5 granit. Håll ned musknappen eller mellanslag.',()=>g.inv.ved>=8&&g.inv.granit>=5||g.st.slojd,5],['Öppna Bygg och ställ ut en slöjdbänk.',()=>g.st.slojd,5],['Bygg en handelsbod.',()=>g.st.bod,8],['Sälj varor i boden och köp din första ö på kartan.',()=>g.own.length>1,10],
