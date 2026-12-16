@@ -10,6 +10,10 @@ Dimskär is a cozy 2D pixel-art game: a little Viking lighthouse keeper buys fog
 
 - Levelling gives a point to spend in one of four classes (Berserker, Ranger, Smith, Merchant). All skills are passive. Slots 4 and 5 in each tree are milestones and slot 8 is legendary: they get a special frame and a full-screen reveal, and should feel like a thrill. A skill stays hidden ("?") until it is chosen, so never reveal names or effects of unchosen skills in the UI. Two milestones can awaken a combination (`KOMBO`, `js/kombo.js`), which also stays secret until found. Players may mix classes; the one with most skills sets the title and the tunic colour.
 
+## Decided
+- Fun comes first (Cristian, 2026-12-16). Powers should feel strong, and the game should not hold the player back. Don't weaken skills or combinations to balance the game unless William or Cristian asks. If it turns out too easy, they will look at it later.
+- Players choose freely between the classes and may mix them. Never lock a player to one class.
+
 ## Not decided yet: ask, don't assume
 - How William and Cristian split work and review changes (branches, pull requests and so on).
 
