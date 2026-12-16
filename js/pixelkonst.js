@@ -108,27 +108,53 @@ const ANKA=[['#2f8a4c','#7a6a5a','#c9c0b0'],['#8a6440','#9a7550','#d8c3a0']].map
     spr(14,10,q=>{q.r(5,7,1,2,'#f2a33a').r(7,6,1,3,'#f2a33a').r(5,8,2,1,'#f2a33a').r(7,8,2,1,'#f2a33a');kropp(q,4.5)}),
     spr(14,10,q=>{kropp(q,6.5);q.r(0,8,14,1,'#bfe6e0').r(2,9,10,1,'#7fd0c8')})]});
 
-/* Stugan på Hemskär: faluröd med vita knutar och torvtak. [dag, natt med tända fönster]
-   Fönstrens mitt i bilden: STUGFONSTER (används för ljuset i ritning.js). */
-const STUGFONSTER=[[13,36],[36,36]];
+/* Långhuset på Hemskär: väggar av stående plank, torvtak som går nästan ner i marken,
+   drakhuvuden på gavlarna och ett rökhål i stället för skorsten. [dag, natt med tända gluggar]
+   Gluggarnas mitt i bilden: STUGFONSTER (används för ljuset i ritning.js). */
+const STUGFONSTER=[[11,38],[37,38]];
 const STUGA=[0,1].map(natt=>spr(48,50,q=>{
-  const glas=natt?'#ffd66b':'#2f4a5a',ljus=natt?'#fff2b0':'#4a6a7a';
-  q.t(-1,28,24,2,49,28,'#6f9e4a').t(1,28,24,4,47,28,'#5f8c42');for(let i=0;i<22;i+=3)q.p('#8cc060',6+i,26-((i*7)%3),28+i,25-((i*5)%3));
-  q.r(33,7,5,12,'#8d8790').r(32,6,7,2,'#6e6870');
-  q.t(7,28,24,12,41,28,'#a33b2e');for(let k=0;k<17;k++){q.r(23-k,12+k,2,1,'#f1ebe0');q.r(25+k,12+k,2,1,'#f1ebe0')}
-  q.r(22,18,5,5,'#f1ebe0').r(23,19,3,3,glas);
-  q.r(4,27,40,21,'#a33b2e');for(let y=29;y<48;y+=3)q.r(5,y,38,1,'#8a2f25');q.r(4,27,2,21,'#f1ebe0').r(42,27,2,21,'#f1ebe0').r(4,27,40,1,'#7a5236');
-  for(const[x,y]of[[9,32],[32,32]]){q.r(x,y,8,8,'#f1ebe0').r(x+1,y+1,6,6,glas).r(x+2,y+2,2,2,ljus).r(x+4,y+1,1,6,'#f1ebe0').r(x+1,y+4,6,1,'#f1ebe0');q.r(x-1,y+9,10,2,'#7a5236').p('#e85a7a',x,y+8,x+3,y+8,x+7,y+8).p('#ffd65c',x+5,y+8)}
-  q.r(20,33,9,15,'#f1ebe0').r(21,34,7,14,'#6b4228').r(24,34,1,14,'#5a3520').p('#e0b050',26,41);
-  q.r(3,47,42,3,'#8d8790').p('#6e6870',8,48,17,49,30,48,39,49);
+  const glas=natt?'#ffd66b':'#24201c',tra='#6b4a30',mork='#4e3422',ljus='#8a5f3c';
+  /* väggar */q.r(3,30,42,17,tra);for(let x=4;x<45;x+=3)q.r(x,31,1,16,mork);q.r(3,30,42,1,mork);
+  /* stengrund */q.r(2,46,44,4,'#8d8790').p('#6e6870',6,47,13,48,21,47,29,48,36,47,42,48).p('#a8a2aa',9,46,25,46,39,46);
+  /* gluggar med luckor */for(const x of[8,34]){q.r(x,35,7,6,mork).r(x+1,36,5,4,glas).r(x-2,35,2,6,ljus).r(x+7,35,2,6,ljus).p(mork,x-2,37,x+7,37);if(natt)q.p('#fff2b0',x+2,37,x+3,37)}
+  /* dörr med järnband */q.r(19,33,10,14,mork).r(20,34,8,13,ljus).r(20,34,8,1,mork);for(let x=22;x<28;x+=2)q.r(x,35,1,12,tra);q.r(20,37,8,1,'#3a3838').r(20,43,8,1,'#3a3838').p('#c9a24a',26,40,26,41);
+  if(natt)q.r(20,46,8,1,'#ffd66b');
+  /* sköldar */q.e(5,41,2.6,2.6,'#c8452f').p('#f1ebe0',5,39,5,40,5,42,5,43,3,41,7,41).p('#c9a24a',5,41);q.e(43,41,2.6,2.6,'#2f5f9d').p('#ffd65c',43,39,43,40,43,42,43,43,41,41,45,41).p('#c9a24a',43,41);
+  /* torvtak */q.r(9,11,30,22,'#5f8c42').t(9,11,-1,33,9,33,'#5f8c42').t(39,11,49,33,39,33,'#5f8c42').e(24,12,15,3,'#6f9e4a');
+  q.on().r(-1,30,50,3,'#4a7234').e(24,13,13,2.4,'#7fb058');for(let i=0;i<14;i++)q.r(4+i*3,17+((i*5)%11),2,1,'#6f9e4a');q.off();
+  q.r(-1,32,50,1,'#5a3520');for(let i=0;i<16;i++)q.p(i%3?'#8cc060':'#4a7234',1+i*3,30-(i%2));q.p('#e85a7a',14,20,31,24).p('#ffd65c',20,16,36,21).p('#f1ebe0',27,27,11,26);
+  /* rökhål */q.r(22,9,4,3,'#3a2a20').p('#9a9aa0',24,6,23,4,25,2).p('#c0c0c6',24,5,24,3);
+  /* gavelbräden längs takkanten, korsade vid nocken och med drakhuvuden som tittar utåt */
+  for(const d of[-1,1]){const fx=x=>24+d*(x-24);for(let y=33;y>=5;y--){const x=y>=11?9-(y-11)*10/22:9+(11-y)*.6;q.r(round(fx(x))-(d<0?1:0),y,2,1,'#8a5a34')}
+    const hx=round(fx(11));q.r(hx-2,3,4,3,'#8a5a34').r(d<0?hx-4:hx+1,4,3,2,'#8a5a34').p(INK,hx+(d<0?-2:1),4).p('#c8452f',d<0?hx-4:hx+3,5).p('#6b4228',d<0?hx+1:hx-2,1,d<0?hx+1:hx-2,2)}
 }));
 /* Brunnen bredvid stigen */
 const BRUNN=spr(18,26,q=>{q.r(3,8,2,13,'#7a5236').r(13,8,2,13,'#7a5236').t(-1,10,9,1,19,10,'#a33b2e').r(3,10,12,1,'#5a3520').r(9,11,1,5,'#d8c3a0').r(7,15,5,4,'#8a6a48').r(7,15,5,1,'#a8865e');
   q.e(9,21,8,4,'#9a929c').e(9,19.6,6,2,'#22384a').on().e(9,23,8,2.4,'#7a7480').off().p('#b8b0ba',3,20,8,22,13,21,15,19)});
-/* Trollstenen på Trollö: en mossig sten som sover. [blundar, andas in och snarkar] */
-const TROLL=[0,1].map(in_=>spr(34,28,q=>{const b=in_?.8:0;
-  q.e(17,17,15+b,10+b,'#7d8a7a').on().e(20,23,13,5,'#68746a').e(11,9,9,5,'#5f8f4a').e(23,10,7,4,'#6aa04e').e(17,6,5,2,'#79b25a').off();
-  q.p('#4f8a3f',9,4,10,3,14,3,15,2,20,3,25,5,26,4).r(27,6,3,2,'#e8e0d0').r(28,5,1,1,'#c8452f');
-  q.e(17,16,3,3.4,'#909c8c').p('#a8b2a2',16,14,17,14);
-  q.r(9,14,5,1,INK).p(INK,9,13,13,13).r(21,14,5,1,INK).p(INK,21,13,25,13);
-  in_?q.e(17,22,2,1.6,'#3a4038'):q.r(15,22,5,1,'#4a5248')}));
+/* Trollet på Trollö: ett helt troll som somnat på mage med huvudet på händerna,
+   så gammalt att mossa, lav och en liten tall växer på det. [blundar, andas in och snarkar] */
+const TROLL=[0,1].map(in_=>spr(52,40,q=>{const b=in_?.8:0,st='#7d8a7a',sk='#5f6a5e',lj='#97a392',sp='#4c564b';
+  /* svans med en grästofs och fötter med tår */q.r(44,18,2,8,sk).r(45,16,2,3,sk).e(46,14,2.6,2,'#4f8a3f').p('#6fac72',45,12,47,12);
+  q.e(46,31,4,5,sp).e(46,31,3,4,sk);for(const y of[27,29,31,33,35])q.p(lj,49,y);
+  /* kropp och puckel */q.e(31,26+b*.3,17+b,10+b,st).e(33,18-b*.4,12+b*.6,9+b,st).on().e(31,34,17,4,sk).e(38,20,5,4,lj).e(28,23,4,3,lj).off();q.r(22,28,14,1,sp).r(31,17,1,6,sp);
+  /* huvud med en skåra mot kroppen */q.e(14,25,11,9,sp).e(14,25,10,8,st).on().e(12,20,8,3,lj).off();
+  /* stort öra */q.e(23,21,3,4,sp).e(23,21,2,3,sk).p(lj,23,19);
+  /* buskiga ögonbryn av mossa och slutna ögon */q.r(6,19,7,2,'#4f8a3f').r(15,19,7,2,'#4f8a3f').p('#6aa04e',7,19,10,19,16,19,19,19);
+  q.r(7,23,5,1,INK).p(INK,6,22,12,22).r(16,23,5,1,INK).p(INK,15,22,21,22).p(sp,8,24,10,24,17,24,19,24);
+  /* stor potatisnäsa med en vårta */q.e(5,28,5.6,4.6,sp).e(5,28,4.8,3.8,lj).p('#b8c2b2',3,26,4,26).e(2,30,1,1,sp).p('#7a8676',8,27);
+  /* mun och en huggtand */in_?q.e(12,32,2.4,1.6,'#2e3430'):q.r(10,32,6,1,sp);q.p('#e8e0d0',14,31,14,30);
+  /* stora stenhänder framför huvudet */q.e(14,36,12,3.4,sp);for(const x of[5,10,15,20,24])q.e(x,36,2.6,2.4,sk).p(lj,x-1,35);
+  /* mossa, gräs och lav */q.on().e(33,10,10,3.4,'#5f8f4a').e(24,16,7,3,'#6aa04e').e(14,17,7,2.4,'#5f8f4a').e(42,15,4,2,'#79b25a').e(33,9,6,1.4,'#79b25a').off();
+  q.p('#4f8a3f',25,12,27,11,30,8,38,8,42,11,44,14).p('#c8c28a',22,29,36,26,41,24,30,31,26,21).p('#a8b26a',23,30,37,27,30,33);
+  /* en liten tall och en svamp på ryggen */q.r(38,1,1,8,'#7a5236').t(38,-1,35,4,41,4,'#2f7c68').t(38,2,34,7,42,7,'#287063').r(28,7,3,1,'#c8452f').p('#e8e0d0',29,7).r(29,8,1,1,'#e8e0d0');
+  /* gräs som växer upp runt kanten, så att trollet ser ut att vara en del av marken */
+  for(let x=1;x<52;x+=2){const h=1+((x*7)%3);q.r(x,39-h,1,h,x%4?'#4f8a5c':'#6fac72')}q.p('#e85a7a',13,38,35,38).p('#ffd65c',26,38)}));
+/* Trolltallar: täta, mörka och knotiga, med skägglav på grenarna. Svåra att fälla. Bara på Trollö. */
+S.trolltall=spr(30,46,q=>{q.r(12,34,6,10,'#5a3a2a').r(16,34,2,10,'#46301f').r(9,42,12,2,'#5a3a2a').r(8,43,3,1,'#5a3a2a').r(19,43,3,1,'#5a3a2a').p('#46301f',13,37,14,40,12,41).p('#7a5236',13,35);
+  const T=[[17,21,15,'#153a35','#1e4c44'],[10,16,12,'#1a4540','#255a50'],[3,13,9,'#20504a','#2d6a5c'],[-3,10,6,'#27604f','#3a7d66']];
+  for(const[y,h,w,c,l]of T){const by=y+h;q.t(15,y,15-w,by,15+w,by,c);
+    /* hängande grenspetsar */for(let x=15-w;x<=15+w;x+=3)q.r(x,by,2,1+(x%2),c);
+    q.on().t(12,y+2,15-w+2,by,12,by,l).off();
+    /* en mörk skugga under nivån ovanför */q.on().r(0,by+1,30,1,'#0f2b27').off()}
+  for(const[x,y]of[[2,39],[8,40],[24,40],[27,38],[5,31],[23,31],[9,23],[21,24],[12,16],[18,17]])q.p('#9aae94',x,y).p('#7d907a',x,y+1)});
+

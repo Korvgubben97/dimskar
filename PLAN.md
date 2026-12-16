@@ -9,8 +9,8 @@ Den här filen visar vad som är klart och vad som kommer härnäst. Varning: de
 - Vikingen som spelfigur
 - Fyra klasser med hemliga träd, milstolpar, legendariska krafter och sex kombinationer
 - Tre sparplatser
-- Stuga med stig och brunn på Hemskär. Sov i stugan för att hoppa över natten
-- Ankor på Kvackholmen och en snarkande trollsten på Trollö
+- Långhus med torvtak, drakhuvuden, stig och brunn på Hemskär. Sov i långhuset för att hoppa över natten
+- Ankor på Kvackholmen. På Trollö sover ett mossigt troll som ser ut som en sten, i en tät skog av trolltallar som är svåra att fälla
 
 ## Idéer härnäst
 
