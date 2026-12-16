@@ -15,13 +15,13 @@ function askmoln(dt){
 /* en blixt från en punkt till en sak (o.t i NODE) eller en fiende */
 function blixtFran(x,y,m){const sak=!!NODE[m.t],X=sak?(m.x+.5)*TS:m.x,Y=sak?(m.y+.4)*TS:m.y-6,v=[[x,y]];for(let i=1;i<7;i++)v.push([x+(X-x)*i/7+R(-6,6),y+(Y-y)*i/7+R(-5,5)]);v.push([X,Y]);blixtar.push({v,t:.34});bits(X,Y,'#bff4ff',10);ton(1300,.14,.09,'sawtooth',160);ton(80,.35,.13,'square',40);blixtTraff(m)}
 /* Guldblixten: allt en blixt träffar kan släppa skärv */
-function blixtTraff(m){const sak=!!NODE[m.t];if(harKombo('guldblixt')&&random()<.5)dropIt('skarv',sak?(m.x+.5)*TS:m.x,sak?(m.y+.5)*TS:m.y);sak?hitObj(m,1):skada(m,kraft(),P.x,P.y)}
+function blixtTraff(m){const sak=!!NODE[m.t];if(harKombo('guldblixt')&&random()<.5)dropIt('skarv',sak?(m.x+.5)*TS:m.x,sak?(m.y+.5)*TS:m.y);sak?hitObj(m,1):skada(m,vkraft(),P.x,P.y)}
 
 /* Yxvirveln: en yxa som kretsar runt spelaren och hugger det den möter */
 function yxvirvel(dt){
   if(!harKombo('yxvirvel')){yxa=null;return}
   yxa??={a:0,nar:new Map()};yxa.a+=dt*4.2;yxa.x=P.x+cos(yxa.a)*30;yxa.y=P.y-6+sin(yxa.a)*22;
-  for(const m of inom(yxa.x,yxa.y,11)){const k=m.o||m.e;if(time-(yxa.nar.get(k)??-9)<.6)continue;yxa.nar.set(k,time);m.o?hitObj(m.o,1):skada(m.e,kraft(),P.x,P.y)}
+  for(const m of inom(yxa.x,yxa.y,11)){const k=m.o||m.e;if(time-(yxa.nar.get(k)??-9)<.6)continue;yxa.nar.set(k,time);m.o?hitObj(m.o,1):skada(m.e,vkraft(),P.x,P.y)}
   if(yxa.nar.size>60)yxa.nar.clear()}
 /* Lyckostjärnan: en fullträff släpper ett slumpat föremål */
 const stjarna=(x,y)=>{if(harKombo('stjarna')){dropIt(random()<.06?'barnsten':pick(['ved','granit','lingon','vass','malm','kol','sand','potatis']),x,y);bits(x,y-8,'#ffe36b',8)}};

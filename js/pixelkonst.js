@@ -6,7 +6,7 @@ function spr(w,h,f,line=1){
     e(x,y,a,b,c){g.fillStyle=c;for(let j=-ceil(b);j<=b;j++)for(let i=-ceil(a);i<=a;i++)if((i/a)**2+(j/b)**2<=1.02)g.fillRect(round(x+i),round(y+j),1,1);return q},
     t(...a){g.fillStyle=a.pop();const[ax,ay,bx,by,cx,cy]=a,x0=floor(min(ax,bx,cx)),x1=ceil(max(ax,bx,cx)),y0=floor(min(ay,by,cy)),y1=ceil(max(ay,by,cy)),s=(x1,y1,x2,y2,x,y)=>(x2-x1)*(y-y1)-(y2-y1)*(x-x1);
       for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const A=s(ax,ay,bx,by,x+.5,y+.5),B=s(bx,by,cx,cy,x+.5,y+.5),C=s(cx,cy,ax,ay,x+.5,y+.5);if((A>=0&&B>=0&&C>=0)||(A<=0&&B<=0&&C<=0))g.fillRect(x,y,1,1)}return q},
-    on(){g.globalCompositeOperation='source-atop';return q},off(){g.globalCompositeOperation='source-over';return q}};
+    x(x,y,w,h){g.clearRect(x,y,w,h);return q},on(){g.globalCompositeOperation='source-atop';return q},off(){g.globalCompositeOperation='source-over';return q}};
   f(q);g.globalCompositeOperation='source-over';
   if(line){const W=w+2,H=h+2,d=g.getImageData(0,0,W,H).data,a=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&d[(y*W+x)*4+3]>100;g.setTransform(1,0,0,1,0,0);g.fillStyle=INK;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(!a(x,y)&&(a(x-1,y)||a(x+1,y)||a(x,y-1)||a(x,y+1)))g.fillRect(x,y,1,1)}
   return c;
@@ -49,22 +49,24 @@ const S={
 };
 /* Vikingen: hornhjälm, rött skägg, blå kolt och rund sköld på ryggen.
    dir 0 = mot spelaren, 1 = bortåt, 2 = i profil. f = steg i gången (0 till 3) */
-const viking=(dir,f,kolt='#2f74ad',skugga='#22547f')=>spr(16,20,q=>{
-  const jarn='#9fb0ba',ljus='#dbe5ea',guld='#e0a93a',horn='#f6ead0',hud='#f0c096',skagg='#c9542a',glans='#ea8440',balte='#5a3526',byxa='#75624c',sko='#4a3030',pals='#e3d2b2',o=[0,1,0,-1][f];
+const viking=(dir,f,kolt='#2f74ad',skugga='#22547f',u={})=>spr(16,20,q=>{
+  const jarn=u.hjalm||'#9fb0ba',ljus=u.hjalm?'#ffffff99':'#dbe5ea',guld='#e0a93a',horn='#f6ead0',hud='#f0c096',skagg='#c9542a',glans='#ea8440',balte='#5a3526',byxa='#75624c',sko='#4a3030',pals='#e3d2b2',o=[0,1,0,-1][f];
+  /* utrustning som syns: u.hjalm, u.kropp (brynja över kolten), u.mantel och u.off (skölden) är färger */
+  const brynja=(x,w)=>{if(!u.kropp)return;q.r(x,12,w,3,u.kropp);for(let i=x+1;i<x+w;i+=2)q.p('#0003',i,13)},mantel=u.mantel||0,skold=u.off||'#c8452f';
   const ben=(a,b)=>q.r(a,16,3,3-max(0,o),byxa).r(b,16,3,3-max(0,-o),byxa).r(a,18-max(0,o),3,2,sko).r(b,18-max(0,-o),3,2,sko);
   if(dir==2){
-    ben(5,9);q.r(4,11,9,6,kolt).r(4,11,2,6,skugga).r(4,15,9,1,balte).r(10,15,2,1,guld).r(4,10,9,2,pals);
+    ben(5,9);if(mantel)q.r(2,10,3,8,mantel).r(2,17,2,1,'#0003');q.r(4,11,9,6,kolt).r(4,11,2,6,skugga).r(4,15,9,1,balte).r(10,15,2,1,guld).r(4,10,9,2,pals);brynja(4,9);
     q.r(4,5,4,5,skagg).r(7,5,6,4,hud).r(13,7,1,2,hud).r(6,8,7,3,skagg).r(8,11,5,2,skagg).r(10,13,2,1,skagg).r(9,9,3,1,glans).p(INK,11,6,11,7);
     q.r(4,2,9,4,jarn).r(6,1,5,1,jarn).r(8,2,3,1,ljus).r(4,5,9,1,guld).r(6,2,2,2,horn).r(5,0,2,2,horn).r(4,-1,1,2,horn);
     q.r(7+o,12,3,3,skugga).r(8+o,14,2,2,hud)}
   else{
-    ben(4,9);q.r(3,11,10,6,kolt).r(3,15,10,1,balte).r(2,11,2,4-max(0,o),skugga).r(12,11,2,4-max(0,-o),skugga).r(2,15-max(0,o),2,1,hud).r(12,15-max(0,-o),2,1,hud).r(3,10,10,2,pals);
-    if(dir==0)q.r(7,15,2,1,guld).r(3,5,10,5,hud).r(3,8,10,3,skagg).r(4,11,8,1,skagg).r(5,12,6,1,skagg).r(7,13,2,1,skagg).r(5,9,2,1,glans).r(9,9,2,1,glans).r(7,8,2,1,hud).p(INK,5,6,5,7,10,6,10,7);
-    else{q.r(3,5,10,5,skagg).r(5,7,1,3,glans).r(10,7,1,3,glans).e(8,13,4.4,4,guld).e(8,13,3.4,3,'#c8452f').r(7,10,2,6,pals).r(5,12,6,2,pals).r(7,12,2,2,jarn)}
+    ben(4,9);if(mantel&&dir==0)q.r(1,11,1,7,mantel).r(14,11,1,7,mantel);q.r(3,11,10,6,kolt).r(3,15,10,1,balte).r(2,11,2,4-max(0,o),skugga).r(12,11,2,4-max(0,-o),skugga).r(2,15-max(0,o),2,1,hud).r(12,15-max(0,-o),2,1,hud).r(3,10,10,2,pals);brynja(3,10);if(mantel&&dir==1)q.r(2,10,12,8,mantel).r(2,10,12,1,'#ffffff33').r(7,11,1,7,'#0002');
+    if(dir==0){q.r(7,15,2,1,guld).r(3,5,10,5,hud).r(3,8,10,3,skagg).r(4,11,8,1,skagg).r(5,12,6,1,skagg).r(7,13,2,1,skagg).r(5,9,2,1,glans).r(9,9,2,1,glans).r(7,8,2,1,hud).p(INK,5,6,5,7,10,6,10,7);if(u.off)q.e(13,14,2.6,3,skold).p(guld,13,14)}
+    else{q.r(3,5,10,5,skagg).r(5,7,1,3,glans).r(10,7,1,3,glans).e(8,13,4.4,4,guld).e(8,13,3.4,3,skold).r(7,10,2,6,pals).r(5,12,6,2,pals).r(7,12,2,2,jarn)}
     q.r(3,2,10,4,jarn).r(5,1,6,1,jarn).r(5,2,3,1,ljus).r(3,5,10,1,guld);if(dir==0)q.r(7,3,2,4,guld);
     q.r(1,2,2,2,horn).r(0,0,2,2,horn).r(13,2,2,2,horn).r(14,0,2,2,horn)}});
 /* figurer[riktning][steg] i grundfärg. Klassernas färger görs i klassfigur() i paneler.js */
-const figurer=(...farg)=>[0,1,2].map(d=>[0,1,2,3].map(f=>viking(d,f,...farg)));
+const figurer=(kolt,skugga,u)=>[0,1,2].map(d=>[0,1,2,3].map(f=>viking(d,f,kolt,skugga,u||{})));
 const HJALTE=figurer();
 const tool=c=>spr(12,12,q=>{for(let i=0;i<9;i++)q.r(1+i,10-i,2,1,'#8f5a36');q.t(4,0,12,0,12,8,c).on().t(6,0,12,0,9,3,'#ffffff66')}),TOOL=[tool('#a59aa6'),tool('#8fb0c4'),tool('#f0981f')];
 const ic=f=>spr(12,12,f),I={
@@ -82,6 +84,17 @@ const ic=f=>spr(12,12,f),I={
  tvilling:ic(q=>q.e(4,5,3.6,4.4,'#e8921d').e(8,7,3.6,4.4,'#ffc04a').p('#fff',7,5,7,6,3,3)),guld:ic(q=>q.e(3.5,3.5,3,3,'#ffd65c').e(8.5,5,3,3,'#f2b632').e(5,9,3,2.6,'#ffd65c').p('#b57c10',3,3,3,4,8,5,8,6,5,9)),
  klover:ic(q=>q.r(6,6,1,6,'#2f7a4c').e(3.5,3.5,2.6,2.6,'#4f9f5c').e(8.5,3.5,2.6,2.6,'#4f9f5c').e(3.5,7.5,2.4,2.2,'#4f9f5c').e(8.5,7.5,2.4,2.2,'#4f9f5c').p('#aada6a',3,3,8,3,3,7,8,7)),hammare:ic(q=>q.r(5,4,2,8,'#8f5a36').r(1,0,10,5,'#8fa2ad').r(1,0,10,1,'#dbe5ea').r(1,4,10,1,'#5f717c')),krona:ic(q=>q.r(1,6,10,5,'#e0a93a').t(1,1,1,7,5,7,'#e0a93a').t(6,0,3,7,9,7,'#e0a93a').t(11,1,7,7,11,7,'#e0a93a').r(1,9,10,1,'#b57c10').p('#c8452f',3,7,9,7).p('#8fd3e6',6,7)),
  skarv:ic(q=>q.e(6,6,5,5,'#d2921a').e(5.6,5.6,4,4,'#ffd65c').r(5,3,2,6,'#b57c10')),hj:ic(q=>q.e(3.4,4,3,3,'#e2463a').e(8.4,4,3,3,'#e2463a').t(0,5,12,5,6,12,'#e2463a').p('#ffb5a8',3,3,2,4)),hjt:ic(q=>q.e(3.4,4,3,3,'#4b6066').e(8.4,4,3,3,'#4b6066').t(0,5,12,5,6,12,'#4b6066'))};
+/* Utrustning: en bild per plats i färgen f. Vapnen ritas som verktygen, med skaftet nere till vänster */
+const utrBild=(p,f,yxa)=>spr(12,12,q=>{const m='#5a3526',l='#ffffff88';
+  if(p=='hand'){for(let i=0;i<3;i++)q.r(1+i,10-i,2,1,m);if(yxa){for(let i=3;i<10;i++)q.r(1+i,10-i,2,1,'#8f5a36');q.t(6,1,11,0,11,7,f).t(6,1,9,4,11,7,f).p(l,10,1,10,2)}else{q.p(m,3,6,4,7,5,8,2,5);for(let i=3;i<10;i++)q.r(1+i,10-i,2,1,f);q.p(l,5,6,7,4,9,2)}}
+  else if(p=='off')q.e(6,6,5,5,f).on().e(6,6,5,5,f).e(4,4,2,2,l).off().e(6,6,1.6,1.6,'#e0a93a');
+  else if(p=='hjalm')q.e(6,7,4.5,4,f).x(0,8,12,4).r(1,7,10,1,'#e0a93a').r(0,3,2,2,'#f6ead0').r(10,3,2,2,'#f6ead0').r(5,7,2,3,f).p(l,4,4,5,4);
+  else if(p=='kropp'){q.r(2,1,8,10,f).r(0,2,2,5,f).r(10,2,2,5,f).r(4,1,4,1,'#e3d2b2');for(let y=3;y<11;y+=2)for(let x=3+(y%4?1:0);x<10;x+=2)q.p('#0003',x,y)}
+  else if(p=='mantel')q.t(3,0,9,0,11,11,f).t(3,0,1,11,11,11,f).r(3,0,6,2,'#e0a93a').r(5,3,1,8,'#0002');
+  else if(p=='balte')q.r(0,4,12,4,f).r(0,4,12,1,'#ffffff44').r(4,3,4,6,'#e0a93a').r(5,4,2,4,f);
+  else if(p=='skor')q.r(1,2,3,7,f).r(1,8,5,3,f).r(7,1,3,7,f).r(7,7,5,3,f).r(1,10,5,1,'#0004').r(7,9,5,1,'#0004');
+  else if(p=='ring')q.e(6,7,4,4,'#e0a93a').x(4,5,4,5).e(6,2.5,2.2,2.2,f).p(l,5,2);
+  else q.t(1,0,6,7,3,0,'#b48a5a').t(11,0,6,7,9,0,'#b48a5a').e(6,8,3,3,f).p(l,5,7)});
 I.yxa=TOOL[0];I.yxa1=TOOL[1];I.yxa2=TOOL[2];
 const URL_={};for(const k in I)URL_[k]=I[k].toDataURL();const img=k=>`<img class="i" alt="" src="${URL_[k]}">`;
 const sprURL={};

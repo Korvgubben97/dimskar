@@ -20,7 +20,7 @@ Spelet sparas i webbläsaren. En sparning från webbversionen följer inte med h
 | `css/style.css` | Färger, typsnitt och layout |
 | `js/bas.js` | Korta hjälpfunktioner |
 | `js/pixelkonst.js` | All grafik, ritad i kod |
-| `js/data.js` | Material, priser, öar, byggnader, recept, klasser, kunskaper och mål |
+| `js/data.js` | Material, priser, öar, byggnader, recept, utrustning, klasser, kunskaper och mål |
 | `js/sprak.js` | Språkval och all text på svenska och engelska |
 | `js/varld.js` | Öarnas form, grottan, kollision och var saker växer |
 | `js/spara.js` | Ny resa, spara och ladda, tre sparplatser |
@@ -51,6 +51,10 @@ Nästan all balans ligger i `js/data.js`:
 Hur stora öarna är står i `OS` i `js/varld.js` (1 = små, 2 = dubbelt så stora). Ändras storleken, byt nummer på `SAVE` i `js/spara.js`, för gamla sparningar passar inte längre.
 
 Fiendernas liv och fart står i `FOE` i `js/varld.js`. Dygnets längd är talet 240 (sekunder) i `js/simulering.js`.
+
+### Utrustning
+
+Vikingen har tio platser: huvudhand, andra handen, hjälm, rustning, mantel, bälte, skor, två ringar och amulett. Allt tillverkas vid slöjdbänken eller ässjan och står i `UTR` i `js/data.js`: plats, verkstad, kostnad, bonus och färg. Bonusarna läggs ihop i `utr()` i `js/varld.js`. Vapnet i huvudhanden byts in automatiskt när man slår mot en fiende, annars håller vikingen hackan. Hjälm, rustning, mantel och sköld syns på vikingen. Engelska namn står i `EN_DATA.UTR` i `js/sprak.js`. Byt inte id på en sak, för de sparas i spelarnas resor.
 
 ### Klasser och kunskaper
 

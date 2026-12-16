@@ -52,3 +52,30 @@ const QU=[['Samla 8 ved och 5 granit. Håll ned musknappen eller mellanslag.',()
  ['Ta reda på var det finns järnmalm och kol.',()=>g.st.malm>0,15],['Bygg en ässja och smält 4 tackjärn.',()=>g.st.tackjarn>=4,20],['Slöjda en järnhacka vid slöjdbänken.',()=>g.tool>0,30],['Lös runornas gåta på Klurskär.',()=>g.fl.runes,50],['Hitta fyrlinsen i grottan på Nypö.',()=>g.fl.boss,80],
  ['Laga Stora fyren på Fyrskär.',()=>g.fl.win,0],['Skärgården lyser igen. Utforska fritt!',()=>0,0]];
 const ORDER=[2,0,3,1],GL=['trekant','ring','fyrkant','kryss'];
+/* ========== UTRUSTNING ==========
+   Platser på vikingen. Ring finns två gånger: ring1 och ring2 tar båda en ring.
+   UTR: id: {n namn, p plats, w verkstad, c kostnad, b bonus, f färg på vikingen}. Id:n sparas, så byt inte namn på dem.
+   Bonusar (summeras över allt man har på sig, se utr() i varld.js):
+   skada = mer skada mot fiender, hj = fler hjärtan, skydd = chans att parera en träff, fart = springa fortare,
+   ork = slag kostar mindre ork, samla = chans till +1 när man samlar, salj = sälja dyrare, xp = mer erfarenhet, mat = mat ger mer ork */
+const PLATS=['hand','off','hjalm','kropp','mantel','balte','skor','ring1','ring2','amulett'];
+const PNAMN={hand:'Huvudhand',off:'Andra handen',hjalm:'Hjälm',kropp:'Rustning',mantel:'Mantel',balte:'Bälte',skor:'Skor',ring1:'Ring',ring2:'Ring',amulett:'Amulett'};
+const UTR={
+ trasvard:{n:'Träsvärd',p:'hand',w:'slojd',c:{ved:8,rep:1},b:{skada:1},f:'#c08a52'},
+ traskold:{n:'Träsköld',p:'off',w:'slojd',c:{ved:10,rep:2},b:{skydd:.15},f:'#a8703f'},
+ repbalte:{n:'Repbälte',p:'balte',w:'slojd',c:{rep:3,vass:4},b:{ork:.2},f:'#b48a5a'},
+ vasskappa:{n:'Vasskappa',p:'mantel',w:'slojd',c:{vass:12,rep:2},b:{fart:.1},f:'#b7a557'},
+ naverskor:{n:'Näverskor',p:'skor',w:'slojd',c:{ved:6,vass:6,rep:1},b:{fart:.1},f:'#c9a77a'},
+ lingonband:{n:'Lingonband',p:'amulett',w:'slojd',c:{lingon:10,rep:2},b:{mat:.3},f:'#d8433a'},
+ jarnsvard:{n:'Järnsvärd',p:'hand',w:'assja',c:{tackjarn:4,ved:2},b:{skada:3},f:'#c9d6dd'},
+ jarnskold:{n:'Järnsköld',p:'off',w:'assja',c:{tackjarn:4,ved:4},b:{skydd:.3},f:'#8796a0'},
+ jarnhjalm:{n:'Järnhjälm',p:'hjalm',w:'assja',c:{tackjarn:3},b:{hj:1},f:'#7d8f9b'},
+ brynja:{n:'Ringbrynja',p:'kropp',w:'assja',c:{tackjarn:6,rep:2},b:{hj:2},f:'#8e9ca6'},
+ jarnskor:{n:'Järnstövlar',p:'skor',w:'assja',c:{tackjarn:3,rep:1},b:{fart:.15,hj:1},f:'#7d8f9b'},
+ spanne:{n:'Järnspänne',p:'balte',w:'assja',c:{tackjarn:2,rep:2},b:{ork:.35},f:'#9fb0ba'},
+ glasring:{n:'Glasring',p:'ring',w:'assja',c:{glas:2,tackjarn:1},b:{samla:.2},f:'#8fd3e6'},
+ barnring:{n:'Bärnstensring',p:'ring',w:'assja',c:{barnsten:3,tackjarn:1},b:{salj:.25},f:'#f0981f'},
+ barnamulett:{n:'Bärnstensamulett',p:'amulett',w:'assja',c:{barnsten:5,rep:1},b:{xp:.3},f:'#f0981f'},
+ barnyxa:{n:'Bärnstensyxa',p:'hand',w:'assja',c:{barnsten:6,tackjarn:4},b:{skada:6},f:'#f0981f'},
+ barnhjalm:{n:'Bärnstenshjälm',p:'hjalm',w:'assja',c:{barnsten:4,tackjarn:2},b:{hj:2},f:'#e9a23a'},
+ jarlskappa:{n:'Jarlens mantel',p:'mantel',w:'assja',c:{barnsten:3,glas:2,rep:4},b:{fart:.15,salj:.15},f:'#8a2f9a'}};
