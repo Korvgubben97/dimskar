@@ -26,7 +26,7 @@ $('fira').onclick=slutaFira;
 /* Utrustning: bilder, text och vad som syns på vikingen */
 const uBild={},vBild={},uImg=id=>`<img class="i" alt="" src="${uBild[id]??=utrBild(UTR[id].p.replace(/\d/,''),UTR[id].f,id.endsWith('yxa')).toDataURL()}">`,
   vapenBild=id=>vBild[id]??=utrBild('hand',UTR[id].f,id.endsWith('yxa')),
-  bonusText=b=>Object.entries(b).map(([k,v])=>tr('bon')[k](v<1?round(v*100):v)).join(', '),
+  bonusText=b=>Object.entries(b).map(([k,v])=>tr('bon')[k](k=='skada'||k=='hj'?v:round(v*100))).join(', '),
   utseende=()=>{const u={};for(const p of['hjalm','kropp','mantel','off'])if(g.eq?.[p])u[p]=UTR[g.eq[p]].f;return Object.keys(u).length?u:null};
 function dockaHtml(){
   const ut=Object.keys(UTR).filter(id=>g.ut?.[id]>0);

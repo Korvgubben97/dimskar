@@ -95,6 +95,7 @@ const utrBild=(p,f,yxa)=>spr(12,12,q=>{const m='#5a3526',l='#ffffff88';
   else if(p=='skor')q.r(1,2,3,7,f).r(1,8,5,3,f).r(7,1,3,7,f).r(7,7,5,3,f).r(1,10,5,1,'#0004').r(7,9,5,1,'#0004');
   else if(p=='ring')q.e(6,7,4,4,'#e0a93a').x(4,5,4,5).e(6,2.5,2.2,2.2,f).p(l,5,2);
   else q.t(1,0,6,7,3,0,'#b48a5a').t(11,0,6,7,9,0,'#b48a5a').e(6,8,3,3,f).p(l,5,7)});
+I.trollved=ic(q=>q.r(0,4,10,5,'#4e3422').r(0,4,10,1,'#6b4a30').e(10,6,1.6,2.4,'#a8865e').p('#6b4a30',10,6).p('#8fa28a',2,5,5,7,7,5,3,8).p('#5f8f4a',1,3,2,3,6,3));
 I.yxa=TOOL[0];I.yxa1=TOOL[1];I.yxa2=TOOL[2];
 const URL_={};for(const k in I)URL_[k]=I[k].toDataURL();const img=k=>`<img class="i" alt="" src="${URL_[k]}">`;
 const sprURL={};

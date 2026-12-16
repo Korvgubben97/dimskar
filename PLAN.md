@@ -10,7 +10,7 @@ Den här filen visar vad som är klart och vad som kommer härnäst. Varning: de
 - Fyra klasser med hemliga träd, milstolpar, legendariska krafter och sex kombinationer
 - Tre sparplatser
 - Långhus med torvtak, drakhuvuden, stig och brunn på Hemskär. Sov i långhuset för att hoppa över natten
-- Ankor på Kvackholmen. På Trollö sover ett mossigt troll som ser ut som en sten, i en tät skog av trolltallar som är svåra att fälla
+- Ankor på Kvackholmen. På Trollö sover ett mossigt troll som ser ut som en sten, i en tät skog av trolltallar som är svåra att fälla. Ungefär en trolltall av hundra ger trollved till trollutrustning, som gör att träd faller fortare
 
 ## Idéer härnäst
 

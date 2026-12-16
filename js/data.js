@@ -1,8 +1,8 @@
 /* ========== DATA ========== */
-const NAME={ved:'Ved',granit:'Granit',lingon:'Lingon',vass:'Vass',malm:'Järnmalm',kol:'Kol',sand:'Sand',barnsten:'Bärnsten',potatis:'Potatis',fisk:'Fisk',tackjarn:'Tackjärn',glas:'Glas',rep:'Rep',rokt:'Rökt fisk',paj:'Lingonpaj',lins:'Fyrlins'};
-const PRICE={ved:1,granit:1,lingon:2,vass:2,malm:4,kol:3,sand:2,barnsten:14,potatis:3,fisk:5,tackjarn:12,glas:10,rep:7,rokt:14,paj:20};
+const NAME={ved:'Ved',trollved:'Trollved',granit:'Granit',lingon:'Lingon',vass:'Vass',malm:'Järnmalm',kol:'Kol',sand:'Sand',barnsten:'Bärnsten',potatis:'Potatis',fisk:'Fisk',tackjarn:'Tackjärn',glas:'Glas',rep:'Rep',rokt:'Rökt fisk',paj:'Lingonpaj',lins:'Fyrlins'};
+const PRICE={ved:1,trollved:6,granit:1,lingon:2,vass:2,malm:4,kol:3,sand:2,barnsten:14,potatis:3,fisk:5,tackjarn:12,glas:10,rep:7,rokt:14,paj:20};
 const FOOD={lingon:[8,0],potatis:[12,0],rokt:[45,1],paj:[70,2]};
-const NODE={bjork:{hp:4,d:{ved:[2,3]},xp:2,s:1},tall:{hp:6,d:{ved:[3,5]},xp:3,s:1},trolltall:{hp:14,d:{ved:[5,8]},xp:7,s:1},granit:{hp:5,d:{granit:[2,3]},xp:2,s:1},lingon:{hp:1,d:{lingon:[1,3]},xp:1},vass:{hp:2,d:{vass:[1,3]},xp:1},jarn:{hp:8,d:{malm:[1,2],granit:[0,1]},xp:5,s:1},kolb:{hp:7,d:{kol:[2,3]},xp:4,s:1},sand:{hp:3,d:{sand:[2,3]},xp:2},barn:{hp:16,d:{barnsten:[1,2]},xp:12,s:1,tier:1}};
+const NODE={bjork:{hp:4,d:{ved:[2,3]},xp:2,s:1},tall:{hp:6,d:{ved:[3,5]},xp:3,s:1},trolltall:{hp:14,d:{ved:[5,8]},xp:7,s:1,sall:{trollved:.01}},granit:{hp:5,d:{granit:[2,3]},xp:2,s:1},lingon:{hp:1,d:{lingon:[1,3]},xp:1},vass:{hp:2,d:{vass:[1,3]},xp:1},jarn:{hp:8,d:{malm:[1,2],granit:[0,1]},xp:5,s:1},kolb:{hp:7,d:{kol:[2,3]},xp:4,s:1},sand:{hp:3,d:{sand:[2,3]},xp:2},barn:{hp:16,d:{barnsten:[1,2]},xp:12,s:1,tier:1}};
 /* \u00ad i öarnas namn är osynliga brytpunkter, så att långa namn kan delas på kartan */
 const ISL='..r...gls.dtHbk.vam...z..',DEF={
  H:{n:'Hem\u00adskär',g:['#7fb56a','#93c679','#6aa45c'],c:{bjork:5,granit:5,lingon:3,vass:1}},t:{n:'Trollö',g:['#5f9a67','#6fac72','#4f8a5c'],c:{trolltall:16,tall:3,granit:2,lingon:2}},
@@ -57,7 +57,8 @@ const ORDER=[2,0,3,1],GL=['trekant','ring','fyrkant','kryss'];
    UTR: id: {n namn, p plats, w verkstad, c kostnad, b bonus, f färg på vikingen}. Id:n sparas, så byt inte namn på dem.
    Bonusar (summeras över allt man har på sig, se utr() i varld.js):
    skada = mer skada mot fiender, hj = fler hjärtan, skydd = chans att parera en träff, fart = springa fortare,
-   ork = slag kostar mindre ork, samla = chans till +1 när man samlar, salj = sälja dyrare, xp = mer erfarenhet, mat = mat ger mer ork */
+   ork = slag kostar mindre ork, samla = chans till +1 när man samlar, salj = sälja dyrare, xp = mer erfarenhet, mat = mat ger mer ork,
+   trad = träd tar mer skada (0.5 = 50 % mer) */
 const PLATS=['hand','off','hjalm','kropp','mantel','balte','skor','ring1','ring2','amulett'];
 const PNAMN={hand:'Huvudhand',off:'Andra handen',hjalm:'Hjälm',kropp:'Rustning',mantel:'Mantel',balte:'Bälte',skor:'Skor',ring1:'Ring',ring2:'Ring',amulett:'Amulett'};
 const UTR={
@@ -78,4 +79,10 @@ const UTR={
  barnamulett:{n:'Bärnstensamulett',p:'amulett',w:'assja',c:{barnsten:5,rep:1},b:{xp:.3},f:'#f0981f'},
  barnyxa:{n:'Bärnstensyxa',p:'hand',w:'assja',c:{barnsten:6,tackjarn:4},b:{skada:6},f:'#f0981f'},
  barnhjalm:{n:'Bärnstenshjälm',p:'hjalm',w:'assja',c:{barnsten:4,tackjarn:2},b:{hj:2},f:'#e9a23a'},
+ /* trollved: ungefär en trolltall av hundra ger en bit (sall i NODE) */
+ trollskold:{n:'Trollsköld',p:'off',w:'slojd',c:{trollved:1,ved:10,rep:2},b:{skydd:.25,hj:1},f:'#4e6a44'},
+ lavkappa:{n:'Lavkappa',p:'mantel',w:'slojd',c:{trollved:1,vass:8,rep:2},b:{fart:.15,ork:.15},f:'#8fa28a'},
+ trollamulett:{n:'Trollamulett',p:'amulett',w:'slojd',c:{trollved:1,lingon:6,rep:1},b:{trad:.5},f:'#5f8f4a'},
+ rotring:{n:'Rotring',p:'ring',w:'slojd',c:{trollved:1,glas:1},b:{samla:.15,trad:.25},f:'#6b4a30'},
+ trollyxa:{n:'Trollyxa',p:'hand',w:'assja',c:{trollved:2,tackjarn:4},b:{skada:4,trad:1},f:'#4e6a44'},
  jarlskappa:{n:'Jarlens mantel',p:'mantel',w:'assja',c:{barnsten:3,glas:2,rep:4},b:{fart:.15,salj:.15},f:'#8a2f9a'}};
