@@ -1,0 +1,52 @@
+/* ========== VÄRLD ========== */
+const PW=16,PH=14,CW=5,WW=PW*CW,WH=PH*5;
+const plots=[...ISL].map((k,i)=>k=='.'?null:{i,k,x:i%5,y:floor(i/5),...DEF[k],fog:1});
+const pIdx=(tx,ty)=>tx<0||ty<0||tx>=WW||ty>=WH?-1:floor(ty/PH)*5+floor(tx/PW),plotAt=(tx,ty)=>plots[pIdx(tx,ty)]||null;
+const land=new Uint8Array(WW*WH);
+for(const p of plots)if(p){const cx=p.x*PW+7.5,cy=p.y*PH+6.5,s=p.i*1.7;for(let y=1;y<PH-1;y++)for(let x=1;x<PW-1;x++){const dx=p.x*PW+x-cx,dy=p.y*PH+y-cy,a=atan2(dy,dx),n=1+.13*sin(a*3+s)+.1*sin(a*5+s*2.3);if((dx/(6.1*n))**2+(dy/(4.9*n))**2<1)land[(p.y*PH+y)*WW+p.x*PW+x]=1}}
+const over={w:WW,h:WH,tile:land.slice(),obj:new Map(),en:[],id:'over'};
+let terrain;{
+  terrain=document.createElement('canvas');terrain.width=WW*TS;terrain.height=WH*TS;const G=terrain.getContext('2d'),W=WW*TS,Hh=WH*TS,im=G.createImageData(W,Hh),D=im.data,m=new Uint8Array(W*Hh);
+  const L=(x,y)=>x<0||y<0||x>=WW||y>=WH?0:land[y*WW+x],rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+  for(const p of plots)if(p)p.rgb=p.g.map(rgb);
+  for(let y=0;y<Hh;y++)for(let x=0;x<W;x++){const fx=x/TS-.5,fy=y/TS-.5,ix=floor(fx),iy=floor(fy),u=fx-ix,v=fy-iy;const a=(L(ix,iy)*(1-u)+L(ix+1,iy)*u)*(1-v)+(L(ix,iy+1)*(1-u)+L(ix+1,iy+1)*u)*v;m[y*W+x]=a+.07*sin(x*.31+y*.17)+.05*sin(y*.43-x*.11)>.4?1:0}
+  const set=(i,c,a=255)=>{D[i*4]=c[0];D[i*4+1]=c[1];D[i*4+2]=c[2];D[i*4+3]=a};const R1=rgb('#b08e8c'),R2=rgb('#8d6f78'),R3=rgb('#6a5566');
+  const sm=(x,y)=>{const a=floor(x),b=floor(y),u=x-a,v=y-b;return(hash(a,b)*(1-u)+hash(a+1,b)*u)*(1-v)+(hash(a,b+1)*(1-u)+hash(a+1,b+1)*u)*v};
+  for(let y=0;y<Hh;y++)for(let x=0;x<W;x++){const i=y*W+x;if(m[i]){const p=plotAt(floor(x/TS),floor(y/TS));if(!p)continue;const n=sm(x/19,y/15),e=!m[i-W]||!m[i-1]||!m[i+1],h=hash(x,y);set(i,e?p.rgb[1]:n>.62?p.rgb[1]:n<.3?p.rgb[2]:p.rgb[0]);if(h>.992&&!e)set(i,p.rgb[h>.996?1:2])}
+   else{let k=0;for(let j=1;j<=9;j++)if(y>=j&&m[i-W*j]){k=j;break}if(k&&k<8){const c=hash(floor(x/5),floor(y/6));set(i,k==1?R3:k<5?(c>.5?R1:R2):R2);if(k>6)set(i,R3)}else if(k)set(i,[220,244,240],200);
+     else if(m[i+1]||m[i-1]||m[min(i+W,W*Hh-1)])set(i,[220,244,240],150)}}
+  for(const p of plots)if(p)for(let n=0;n<34;n++){const x=floor((p.x+hash(n,p.i))*W/5),y=floor((p.y+hash(p.i+9,n))*Hh/5),i=y*W+x;if(x<4||!m[i]||!m[i+3]||!m[i+W*3])continue;const q=p.k;
+    if('tHavs'.includes(q)){set(i,p.rgb[2]);set(i-W,p.rgb[2]);set(i+2,p.rgb[2]);set(i+1-W*2,p.rgb[1]);if(n%5==0)for(const o of[-W*2,-W*2+2,-W*3+1])set(i+o,[250,246,230])}
+    else if('lk'.includes(q)){for(const o of[0,2,-W+1,-W*2,-W*2+3,-W+3])set(i+o,o%2?[176,92,156]:[203,124,180])}
+    else if('brz'.includes(q)){if(n%3==0)for(const o of[0,1,2,-W,-W+1,-W+2,-W*2+1])set(i+o,[250,232,214])}else for(const o of[0,1,W+1,W+2])set(i+o,p.rgb[2])}
+  G.putImageData(im,0,0);
+}
+/* grottan */
+const CV={w:21,h:29};const cave={...CV,id:'cave',tile:new Uint8Array(CV.w*CV.h),obj:new Map(),en:[],pr:[]};
+let caveImg;{const a=(x0,y0,x1,y1)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)cave.tile[y*CV.w+x]=1};a(2,2,18,9);a(10,10,10,10);a(4,11,16,17);a(10,18,10,18);a(2,19,18,25);a(10,26,10,27);for(const[x,y]of[[2,2],[18,2],[2,9],[18,9],[2,19],[18,19],[2,25],[18,25],[6,22],[14,22],[4,11],[16,11]])cave.tile[y*CV.w+x]=0;
+  caveImg=document.createElement('canvas');caveImg.width=CV.w*TS;caveImg.height=CV.h*TS;const G=caveImg.getContext('2d'),r=(x,y,w,h,c)=>{G.fillStyle=c;G.fillRect(x,y,w,h)};r(0,0,999,999,'#2a2036');
+  for(let y=0;y<CV.h;y++)for(let x=0;x<CV.w;x++){const X=x*TS,Y=y*TS,t=cave.tile[y*CV.w+x];if(t){r(X,Y,16,16,(x+y)%2?'#6c6380':'#665d7a');if(hash(x,y)>.6)r(X+hash(y,x)*12,Y+9,3,2,'#564d6a');if(hash(x+5,y)>.8)r(X+4,Y+4,2,1,'#8a80a0')}
+    else if(y+1<CV.h&&cave.tile[(y+1)*CV.w+x]){r(X,Y,16,16,'#8d7a94');r(X,Y,16,4,'#4a3c5a');r(X,Y+9,16,1,'#6f5f7a');r(X+(y%2?5:10),Y+4,1,5,'#6f5f7a');r(X+3,Y+10,1,6,'#6f5f7a');r(X,Y+15,16,1,'#463a55')}else r(X,Y,16,16,hash(x,y)>.8?'#33283f':'#2a2036')}}
+
+let g,M=over,P,drops=[],fx=[],fl=[],started=false,build=null,panel=null,time=0;
+const key=(x,y,m=M)=>y*m.w+x;
+const put=(m,x,y,o,w=1)=>{o.x=x;o.y=y;o.w=w;m.obj.set(key(x,y,m),o);for(let j=0;j<w;j++)for(let i=0;i<w;i++)if(i||j)m.obj.set(key(x+i,y+j,m),{ref:o});return o};
+const at=(x,y,m=M)=>{const o=m.obj.get(key(x,y,m));return o?.ref||o};
+const rem=(m,o)=>{for(let j=0;j<o.w;j++)for(let i=0;i<o.w;i++)m.obj.delete(key(o.x+i,o.y+j,m))};
+const owned=p=>p&&g.own.includes(p.i),SOLID=o=>o&&(NODE[o.t]?NODE[o.t].s:!['odl','brygga','ut'].includes(o.t)&&!(o.t=='grind'&&o.open));
+function solid(tx,ty){if(tx<0||ty<0||tx>=M.w||ty>=M.h||!M.tile[key(tx,ty)])return true;if(M==over&&!owned(plotAt(tx,ty)))return true;return SOLID(at(tx,ty))}
+const blocked=(x,y,r=4)=>solid(floor((x-r)/TS),floor((y-3)/TS))||solid(floor((x+r)/TS),floor((y-3)/TS))||solid(floor((x-r)/TS),floor((y+1)/TS))||solid(floor((x+r)/TS),floor((y+1)/TS));
+const has=s=>g.sk.includes(s),count=k=>g.inv[k]||0,can=c=>Object.keys(c).every(k=>count(k)>=c[k]),pay=c=>{for(const k in c)g.inv[k]-=c[k]};
+const maxHp=()=>5+(has('seg')?2:0),need=()=>round(14*1.28**(g.lv-1)),landCost=()=>round((LAND[g.own.length-1]||999)*(has('prutare')?.8:1));
+const adj=p=>plots.some(q=>q&&owned(q)&&abs(q.x-p.x)+abs(q.y-p.y)==1);
+
+function spawn(p,n=1){const tot=Object.values(p.c).reduce((a,b)=>a+b,0);let c=0;for(let y=0;y<PH;y++)for(let x=0;x<PW;x++){const o=over.obj.get((p.y*PH+y)*WW+p.x*PW+x);if(o&&NODE[o.t])c++}
+  for(let a=0;a<n*8&&n>0;a++){if(c>=tot*1.25)return;const x=p.x*PW+RI(1,PW-2),y=p.y*PH+RI(1,PH-2);if(land[y*WW+x]!=1||over.obj.has(y*WW+x))continue;const mx=abs(x-(p.x*PW+8))<1||abs(y-(p.y*PH+7))<1;if(mx&&random()<.85)continue;if(P&&M==over&&hypot(P.x/TS-x-.5,P.y/TS-y-.5)<1.6)continue;
+    let r=random()*tot,k;for(k in p.c)if((r-=p.c[k])<0)break;put(over,x,y,{t:k,hp:NODE[k].hp,born:time});c++;n--}}
+function bridge(p){for(const q of plots)if(q&&owned(q)&&abs(q.x-p.x)+abs(q.y-p.y)==1){let x=p.x*PW+8,y=p.y*PH+7;const X=q.x*PW+8,Y=q.y*PH+7;while(x!=X||y!=Y){x+=sign(X-x);y+=sign(Y-y);if(!over.tile[y*WW+x])over.tile[y*WW+x]=2}}}
+function fixed(){const pl=k=>plots.find(p=>p?.k==k),o=(k,dx,dy,ob,w=1)=>{const p=pl(k),x=p.x*PW+dx,y=p.y*PH+dy;for(let j=0;j<w;j++)for(let i=0;i<w;i++)over.tile[(y+j)*WW+x+i]||=1;return put(over,x,y,ob,w)};
+  o('d',6,3,{t:'grotta'},2);o('z',6,3,{t:'fyr'},2);[0,1,2,3].forEach(n=>o('s',[4,6,9,11][n],[5,3,3,5][n],{t:'runa',n}));o('s',7,5,{t:'kista',id:'rk',lock:1});o('k',8,4,{t:'skylt',id:'runor'});o('H',9,5,{t:'skylt',id:'hem'});o('v',4,4,{t:'granit',hp:NODE.granit.hp*3,secret:1})}
+function caveSet(){cave.obj.clear();cave.en=[];cave.pr=[];put(cave,10,27,{t:'ut'});put(cave,10,18,{t:'grind',id:1,open:g.fl.g1});put(cave,10,10,{t:'grind',id:2,open:g.fl.g2});[7,9,11,13].forEach((x,n)=>put(cave,x,13,{t:'skal',n,on:!!g.fl.g2||n==1}));
+  if(!g.fl.g1)for(const[t,x,y]of[['krabba',5,21],['krabba',15,21],['fladdra',8,20],['fladdra',13,20],['krabba',10,20]])foe(cave,t,x*TS+8,y*TS+8);if(!g.fl.boss)foe(cave,'boss',10.5*TS,5*TS)}
+const FOE={krabba:{hp:4,sp:24,xp:4,c:[1,3]},dimling:{hp:4,sp:25,xp:5,c:[2,4],fly:1},fladdra:{hp:3,sp:44,xp:4,c:[1,3],fly:1},boss:{hp:46,sp:20,xp:60,c:[60,60]}};
+function foe(m,t,x,y){m.en.push({t,x,y,hp:FOE[t].hp,kx:0,ky:0,cd:R(.5,2),a:R(0,6),hit:0,st:'w',b:random()*9})}

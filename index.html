@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8">
+<title>Dimskär</title>
+<meta name="claude:search" content="Dimskär is a 2D pixel-art open-world game in Swedish about gathering, crafting, base building and exploring. The player is an otter lighthouse keeper in a yellow raincoat who buys fog-covered islets, learns skills, solves a rune puzzle, clears a cave with a crab boss and lights the great lighthouse. Progress is saved in the browser. A cozy survival crafting game in the spirit of Forager and Stardew Valley, with original art.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<canvas id="c" aria-label="Spelvärlden Dimskär"></canvas><canvas id="o"></canvas>
+
+<div id="hud" hidden>
+  <div id="stat"><div id="hp"></div><div class="bar"><i id="en" style="background:#7ed49a"></i></div>Ork<div class="bar"><i id="xp" style="background:#ffd65c"></i></div><span id="lv">Nivå 1</span></div>
+  <div id="quest"><b>Mål</b><span id="qt"></span></div>
+  <div id="tr"><div id="coin" class="px"></div><div id="mini"></div></div>
+  <div id="msg" class="px" aria-live="polite"></div><div id="hint" hidden><span></span></div>
+  <div id="stick"><i></i></div><div id="tb"><button id="bE">Använd</button><button id="bS">Slå</button></div>
+  <div id="nav"><button data-tab="bygg">Bygg</button><button data-tab="vaska">Väska</button><button data-tab="kunskap">Kunskap<em id="pts" hidden></em></button><button data-tab="karta">Karta</button><button data-tab="meny">Meny</button></div>
+</div>
+
+<div id="panel" role="dialog" aria-labelledby="ph" hidden><header><h2 id="ph"></h2><button data-a="close">Stäng</button></header><div id="pb"></div></div>
+<div id="start"><h1>Dimskär</h1><section><div><div><h2>Skärgården har slocknat</h2><p>Samla, bygg och handla. Köp öarna en efter en så lättar dimman, och tänd till sist Stora fyren.</p></div><div class="b"><button id="cont" hidden>Fortsätt</button><button id="new">Ny resa</button></div></div></section></div>
+
+<!-- Ordningen är viktig: varje fil bygger på dem ovanför -->
+<script src="js/bas.js"></script>
+<script src="js/pixelkonst.js"></script>
+<script src="js/data.js"></script>
+<script src="js/varld.js"></script>
+<script src="js/spara.js"></script>
+<script src="js/ljud.js"></script>
+<script src="js/handelser.js"></script>
+<script src="js/paneler.js"></script>
+<script src="js/inmatning.js"></script>
+<script src="js/simulering.js"></script>
+<script src="js/ritning.js"></script>
+<script src="js/start.js"></script>
+</body></html>

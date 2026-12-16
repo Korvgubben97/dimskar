@@ -1,0 +1,5 @@
+/* ========== LJUD ========== */
+let ac,mg,mute=false,sea;
+function audio(){if(ac){ac.resume?.();return}try{ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=mute?0:.5;mg.connect(ac.destination);const b=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=random()*2-1;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),G=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();s.buffer=b;s.loop=true;f.frequency.value=420;G.gain.value=.035;l.frequency.value=.13;lg.gain.value=.022;l.connect(lg).connect(G.gain);s.connect(f).connect(G).connect(mg);s.start();l.start()}catch(e){ac=null}}
+function ton(f,t=.1,v=.12,ty='square',to=f,w=0){if(!ac)return;const o=ac.createOscillator(),G=ac.createGain(),n=ac.currentTime+w;o.type=ty;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+t);G.gain.setValueAtTime(v,n);G.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(G).connect(mg);o.start(n);o.stop(n+t)}
+const tune=(a,ty='triangle')=>a.forEach((f,i)=>ton(f,.2,.14,ty,f,i*.09));
