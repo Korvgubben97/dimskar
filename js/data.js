@@ -1,7 +1,7 @@
 /* ========== DATA ========== */
-const NAME={ved:'Ved',trollved:'Trollved',granit:'Granit',lingon:'Lingon',svamp:'Kantareller',vass:'Vass',malm:'Järnmalm',kol:'Kol',sand:'Sand',barnsten:'Bärnsten',potatis:'Potatis',fisk:'Fisk',tackjarn:'Tackjärn',glas:'Glas',rep:'Rep',rokt:'Rökt fisk',paj:'Lingonpaj',lins:'Fyrlins'};
-const PRICE={ved:1,trollved:30,granit:1,lingon:2,svamp:4,vass:2,malm:4,kol:3,sand:2,barnsten:14,potatis:3,fisk:5,tackjarn:12,glas:10,rep:7,rokt:14,paj:20};
-const FOOD={lingon:[8,0],svamp:[14,0],potatis:[12,0],rokt:[45,1],paj:[70,2]};
+const NAME={ved:'Ved',trollved:'Trollved',granit:'Granit',lingon:'Lingon',svamp:'Kantareller',vass:'Vass',malm:'Järnmalm',kol:'Kol',sand:'Sand',barnsten:'Bärnsten',potatis:'Potatis',fisk:'Fisk',tackjarn:'Tackjärn',glas:'Glas',rep:'Rep',rokt:'Rökt fisk',paj:'Lingonpaj',lins:'Fyrlins',honung:'Honung',mjod:'Mjöd'};
+const PRICE={ved:1,trollved:30,granit:1,lingon:2,svamp:4,vass:2,malm:4,kol:3,sand:2,barnsten:14,potatis:3,fisk:5,tackjarn:12,glas:10,rep:7,rokt:14,paj:20,honung:12,mjod:30};
+const FOOD={lingon:[8,0],svamp:[14,0],potatis:[12,0],rokt:[45,1],paj:[70,2],honung:[20,0],mjod:[80,2]};
 const NODE={bjork:{hp:5,d:{ved:[1,2]},xp:2,s:1},tall:{hp:7,d:{ved:[2,3]},xp:3,s:1},trolltall:{hp:16,d:{ved:[3,5]},xp:7,s:1,sall:{trollved:.01}},granit:{hp:6,d:{granit:[1,2]},xp:2,s:1},lingon:{hp:1,d:{lingon:[1,2]},xp:1},svamp:{hp:1,d:{svamp:[1,2]},xp:1},vass:{hp:2,d:{vass:[1,2]},xp:1},jarn:{hp:10,d:{malm:[1,1],granit:[0,1]},xp:5,s:1},kolb:{hp:8,d:{kol:[1,2]},xp:4,s:1},sand:{hp:3,d:{sand:[1,2]},xp:2},barn:{hp:18,d:{barnsten:[1,1]},xp:12,s:1,tier:1}};
 /* \u00ad i öarnas namn är osynliga brytpunkter, så att långa namn kan delas på kartan */
 const ISL='..r...gls.dtHbk.vam...z..',DEF={
@@ -20,13 +20,18 @@ const BLD={slojd:{n:'Slöjdbänk',w:2,c:{ved:8,granit:5},t:'Gör rep och bättre
  nat:{n:'Fiskenät',w:1,c:{rep:2,ved:4},t:'Ställs i vattnet. Fångar fisk på egen hand.',sk:'fiskare',water:1},rokeri:{n:'Rökeri',w:2,c:{ved:16,granit:8,tackjarn:2},t:'Lagar mat som ger mycket ork.',sk:'fiskare'},odl:{n:'Odlingslåda',w:1,c:{ved:6,vass:4},t:'Ger potatis om och om igen.',sk:'odlare'},
  lykta:{n:'Lykta',w:1,c:{tackjarn:1,glas:1,ved:2},t:'Håller dimlingar borta och får ön att växa snabbare.',sk:'tandare'},brygga:{n:'Brygga',w:1,c:{ved:3},t:'En gångbar ruta över vatten.',water:1},
  vedbod:{n:'Vedbod',w:2,c:{ved:20,granit:6},t:'Träd på den här ön ger 1 ved extra.'},stenbod:{n:'Stenhuggarbod',w:2,c:{granit:20,ved:10},t:'Sten, malm och kol på den här ön ger 1 extra.'},
- langhus:{n:'Långhus',w:2,c:{ved:40,granit:20,rep:4},t:'+1 hjärta. Står du nära fylls orken på av sig själv.'}};
+ langhus:{n:'Långhus',w:2,c:{ved:40,granit:20,rep:4},t:'+1 hjärta. Står du nära fylls orken på av sig själv.'},
+ runverk:{n:'Runverkstad',w:2,c:{granit:30,ved:20,tackjarn:6,glas:2},t:'Väcker en järnträl som hugger träd och sten på ön och bär hem det åt dig.'},
+ bikupa:{n:'Bikupa',w:1,c:{ved:10,vass:6},t:'Bina gör honung av sig själva. Honung säljs dyrt och blir mjöd i rökeriet.'},
+ utkikstorn:{n:'Utkikstorn',w:2,c:{ved:30,granit:10,rep:3},t:'Visar var malm, bärnsten och kistor finns på öarna runt omkring.'},
+ bastu:{n:'Bastu',w:2,c:{ved:30,granit:15,tackjarn:2},t:'Står du nära läker du ett hjärta i taget.'}};
 /* Verkstäder kan byggas ut till nivå 3. NIVA[byggnad] = [kostnad för nivå 2, kostnad för nivå 3].
-   Verkstäder arbetar 1,5 och 2 gånger så snabbt, boden betalar 15 och 30 % mer. Utrustning av järn kräver ässja nivå 2 och av bärnsten nivå 3 */
+   Verkstäder arbetar 1,5 och 2 gånger så snabbt, boden betalar 15 och 30 % mer och runverkstaden väcker 2 och 3 järnträlar. Utrustning av järn kräver ässja nivå 2 och av bärnsten nivå 3 */
 const NIVA={slojd:[{ved:25,granit:10,rep:4},{ved:40,tackjarn:6,rep:8}],assja:[{granit:30,ved:10,tackjarn:4},{granit:50,tackjarn:10,glas:4}],
- rokeri:[{ved:30,granit:15,tackjarn:3},{ved:40,tackjarn:6,glas:3}],bod:[{ved:30,granit:20,rep:4},{ved:40,tackjarn:6,glas:4}]},NFART=[1,1.5,2],NPRIS=[1,1.15,1.3];
+ rokeri:[{ved:30,granit:15,tackjarn:3},{ved:40,tackjarn:6,glas:3}],bod:[{ved:30,granit:20,rep:4},{ved:40,tackjarn:6,glas:4}],
+ runverk:[{granit:30,tackjarn:8,glas:3},{tackjarn:12,glas:4,barnsten:4}]},NFART=[1,1.5,2],NPRIS=[1,1.15,1.3];
 const REC={slojd:[{o:'rep',n:1,c:{vass:3},s:2},{tool:1,c:{tackjarn:4,rep:2,ved:8},n:'Järnhacka',t:'Dubbel kraft. Rår på bärnsten.'},{tool:2,c:{barnsten:6,tackjarn:4,rep:3},n:'Bärnstenshacka',t:'Fyra gånger kraften.'}],
- assja:[{o:'tackjarn',n:1,c:{malm:2,kol:1},s:5},{o:'glas',n:1,c:{sand:2,kol:1},s:5},{o:'kol',n:1,c:{ved:3},s:4}],rokeri:[{o:'rokt',n:1,c:{fisk:1,ved:1},s:5},{o:'paj',n:1,c:{lingon:4,potatis:1,ved:1},s:7}]};
+ assja:[{o:'tackjarn',n:1,c:{malm:2,kol:1},s:5},{o:'glas',n:1,c:{sand:2,kol:1},s:5},{o:'kol',n:1,c:{ved:3},s:4}],rokeri:[{o:'rokt',n:1,c:{fisk:1,ved:1},s:5},{o:'paj',n:1,c:{lingon:4,potatis:1,ved:1},s:7},{o:'mjod',n:1,c:{honung:2,ved:1},s:6}]};
 /* Klasser: [namn, tolv passiva kunskaper som [id, namn, beskrivning, ikon]].
    Trädet är lika för alla klasser. Plats 4, 5, 10 och 11 är milstolpar och plats 12 är legendarisk (se RANG).
    Platserna 8 till 11 kom till senare. Den legendariska låg förut på plats 8, men id:t är detsamma.
@@ -38,7 +43,7 @@ const SK=[
   ['mjod','Mjödhornet','Varje besegrad fiende ger 15 ork','horn'],['skoldmo','Sköldmö','25 % chans att parera en träff','skold'],
   ['bersark','Bärsärkargång','Besegrar du en fiende slår du dubbelt så hårt i 6 sekunder','flamma'],['valkyria','Valkyrian','En valkyria räddar dig när du svimmar. Högst en gång var tredje minut','vinge'],
  ['ragnarok','Ragnarök','Vart tionde slag skakar marken och krossar allt omkring dig','vag']],
- ['Strövare',['plockare','Plockare','Chans till +1 av allt du samlar','ved'],['magnet','Långa armar','Saker dras till dig på långt håll','magnet'],['simmare','Snabb','Spring 25 % fortare','stovel'],
+ ['Strövare',['plockare','Plockare','Chans till +1 av allt du samlar','ved'],['magnet','Långa armar','Du plockar upp saker på mer än dubbelt så långt håll','magnet'],['simmare','Snabb','Spring 25 % fortare','stovel'],
   ['rytm','Arbetsrytm','Varje träff gör nästa slag lite snabbare','rytm'],['tur','Fullträff','Var fjärde träff gör trippel skada','klover'],
   ['uthallig','Uthållig','Varje slag kostar halva orken','rokt'],['gava','Skogens gåva','Det du fäller ger ibland ork tillbaka','lingon'],
   ['lattfot','Lätta fötter','Du saktar inte ned när du slår','stovel'],['ekorre','Ekorrens flit','Allt du plockar upp ger 1 erfarenhet','ved'],

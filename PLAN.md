@@ -10,6 +10,7 @@ Den här filen visar vad som är klart och vad som kommer härnäst. Varning: de
 - Fyra klasser med tolv kunskaper var: fyra milstolpar och en legendarisk kraft per klass, och sexton kombinationer
 - Tre sparplatser
 - Öar kostar skärv och material. Vedbod, stenhuggarbod och långhus ger bonusar, och verkstäder och handelsbod kan byggas ut till nivå 3
+- Saker dras inte längre till spelaren, man plockar upp det som ligger inom räckhåll (Långa armar ger längre räckhåll). Runverkstad med järnträlar som hugger och bär hem, bikupa med honung och mjöd, utkikstorn och bastu
 - Långhus med torvtak, drakhuvuden, stig och brunn på Hemskär. Sov i långhuset för att hoppa över natten
 - Ankor på Kvackholmen. På Trollö sover ett mossigt troll som ser ut som en sten, i en tät skog av trolltallar som är svåra att fälla. Kantareller växer i mossan. Ungefär en trolltall av hundra ger trollved till trollutrustning, som gör att träd faller fortare. Väck trollet för en svår strid och en kista, eller mata det med 50 kantareller så blir det en vän som slåss med en gren. Spindlar i trollskogen
 
