@@ -58,7 +58,11 @@ function klass(){let b=-1,m=0;SK.forEach((c,i)=>{const ids=c.slice(1).map(k=>k[0
 const nas=(c,i)=>!has(SK[c][i][0])&&(!KRAV[i].length||KRAV[i].some(j=>has(SK[c][j][0]))),kanVelja=(c,i)=>g.sp>0&&nas(c,i);
 /* finns det en milstolpe eller legendarisk kunskap att välja just nu? */
 const storVantar=()=>SK.some((c,i)=>c.some((k,j)=>j&&RANG[j]&&kanVelja(i,j)));
-const maxHp=()=>5+(has('seg')?2:0)+utr('hj'),need=()=>round(12*1.16**(g.lv-1)),landCost=()=>round((LAND[g.own.length-1]||999)*(has('prutare')?.8:1));
+const maxHp=()=>5+(has('seg')?2:0)+utr('hj')+(finns('langhus')?1:0),need=()=>round(12*1.16**(g.lv-1)),landCost=()=>round((LAND[g.own.length-1]||999)*(has('prutare')?.8:1));
+/* materialet nästa ö kostar. Det man aldrig har fått tag i byts mot granit, så att man inte kan fastna */
+const landMat=()=>{const m={};for(const[k,v]of Object.entries(LANDMAT[g.own.length-1]||{})){const q=['tackjarn','glas','barnsten'].includes(k)&&!g.st[k]?'granit':k,n=ceil(v*(q!=k?3:1)*(has('prutare')?.8:1));m[q]=(m[q]||0)+n}return m};
+/* finns det en byggnad av sorten t, på ön p eller någonstans? */
+const finns=(t,p)=>{for(const o of over.obj.values())if(o.t==t&&!o.ref&&(!p||plotAt(o.x,o.y)==p))return o;return null};
 const adj=p=>plots.some(q=>q&&owned(q)&&abs(q.x-p.x)+abs(q.y-p.y)==1);
 
 function spawn(p,n=1){const tot=Object.values(p.c).reduce((a,b)=>a+b,0);let c=0;for(let y=0;y<PH;y++)for(let x=0;x<PW;x++){const o=over.obj.get((p.y*PH+y)*WW+p.x*PW+x);if(o&&NODE[o.t])c++}

@@ -23,6 +23,7 @@ Dimskär is a cozy 2D pixel-art game: a little Viking lighthouse keeper buys fog
 - Fun comes first (Cristian, 2026-12-16). Powers should feel strong, and the game should not hold the player back. Don't weaken skills or combinations to balance the game unless William or Cristian asks. If it turns out too easy, they will look at it later.
 - Players choose freely between the classes and may mix them. Never lock a player to one class.
 - Players see what a skill does as soon as they can reach it, so they can choose with care. Deeper skills stay hidden (Cristian, 2026-12-16).
+- Less material, buildings that matter, islands cost materials (Cristian, 2026-12-16): trees and stones give about half as much, new buildings give bonuses (woodshed, stonecutter's hut, longhouse), workshops and the trading post can be upgraded to level 3, and each island costs coins plus materials.
 - Bigger trees and faster levels (Cristian, 2026-12-16): 12 skills per class with four milestones each, 16 combinations, and each level needs 16% more experience than the one before (it was 28%).
 
 ## Not decided yet: ask, don't assume

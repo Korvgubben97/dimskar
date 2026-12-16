@@ -97,3 +97,6 @@ img.i{width:28px;height:28px;image-rendering:pixelated;vertical-align:middle;fle
 @media(max-width:560px){#slots{grid-template-columns:1fr}.slot{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:10px}.slot .sb{margin:0 0 0 auto}}
 /* Att sova: skärmen blir mörk en stund */
 #sov{position:fixed;inset:0;background:#0b1424;opacity:0;transition:opacity .9s;display:flex;align-items:center;justify-content:center;color:#dfeef0;font:700 48px "Pixelify Sans",sans-serif;z-index:5}#sov.on{opacity:1}
+/* verkstadens nivå och nästa ö på kartan */
+.niva{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#fff;border:3px solid #ffd65c;border-radius:14px;padding:10px 14px;margin-bottom:10px}.niva small{display:block;font-size:14px;color:#33575c}.niva .max{font-weight:700;color:#2b6a70}
+.krav{color:#a8432f!important;font-weight:700}.nasta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:-4px 0 10px;font-size:14px}.nasta .cost{margin:0}
