@@ -26,6 +26,7 @@ Spelet sparas i webbläsaren. En sparning från webbversionen följer inte med h
 | `js/spara.js` | Ny resa, spara och ladda |
 | `js/ljud.js` | Ljudeffekter och havsbrus |
 | `js/handelser.js` | Slå, samla, strida, äta, köpa öar |
+| `js/kombo.js` | Kombinationer av två milstolpar, till exempel åskmolnet |
 | `js/paneler.js` | Bygg, Väska, Kunskap, Karta, Meny och verkstäder |
 | `js/inmatning.js` | Tangentbord, mus och pekskärm |
 | `js/simulering.js` | Det som händer varje ögonblick: rörelse, tillväxt, fiender |
@@ -50,7 +51,9 @@ Fiendernas liv och fart står i `FOE` i `js/varld.js`. Dygnets längd är talet 
 
 ### Klasser och kunskaper
 
-`SK` i `js/data.js` har fyra klasser med sex passiva kunskaper var. `KRAV` styr vilka som öppnar nästa, och `KFARG` ger klassens färger. Engelska namn står i `EN_DATA.SK` i `js/sprak.js`, i samma ordning.
+`SK` i `js/data.js` har fyra klasser med åtta passiva kunskaper var. `KRAV` styr vilka som öppnar nästa, `RANG` vilka platser som är milstolpar eller legendariska, och `KFARG` ger klassens färger. Engelska namn står i `EN_DATA.SK` i `js/sprak.js`, i samma ordning.
+
+`KOMBO` i `js/data.js` listar vilka två milstolpar som väcker en kombination. Effekten skrivs i `js/kombo.js` och den engelska texten i `EN_DATA.KOMBO`.
 
 Vad en kunskap gör ligger där effekten händer. Sök efter `has('id')`, till exempel `has('virvel')`. Byt inte id på en kunskap, för de sparas i spelarnas resor.
 

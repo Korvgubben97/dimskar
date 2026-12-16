@@ -29,6 +29,9 @@ function render(){
   }
   for(const b of M==cave?cave.pr:[])sp(S.bubbla,b.x,b.y+4);
   for(const f of fx){X.fillStyle=f.c;X.fillRect(round(f.x-view.x),round(f.y-view.y),f.s,f.s)}
+  for(const b of ringar){const k=b.t/.45;X.strokeStyle=`rgba(255,227,107,${1-k})`;X.lineWidth=3;X.beginPath();X.ellipse(round(b.x-view.x),round(b.y-view.y),8+46*k,(8+46*k)*.62,0,0,7);X.stroke()}
+  ritaKombo();
+  const ritaBlixt=()=>{for(const b of blixtar)for(const[c,s]of[['#49c7f2',3],['#ffffff',1]]){X.fillStyle=c;for(let i=1;i<b.v.length;i++){const[ax,ay]=b.v[i-1],[bx,by]=b.v[i],n=ceil(hypot(bx-ax,by-ay));for(let j=0;j<=n;j++)X.fillRect(round(ax+(bx-ax)*j/n-view.x)-(s>>1),round(ay+(by-ay)*j/n-view.y)-(s>>1),s,s)}}};
   if(build){const[x,y]=touch?front():mouse.on?mouseTile():front(),b=BLD[build],ok=okBuild(build,x,y);X.globalAlpha=.4;X.fillStyle=ok?'#b9f0c4':'#e2463a';X.fillRect(x*TS-view.x,y*TS-view.y,b.w*TS,b.w*TS);X.globalAlpha=1;const s=S[build];if(s)sp(Array.isArray(s)?s[0]:s,(x+b.w/2)*TS,(y+b.w)*TS,0,0,.75)}
   /* mörker */
   const n=M==cave?.9:night();if(n>0){K.globalCompositeOperation='source-over';K.clearRect(0,0,VW,VH);K.fillStyle=M==cave?`rgba(14,8,30,${.62})`:`rgba(14,22,66,${n*.6})`;K.fillRect(0,0,VW,VH);K.globalCompositeOperation='destination-out';
@@ -37,6 +40,7 @@ function render(){
     if(g.fl.win&&M==over){const fx_=(2*PW+7)*TS-view.x,fy=(4*PH+1)*TS-view.y,a=calm?-1.8:time*.5;hole(fx_+view.x,fy+view.y,120);K.fillStyle='#000a';for(const q of[a,a+PI]){K.beginPath();K.moveTo(fx_,fy);K.lineTo(fx_+cos(q-.12)*1400,fy+sin(q-.12)*1400);K.lineTo(fx_+cos(q+.12)*1400,fy+sin(q+.12)*1400);K.fill()}}
     X.drawImage(dk,0,0);if(n>.3)for(const[,o,k]of L)if(!k&&o.t=='lykta'){X.fillStyle='#ffdf7a22';X.beginPath();X.arc((o.x+.5)*TS-view.x,o.y*TS-view.y,26,0,7);X.fill()}}
   else if(M==over){const d=g.day,w=cl(min((d-.5)/.1,(.72-d)/.1),0,1);if(w>0){X.fillStyle=`rgba(255,120,60,${w*.14})`;X.fillRect(0,0,VW,VH)}}
+  ritaBlixt();
   /* dimma */
   if(M==over)for(const p of plots)if(p&&p.fog>0){const a=p.x*PW*TS-view.x,b=p.y*PH*TS-view.y,w=PW*TS,h=PH*TS;if(a>VW+20||b>VH+20||a+w<-20||b+h<-20)continue;X.globalAlpha=p.fog*(p.thin?.45:.95);X.fillStyle='#c3d8d8';const pu=[];for(let i=0;i<18;i++)pu.push([a+i*w/17,b+4],[a+i*w/17,b+h-4]);for(let i=1;i<15;i++)pu.push([a+4,b+i*h/15],[a+w-4,b+i*h/15]);X.beginPath();X.rect(a+4,b+4,w-8,h-8);for(const[i,q]of pu.entries()){const r=9+3*sin(time*.8+i*1.9);X.moveTo(q[0]+r,q[1]);X.arc(round(q[0]),round(q[1]),r,0,7)}X.fill('nonzero');
     X.fillStyle='#d8e7e4';for(let i=0;i<9;i++){const r=14+hash(i,p.i)*16,q=a+24+hash(p.i,i)*(w-50)+sin(time*.25+i)*8,z=b+22+hash(i+3,p.i)*(h-44);X.beginPath();X.ellipse(round(q),round(z),r*1.5,r*.6,0,0,7);X.fill()}X.globalAlpha=1}
