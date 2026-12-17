@@ -31,7 +31,7 @@ with sync_playwright() as p:
     pg.click('[data-tab=bygg]');shot('s4');pg.click('[data-a=close]')
     pg.evaluate('()=>{__g.g.c=5000;Object.assign(__g.g.inv,{ved:999,granit:999,vass:99,rep:99,tackjarn:99,glas:99,barnsten:99});for(const k of "lbtagd")__g.buy(__g.plots.find(p=>p&&p.k==k));for(let i=0;i<200;i++)__g.tick(.0167);}')
     pg.click('[data-tab=karta]');shot('s5');pg.click('[data-a=close]')
-    pg.click('[data-tab=kunskap]');shot('s6');pg.click('[data-a=close]')
+    pg.click('[data-tab=kunskap]');shot('s6');pg.click('[data-y=stang]')
     # gå till öster via bron
     prova('walk',lambda v:v[1]>=v[3]-.1,pg.evaluate('''()=>{const G=__g;G.P.x=(3*PW-1)*16;G.P.y=(2*PH+MY+.8)*16;let n=0;G.keys.d=1;for(;n<600*OS&&G.P.x<(3*PW+6*OS)*16;n++){const t=G.scan(G.HITTABLE,1.2);G.keys[' ']=t?1:0;G.tick(.0167)}G.keys.d=0;G.keys[' ']=0;return [n,G.P.x/16,G.P.y/16,3*PW+6*OS]}''')); shot('s7')
     pg.evaluate('()=>{const G=__g;G.g.day=.8;const[hx,hy]=inP(G.plots[12],6,9);G.P.x=hx*16;G.P.y=hy*16;for(let i=0;i<500;i++){G.tick(.0167);G.g.day=.8}}'); shot('s8')

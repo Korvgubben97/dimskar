@@ -27,6 +27,7 @@ Spelet sparas i webbläsaren. En sparning från webbversionen följer inte med h
 | `js/ljud.js` | Ljudeffekter och havsbrus |
 | `js/handelser.js` | Slå, samla, strida, äta, köpa öar |
 | `js/kombo.js` | Kombinationer av två milstolpar, till exempel åskmolnet |
+| `js/yggdrasil.js` | Kunskapsträdet Yggdrasil: noder, stigar, steg och helskärmsmenyn där man lägger poäng |
 | `js/djur.js` | Ankorna på Kvackholmen och det snarkande trollet på Trollö |
 | `js/trollo.js` | Trollö: striden mot trollet, kistan under det, trollet som vän och spindlarna |
 | `js/byggnader.js` | Byggnader som gör något själva: runverkstadens järnträlar, bikupan, bastun och utkikstornet |
@@ -63,11 +64,15 @@ Vikingen har tio platser: huvudhand, andra handen, hjälm, rustning, mantel, bä
 
 ### Klasser och kunskaper
 
-`SK` i `js/data.js` har fyra klasser med tolv passiva kunskaper var. Plats 4, 5, 10 och 11 är milstolpar och plats 12 är legendarisk. `KRAV` styr vilka som öppnar nästa, `RANG` vilka platser som är milstolpar eller legendariska, och `KFARG` ger klassens färger. Engelska namn står i `EN_DATA.SK` i `js/sprak.js`, i samma ordning.
+`SK` i `js/data.js` har fyra klasser med tolv passiva kunskaper var. Plats 4, 5, 10 och 11 är milstolpar och plats 12 är legendarisk. `RANG` säger vilka platser som är milstolpar eller legendariska, och `KFARG` ger klassens färger. Engelska namn står i `EN_DATA.SK` i `js/sprak.js`, i samma ordning.
 
 `KOMBO` i `js/data.js` listar vilka två milstolpar som väcker en kombination. Effekten skrivs i `js/kombo.js` och den engelska texten i `EN_DATA.KOMBO`.
 
-Vad en kunskap gör ligger där effekten händer. Sök efter `has('id')`, till exempel `has('virvel')`. Byt inte id på en kunskap, för de sparas i spelarnas resor.
+Alla klasser sitter i ett gemensamt träd, Yggdrasil, i `js/yggdrasil.js`. Där står var noderna sitter (`YPOS`), stigarna mellan dem (`YSTIG`, `YKORS`), broarna mellan klasserna och de små nodernas bonusar (`YBON`). En nod går att ta när den sitter ihop med något man redan har. Varje nivå ger 2 poäng.
+
+Vanliga kunskaper med `[a|b|c]` i texten har tre steg. Stegen sparas i `g.rk`, och `V('id',[a,b,c],utan)` ger värdet för spelarens steg. Steg 1 är det kunskapen gav innan stegen fanns.
+
+Vad en kunskap gör ligger där effekten händer. Sök efter `has('id')` eller `V('id'`, till exempel `has('virvel')`. Byt inte id på en kunskap, för de sparas i spelarnas resor.
 
 ### Lägga till ett nytt material
 
