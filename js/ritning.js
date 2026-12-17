@@ -63,6 +63,12 @@ function render(){
   const tx=(s,x,y,c,z,a=1)=>{Y.font=`700 ${z}px "Pixelify Sans","Atkinson Hyperlegible",sans-serif`;const w=Y.measureText(s).width,m=8;x=(x-view.x)*Z;y=(y-view.y)*Z;if(x<-w/2||x>innerWidth+w/2||y<0||y>innerHeight+z)return;x=cl(x,w/2+m,innerWidth-w/2-m);y=cl(y,z+m,innerHeight-m);
     Y.globalAlpha=a*.55;Y.fillStyle='#140c06';Y.beginPath();Y.roundRect?Y.roundRect(x-w/2-6,y-z*.86,w+12,z*1.18,6):Y.rect(x-w/2-6,y-z*.86,w+12,z*1.18);Y.fill();
     Y.globalAlpha=a;Y.lineWidth=6;Y.strokeStyle=INK;Y.strokeText(s,x,y);Y.fillStyle=c;Y.fillText(s,x,y);Y.globalAlpha=1};
+  /* till höger om förloppsbaren: varans namn och sekunder kvar, med samma hastighet som simuleringen */
+  if(M==over){Y.textAlign='left';Y.textBaseline='middle';Y.font='700 13px "Pixelify Sans","Atkinson Hyperlegible",sans-serif';Y.lineWidth=4;Y.strokeStyle=INK;Y.fillStyle='#fff3d6';
+    for(const o of over.obj.values())if(!o.ref&&o.q?.length&&REC[o.t]){const r=REC[o.t][o.q[0]];if(!r?.s)continue;const fart=NFART[(o.lv||1)-1]*V('flink',[2,2.5,3],1)*(harKombo('volund')?4:1),
+      s=NAME[r.o]+' '+ceil(max(0,r.s-(o.tm||0))/fart)+'s',x=(round((o.x+o.w/2)*TS-view.x)-11+23)*Z+2,y=(round((o.y+o.w)*TS-view.y)+2+2.5)*Z;if(x>innerWidth||y<0||y>innerHeight+8)continue;
+      Y.strokeText(s,x,y);Y.fillText(s,x,y)}
+    Y.textAlign='center';Y.textBaseline='alphabetic'}
   if(started){if(M==over)for(const p of plots)if(p&&!owned(p)&&adj(p)){tx(p.n.replace(/\u00ad/g,''),(p.x+.5)*PW*TS,(p.y+.47)*PH*TS,'#fff',24);tx(tr('cost',landCost()),(p.x+.5)*PW*TS,(p.y+.47)*PH*TS+26/Z,g.c>=landCost()?'#ffe36b':'#d6e4e4',19)}
     for(const f of fl)tx(f.s,f.x,f.y-f.t*12,f.c,17,min(1,(1.3-f.t)*3));
     if(!panel&&!build){const o=scan(o=>USE[o.t]&&!(o.t=='kista'&&o.open)&&!(o.t=='bo'&&o.tom)&&!['odl','nat','lykta'].includes(o.t),2.1);const tj=!o&&tjaderNara();if(tj)tx((touch?'':'E  ')+tr('use.syltburk'),tj.x,tj.y+14,'#ffe36b',17);if(o)tx((touch?'':'E  ')+tr(o.t=='troll'&&!o.sten&&count('svamp')?'use.trollMat':'use.'+o.t),(o.x+o.w/2)*TS,(o.y+o.w)*TS+14,'#ffe36b',17)}}
