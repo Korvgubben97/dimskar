@@ -341,3 +341,12 @@ function musPekare(){const s=document.createElement('style');s.textContent=`html
 musPekare();
 /* bilden av vägen i Bygg-menyn: en grusruta */
 S.vag=spr(16,16,q=>{q.r(1,1,14,14,'#cdb07c').r(1,1,14,1,'#e6d2a6').r(1,14,14,1,'#a8895a');for(const[x,y]of[[4,4],[10,6],[6,10],[12,11],[3,12],[9,2]])q.p('#a8895a',x,y).p('#e6d2a6',x+1,y)});
+/* Dimvargen: en grå varg av dimma med gula ögon. Bild 0 och 1 springer, bild 2 kryper ihop inför språnget. */
+S.dimvarg=[0,1,2].map(f=>spr(28,18,q=>{const ner=f==2?2:0,m='#5d6b78',k='#8c9ca8',l='#c5d2da',fot=(x,o)=>q.r(x,11+ner,2,(f==2?3:5)-o,m).p(l,x,15-(f==2?1:o));
+  q.t(6,6+ner,0,2+ner,1,8+ner,k).p(l,1,3+ner,2,4+ner);// svansen, fluffig och lite uppåt
+  q.e(12,8+ner,8,3.8,k).on().e(12,6+ner,7,1.6,m).e(12,10+ner,6,1.4,l).off();// kroppen, mörk rygg och ljus buk
+  fot(6,f==1?1:0);fot(9,f==0?1:0);fot(15,f==0?1:0);fot(18,f==1?1:0);
+  q.e(21,6+ner,3.6,3.2,k).r(23,6+ner,4,3,k).p(INK,26,6+ner).p(m,24,8+ner,25,8+ner);// huvud och nos
+  q.t(18,4+ner,19,0+ner,21,3+ner,m).t(21,3+ner,22,0+ner,23,4+ner,m);// öronen
+  q.p('#ffe36b',22,5+ner).p('#fff7c2',23,5+ner);// ögat lyser i mörkret
+  if(f==2)q.p('#f2f0ea',25,9,26,9)}));

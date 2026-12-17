@@ -35,7 +35,7 @@ function swing(){
   if(P.sw>0||build)return;P.sw=(g.en>0?.3:.5)*(has('vrede')&&g.hp<=2?V('vrede',[.6,.5,.4]):1)/(1+.06*(P.rytm||0));const ork=(V('uthallig',[.22,.18,.14],.45))*(1-min(.8,utr('ork')));P.hitT=.1;const t=target(),e=M.en.filter(e=>hypot(e.x-P.x,e.y-P.y)<(e.t=='boss'||e.t=='troll'?38:28)).sort((a,b)=>hypot(a.x-P.x,a.y-P.y)-hypot(b.x-P.x,b.y-P.y))[0];P.tg=t;if(e)P.vap=time;else if(t)P.vap=-9;if(e)face(e.x-P.x,e.y-P.y);else if(t){const dx=t.x+t.w/2-P.x/TS,dy=t.y+t.w/2-(P.y-4)/TS;face(dx,dy)}else if(mouse.on&&mouse.down&&!touch)face(mouse.x/Z+view.x-P.x,mouse.y/Z+view.y-P.y+6);if(g.en>0&&g.en<=ork)msg(tr(touch?'tiredTouch':'tired'));g.en=max(0,g.en-ork);ton(700,.05,.03,'sawtooth',300)}
 const face=(x,y)=>{if(abs(x)>=abs(y)){P.d=2;P.f=x<0}else P.d=y<0?1:0};
 /* skada en fiende och knuffa den bort från (x,y) */
-function skada(e,d,x,y){if(e.still)return;if(e.t=='gtjader'){tjaderFlyger(e);return}e.hp-=d;e.hit=.15;const ex=e.x-x,ey=e.y-y,l=hypot(ex,ey)||1,k=e.t=='boss'?20:e.t=='troll'?6:130;e.kx=ex/l*k;e.ky=ey/l*k;pop(e.x,e.y-16,''+d,'#ffe36b');ton(220,.08,.14,'square',110);if(e.hp<=0){if(e.t=='boss')krabbStilla(e);else die(e)}}
+function skada(e,d,x,y){if(e.still)return;if(e.t=='gtjader'){tjaderFlyger(e);return}e.hp-=d;e.hit=.15;const ex=e.x-x,ey=e.y-y,l=hypot(ex,ey)||1,k=e.t=='boss'?20:e.t=='troll'?6:e.t=='dimvarg'?60:130;e.kx=ex/l*k;e.ky=ey/l*k;pop(e.x,e.y-16,''+d,'#ffe36b');ton(220,.08,.14,'square',110);if(e.hp<=0){if(e.t=='boss')krabbStilla(e);else die(e)}}
 /* allt som går att slå inom r pixlar: fiender och saker i naturen på egna öar, närmast först */
 function inom(x,y,r){const a=[],n=ceil(r/TS);for(const e of M.en){const d=hypot(e.x-x,e.y-6-y);if(d<r)a.push({e,x:e.x,y:e.y-6,d})}
   const tx=floor(x/TS),ty=floor(y/TS);for(let j=ty-n;j<=ty+n;j++)for(let i=tx-n;i<=tx+n;i++){if(i<0||j<0||i>=M.w||j>=M.h)continue;const o=at(i,j);if(!o||!NODE[o.t]||g.tool<(NODE[o.t].tier||0)||M==over&&!owned(plotAt(i,j)))continue;const X=(i+.5)*TS,Y=(j+.4)*TS,d=hypot(X-x,Y-y);if(d<r)a.push({o,x:X,y:Y,d})}
@@ -79,4 +79,4 @@ const FYR={lins:1,glas:6,tackjarn:8,rep:4};
 /* Sova i stugan: hoppar över natten. Går bara på kvällen och natten. Man vaknar utvilad. */
 let sover=0;
 function sova(){if(sover)return;if(g.day<.6){msg(tr('sleepDay'));return}sover=1;const e=$('sov');e.hidden=false;e.offsetWidth;e.classList.add('on');tune([392,330,262],'sine');
-  setTimeout(()=>{g.day=.05;g.dag=(g.dag||1)+1;g.en=100;g.hp=maxHp();over.en=over.en.filter(e=>e.t!='dimling');dirty=1;save();e.classList.remove('on');setTimeout(()=>{e.hidden=true;sover=0;msg(tr('morning')+' '+tr('dayN',g.dag));tune([523,659,784])},900)},1600)}
+  setTimeout(()=>{g.day=.05;g.dag=(g.dag||1)+1;g.en=100;g.hp=maxHp();over.en=over.en.filter(e=>e.t!='dimling'&&e.t!='dimvarg');dirty=1;save();e.classList.remove('on');setTimeout(()=>{e.hidden=true;sover=0;msg(tr('morning')+' '+tr('dayN',g.dag));tune([523,659,784])},900)},1600)}

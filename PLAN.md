@@ -22,6 +22,7 @@ Den här filen visar vad som är klart och vad som kommer härnäst. Varning: de
 - Gammelkrabban: när den har slut på liv väljer man att skona eller döda den. Dödas den ligger linsen kvar i boet; skonas den sitter den vid fyren när ljuset är tänt. Klorepor som små solar vid skalen. På Varärjag ligger dimman tätast och dimlingarna är flest, och en tunn slöja ligger kvar där för alltid
 - Sylttoppen: en glömd burk lingonsylt på en flat sten och en gammal tjäder som vaktar den. Slår man tjädern flyger den bort för alltid, och efter 1 till 5 dagar kommer sex arga tjädrar som återvänder varje dag. Muspekaren är ett snidat drakhuvud i trä
 - Väg: en grusruta som byggs för 2 granit (Bygg, fliken Ö). Vägar kopplas ihop med varandra och med stigen, och man går 30 % fortare på dem
+- Dimvarg: en svårare nattfiende när man köpt tre öar (fyra med Hemskär). Den smyger i en ring, kryper ihop och morrar, och gör ett språng som tar 2 hjärtan. Efter språnget står den still och är lätt att slå. 16 i hälsa, 18 erfarenhet, 5–8 skärvor. 1 varg i taget, en till för var tredje ny ö (högst 3). Skyr lyktor, drar sig undan i gryningen och växer med dagarna som de andra nattfienderna
 
 ## Idéer härnäst
 
