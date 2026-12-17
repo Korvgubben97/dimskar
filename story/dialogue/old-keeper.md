@@ -34,9 +34,9 @@ Another page was proposed the same day and was not chosen. It is history in [ope
 
 ## A nod when the lighthouse is lit
 
-**PROPOSAL.** Not canon. Only if the win text should remember him later. Not for the keeper's sign. One extra sentence beside the win text. It names Varärjag, which the win text already covers as one of every island.
+**Not chosen.** William decided on 2026-12-17 that the win text stays as it is. The figure on Varärjag is the nod. This sentence was the proposal for a later line. It is not canon, and it is not to be added. It names Varärjag, which the win text already covers as one of every island.
 
-**Contradiction, 2026-12-17.** Do not add this line. William approved a thin veil on Varärjag the same day: the one place the light never quite reaches. This sentence says the opposite. It stays here so it is not written into the game by accident. See [world.md](../world.md) and [open-questions.md](../open-questions.md), section 10.
+**Decided, 2026-12-17.** Do not add this line. William chose option 1 in section 10 of [open-questions.md](../open-questions.md): the figure on Varärjag is the nod, and the win text stays. The chief never sends a message. The veil is the one place the light never quite reaches, so this sentence says the opposite of the canon. It stays here so it is not written into the game by accident.
 
 | Swedish | English |
 | --- | --- |

@@ -14,4 +14,4 @@ The two sentences together are about two short lines on screen.
 
 The fog on the island is canon, in [world.md](../world.md), under **Varärjag, where the fog lies thickest**. Varärjag is where the fog lies thickest in all of Dimskär. A thin veil stays after the Great Lighthouse is lit, the one place the light never quite reaches, where the old keeper sits. That is an exception to the waking of Dimskär. The wake lines are not rewritten. Those facts are not extra toasts.
 
-The old keeper does not say this. His inspect line stays in [old-keeper.md](old-keeper.md). His lantern stays unlit. Whether anything later lifts the veil is open, in [open-questions.md](../open-questions.md).
+The old keeper does not say this. His inspect line stays in [old-keeper.md](old-keeper.md). His lantern stays unlit. Decided by William on 2026-12-17: the veil never lifts, and no quest lights the lantern. At night, many more fogkins come here than on any other island, before the lighthouse is lit and after it. After the light, this is the one island where they still come. That is canon in [world.md](../world.md). It is not another toast.
