@@ -1,8 +1,10 @@
 /* ========== SIMULERING ========== */
 let dirty=1,shake=0,saveT=0;const cam={x:0,y:0},view={x:0,y:0};
+/* varje ny dag blir nattens fiender 1 % fler, snabbare att dyka upp och tåligare (dag 1 = 1) */
+const svar=()=>1+.01*((g.dag||1)-1);
 const night=()=>{const d=g.day;return cl(min((d-.62)/.1,(1-d)/.08),0,1)};
 function step(dt){
-  time+=dt;g.t+=dt;if(M==over&&g.en<100&&(P.vila=(P.vila||0)+dt)>.5){P.vila=0;for(const l of over.obj.values())if(l.t=='langhus'&&!l.ref&&hypot((l.x+1)*TS-P.x,(l.y+1)*TS-P.y)<70){g.en=min(100,g.en+3);dirty=1;break}}g.day+=dt/240;if(g.day>=1){g.day-=1;const n=min(V('ranta',[40,60,80]),floor(g.c*V('ranta',[.05,.07,.09])));if(n){g.c+=n;dirty=1;msg(tr('interest',n))}if(has('handelsflotta')){const s=10*g.own.length*(harKombo('tvillingskepp')?2:1);g.c+=s;dirty=1;msg(tr('ship',s));tune([392,523,659,784])}}shake=max(0,shake-dt);
+  time+=dt;g.t+=dt;if(M==over&&g.en<100&&(P.vila=(P.vila||0)+dt)>.5){P.vila=0;for(const l of over.obj.values())if(l.t=='langhus'&&!l.ref&&hypot((l.x+1)*TS-P.x,(l.y+1)*TS-P.y)<70){g.en=min(100,g.en+3);dirty=1;break}}g.day+=dt/240;if(g.day>=1){g.day-=1;g.dag=(g.dag||1)+1;msg(tr('dayN',g.dag));dirty=1;const n=min(V('ranta',[40,60,80]),floor(g.c*V('ranta',[.05,.07,.09])));if(n){g.c+=n;dirty=1;msg(tr('interest',n))}if(has('handelsflotta')){const s=10*g.own.length*(harKombo('tvillingskepp')?2:1);g.c+=s;dirty=1;msg(tr('ship',s));tune([392,523,659,784])}}shake=max(0,shake-dt);
   let ix=(keys.d||keys.ArrowRight?1:0)-(keys.a||keys.ArrowLeft?1:0)+joy[0],iy=(keys.s||keys.ArrowDown?1:0)-(keys.w||keys.ArrowUp?1:0)+joy[1];const il=hypot(ix,iy);if(il>1){ix/=il;iy/=il}
   const sp=78*(V('simmare',[1.25,1.35,1.45],1))*(1+utr('fart'))*(P.sw>0&&!has('lattfot')?.55:1);P.kx=(P.kx||0)*.86;P.ky=(P.ky||0)*.86;const vx=ix*sp+P.kx,vy=iy*sp+P.ky,nx=P.x+vx*dt,ny=P.y+vy*dt;if(!blocked(nx,P.y))P.x=nx;else if(blocked(P.x,P.y)&&!blocked(P.x,P.y+9))P.y+=1;if(!blocked(P.x,ny))P.y=ny;
   if(il>.1){if(P.sw<=0)face(ix,iy);P.an+=dt*9}else P.an=0;P.inv-=dt;
@@ -24,7 +26,7 @@ function step(dt){
   if((saveT+=dt)>12){saveT=0;save()}
 }
 function foes(dt){
-  const n=night();if(M==over&&!g.fl.win&&n>.6&&over.en.filter(e=>e.t=='dimling').length<min(5,1+floor(g.own.length/2))&&random()<dt*.22&&g.lv>1){const a=R(0,6.3),x=P.x+cos(a)*150,y=P.y+sin(a)*120;foe(over,'dimling',x,y)}
+  const n=night();if(M==over&&!g.fl.win&&n>.6&&over.en.filter(e=>e.t=='dimling').length<round(min(5,1+floor(g.own.length/2))*svar())&&random()<dt*.22*svar()&&g.lv>1){const a=R(0,6.3),x=P.x+cos(a)*150,y=P.y+sin(a)*120;foe(over,'dimling',x,y)}
   if(M==over&&random()<dt*.02){const p=plots.find(p=>p&&owned(p)&&p.k==pick(['b','d']));if(p&&over.en.filter(e=>e.t=='krabba').length<4)foe(over,'krabba',...inP(p,RI(5,10)+.5,RI(5,9)+.5).map(v=>v*TS))}
   const lam=M==over?[...over.obj.values()].filter(o=>o.t=='lykta'):[];
   for(const e of[...M.en]){const f=FOE[e.t];e.hit-=dt;e.cd-=dt;e.b+=dt;const dx=P.x-e.x,dy=P.y-e.y,l=hypot(dx,dy)||1;let vx=0,vy=0;

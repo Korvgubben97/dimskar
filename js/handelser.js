@@ -79,4 +79,4 @@ const FYR={lins:1,glas:6,tackjarn:8,rep:4};
 /* Sova i stugan: hoppar över natten. Går bara på kvällen och natten. Man vaknar utvilad. */
 let sover=0;
 function sova(){if(sover)return;if(g.day<.6){msg(tr('sleepDay'));return}sover=1;const e=$('sov');e.hidden=false;e.offsetWidth;e.classList.add('on');tune([392,330,262],'sine');
-  setTimeout(()=>{g.day=.05;g.en=100;g.hp=maxHp();over.en=over.en.filter(e=>e.t!='dimling');dirty=1;save();e.classList.remove('on');setTimeout(()=>{e.hidden=true;sover=0;msg(tr('morning'));tune([523,659,784])},900)},1600)}
+  setTimeout(()=>{g.day=.05;g.dag=(g.dag||1)+1;g.en=100;g.hp=maxHp();over.en=over.en.filter(e=>e.t!='dimling');dirty=1;save();e.classList.remove('on');setTimeout(()=>{e.hidden=true;sover=0;msg(tr('morning')+' '+tr('dayN',g.dag));tune([523,659,784])},900)},1600)}
