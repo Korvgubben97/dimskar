@@ -17,9 +17,9 @@ Spelet sparas i webbläsaren. En sparning från webbversionen följer inte med h
 | Fil | Innehåll |
 | --- | --- |
 | `index.html` | Sidan och menyernas struktur |
-| `css/style.css` | Färger, typsnitt och layout |
+| `css/style.css` | Färger, typsnitt och layout. Menyerna är snidat trä med järnbeslag och pergament |
 | `js/bas.js` | Korta hjälpfunktioner |
-| `js/pixelkonst.js` | All grafik, ritad i kod |
+| `js/pixelkonst.js` | All grafik, ritad i kod, även menyernas trä, knutband, järnhörn och drakhuvuden |
 | `js/data.js` | Material, priser, öar, byggnader, recept, utrustning, klasser, kunskaper och mål |
 | `js/sprak.js` | Språkval och all text på svenska och engelska |
 | `js/varld.js` | Öarnas form, grottan, kollision och var saker växer |

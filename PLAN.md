@@ -12,6 +12,7 @@ Den här filen visar vad som är klart och vad som kommer härnäst. Varning: de
 - Förrådshus: järnträlarna lämnar det de fäller och slår i förrådshuset (100, 200 och 400 saker på nivå 1 till 3), eller i runverkstaden som rymmer 20. Man öppnar förrådet och tar en sort i taget eller allt. När allt är fullt väntar trälarna. Milstolpen Runsändning blev Runkärra: trälarna bär dubbelt så mycket per tur
 - Kunskapsträdet Yggdrasil: ett gemensamt träd i helskärm med dra och zoom, kunskaper i tre steg, små noder med bonusar och broar mellan klasserna
 - Tre sparplatser
+- Menyerna i vikingastil: snidat trä, järnbeslag, knutband, drakhuvuden och pergament
 - Öar kostar skärv och material. Vedbod, stenhuggarbod och långhus ger bonusar, och verkstäder och handelsbod kan byggas ut till nivå 3
 - Saker dras inte längre till spelaren, man plockar upp det som ligger inom räckhåll (Långa armar ger längre räckhåll). Runverkstad med järnträlar som hugger och bär till förrådet, bikupa med honung och mjöd, utkikstorn och bastu
 - Långhus med torvtak, drakhuvuden, stig och brunn på Hemskär. Sov i långhuset för att hoppa över natten

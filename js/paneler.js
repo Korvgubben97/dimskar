@@ -53,7 +53,7 @@ function draw(){
     else if(p.t=='forrad'||p.t=='runverk')h=lagerHtml(p);
     else h=`<p>${BLD[p.t].t}</p>`;
     if(NIVA[p.t])h=nivaHtml(p)+h;
-    if(BLD[p.t])h+=`<button data-a="raze" style="background:#fff;border-color:#b5d3cb">${tr('raze')}</button>`}
+    if(BLD[p.t])h+=`<button data-a="raze" class="riv">${tr('raze')}</button>`}
   $('ph').textContent=t;if(h!=html||$('pb').dataset.p!=t){$('pb').innerHTML=h;html=h;$('pb').dataset.p=t}}
 let wipe=0;
 $('panel').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const k=b.dataset.k,n=+b.dataset.n,a=b.dataset.a;if(a!='wipe')wipe=0;
