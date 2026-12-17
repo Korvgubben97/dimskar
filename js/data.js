@@ -15,7 +15,7 @@ const LAND=[15,35,60,110,190,310,480,720,1050,1450,1950,2600];
 /* material som varje ö kostar utöver skärv, i samma ordning som LAND. Tackjärn, glas och bärnsten krävs först när
    man har fått tag i dem någon gång. Innan dess kostar ön granit i stället (se landMat i varld.js) */
 const LANDMAT=[{ved:10},{ved:15,granit:8},{ved:20,granit:12,vass:6},{ved:25,granit:15,rep:3},{granit:20,rep:5,tackjarn:2},{ved:35,rep:6,tackjarn:4},
- {granit:30,tackjarn:6,glas:2},{ved:45,rep:8,glas:4},{tackjarn:10,glas:4,rep:8},{granit:40,tackjarn:12,barnsten:2},{ved:60,glas:6,barnsten:4},{tackjarn:16,glas:8,barnsten:6}];
+ {granit:60,tackjarn:6,glas:2},{ved:90,rep:8,glas:4},{ved:60,granit:60,tackjarn:10,glas:4,rep:8},{granit:80,tackjarn:12,barnsten:2},{ved:120,granit:40,glas:6,barnsten:4},{ved:100,granit:100,tackjarn:16,glas:8,barnsten:6}];
 const BLD={slojd:{n:'Slöjdbänk',w:2,c:{ved:8,granit:5},t:'Gör rep och bättre verktyg.'},bod:{n:'Handelsbod',w:2,c:{ved:12,granit:8},t:'Sälj det du samlat för skärv.'},assja:{n:'Ässja',w:2,c:{granit:18,ved:8},t:'Smälter malm, bränner kol och blåser glas.'},
  nat:{n:'Fiskenät',w:1,c:{rep:2,ved:4},t:'Ställs i vattnet. Fångar fisk på egen hand.',sk:'fiskare',water:1},rokeri:{n:'Rökeri',w:2,c:{ved:16,granit:8,tackjarn:2},t:'Lagar mat som ger mycket ork.',sk:'fiskare'},odl:{n:'Odlingslåda',w:1,c:{ved:6,vass:4},t:'Ger potatis om och om igen.',sk:'odlare'},
  vag:{n:'Väg',w:1,c:{granit:2},t:'En grusad väg. Du går fortare på den.'},lykta:{n:'Lykta',w:1,c:{tackjarn:1,glas:1,ved:2},t:'Håller dimlingar borta och får ön att växa snabbare.',sk:'tandare'},brygga:{n:'Brygga',w:1,c:{ved:3},t:'En gångbar ruta över vatten.',water:1},
