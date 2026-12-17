@@ -1,10 +1,12 @@
 # Intro
 
-New canon, decided by William on 2026-12-17. Not on screen yet. The game does not read this file. A line here reaches the player only after it is also written into the game.
+New canon, decided by William on 2026-12-17. In the game since 2026-12-17 (`js/intro.js`, cards in `js/sprak.js`, `intro`). The game does not read this file; a change here must also be written into the game.
 
 The five cards are the approved text, one card per row, in the language the player already chose on the start screen. Each card is about two short lines. The ellipsis on the last card is part of the line.
 
-This is narration, not a character speaking. It says that someone stole the lens. It does not say who. The Old Crab is found later, in the cave on Nypö, and is not named here. The full arrival is in [world.md](../world.md).
+Card 4 was changed on 2026-12-17, after the five cards were first approved the same day. It had read "Du har skickats för att ta reda på vad som hänt." / "You have been sent to find out what happened." It now names hövdingen / the chief. The other four cards are the words first approved.
+
+This is narration, not a character speaking. It says that someone stole the lens. It does not say who. Card 4 names the chief as the one who sent you. No card names the old keeper. The Old Crab is found later, in the cave on Nypö, and is not named here. The full arrival, and the chief, are in [world.md](../world.md).
 
 ## Stage
 
@@ -18,7 +20,7 @@ The longship is the ship they arrived on. It is not the morning ship from Trade 
 
 ## In the game (2026-12-17)
 
-Built in `js/intro.js`, with the cards as the `tr` key `intro` in `js/sprak.js`. Each card is typed one letter at a time, fast, with a short pause after commas and a longer one after a full stop. A click, a tap, Space or Enter finishes the card or goes on to the next. "Hoppa över" / "Skip" ends the intro at once. Only a new journey plays it; a saved game goes straight to play. The longship is the sprite `LANGSKEPP` in `js/pixelkonst.js`.
+Built in `js/intro.js`, with the cards as the `tr` key `intro` in `js/sprak.js`. Each card is typed one letter at a time, fast, with a short pause after commas and a longer one after a full stop. A click, a tap, Space or Enter finishes the card or goes on to the next. "Hoppa över" / "Skip" ends the intro at once. Only a new journey plays it; a saved game goes straight to play. The longship is the sprite `LANGSKEPP` in `js/pixelkonst.js`. It moors beside a small plank jetty south of the start, and the gravel path runs from the jetty up to the cottage (`js/varld.js`, `KAJ`). The keeper steps off onto the jetty and walks the path.
 
 ## Cards
 
@@ -27,5 +29,5 @@ Built in `js/intro.js`, with the cards as the `tr` key `intro` in `js/sprak.js`.
 | Stora fyren på Fyrskär har slocknat. | The Great Lighthouse on Fyrskär has gone dark. |
 | Någon har stulit linsen. | Someone has stolen its lens. |
 | Sedan dess ligger dimman tät över skärgården. | Since then, fog has lain thick over the archipelago. |
-| Du har skickats för att ta reda på vad som hänt. | You have been sent to find out what happened. |
+| Hövdingen har skickat dig för att ta reda på vad som hänt. | The chief has sent you to find out what happened. |
 | …och tända ljuset igen. | …and light it once more. |

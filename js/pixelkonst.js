@@ -225,3 +225,23 @@ const LANGSKEPP=spr(78,38,q=>{const tra='#8f5a36',mork='#6b4228',ljus='#a8703f';
   /* mast, rå och randigt segel */q.r(38,1,2,23,'#5a3526').r(25,3,28,2,'#5a3526');q.r(26,5,26,15,'#f1ebe0');for(let y=6;y<20;y+=4)q.r(26,y,26,2,'#c8452f');q.on().e(39,13,12,6,'#ffffff22').off();q.r(26,19,26,1,'#d8c3a0');
   /* skrov av överlappande plankor */q.r(10,24,58,5,tra).e(39,28,30,6,mork).r(10,24,58,1,ljus);for(const y of[26,29,31])q.r(13,y,52,1,'#5a3520');q.on().e(39,33,30,3,'#4e3422').off();
   /* sköldar längs relingen */const f=['#c8452f','#e0a93a','#2f5f9d','#f1ebe0'];for(let i=0;i<9;i++){const x=15+i*6;q.e(x,24,2.6,2.6,f[i%4]).p('#d8c3a0',x,24)}});
+/* Den gamle fyrvaktaren på Varärjag: ett skelett i fyrvaktarkläder som sitter mot en sten,
+   med en släckt lykta i knät. Stilla och varsamt, inget som ska skrämmas. */
+S.vaktare=spr(32,26,q=>{
+  // stenen han lutar sig mot
+  q.e(17,11,13,10,'#8d8f96').e(15,8,10,6,'#a4a6ac').e(22,14,6,4,'#7a7c84').p('#c3c5ca',10,4,11,4,14,3,19,5).p('#6d8a4e',6,18,7,18,27,19,28,18,29,19);
+  // marken framför, lite mossa
+  q.r(2,22,28,3,'#5f7f45').r(4,24,24,1,'#4c6a38');
+  // rocken (blågrå fyrvaktarrock) och axlarna
+  q.r(9,10,12,11,'#3e5677').r(10,10,10,2,'#4c6a8e').r(9,13,1,7,'#334a68').r(20,13,1,7,'#334a68');
+  // armarna ner mot knät
+  q.r(7,12,3,8,'#3e5677').r(20,12,3,8,'#3e5677');
+  // benen utsträckta, byxor och stövlar
+  q.r(8,19,6,3,'#2f3f57').r(16,19,6,3,'#2f3f57').r(7,21,5,3,'#3a2a22').r(18,21,5,3,'#3a2a22').r(7,23,5,1,'#241a15').r(18,23,5,1,'#241a15');
+  // skallen, lite nedböjd, med mössa
+  q.e(15,6,4,4,'#e9e2cf').r(11,1,9,3,'#2f3f57').r(10,3,11,1,'#22324a').p('#c9c0aa',12,8,18,8).r(12,5,2,2,'#2a2430').r(16,5,2,2,'#2a2430').p('#2a2430',14,8,15,8).r(13,9,4,1,'#bdb39a').p('#e9e2cf',13,10,15,10);
+  // händerna, benvita, runt lyktan
+  q.r(9,18,2,2,'#e9e2cf').r(19,18,2,2,'#e9e2cf');
+  // lyktan i knät: mörk järnram och mörkt glas, inget sken
+  q.r(12,13,6,1,'#2b2b30').r(14,11,2,2,'#2b2b30').r(12,14,6,6,'#3b3b42').r(13,15,4,4,'#4a5258').p('#5c666c',13,15).r(12,20,6,1,'#2b2b30').r(14,15,1,4,'#2b2b30');
+});
