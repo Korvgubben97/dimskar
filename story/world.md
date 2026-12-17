@@ -4,7 +4,7 @@ This file is the lore bible, and it holds canon only. Proposals, unused options 
 
 Island names and the word Dimskär stay Swedish in both languages. Player-facing lines are quoted as they stand in the code, Swedish and English side by side.
 
-Two layers are marked below. **Existing in-game canon** is what the game already says and does. **New canon** is the fog and the crab, decided by William on 2026-12-17. The new layer adds motive and history. It does not replace the lines the player can already read.
+Two layers are marked below. **Existing in-game canon** is what the game already says and does. **New canon** is what William decided on 2026-12-17, and it is not on screen yet. The first decision is the fog and the crab. The second, under the same heading, is the arrival: the hero is the keeper who has just been sent, comes by longship, and finds the old keeper's cottage. The new layer adds motive, history and the opening. It does not replace the lines the player can already read.
 
 ## Existing in-game canon
 
@@ -154,7 +154,11 @@ Thor, the valkyrie, Ragnarök, Valhalla, Fenrir, Völund, Jarl and Midas appear 
 
 ## New canon (William, 2026-12-17)
 
-Decided by William on 2026-12-17. This is canon for the story of Dimskär. It is not on screen yet. The English is his decision, sentence for sentence. The Swedish says the same facts, for the day those facts are written into the game.
+Decided by William on 2026-12-17. This is canon for the story of Dimskär. It is not on screen yet.
+
+### The fog and the crab
+
+The English below is his decision, sentence for sentence. The Swedish says the same facts, for the day those facts are written into the game.
 
 | Swedish | English |
 | --- | --- |
@@ -175,3 +179,34 @@ How this sits on top of the game, without changing a line:
 - The Old Crab is lonely. It is not a villain. In the game today the only ending of the meeting is still the fight, the line "Gammelkrabban är besegrad!", and the lens on the ground. Whether the crab can be spared is a proposal, not canon. See [open-questions.md](open-questions.md).
 
 Two other tellings of the theft were set aside on the same day. They are not canon. They are kept, as options B and C, in [open-questions.md](open-questions.md).
+
+### The arrival
+
+Decided by William on 2026-12-17, the same day as the fog and the crab. The five cards are the approved text, word for word, in [dialogue/intro.md](dialogue/intro.md).
+
+The hero is the new lighthouse keeper. They have been sent to the archipelago to find out what happened to the stolen lens, and to light the Great Lighthouse again. A new game opens on a black screen. The cards play. The screen then fades in on a Viking longship at anchor off Hemskär, and the keeper steps ashore. Who sent them is not decided. Where the old keeper went is not decided. Both sit in [open-questions.md](open-questions.md).
+
+The cottage on Hemskär was the old keeper's cottage. No keeper is there to meet the one who has just arrived. The hall is still the furnished building the game already draws: dragon heads, shields by the door, a smoke hole. What is empty is the post, not the sprite. The new keeper sleeps there, which the game already allows.
+
+The cards say that someone stole the lens. They name no thief. The Old Crab is still found in the cave on Nypö. The intro does not mention the crab, the cave or Nypö.
+
+A journey that has already begun does not go back to the ship. The opening is for a new game. The code already keeps the first toast for that moment (`js/start.js`, `go`, only when `!g.q && !g.t`).
+
+How this sits on the lines the game already has:
+
+- The keeper's sign still fits, and its words stay. It welcomes "you", which is now a keeper who has just stepped ashore. It says the Great Lighthouse in the south went dark when the lens was stolen, and that the fog has lain thick ever since. That is the same history as the first three cards. The card names Fyrskär. The sign says "i söder" / "in the south". The sign names no thief, and the cards name none either.
+
+  | Swedish | English |
+  | --- | --- |
+  | Välkommen till Hemskär. Stora fyren i söder slocknade när linsen stals, och sedan dess ligger dimman tät. | Welcome to Hemskär. The Great Lighthouse in the south went dark when its lens was stolen, and the fog has lain thick ever since. |
+
+- The start screen still fits beside the cards. "Skärgården har slocknat" / "The archipelago has gone dark" is the menu. The first card is that same dark, pinned to the Great Lighthouse on Fyrskär. The menu then promises the hopeful half of the last card: gather, build, buy the islands, and light the lighthouse.
+
+What now reads oddly, and is left as it stands:
+
+- Under **The keeper**, above, a new journey "starts on Hemskär, on the gravel path by the cottage". That is what `home` and `fresh` in `js/spara.js` still do. Under this canon the gravel path is where play begins after the step ashore, not the first image. The paragraph is unchanged.
+- The Hemskär row in the island table says "Where you start. The cottage". The cottage is now the old keeper's. The row still lists what stands there. "Where you start" is the code's spawn. The row is unchanged.
+- The first toast is the bare word Hemskär, from `msg('Hemskär')` in `js/start.js`. It is not a `tr` key. Island names stay Swedish in English, so the word itself is already right in both languages. It is still a raw string, unlike every other toast. The sleep overlay is the letters Zzz, hardcoded in `index.html` (`#sov`), and those letters are not a `tr` key either. Both are recorded in [open-questions.md](open-questions.md). The Hemskär toast remains the beat after the keeper steps ashore.
+- "Ett skepp" / "A ship" (`js/sprak.js`, `ship`) is the Trade fleet message about coins. It is not this longship. The longship is not a character. Whether it stays at anchor after the arrival is open.
+- The page description, the README and the title Fyrvaktarens skylt / The keeper's sign still speak of one lighthouse keeper, and they never say that this one was sent, or that another keeper had the cottage first. That is still true of the hero. It does not yet tell the arrival. The sign's title can be read as the old keeper's board. The words do not say so, and they are not changed here.
+- `PLAN.md` still says you sleep in the longhouse. The cottage is now also the old keeper's home, and the sprite comment still calls that building a longhouse (`js/pixelkonst.js`, `STUGA`). The mismatch was already flagged in [open-questions.md](open-questions.md). This decision does not move the bed.
