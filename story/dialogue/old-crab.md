@@ -1,0 +1,75 @@
+# The Old Crab
+
+New canon, decided by William on 2026-12-17. Not on screen yet. The game does not read this file. A line here reaches the player only after it is also written into the game.
+
+The Old Crab never speaks. The buttons are the keeper's choice. The thoughts are the keeper's. The full telling is in [world.md](../world.md).
+
+The fight in the upper room of the cave on Nypö still happens. The crab has 46 health. Coming into the room still shows only the name, "Gammelkrabban" / "The Old Crab". When its health runs out, it lies still. The defeat toast does not play, and the crab stays where it is, until the keeper chooses.
+
+The order is fixed. The two thoughts do not come first.
+
+1. The crab's health runs out. The choice prompt and the two buttons.
+2. The branch line. Slay: "Gammelkrabban är borta." Spare: "Gammelkrabban släpper linsen och kryper undan."
+3. Then the two thoughts, in both branches. On Slay they play when the lens is picked up from the nest, after "Linsen ligger bland skalen i boet." On Spare they play after the spare line.
+
+## The choice
+
+One prompt, then two buttons. Each line is about one short line on screen. No thoughts yet.
+
+| Swedish | English |
+| --- | --- |
+| Gammelkrabban ligger stilla och tittar på dig. | The Old Crab lies still and looks at you. |
+| Skona | Spare |
+| Döda | Slay |
+
+"Skona" / "Spare" is the spare button. "Döda" / "Slay" is the slay button.
+
+## Slay
+
+The crab disappears. The lens is not dropped by the crab. It is found in the nest in the upper room. The first line is the toast for the choice. The second is what the keeper reads at the nest. Picking the lens up gives Fyrlins / the Lighthouse lens (the item `lins`) and completes goal 9. The lens stays among the shells until then. The two thoughts play at that pickup, after the nest line.
+
+| Swedish | English |
+| --- | --- |
+| Gammelkrabban är borta. | The Old Crab is gone. |
+| Linsen ligger bland skalen i boet. | The lens lies among the shells in its nest. |
+
+## Spare
+
+The crab lives, and it gives up the lens. The lens is given, and goal 9 completes. The crab creeps away. It does not stay to be fought. The two thoughts play after this line.
+
+| Swedish | English |
+| --- | --- |
+| Gammelkrabban släpper linsen och kryper undan. | The Old Crab lets go of the lens and creeps away. |
+
+The line in the game today, "Gammelkrabban är besegrad!" / "The Old Crab is defeated!" (`js/sprak.js`, `bossDown`), is not the line for either branch.
+
+## The thoughts
+
+Canon, William, 2026-12-17. They come after the choice, in both branches, so the truth lands darker. They are the keeper's thoughts. The crab does not say them.
+
+On Spare they follow the spare line. On Slay they follow the nest line, when the lens is picked up. Same two lines, same order, both branches.
+
+**Proposed wording.** The order above is canon. These sentences are a proposal for the words, not a lock from William on the commas.
+
+| Swedish | English |
+| --- | --- |
+| Fyrens ljus nådde ända hit ner, natt efter natt. | The lighthouse beam reached all the way down here, night after night. |
+| Den ville bara ha ett ljus som inte gjorde ont. | It only wanted a light that didn't hurt. |
+
+## Claw marks in the brazier room
+
+Canon, William, 2026-12-17. The middle room has no written inscription. "Den ville bara ha lite ljus." / "It only wanted a little light." is not used. Around the shells are the crab's own claw marks, shaped like little suns. The prompt is "Undersök" / "Inspect". What it shows is the keeper's own thought.
+
+**Proposed wording.** That the marks are there, and that inspecting them shows a thought, is canon. These sentences are a proposal for the words.
+
+| Swedish | English |
+| --- | --- |
+| Klorepor runt skalen, som små solar. Någon har försökt rita ett ljus. | Claw marks around the shells, like little suns. Someone tried to draw a light. |
+
+## At the foot of the tower
+
+**PROPOSAL.** Not canon. William said maybe. Only the spare branch, and only after the Great Lighthouse is lit. The Old Crab sits at the foot of the tower on Fyrskär. It is harmless. It does not fight, and it does not follow. The prompt is "Undersök" / "Inspect".
+
+| Swedish | English |
+| --- | --- |
+| Gammelkrabban tittar upp mot ljuset. | The Old Crab looks up at the light. |

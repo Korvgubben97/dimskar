@@ -16,7 +16,17 @@ Two other inspect lines were set aside the same day. They are history in [open-q
 
 ## A page in the chest
 
-**PROPOSAL.** Not canon. Only if a hint is wanted. Not extra loot. The page would be a line in his belongings, not a speech, and not a change to the coins or the amber. It does not name the crab, the lens, Nypö or the theft. He was already lost before the light was stolen, so the page does not say the lighthouse had gone dark.
+Canon, William, 2026-12-17. A logbook page is in the hidden chest on Varärjag, with his belongings. It is one of the three clues to the Old Crab. Opening the chest still pays 25 skärv and 3 amber, and the toast stays "Något gömde sig under stenen!" / "Something was hiding under the stone!" The page is added. It is not a speech, and it is not extra coins or amber.
+
+He wrote it while the lighthouse still worked. He had already disappeared before the lens was stolen, so the page does not say the light had gone out, and it does not name the crab.
+
+**Proposed wording.** That the page is there is canon. These sentences are a proposal for the words, not a lock from William on the commas.
+
+| Swedish | English |
+| --- | --- |
+| Ljuset når ända in i grottan på Nypö. Något där nere rör sig varje natt. | The beam reaches all the way into the cave on Nypö. Something down there stirs every night. |
+
+Another page was proposed the same day and was not chosen. It is history in [open-questions.md](../open-questions.md), section 9c. It is not to be used.
 
 | Swedish | English |
 | --- | --- |

@@ -4,7 +4,7 @@ This file is the lore bible, and it holds canon only. Proposals, unused options 
 
 Island names and the word Dimskär stay Swedish in both languages. Player-facing lines are quoted as they stand in the code, Swedish and English side by side.
 
-Two layers are marked below. **Existing in-game canon** is what the game already says and does. **New canon** is what William decided on 2026-12-17, and it is not on screen yet. The first decision is the fog and the crab. The second, under the same heading, is the arrival: the hero is the keeper who has just been sent, comes by longship, and finds the old keeper's cottage. The third, still under that heading, is the chief and the old keeper's rest: hövdingen sent the new keeper, and the old keeper was already gone, lost in the fog, and rests on Varärjag. Later the same day the inspect line was approved, and the drawing was set: a skeleton in a keeper's clothes, with an unlit lantern in his lap. The new layer adds motive, history and the opening. It does not replace the lines the player can already read.
+Two layers are marked below. **Existing in-game canon** is what the game already says and does. **New canon** is what William decided on 2026-12-17, and it is not on screen yet. The first decision is the fog and the crab. The second, under the same heading, is the arrival: the hero is the keeper who has just been sent, comes by longship, and finds the old keeper's cottage. The third, still under that heading, is the chief and the old keeper's rest: hövdingen sent the new keeper, and the old keeper was already gone, lost in the fog, and rests on Varärjag. Later the same day the inspect line was approved, and the drawing was set: a skeleton in a keeper's clothes, with an unlit lantern in his lap. The fourth, still the same day, is the end of the fight in the upper room: when the Old Crab's health runs out it lies still, and the keeper chooses to spare it or to slay it. Later the same day the motive was revised, and the keeper learns it from three clues, with the two thoughts after the choice. The new layer adds motive, history and the opening. It does not replace the lines the player can already read.
 
 ## Existing in-game canon
 
@@ -88,7 +88,7 @@ It stands on Fyrskär. The player-facing name is Stora fyren / The Great Lightho
 
 While it is dark (`fyrDark`): "Lyktan är mörk och sockeln sprucken. Med rätt delar kan den lysa igen." / "The lamp is dark and the base is cracked. With the right parts it can shine again." The repair takes the lens, 6 glass, 8 pig iron and 4 rope (`js/handelser.js`, `FYR`). The button is "Laga och tänd fyren" / "Repair and light the lighthouse". Lighting it says "Stora fyren lyser igen!" / "The Great Lighthouse shines again!"
 
-The lens is the item Fyrlins / Lighthouse lens (`js/data.js`, `lins`). It is not for sale. It drops when the Old Crab is defeated, and it flies to the keeper so it cannot be left in the cave (`js/handelser.js`, `die`; `js/simulering.js`).
+The lens is the item Fyrlins / Lighthouse lens (`js/data.js`, `lins`). It is not for sale. There is no item key `fyrlins`. It drops when the Old Crab is defeated, and it flies to the keeper so it cannot be left in the cave (`js/handelser.js`, `die`; `js/simulering.js`). That drop is what the game does today. The choice under new canon replaces it, and it is not on screen yet.
 
 ### Fogkins
 
@@ -106,9 +106,9 @@ The lower room holds three small crabs and two bats. Clearing them opens a gate:
 
 The middle room holds four shell braziers. The game never names them. In code they are `skal` (`js/varld.js`, `js/handelser.js`, `js/pixelkonst.js`). One is already alight. Striking one toggles it and its neighbours. When all four burn, the second gate opens, with the same line.
 
-The upper room holds the Old Crab, Gammelkrabban / The Old Crab. It has 46 health (`js/varld.js`, `FOE.boss`). Entering the room shows only the name. It never speaks. On defeat: "Gammelkrabban är besegrad!" / "The Old Crab is defeated!" (`boss`, `bossDown`). It drops the lighthouse lens and 60 skärv. The goal "find the lens" completes at that defeat (`js/data.js`, `QU`, the check `g.fl.boss`).
+The upper room holds the Old Crab, Gammelkrabban / The Old Crab. It has 46 health (`js/varld.js`, `FOE.boss`). It stands at tile 10.5, 5 (`caveSet`). Entering the room shows only the name (`js/simulering.js`, `tr('boss')`, once the keeper has come up into that room, `P.y < 10*TS`). It never speaks. On defeat: "Gammelkrabban är besegrad!" / "The Old Crab is defeated!" (`boss`, `bossDown`). It drops the lighthouse lens and 60 skärv. The goal "find the lens" completes at that defeat (`js/data.js`, `QU`, the check `g.fl.boss`). The upper room has no nest.
 
-The game says the lens was stolen. It shows that the Old Crab has it. It does not say the crab is the thief. That history is new canon, below.
+The game says the lens was stolen. It shows that the Old Crab has it. It does not say the crab is the thief. That history is new canon, below. The ending, once its health runs out, is new canon too, under **The choice**.
 
 ### The runes
 
@@ -159,27 +159,73 @@ Decided by William on 2026-12-17. This is canon for the story of Dimskär. It is
 
 ### The fog and the crab
 
-The English below is his decision, sentence for sentence. The Swedish says the same facts, for the day those facts are written into the game.
+The first three rows are his first decision, sentence for sentence. The Swedish says the same facts. Later the same day he replaced the crab's motive. The old crab rows said the beam swept past the mouth of the cave and moved on, that the lonely crab took the lens to have a light of its own, that the braziers were its earlier attempts, and that it was lonely, not evil. Those four sentences are not canon. They are kept in [open-questions.md](open-questions.md) so they are not written into the game by accident. The span of a hundred years was in that first telling. This decision does not change the span. It changes where the beam went, and why the crab climbed.
 
 | Swedish | English |
 | --- | --- |
 | Dimskär ligger där havet andas ut dimma. | Dimskär lies where the sea breathes out fog. |
 | Stora fyren har alltid drivit dimman tillbaka. | The Great Lighthouse has always pushed the fog back. |
 | Dimlingar är rester av dimma som blir levande i mörkret. | Fogkins are scraps of fog that come alive in the dark. |
-| I hundra år svepte fyrens stråle förbi mynningen till Gammelkrabbans grotta varje natt och gick vidare. | For a hundred years the lighthouse beam swept past the mouth of the Old Crab's cave every night and moved on. |
-| En natt klättrade den ensamma krabban upp i tornet och tog linsen med sig hem, för att ha ett eget ljus. | One night the lonely crab climbed the tower and took the lens home to have a light of its own. |
-| De fyra brasorna av skal i grottans mittrum är dess tidigare försök att göra ett eget ljus. | The four shell braziers in the cave's middle room are its earlier attempts to make its own light. |
-| Gammelkrabban är ensam, inte ond. | The Old Crab is lonely, not evil. |
+| Varje natt, i hundra år, svepte Stora fyrens stråle in i grottan på Nypö och gav Gammelkrabban ingen ro. | Every night, for a hundred years, the beam of the Great Lighthouse swept into the cave on Nypö and gave the Old Crab no rest. |
+| Därför klättrade den upp i tornet och tog linsen. | So it climbed the tower and took the lens. |
+| I mörkret blev den ensam. | In the dark it grew lonely. |
+| De fyra brasorna av skal är dess försök att göra ett mjukare ljus, ett som inte gjorde ont. | The four shell braziers are its attempts at a softer light, one that didn't hurt. |
+| Gammelkrabban är inte ond. | The Old Crab is not evil. |
 
-How this sits on top of the game, without changing a line:
+How this sits on top of the game. The fog, the theft and the braziers sit on what the game already shows. The three finds after these bullets are new lines:
 
-- The archipelago went dark because the lens was stolen. The new canon names the theft. The lonely crab climbed the Great Lighthouse on Fyrskär, took the lens, and carried it home to the cave on Nypö, so that it would have a light of its own. For a hundred years before that, the beam had passed the mouth of that cave every night and gone on.
+- The archipelago went dark because the lens was stolen. The new canon names the theft. Every night, for a hundred years, the beam swept into the cave on Nypö and gave the Old Crab no rest, so it climbed the Great Lighthouse on Fyrskär and took the lens. In the dark it grew lonely.
 - Dimskär is a place where the sea breathes fog out over the islands. The Great Lighthouse has always been what pushes that fog back. With the lens gone, the fog has lain thick, which is what the keeper's sign already says.
 - Fogkins are not a people and not an invasion. They are scraps of that fog, come alive in the dark. That is why they come at night, why a lantern and the dawn undo them, and why they stop once the lighthouse shines again. The game already has them flee light and end when the tower is lit. The new canon is why.
-- The four shell braziers in the middle room are the crab's earlier tries at a light of its own, before it took the lens. The game already has those four braziers, unnamed, and one of them is already burning. The new canon is what they are.
-- The Old Crab is lonely. It is not a villain. In the game today the only ending of the meeting is still the fight, the line "Gammelkrabban är besegrad!", and the lens on the ground. Whether the crab can be spared is a proposal, not canon. See [open-questions.md](open-questions.md).
+- The four shell braziers in the middle room are the crab's attempts at a softer light, one that didn't hurt. The game already has those four braziers, unnamed, and one of them is already burning. The new sentence does not call them earlier, and it does not say they came after the theft. That order is open, in [open-questions.md](open-questions.md).
+- The Old Crab is not evil. Loneliness is what the dark did to it, not the reason it took the lens. In the game today the only ending of the meeting is still the fight, the line "Gammelkrabban är besegrad!", and the lens on the ground. The ending that replaces that is **The choice**, below. Both branches are canon.
+
+The keeper is not told this on Hemskär. The intro cards name no thief. Three finds carry the motive. The structure is canon. The exact sentences are proposed wording, in the dialogue files, and William has not locked the commas.
+
+- A logbook page lies in the old keeper's hidden chest on Varärjag. Opening the chest still pays 25 skärv and 3 amber, and the toast stays. The page is added. The proposed lines are in [dialogue/old-keeper.md](dialogue/old-keeper.md).
+- The brazier room has no written inscription. The crab's own claw marks sit around the shells, shaped like little suns. "Undersök" / "Inspect" shows the keeper's own thought. The proposed line is in [dialogue/old-crab.md](dialogue/old-crab.md). "Den ville bara ha lite ljus." / "It only wanted a little light." is not used.
+- The two thoughts come after the choice, in both branches, so the truth lands once the keeper has already chosen. They do not play before the buttons. On Spare they follow "Gammelkrabban släpper linsen och kryper undan." On Slay they play when the lens is picked up, after "Linsen ligger bland skalen i boet." The proposed lines are in [dialogue/old-crab.md](dialogue/old-crab.md). The crab still does not speak. The thoughts are the keeper's.
 
 Two other tellings of the theft were set aside on the same day. They are not canon. They are kept, as options B and C, in [open-questions.md](open-questions.md).
+
+### The choice
+
+Decided by William on 2026-12-17, after the fog and the crab. This is canon. It is not on screen yet. The lines are in [dialogue/old-crab.md](dialogue/old-crab.md).
+
+The fight in the upper room still happens. The Old Crab still has 46 health, and it still never speaks. Coming into the room still shows only the name. When its health runs out, the crab lies still and looks at the keeper. The keeper chooses. The game's line for that moment is:
+
+| Swedish | English |
+| --- | --- |
+| Gammelkrabban ligger stilla och tittar på dig. | The Old Crab lies still and looks at you. |
+
+The buttons are "Skona" / "Spare" and "Döda" / "Slay".
+
+**Slay.** The crab is gone. It disappears from the cave. The lens is not dropped by the crab. It is found in the crab's nest in the upper room, lying among the shells. Those shells are the nest. They are not the four braziers in the middle room. The nest line is:
+
+| Swedish | English |
+| --- | --- |
+| Gammelkrabban är borta. | The Old Crab is gone. |
+| Linsen ligger bland skalen i boet. | The lens lies among the shells in its nest. |
+
+The second line is what the keeper reads at the nest. Picking the lens up gives Fyrlins / the Lighthouse lens (the existing item `lins`) and completes the goal "find the lens". The two thoughts play then, after the nest line, and not before the buttons. The lens stays in the nest until then. Leaving the cave and coming back does not put the crab back, and it does not take the lens away. Slaying the crab, on its own, does not complete the goal. There is no nest in the game today. The upper room holds only the crab.
+
+**Spare.** The crab lives, and it gives up the lens. The lens is given, and the goal completes. The crab creeps away. It does not stay in the upper room, and the cave fight does not have it again. The two thoughts play after the line below, and not before the buttons.
+
+| Swedish | English |
+| --- | --- |
+| Gammelkrabban släpper linsen och kryper undan. | The Old Crab lets go of the lens and creeps away. |
+
+The line the game uses today, "Gammelkrabban är besegrad!" / "The Old Crab is defeated!", belongs to neither branch.
+
+How this sits on the game:
+
+- The code still ends the fight in `die` (`js/handelser.js`). At 0 health `skada` calls `die`, the crab is removed, `g.fl.boss` is set, a `lins` drop appears on the crab, the toast is `bossDown`, and 60 skärv drop with it (`FOE.boss.c` is `[60,60]`). This canon replaces that moment with the crab lying still and the two buttons. The two thoughts come after the branch, not before the buttons. On Spare they follow the spare line. On Slay they follow the nest line, at the moment the lens is picked up. The 60 skärv are not part of the decision. Whether both branches pay them is open, in [open-questions.md](open-questions.md).
+- Goal 9 completes in the code when `g.fl.boss` is set, which is the same moment as that defeat (`js/data.js`, `QU`). Under this canon the goal completes when the lens is picked up from the nest, or when the crab is spared and the lens is given. The goal's own pay is still 80 skärv, on whichever branch completes it. That pay is not the 60.
+- A save that already has `g.fl.boss` has finished the meeting the old way. The crab is already gone, and the lens was already dropped. The choice is for a meeting that has not ended. The flag is not renamed.
+- `g.fl.boss` does two jobs today: `caveSet` skips the crab when it is set, and the goal check is the flag itself. On Slay those two moments are no longer the same one. The clash is in [open-questions.md](open-questions.md).
+- A `lins` drop flies to the keeper, so it cannot be left in the cave (`js/simulering.js`). The nest line cannot be that drop. The lens waits in the nest until the keeper picks it up. That clash is in the same place.
+- The motive is the beam that gave no rest. In the dark the crab grew lonely, and it is not evil. It still never meets the old keeper. Neither branch makes it a follower. The two thoughts are the same in both branches, and they come after the branch line.
+- Where a spared crab goes, besides away from the fight, is not canon. A picture of it at the foot of the tower on Fyrskär, after the light is lit, was a maybe. It is a proposal in [characters.md](characters.md) and [open-questions.md](open-questions.md). It is not a fact in this file.
 
 ### The arrival
 
@@ -222,7 +268,7 @@ The Viking chief sent the new keeper. In Swedish he is hövdingen. He has no per
 | --- | --- |
 | Hövdingen har skickat dig för att ta reda på vad som hänt. | The chief has sent you to find out what happened. |
 
-The old keeper had already disappeared before the lens was stolen. No one was left to tend the tower on Fyrskär. That is how the lonely Old Crab could climb it. The crab's night is still the taking of a lamp, told under **The fog and the crab**. The crab did not meet him. The crab is still lonely.
+The old keeper had already disappeared before the lens was stolen. No one was left to tend the tower on Fyrskär. That is how the Old Crab could climb it. Why it climbed is the beam that swept into the cave and gave it no rest, told under **The fog and the crab**. The crab did not meet him. It is not evil. In the dark it grew lonely.
 
 He got lost in the fog and died on Varärjag. The island's name is already the phrase "var är jag" written as one word, above. It means roughly "where am I". The fog that took him is the one the sea has always breathed out. The beam pushes it back and then sweeps on, so a keeper can lose the way while the lighthouse still works. The thick dark after the theft came later. He was already gone when it settled.
 
@@ -238,13 +284,13 @@ For the developer: draw that clothed skeleton on Varärjag, lantern unlit in his
 
 The secret chest on Varärjag holds his belongings. The game already has the chest, and this decision does not change what it pays or what it says. The boulder over it is the one in the island table: three times the health of ordinary granite, chest id `hem2`, 25 skärv and 3 amber. Breaking the boulder still says "Något gömde sig under stenen!" / "Something was hiding under the stone!" What is new is whose things they were.
 
-The rock he sits against and the boulder over the chest are not said to be the same stone. Where the figure stands is not chosen yet: whether he is visible as soon as Varärjag can be walked, or only after the boulder breaks. For now the game shows him from the start, a few steps from the boulder, until William and Cristian choose. A hint toward the crab or the lens, any later word from the chief, and a nod in the win text or on the keeper's sign are not chosen either. All of that is in [open-questions.md](open-questions.md). The page and the nod, still proposals, are in [dialogue/old-keeper.md](dialogue/old-keeper.md).
+The rock he sits against and the boulder over the chest are not said to be the same stone. Where the figure stands is not chosen yet: whether he is visible as soon as Varärjag can be walked, or only after the boulder breaks. For now the game shows him from the start, a few steps from the boulder, until William and Cristian choose. A logbook page in the chest is decided: it is one of the three clues, and the chest still pays 25 skärv and 3 amber. The proposed sentences are in [dialogue/old-keeper.md](dialogue/old-keeper.md). Any later word from the chief, and a nod in the win text or on the keeper's sign, are not chosen. Those sit in [open-questions.md](open-questions.md). The nod is still a proposal in the same dialogue file.
 
 How this sits on what the game already says:
 
 - The intro is in the game (`js/intro.js`), and card 4 is the chief's line above, in both languages. Cards 1, 2, 3 and 5 are untouched. The cards still name no thief, and they still leave the old keeper, Varärjag and the crab for later.
 - The keeper's sign still fits a keeper who has just stepped ashore. It still does not say who sent them. The chief is named on the card, and not on the sign.
-- The Old Crab's telling gains one cause. The tower stood untended because the old keeper was already gone. The hundred years of the beam, the lonely climb, the shell braziers and the lens in the cave are unchanged.
+- The Old Crab's telling gains one cause for the climb being possible. The tower stood untended because the old keeper was already gone. The reason for the climb is the beam in the cave, under **The fog and the crab**. His logbook page is what he saw while the light still worked: the beam reaching the cave, and something stirring. He still never meets the crab.
 - The inspect line is in the game: the prompt is "Undersök" / "Inspect" and the sentence is the pair above, shown as a toast (`js/sprak.js`, `vaktare`). The sprite is `S.vaktare` in `js/pixelkonst.js`: a skeleton in a keeper's coat and cap against a grey stone, with an unlit lantern in his lap.
 - The chest toast and the drop stay. The game still does not say, in the toast, that the things were his. The inspect line is the sentence that tells who is sitting there.
 
