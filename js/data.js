@@ -61,7 +61,14 @@ const SK=[
   ['ranta','Ränta','Varje morgon växer dina skärv med [5|7|9] %, högst [40|60|80]','skarv'],['matglad','Matsäck','Mat ger [50|75|100] % mer ork','paj'],
   ['kapare','Kaparbrev','Fiender tappar [2|3|4] gånger så mycket skärv','skarv'],['tull','Tullfrihet','Byggnader kostar [25|35|45] % mindre','guld'],
   ['handelsflotta','Handelsflottan','Varje morgon kommer ett skepp med 10 skärv för varje ö du äger','skepp'],['guldfeber','Guldfeber','Dina slag blir 1 hårdare för varje 100 skärv du har, upp till 5','guld'],
- ['jarl','Jarl','Allt på dina öar växer fortare','krona']]];
+ ['jarl','Jarl','Allt på dina öar växer fortare','krona']],
+ /* Runmästare: gör runverkstadens järnträlar bättre. Trälarna byggs fortfarande i runverkstaden */
+ ['Runmästare',['oljad','Oljade leder','Järnträlarna går [15|25|35] % fortare','stovel'],['starka','Starka armar','Järnträlarna hugger [1|2|3] hårdare','hammare'],['barkorg','Bärkorg','Järnträlarna bär [8|10|12] saker i stället för 6','ved'],
+  ['snabbladd','Snabbladdning','Järnträlarna laddar upp batterierna på halva tiden','gnista'],['extratral','Fjärde trälen','Varje runverkstad väcker en järnträl till','tral'],
+  ['storbatteri','Stora batterier','Järnträlarna arbetar [25|30|35] sekunder innan de vilar','gnista'],['trallycka','Trälens lycka','[10|20|30] % chans att det trälarna fäller ger dubbelt','klover'],
+  ['gnistor','Lärande runor','Varje sak trälarna bär hem ger [1|2|3] erfarenhet','runa'],['bergtral','Bergträl','Järnträlarna rår på malm och bärnsten även om din hacka inte gör det','tral'],
+  ['tralvakt','Järnvakten','Järnträlarna slår dimlingar och krabbor som kommer nära dem','skold'],['runsand','Runsändning','Det trälarna plockar upp hamnar direkt i din väska','runa'],
+ ['evig','Evig gnista','Järnträlarna behöver aldrig vila','gnista']]];
 /* platsens rang: 0 = vanlig, 1 = milstolpe, 2 = legendarisk. Styr ramen och firandet */
 const RANG=[,0,0,0,1,1,0,0,0,0,1,1,2];
 /* Kombinationer: [id, kunskap, kunskap, namn, beskrivning]. Vaknar när spelaren har båda milstolparna.
@@ -85,7 +92,7 @@ const KOMBO=[
  ['tvillingskepp','handelsflotta','tvilling','Tvillingskeppen','Två skepp kommer varje morgon'],
  ['midas','guldfeber','mastarverk','Midasslaget','Varje slag mot träd och sten kan släppa skärv']];
 /* klassens färger: [ljus, mörk]. Vikingen får samma färg på kolten */
-const KFARG=[['#a83246','#6b1c2e'],['#3d7f49','#245433'],['#9a5f26','#633a14'],['#6d4ca6','#452d73']];
+const KFARG=[['#a83246','#6b1c2e'],['#3d7f49','#245433'],['#9a5f26','#633a14'],['#6d4ca6','#452d73'],['#2f86a8','#1b5068']];
 const QU=[['Samla 8 ved och 5 granit. Håll ned musknappen eller mellanslag.',()=>g.inv.ved>=8&&g.inv.granit>=5||g.st.slojd,5],['Öppna Bygg och ställ ut en slöjdbänk.',()=>g.st.slojd,5],['Bygg en handelsbod.',()=>g.st.bod,8],['Sälj varor i boden och köp din första ö på kartan.',()=>g.own.length>1,10],
  ['Ta reda på var det finns järnmalm och kol.',()=>g.st.malm>0,15],['Bygg en ässja och smält 4 tackjärn.',()=>g.st.tackjarn>=4,20],['Slöjda en järnhacka vid slöjdbänken.',()=>g.tool>0,30],['Lös runornas gåta på Klurskär.',()=>g.fl.runes,50],['Hitta fyrlinsen i grottan på Nypö.',()=>g.fl.boss,80],
  ['Laga Stora fyren på Fyrskär.',()=>g.fl.win,0],['Skärgården lyser igen. Utforska fritt!',()=>0,0]];
