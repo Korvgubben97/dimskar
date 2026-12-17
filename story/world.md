@@ -1,0 +1,177 @@
+# Dimskär — world
+
+This file is the lore bible, and it holds canon only. Proposals, unused options and mismatches live in [open-questions.md](open-questions.md). The game does not read `story/`. A line here reaches the player only after it is also written into the game.
+
+Island names and the word Dimskär stay Swedish in both languages. Player-facing lines are quoted as they stand in the code, Swedish and English side by side.
+
+Two layers are marked below. **Existing in-game canon** is what the game already says and does. **New canon** is the fog and the crab, decided by William on 2026-12-17. The new layer adds motive and history. It does not replace the lines the player can already read.
+
+## Existing in-game canon
+
+### The keeper
+
+The hero is a little Viking lighthouse keeper. Horned helmet, red beard (`#c9542a`), and a blue tunic (`#2f74ad`) until the class they have trained most recolours it. They have no personal name.
+
+Sources: `index.html` (the page description), `README.md` (the opening line), `js/pixelkonst.js` (the `viking` sprite and its comment).
+
+A new journey starts on Hemskär, on the gravel path by the cottage (`js/spara.js`, `own:[12]` and `home`). The keeper sleeps in that cottage. Standing at it at evening or night skips to morning (`js/handelser.js`, `sova`, used from `stuga`). The cottage is drawn as a turf-roofed hall: dragon heads on the gables, shields by the door, a smoke hole (`js/pixelkonst.js`, `STUGA`). The placeable building Långhus / Longhouse is a different object. It gives a heart and refills energy when you stand close (`js/data.js`, `langhus`). `PLAN.md` still says you sleep in the longhouse. That mismatch is flagged in [open-questions.md](open-questions.md).
+
+### What the game already says about the dark
+
+The start screen:
+
+| Swedish | English | Where |
+| --- | --- | --- |
+| Skärgården har slocknat | The archipelago has gone dark | `js/sprak.js`, `start.title` |
+| Samla, bygg och handla. Köp öarna en efter en så lättar dimman, och tänd till sist Stora fyren. | Gather, build and trade. Buy the islands one by one to lift the fog, and at last light the Great Lighthouse. | `start.text` |
+
+The keeper's sign on Hemskär is titled Fyrvaktarens skylt / The keeper's sign. It is the longest piece of history in the game (`js/sprak.js`, `signHome`, `homeText`):
+
+| Swedish | English |
+| --- | --- |
+| Välkommen till Hemskär. Stora fyren i söder slocknade när linsen stals, och sedan dess ligger dimman tät. | Welcome to Hemskär. The Great Lighthouse in the south went dark when its lens was stolen, and the fog has lain thick ever since. |
+| Köp öar från Karta. Broar byggs av sig själva. Vakta dig för dimlingar om natten. | Buy islands from the Map. Bridges build themselves. Beware of fogkins at night. |
+
+The sign welcomes "you". It does not say that the keeper used to live on Hemskär, and it does not say who stole the lens.
+
+Buying an island lifts it out of the fog. The toast is "[name] stiger ur dimman" / "[name] rises from the fog" (`rises`). On the map, an island you cannot buy yet is labelled Dimma / Fog. You may buy any island next to one you own. Bridges appear by themselves. There is no fixed island order (`js/varld.js`, `adj`, `bridge`; `js/handelser.js`, `buy`).
+
+When the Great Lighthouse is lit, the game says (`winText`, `fyrLit`):
+
+| Swedish | English |
+| --- | --- |
+| Du har väckt Dimskär. Dimlingarna är borta och ljuset syns på varje ö. | You have woken Dimskär. The fogkins are gone and the light can be seen on every island. |
+| Fyren lyser över hela Dimskär. Dimlingarna vågar sig inte längre hit. | The lighthouse shines over all of Dimskär. The fogkins no longer dare to come here. |
+
+Lighting the lighthouse clears the fogkins, and the light can be seen on every island. Islands still unbought stay unwalkable, under a thinner fog (`js/paneler.js`, `thin`, drawn in `js/ritning.js`).
+
+### The thirteen islands
+
+The map is five by five. North is the first row. `.` is sea. The string is `ISL` in `js/data.js`, read left to right in `js/varld.js` (`x` is the column from the west, `y` the row from the north, both from 0).
+
+```text
+.              .            Glitterbyxan   .            .
+.              Gruvliga skäret  Sylttoppen  Klurskär     .
+Nypö           Trollö       Hemskär        Sandlådan    Skvallerskär
+.              Varärjag     Kvackholmen    Skrothögen   .
+.              .            Fyrskär        .            .
+```
+
+Long names carry an invisible break (`U+00AD`) in `DEF`, so the map can split them. The name the player reads has no hyphen. Gruvliga skäret is the only name with a real space. Varärjag is the phrase "var är jag" written as one word.
+
+What grows is the mix in `DEF` (`js/data.js`). The counts there are the mix, not a fixed number of trees. Fixed places (cottage, signs, cave, stones, the troll) are placed in `fixed` and `nyaPlatser` (`js/varld.js`).
+
+| Name | x, y | What is there |
+| --- | --- | --- |
+| Glitterbyxan | 2, 0 | Amber, sand and granite, on pale ground. The north edge of the map. |
+| Gruvliga skäret | 1, 1 | Iron ore, coal and granite. Grey rock. |
+| Sylttoppen | 2, 1 | Lingonberries, with some granite, birch and reed. Heather flowers, the same flowers as on Skvallerskär (`js/varld.js`, the paint for islands `l` and `k`). |
+| Klurskär | 3, 1 | Four rune stones around a locked chest. Granite, birch and lingonberries. |
+| Nypö | 0, 2 | The crab cave. Granite, coal and a little pine. Buying it brings three small crabs (`js/handelser.js`, `buy`). The west edge. |
+| Trollö | 1, 2 | The sleeping troll, a warning sign, troll-pines, a few ordinary pines, chanterelles, spiders. West of Hemskär. |
+| Hemskär | 2, 2 | Where you start. The cottage, the well, the gravel path, the keeper's sign. Birch, granite, lingonberries and a little reed. The centre. |
+| Sandlådan | 3, 2 | Sand, with a little reed and granite. Buying it brings two small crabs. East of Hemskär. |
+| Skvallerskär | 4, 2 | The weathered sign with the rune order. Amber, iron ore and birch, and heather flowers. The east edge. |
+| Varärjag | 1, 3 | Pines, lingonberries and granite. One granite boulder hides a chest. The game gives that chest no story. Breaking the boulder says "Något gömde sig under stenen!" / "Something was hiding under the stone!" (`js/sprak.js`, `secret`; the boulder is `secret` on island `v` in `js/varld.js`). |
+| Kvackholmen | 2, 3 | Reeds, birch and a little lingon. Five ducks. South of Hemskär, between Hemskär and Fyrskär. |
+| Skrothögen | 3, 3 | Iron ore, coal and granite. |
+| Fyrskär | 2, 4 | The Great Lighthouse. Granite, a little amber and reed. South of Hemskär, with Kvackholmen between them. |
+
+The first islands you can buy from Hemskär are Trollö (west), Sylttoppen (north), Sandlådan (east) and Kvackholmen (south).
+
+Iron ore grows on Gruvliga skäret, Skrothögen and Skvallerskär. Coal grows on Gruvliga skäret, Skrothögen and Nypö. Amber grows on Glitterbyxan, Skvallerskär and Fyrskär, and it needs an iron pick (`js/data.js`, `NODE.barn`). Chanterelles grow on Trollö. About one troll-pine in a hundred gives troll wood (`NODE.trolltall`).
+
+### The Great Lighthouse
+
+It stands on Fyrskär. The player-facing name is Stora fyren / The Great Lighthouse (`js/sprak.js`, `lighthouse`). The keeper's sign places it in the south, and says it went dark when its lens was stolen, and that the fog has lain thick since.
+
+While it is dark (`fyrDark`): "Lyktan är mörk och sockeln sprucken. Med rätt delar kan den lysa igen." / "The lamp is dark and the base is cracked. With the right parts it can shine again." The repair takes the lens, 6 glass, 8 pig iron and 4 rope (`js/handelser.js`, `FYR`). The button is "Laga och tänd fyren" / "Repair and light the lighthouse". Lighting it says "Stora fyren lyser igen!" / "The Great Lighthouse shines again!"
+
+The lens is the item Fyrlins / Lighthouse lens (`js/data.js`, `lins`). It is not for sale. It drops when the Old Crab is defeated, and it flies to the keeper so it cannot be left in the cave (`js/handelser.js`, `die`; `js/simulering.js`).
+
+### Fogkins
+
+Player-facing name: dimlingar / fogkins. No one of them has a name. In code they are `dimling` (`js/pixelkonst.js`, `js/simulering.js`).
+
+They are small pale shapes with dark eyes. They come at night, outdoors, once the keeper has reached level 2, and only while the lighthouse is dark (`js/simulering.js`, `foes`). They come toward the keeper. A lit lantern drives them off, which is what the lantern tells you: "Håller dimlingar borta och får ön att växa snabbare." / "Keeps fogkins away and makes the island grow faster." (`js/data.js`, `lykta`). At dawn they fade (`night() < 0.1` in `foes`). Sleeping until morning clears them too (`sova`). Once the lighthouse shines, no more come, and the ones still out are gone. The written reason is that they no longer dare (`fyrLit`, `winText`).
+
+The keeper's sign already warns of them at night, from the first day on Hemskär.
+
+### The cave on Nypö
+
+The entrance is titled Krabbgrottan / The Crab Cave (`js/sprak.js`, `cave`). Inside are three rooms, one behind the other, with the way in at the bottom (`js/varld.js`, `caveSet`).
+
+The lower room holds three small crabs and two bats. Clearing them opens a gate: "Grinden öppnas" / "The gate opens".
+
+The middle room holds four shell braziers. The game never names them. In code they are `skal` (`js/varld.js`, `js/handelser.js`, `js/pixelkonst.js`). One is already alight. Striking one toggles it and its neighbours. When all four burn, the second gate opens, with the same line.
+
+The upper room holds the Old Crab, Gammelkrabban / The Old Crab. It has 46 health (`js/varld.js`, `FOE.boss`). Entering the room shows only the name. It never speaks. On defeat: "Gammelkrabban är besegrad!" / "The Old Crab is defeated!" (`boss`, `bossDown`). It drops the lighthouse lens and 60 skärv. The goal "find the lens" completes at that defeat (`js/data.js`, `QU`, the check `g.fl.boss`).
+
+The game says the lens was stolen. It shows that the Old Crab has it. It does not say the crab is the thief. That history is new canon, below.
+
+### The runes
+
+Four stones stand around a chest on Klurskär. They are shapes, not futhark: trekant / triangle, ring / ring, fyrkant / square, kryss / cross (`js/data.js`, `GL`). The order that opens the chest is square, then triangle, then cross, then ring (`ORDER`).
+
+The order is carved on the weathered sign on Skvallerskär, titled Vittrad skylt / Weathered sign (`js/sprak.js`, `signRunes`, `runesText`):
+
+| Swedish | English |
+| --- | --- |
+| Någon har ristat i träet: | Someone has carved into the wood: |
+| Först fyrkant, sedan trekant, så kryss och sist ring. | First square, then triangle, then cross and last ring. |
+
+Wrong order: "Runorna slocknar" / "The runes go dark". Right order: "Runorna svarar. Kistan är öppen!" / "The runes answer. The chest is open!" While locked: "Låst. Runorna runt om verkar viktiga" / "Locked. The runes around it seem important".
+
+The sign says that someone carved it. It does not say who, and it does not say that the order belongs to Klurskär. The goal text is what names Klurskär.
+
+### The troll on Trollö
+
+No personal name. The player meets "trollet" / "the troll". It lies asleep on its front, and it has slept long enough that moss, lichen and a small pine grow on it (`js/pixelkonst.js`, `TROLL`).
+
+The warning sign, Varningsskylt / Warning sign, says in large type: "Väck inte stenen." / "Do not wake the stone." (`trollText`).
+
+| Moment | Swedish | English |
+| --- | --- | --- |
+| Listen by day | Stenen sover tungt. Är det där … en näsa? | The stone is fast asleep. Is that… a nose? |
+| Listen by night | Stenen snarkar. Bäst att inte väcka den. | The stone is snoring. Best not to wake it. |
+| One hit | Grrmmm… / Trollet grymtar i sömnen. Ett slag till väcker det! | Grrmmm… / The troll grumbles in its sleep. One more hit will wake it! |
+| It wakes | TROLLET VAKNAR! Och det är inte glatt. | THE TROLL WAKES UP! And it is not happy. |
+| The chest | Det låg en kista under trollet! | There was a chest under the troll! |
+| Defeated | Trollet är besegrat! Det stelnar till sten på riktigt. | The troll is defeated! It turns to stone for real. |
+| The stone afterwards | Inte ett ljud. Trollet har blivit sten på riktigt. | Not a sound. The troll has turned to stone for real. |
+
+Fed chanterelles, with the prompt Mata / Feed (`js/trollo.js`, `TROLLMAT` is 50): "Trollet smaskar i sömnen. Kantareller: N av 50." / "The troll munches in its sleep. Chanterelles: N of 50." At 50: "Trollet vaknar, gäspar och ler. Det har fått en vän! Det tar en stor gren och följer dig." / "The troll wakes, yawns and smiles. It has made a friend! It grabs a big branch and follows you."
+
+Nothing in the game says where the troll came from, or why it sleeps on Trollö.
+
+### Skärv
+
+The coin is called skärv in Swedish, even for a single coin (`js/sprak.js`, `coins`). English says coin / coins. Trading, island prices, chests and the Old Crab all pay skärv. The game never says what a skärv is, beyond the coin in your pouch.
+
+### Names that are flavour
+
+Thor, the valkyrie, Ragnarök, Valhalla, Fenrir, Völund, Jarl and Midas appear as skills and combinations (`js/data.js`, `SK` and `KOMBO`; English in `js/sprak.js`, `EN_DATA`). They are the names of powers. They are not people or events in the archipelago. A morning ship can arrive if the keeper has Trade fleet ("Ett skepp" / "A ship"). It is a message, not a character on the map.
+
+## New canon (William, 2026-12-17)
+
+Decided by William on 2026-12-17. This is canon for the story of Dimskär. It is not on screen yet. The English is his decision, sentence for sentence. The Swedish says the same facts, for the day those facts are written into the game.
+
+| Swedish | English |
+| --- | --- |
+| Dimskär ligger där havet andas ut dimma. | Dimskär lies where the sea breathes out fog. |
+| Stora fyren har alltid drivit dimman tillbaka. | The Great Lighthouse has always pushed the fog back. |
+| Dimlingar är rester av dimma som blir levande i mörkret. | Fogkins are scraps of fog that come alive in the dark. |
+| I hundra år svepte fyrens stråle förbi mynningen till Gammelkrabbans grotta varje natt och gick vidare. | For a hundred years the lighthouse beam swept past the mouth of the Old Crab's cave every night and moved on. |
+| En natt klättrade den ensamma krabban upp i tornet och tog linsen med sig hem, för att ha ett eget ljus. | One night the lonely crab climbed the tower and took the lens home to have a light of its own. |
+| De fyra brasorna av skal i grottans mittrum är dess tidigare försök att göra ett eget ljus. | The four shell braziers in the cave's middle room are its earlier attempts to make its own light. |
+| Gammelkrabban är ensam, inte ond. | The Old Crab is lonely, not evil. |
+
+How this sits on top of the game, without changing a line:
+
+- The archipelago went dark because the lens was stolen. The new canon names the theft. The lonely crab climbed the Great Lighthouse on Fyrskär, took the lens, and carried it home to the cave on Nypö, so that it would have a light of its own. For a hundred years before that, the beam had passed the mouth of that cave every night and gone on.
+- Dimskär is a place where the sea breathes fog out over the islands. The Great Lighthouse has always been what pushes that fog back. With the lens gone, the fog has lain thick, which is what the keeper's sign already says.
+- Fogkins are not a people and not an invasion. They are scraps of that fog, come alive in the dark. That is why they come at night, why a lantern and the dawn undo them, and why they stop once the lighthouse shines again. The game already has them flee light and end when the tower is lit. The new canon is why.
+- The four shell braziers in the middle room are the crab's earlier tries at a light of its own, before it took the lens. The game already has those four braziers, unnamed, and one of them is already burning. The new canon is what they are.
+- The Old Crab is lonely. It is not a villain. In the game today the only ending of the meeting is still the fight, the line "Gammelkrabban är besegrad!", and the lens on the ground. Whether the crab can be spared is a proposal, not canon. See [open-questions.md](open-questions.md).
+
+Two other tellings of the theft were set aside on the same day. They are not canon. They are kept, as options B and C, in [open-questions.md](open-questions.md).
