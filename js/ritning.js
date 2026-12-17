@@ -53,12 +53,22 @@ function render(){
   if(M==over)for(const p of plots)if(p&&(p.fog>0||p.k=='v')){const a=p.x*PW*TS-view.x,b=p.y*PH*TS-view.y,w=PW*TS,h=PH*TS;if(a>VW+20||b>VH+20||a+w<-20||b+h<-20)continue;/* Varärjag: tjockare dimma även när ön är din, och en tunn slöja som aldrig lyfter när fyren är tänd */X.globalAlpha=max(p.fog*(p.thin?.45:.95),p.k=='v'?(g.fl.win?.28:.5):0);if(X.globalAlpha<=0)continue;X.fillStyle='#c3d8d8';const pu=[];const nx=17*OS,ny=15*OS;for(let i=0;i<=nx;i++)pu.push([a+i*w/nx,b+4],[a+i*w/nx,b+h-4]);for(let i=1;i<ny;i++)pu.push([a+4,b+i*h/ny],[a+w-4,b+i*h/ny]);X.beginPath();X.rect(a+4,b+4,w-8,h-8);for(const[i,q]of pu.entries()){const r=9+3*sin(time*.8+i*1.9);X.moveTo(q[0]+r,q[1]);X.arc(round(q[0]),round(q[1]),r,0,7)}X.fill('nonzero');
     X.fillStyle='#d8e7e4';for(let i=0;i<9*OS*OS;i++){const r=14+hash(i,p.i)*16,q=a+24+hash(p.i,i)*(w-50)+sin(time*.25+i)*8,z=b+22+hash(i+3,p.i)*(h-44);X.beginPath();X.ellipse(round(q),round(z),r*1.5,r*.6,0,0,7);X.fill()}X.globalAlpha=1}
   ritaUtkik();
+  /* förloppsbar under byggnader som tillverkar något, i ett eget pass efter allt annat så att inget täcker den, inte heller nattmörkret */
+  if(M==over)for(const o of over.obj.values())if(!o.ref&&o.q?.length&&REC[o.t]){const r=REC[o.t][o.q[0]];if(!r?.s)continue;const x=round((o.x+o.w/2)*TS-view.x)-11,y=round((o.y+o.w)*TS-view.y)+2;if(x<-24||y<-6||x>VW||y>VH)continue;
+    const fw=floor(20*cl((o.tm||0)/r.s,0,1));X.fillStyle=INK;X.fillRect(x,y,22,5);X.fillStyle='#2b1d27';X.fillRect(x+1,y+1,20,3);
+    if(fw>0){X.fillStyle='#e8652b';X.fillRect(x+1,y+1,fw,3);X.fillStyle='#ff9d5c';X.fillRect(x+1,y+1,fw,1);X.fillStyle='#b4431c';X.fillRect(x+1,y+3,fw,1)}}
   /* text i full upplösning */
   Y.setTransform(dpr,0,0,dpr,0,0);Y.clearRect(0,0,innerWidth,innerHeight);Y.textAlign='center';Y.lineJoin='round';
   /* text i världen: mörk halvgenomskinlig platta bakom och tjock kontur, så att den syns ovanpå figurer. Hålls innanför skärmkanterna */
   const tx=(s,x,y,c,z,a=1)=>{Y.font=`700 ${z}px "Pixelify Sans","Atkinson Hyperlegible",sans-serif`;const w=Y.measureText(s).width,m=8;x=(x-view.x)*Z;y=(y-view.y)*Z;if(x<-w/2||x>innerWidth+w/2||y<0||y>innerHeight+z)return;x=cl(x,w/2+m,innerWidth-w/2-m);y=cl(y,z+m,innerHeight-m);
     Y.globalAlpha=a*.55;Y.fillStyle='#140c06';Y.beginPath();Y.roundRect?Y.roundRect(x-w/2-6,y-z*.86,w+12,z*1.18,6):Y.rect(x-w/2-6,y-z*.86,w+12,z*1.18);Y.fill();
     Y.globalAlpha=a;Y.lineWidth=6;Y.strokeStyle=INK;Y.strokeText(s,x,y);Y.fillStyle=c;Y.fillText(s,x,y);Y.globalAlpha=1};
+  /* till höger om förloppsbaren: varans namn och sekunder kvar, med samma hastighet som simuleringen */
+  if(M==over){Y.textAlign='left';Y.textBaseline='middle';Y.font='700 13px "Pixelify Sans","Atkinson Hyperlegible",sans-serif';Y.lineWidth=4;Y.strokeStyle=INK;Y.fillStyle='#fff3d6';
+    for(const o of over.obj.values())if(!o.ref&&o.q?.length&&REC[o.t]){const r=REC[o.t][o.q[0]];if(!r?.s)continue;const fart=NFART[(o.lv||1)-1]*V('flink',[2,2.5,3],1)*(harKombo('volund')?4:1),
+      s=NAME[r.o]+' '+ceil(max(0,r.s-(o.tm||0))/fart)+'s',x=(round((o.x+o.w/2)*TS-view.x)-11+23)*Z+2,y=(round((o.y+o.w)*TS-view.y)+2+2.5)*Z;if(x>innerWidth||y<0||y>innerHeight+8)continue;
+      Y.strokeText(s,x,y);Y.fillText(s,x,y)}
+    Y.textAlign='center';Y.textBaseline='alphabetic'}
   if(started){if(M==over)for(const p of plots)if(p&&!owned(p)&&adj(p)){tx(p.n.replace(/\u00ad/g,''),(p.x+.5)*PW*TS,(p.y+.47)*PH*TS,'#fff',24);tx(tr('cost',landCost()),(p.x+.5)*PW*TS,(p.y+.47)*PH*TS+26/Z,g.c>=landCost()?'#ffe36b':'#d6e4e4',19)}
     for(const f of fl)tx(f.s,f.x,f.y-f.t*12,f.c,17,min(1,(1.3-f.t)*3));
     if(!panel&&!build){const o=scan(o=>USE[o.t]&&!(o.t=='kista'&&o.open)&&!(o.t=='bo'&&o.tom)&&!['odl','nat','lykta'].includes(o.t),2.1);const tj=!o&&tjaderNara();if(tj)tx((touch?'':'E  ')+tr('use.syltburk'),tj.x,tj.y+14,'#ffe36b',17);if(o)tx((touch?'':'E  ')+tr(o.t=='troll'&&!o.sten&&count('svamp')?'use.trollMat':'use.'+o.t),(o.x+o.w/2)*TS,(o.y+o.w)*TS+14,'#ffe36b',17)}}
