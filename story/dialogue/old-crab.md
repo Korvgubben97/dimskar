@@ -68,7 +68,9 @@ Canon, William, 2026-12-17. The middle room has no written inscription. "Den vil
 
 ## At the foot of the tower
 
-Canon, decided by William on 2026-12-17. Only the spare branch, and only after the Great Lighthouse is lit. The Old Crab sits at the foot of the tower on Fyrskär. It is harmless. It does not fight, and it does not follow. It is not in the cave. This is the only place the choice is remembered. There is no epilogue line. Slay leaves no crab there. Before the light is lit, a spared crab has crept away. The prompt is "Undersök" / "Inspect".
+Canon, decided by William on 2026-12-17. Only the spare branch, and only after the Great Lighthouse is lit. The Old Crab sits at the foot of the tower on Fyrskär. It is harmless. It does not fight, and it does not follow. It is not in the cave. This is the visible reminder of the choice. There is no epilogue line. Slay leaves no crab there. Before the light is lit, a spared crab has crept away. The prompt is "Undersök" / "Inspect".
+
+**Decided by William on 2026-12-17, later the same day.** The spoken echo is not this picture. The stones on Skvallerskär carry one whisper, once, for the branch the keeper chose. That is the single spoken reminder, for Spare and for Slay. Slay's later trace is that whisper. The sentences are a proposal, in [skvallerskar.md](skvallerskar.md). A save with `g.fl.boss` and no `g.fl.krabba` hears neither.
 
 **Proposed wording.** That the crab sits there is canon. This sentence is a proposal, not a lock from William on the commas.
 
