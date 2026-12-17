@@ -324,17 +324,29 @@ S.syltburk=spr(28,20,q=>{
   q.e(14,15,13,4.5,'#8d8f96').e(13,13.5,11,3,'#a4a6ac').p('#c3c5ca',6,12,9,11,18,11).p('#6d8a4e',2,17,3,18,24,18,25,17);
   q.r(10,4,8,9,'#cfe3e6').r(11,5,6,7,'#b3283a').r(11,5,2,6,'#d1495b').p('#7c1525',15,10,16,8,13,9).p('#f6fbfb',16,5,16,6);
   q.r(9,2,10,3,'#e8dcc0').r(9,4,10,1,'#c9b896').r(13,1,2,1,'#c9b896').p('#9a8a6a',10,3,17,3)});
-/* muspekaren: ett snidat drakhuvud i trä som pekar snett uppåt vänster, nostippen är där man klickar */
-const MUSDRAKE=spr(16,16,q=>{const tr='#a86d40',lj='#c98a52',mk='#7a4b34',vit='#f2ead8';
-  q.t(12,16,16,11,9,9,tr).t(16,16,12,16,16,11,tr);// halsen
-  q.e(10,10,3.6,3.6,tr);// skallen
-  q.t(0,0,11,5,7,8,tr);// överkäken
-  q.t(1,5,9,8,5,12,mk).t(2,6,8,9,5,11,tr);// underkäken, gapet öppet mot nosen
-  q.t(9,6,11,0,12,7,lj).t(12,7,16,2,14,10,lj).t(13,11,16,8,16,13,lj);// kammen, tre taggar bakåt
-  q.p(lj,1,1,2,1,3,2,4,2,5,3,6,3,7,4);// ljus kant på nosen
-  q.p(vit,2,3,4,4,6,6,3,7,5,8).p('#d9433b',4,6);// tänder och tunga
-  q.p('#2c2230',2,1).p(mk,11,12,13,14,10,13);// näsborre och ådring
-  q.p('#f6bd2e',8,5).p('#2c2230',9,5,8,4,9,3,10,3)});// ögat och ögonbrynet
-function musPekare(){const c=document.createElement('canvas'),k=2;c.width=MUSDRAKE.width*k;c.height=MUSDRAKE.height*k;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(MUSDRAKE,0,0,c.width,c.height);
-  const s=document.createElement('style');s.textContent=`html,body,canvas,button,a,label,[data-a],[data-tab]{cursor:url(${c.toDataURL()}) 2 2,auto!important}`;document.head.append(s)}
+/* muspekaren: en vanlig muspil, snidad i trä, med ett litet drakhuvud längst ut på skaftet.
+   Formen ritas som en mask, och sedan får varje bit trä sin färg: ljus kant uppåt, skugga nedåt,
+   ådring och inskurna linjer. Pilspetsen uppe till vänster är klickpunkten. */
+const MUSDRAKE=(()=>{const W=15,H=23,
+  spets=(x,y)=>x>=0&&x<=floor(y*.75)&&y<=15-x*.5,
+  skaft=(x,y)=>y>=11&&y<=19&&abs(x-4-(y-11)*.55)<=1.5,
+  drake=(x,y)=>((x-10)**2/5+(y-20)**2/3.2<=1)||(y==20&&x>=12&&x<=13)||(y==21&&x==13)||(x==9&&y==17)||(x==8&&y==18),
+  inne=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&(spets(x,y)||skaft(x,y)||drake(x,y)),
+  ristat=(x,y)=>(y>=4&&y<=11&&x==floor(y*.75)-2&&x>=2)||(x==2&&y>=4&&y<=12)||(x==10&&y==19);
+  return spr(W,H,q=>{for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!inne(x,y))continue;
+    let c=!inne(x,y-1)||!inne(x-1,y)?'#dca36b':(!inne(x,y+1)||!inne(x+1,y))?'#7f4a26':((x*2+y*3)%7==0?'#a0652f':'#b5763f');
+    if(ristat(x,y))c='#5e3418';q.p(c,x,y)}
+    q.p('#f0c47a',10,19).p('#e6c493',13,21)})})();
+function musPekare(){const s=document.createElement('style');s.textContent=`html,body,canvas,button,a,label,[data-a],[data-tab]{cursor:url(${MUSDRAKE.toDataURL()}) 1 1,auto!important}`;document.head.append(s)}
 musPekare();
+/* bilden av vägen i Bygg-menyn: en grusruta */
+S.vag=spr(16,16,q=>{q.r(1,1,14,14,'#cdb07c').r(1,1,14,1,'#e6d2a6').r(1,14,14,1,'#a8895a');for(const[x,y]of[[4,4],[10,6],[6,10],[12,11],[3,12],[9,2]])q.p('#a8895a',x,y).p('#e6d2a6',x+1,y)});
+/* Dimvargen: en grå varg av dimma med gula ögon. Bild 0 och 1 springer, bild 2 kryper ihop inför språnget. */
+S.dimvarg=[0,1,2].map(f=>spr(28,18,q=>{const ner=f==2?2:0,m='#5d6b78',k='#8c9ca8',l='#c5d2da',fot=(x,o)=>q.r(x,11+ner,2,(f==2?3:5)-o,m).p(l,x,15-(f==2?1:o));
+  q.t(6,6+ner,0,2+ner,1,8+ner,k).p(l,1,3+ner,2,4+ner);// svansen, fluffig och lite uppåt
+  q.e(12,8+ner,8,3.8,k).on().e(12,6+ner,7,1.6,m).e(12,10+ner,6,1.4,l).off();// kroppen, mörk rygg och ljus buk
+  fot(6,f==1?1:0);fot(9,f==0?1:0);fot(15,f==0?1:0);fot(18,f==1?1:0);
+  q.e(21,6+ner,3.6,3.2,k).r(23,6+ner,4,3,k).p(INK,26,6+ner).p(m,24,8+ner,25,8+ner);// huvud och nos
+  q.t(18,4+ner,19,0+ner,21,3+ner,m).t(21,3+ner,22,0+ner,23,4+ner,m);// öronen
+  q.p('#ffe36b',22,5+ner).p('#fff7c2',23,5+ner);// ögat lyser i mörkret
+  if(f==2)q.p('#f2f0ea',25,9,26,9)}));

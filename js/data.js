@@ -18,7 +18,7 @@ const LANDMAT=[{ved:10},{ved:15,granit:8},{ved:20,granit:12,vass:6},{ved:25,gran
  {granit:30,tackjarn:6,glas:2},{ved:45,rep:8,glas:4},{tackjarn:10,glas:4,rep:8},{granit:40,tackjarn:12,barnsten:2},{ved:60,glas:6,barnsten:4},{tackjarn:16,glas:8,barnsten:6}];
 const BLD={slojd:{n:'Slöjdbänk',w:2,c:{ved:8,granit:5},t:'Gör rep och bättre verktyg.'},bod:{n:'Handelsbod',w:2,c:{ved:12,granit:8},t:'Sälj det du samlat för skärv.'},assja:{n:'Ässja',w:2,c:{granit:18,ved:8},t:'Smälter malm, bränner kol och blåser glas.'},
  nat:{n:'Fiskenät',w:1,c:{rep:2,ved:4},t:'Ställs i vattnet. Fångar fisk på egen hand.',sk:'fiskare',water:1},rokeri:{n:'Rökeri',w:2,c:{ved:16,granit:8,tackjarn:2},t:'Lagar mat som ger mycket ork.',sk:'fiskare'},odl:{n:'Odlingslåda',w:1,c:{ved:6,vass:4},t:'Ger potatis om och om igen.',sk:'odlare'},
- lykta:{n:'Lykta',w:1,c:{tackjarn:1,glas:1,ved:2},t:'Håller dimlingar borta och får ön att växa snabbare.',sk:'tandare'},brygga:{n:'Brygga',w:1,c:{ved:3},t:'En gångbar ruta över vatten.',water:1},
+ vag:{n:'Väg',w:1,c:{granit:2},t:'En grusad väg. Du går fortare på den.'},lykta:{n:'Lykta',w:1,c:{tackjarn:1,glas:1,ved:2},t:'Håller dimlingar borta och får ön att växa snabbare.',sk:'tandare'},brygga:{n:'Brygga',w:1,c:{ved:3},t:'En gångbar ruta över vatten.',water:1},
  vedbod:{n:'Vedbod',w:2,c:{ved:20,granit:6},t:'Träd på den här ön ger 1 ved extra.'},stenbod:{n:'Stenhuggarbod',w:2,c:{granit:20,ved:10},t:'Sten, malm och kol på den här ön ger 1 extra.'},
  langhus:{n:'Långhus',w:2,c:{ved:40,granit:20,rep:4},t:'+1 hjärta. Står du nära fylls orken på av sig själv.'},
  runverk:{n:'Runverkstad',w:2,c:{granit:30,ved:20,tackjarn:6,glas:2},t:'Väcker en järnträl som hugger träd och sten på ön och bär det till förrådshuset. Verkstaden rymmer själv 20 saker.'},
@@ -28,7 +28,7 @@ const BLD={slojd:{n:'Slöjdbänk',w:2,c:{ved:8,granit:5},t:'Gör rep och bättre
  forrad:{n:'Förrådshus',w:2,c:{ved:30,granit:15,rep:3},t:'Järnträlarna lämnar här det de fäller och slår. Öppna och ta det du vill ha.'}};
 /* Byggnadernas kategorier, som flikar i Bygg. Namnen står i sprak.js (kat). En byggnad som saknas här syns bara under Alla */
 const KATER=['prod','mat','handel','hem','on'],
- BKAT={slojd:'prod',assja:'prod',rokeri:'prod',runverk:'prod',odl:'mat',nat:'mat',bikupa:'mat',bod:'handel',forrad:'handel',vedbod:'hem',stenbod:'hem',langhus:'hem',bastu:'hem',brygga:'on',lykta:'on',utkikstorn:'on'};
+ BKAT={slojd:'prod',assja:'prod',rokeri:'prod',runverk:'prod',odl:'mat',nat:'mat',bikupa:'mat',bod:'handel',forrad:'handel',vedbod:'hem',stenbod:'hem',langhus:'hem',bastu:'hem',brygga:'on',vag:'on',lykta:'on',utkikstorn:'on'};
 /* Verkstäder kan byggas ut till nivå 3. NIVA[byggnad] = [kostnad för nivå 2, kostnad för nivå 3].
    Verkstäder arbetar 1,5 och 2 gånger så snabbt, boden betalar 15 och 30 % mer och runverkstaden väcker 2 och 3 järnträlar och förrådshuset rymmer 200 och 400 saker. Utrustning av järn kräver ässja nivå 2 och av bärnsten nivå 3 */
 const NIVA={slojd:[{ved:25,granit:10,rep:4},{ved:40,tackjarn:6,rep:8}],assja:[{granit:30,ved:10,tackjarn:4},{granit:50,tackjarn:10,glas:4}],
