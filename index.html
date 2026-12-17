@@ -17,8 +17,9 @@
   <div id="nav"><button data-tab="bygg" data-t="nav.bygg">Bygg</button><button data-tab="vaska" data-t="nav.vaska">Väska</button><button data-tab="kunskap"><span data-t="nav.kunskap">Kunskap</span><em id="pts" hidden></em></button><button data-tab="karta" data-t="nav.karta">Karta</button><button data-tab="meny" data-t="nav.meny">Meny</button></div>
 </div>
 
-<div id="panel" role="dialog" aria-labelledby="ph" hidden><header><h2 id="ph"></h2><button data-a="close" data-t="btn.close">Stäng</button></header><div id="pb"></div></div>
-<div id="ygg" role="dialog" aria-labelledby="yh" hidden></div>
+<!-- Alla menyer använder samma vikingapanel (.vik). Huvudet byggs av vikHuvud() i sprak.js -->
+<div id="panel" class="vik" role="dialog" aria-labelledby="ph" hidden><div id="pb"></div></div>
+<div id="ygg" class="vik vhel" role="dialog" aria-labelledby="yh" hidden></div>
 <div id="fira" role="dialog" aria-modal="true" aria-labelledby="fh" hidden></div>
 <div id="sov" hidden><span data-t="sleepZ">Zzz</span></div>
 <div id="intro" hidden><p id="introT" aria-live="polite"></p><button id="introHopp">Hoppa över</button></div>

@@ -6,6 +6,7 @@ let html=null,mapPick=null;
 const ISLE={},islePic=q=>`<img class="isle" alt="" src="${ISLE[q.i]??=(()=>{const c=document.createElement('canvas');c.width=64;c.height=56;const x=c.getContext('2d');x.fillStyle='#2a8d96';x.fillRect(0,0,c.width,c.height);x.drawImage(terrain,q.x*PW*TS,q.y*PH*TS,PW*TS,PH*TS,0,0,c.width,c.height);return c.toDataURL()})()}">`;
 function show(t,h){panel='info';$('ph').textContent=t;$('pb').innerHTML=h;$('panel').hidden=false;clearIn();focusIn()}
 const focusIn=()=>$('panel').querySelector('header button').focus({preventScroll:true});
+$('panel').insertAdjacentHTML('afterbegin',vikHuvud('ph','','data-a="close"'));
 function open(p){if(p=='kunskap'){if(panel)close();panel=p;clearIn();yggOppna();ton(600,.05,.06,'triangle');return}yggStang();const n=$('panel').hidden;panel=p;$('pb').scrollTop=0;draw();$('panel').hidden=false;clearIn();if(n)focusIn();ton(600,.05,.06,'triangle')}
 function close(){panel=null;$('panel').hidden=true;yggStang();document.activeElement?.blur?.()}
 /* Firandet när man väljer en milstolpe eller legendarisk kunskap, eller väcker en kombination. Flera ställs i kö */

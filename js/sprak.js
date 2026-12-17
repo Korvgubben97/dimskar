@@ -144,6 +144,9 @@ let flagN=0;
 const FLAG={
   sv:()=>'<svg viewBox="0 0 16 10" aria-hidden="true"><rect width="16" height="10" fill="#006aa7"/><rect x="5" width="2" height="10" fill="#fecc02"/><rect y="4" width="16" height="2" fill="#fecc02"/></svg>',
   en:()=>{const id='uk'+(++flagN);return`<svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="${id}"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#${id})" stroke="#c8102e" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#c8102e" stroke-width="6"/></svg>`}};
+/* Vikingapanelens huvud, samma för alla menyer: drakhuvuden runt rubriken, knutband, runrad och en sköld som stänger.
+   stang är knappens attribut, till exempel data-a="close" */
+const vikHuvud=(id,titel,stang)=>`<header class="vhuvud"><h2 id="${id}">${titel}</h2><button class="vstang" ${stang} data-ta="btn.close" aria-label="${tr('btn.close')}"><span data-t="btn.close">${tr('btn.close')}</span></button></header>`;
 const langButtons=(a='')=>[['sv','SWE','Svenska'],['en','ENG','English']].map(([l,k,n])=>`<button data-lang="${l}" lang="${l}" aria-label="${k}, ${n}" aria-pressed="${l==lang}" ${a.replace('$',l)}>${FLAG[l]()}${k}</button>`).join('');
 $('lang').innerHTML=langButtons();
 
@@ -155,6 +158,6 @@ const SV_DATA={NAME:{...NAME},BLD:Object.fromEntries(Object.entries(BLD).map(([k
 function useData(d){Object.assign(NAME,d.NAME);for(const k in d.BLD)[BLD[k].n,BLD[k].t]=d.BLD[k];for(const r of REC.slojd)if(r.tool)[r.n,r.t]=d.TOOLS[r.tool];
   SK.forEach((c,i)=>{c[0]=d.SK[i][0];for(let j=1;j<c.length;j++)[c[j][1],c[j][2]]=d.SK[i][j]});QU.forEach((q,i)=>q[0]=d.QU[i]);d.GL.forEach((w,i)=>GL[i]=w);for(const k of KOMBO)[k[3],k[4]]=d.KOMBO[k[0]];Object.assign(PNAMN,d.PNAMN);for(const k in UTR)UTR[k].n=d.UTR[k]}
 function setLang(l){lang=l;try{localStorage.setItem(SPRAK,l)}catch(e){}useData(l=='en'?EN_DATA:SV_DATA);document.documentElement.lang=l;
-  for(const e of document.querySelectorAll('[data-t]'))e.textContent=tr(e.dataset.t);$('c').setAttribute('aria-label',tr('canvas'));
+  for(const e of document.querySelectorAll('[data-t]'))e.textContent=tr(e.dataset.t);for(const e of document.querySelectorAll('[data-ta]'))e.setAttribute('aria-label',tr(e.dataset.ta));$('c').setAttribute('aria-label',tr('canvas'));
   for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',b.dataset.lang==l)}
 setLang(lang);
