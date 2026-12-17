@@ -41,7 +41,7 @@ The crab lives, and it gives up the lens. The lens is given, and goal 9 complete
 | --- | --- |
 | Gammelkrabban släpper linsen och kryper undan. | The Old Crab lets go of the lens and creeps away. |
 
-The line in the game today, "Gammelkrabban är besegrad!" / "The Old Crab is defeated!" (`js/sprak.js`, `bossDown`), is not the line for either branch.
+"Gammelkrabban är besegrad!" / "The Old Crab is defeated!" (`js/sprak.js`, `bossDown`) is not the line for either branch. The string is still in the language file and is not shown. Spare uses `krabbSkona`. Slay uses `krabbBorta`, then `boLins` at the nest.
 
 ## The thoughts
 

@@ -2,7 +2,7 @@
 
 The inspect line is canon, decided by William on 2026-12-17. In the game since 2026-12-17 (`js/sprak.js`, `vaktare`). The game does not read this file; a change here must also be written into the game.
 
-He has no personal name, and he does not speak. This is what the player reads when they look at him. The prompt is "Undersök" / "Inspect" (`js/sprak.js`, `use.fyr`). The full telling, and the drawing, are in [world.md](../world.md).
+He has no personal name, and he does not speak. This is what the player reads when they look at him. The prompt is "Undersök" / "Inspect" (`js/sprak.js`, `use.vaktare`). The line itself is the key `vaktare`. The lighthouse prompt is `use.fyr`, a different key with the same words. The full telling, and the drawing, are in [world.md](../world.md).
 
 Draw him gently: a skeleton in a keeper's clothes, sitting against a rock, not a bare skeleton. The lantern in his lap is unlit, dark, with no glow. It stays in the picture. It is not the lighthouse lens, and it is not the lantern the player crafts.
 

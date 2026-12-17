@@ -68,7 +68,7 @@ What grows is the mix in `DEF` (`js/data.js`). The counts there are the mix, not
 | --- | --- | --- |
 | Glitterbyxan | 2, 0 | Amber, sand and granite, on pale ground. The north edge of the map. |
 | Gruvliga skäret | 1, 1 | Iron ore, coal and granite. Grey rock. |
-| Sylttoppen | 2, 1 | Lingonberries, with some granite, birch and reed. The ground is the green in `DEF` (`#8fa868`, `#a3b877`, `#7b9659`). Heather flowers are painted on it, the same flowers as on Skvallerskär (`js/varld.js`, the paint for islands `l` and `k`: `#b05c9c` and `#cb7cb4`). No fixed object and no text. Under the new canon it was the old keeper's lingonberry spot: a jar on a flat stone, and an old capercaillie. See **Sylttoppen**. |
+| Sylttoppen | 2, 1 | Lingonberries, with some granite, birch and reed. The ground is the green in `DEF` (`#8fa868`, `#a3b877`, `#7b9659`). Heather flowers are painted on it, the same flowers as on Skvallerskär (`js/varld.js`, the paint for islands `l` and `k`: `#b05c9c` and `#cb7cb4`). `nyaPlatser` places a jar (`syltburk`). The jar and capercaillie lines are in `js/sprak.js` (`syltburk`, `tjVaktar`, `tjFlyger`, `tjFlock`). Under the new canon it was the old keeper's lingonberry spot: a jar on a flat stone, and an old capercaillie. See **Sylttoppen**. |
 | Klurskär | 3, 1 | Four rune stones around a locked chest. Granite, birch and lingonberries. |
 | Nypö | 0, 2 | The crab cave. Granite, coal and a little pine. Buying it brings three small crabs (`js/handelser.js`, `buy`). The west edge. |
 | Trollö | 1, 2 | The sleeping troll, a warning sign, troll-pines, a few ordinary pines, chanterelles, spiders. West of Hemskär. |
@@ -90,7 +90,7 @@ It stands on Fyrskär. The player-facing name is Stora fyren / The Great Lightho
 
 While it is dark (`fyrDark`): "Lyktan är mörk och sockeln sprucken. Med rätt delar kan den lysa igen." / "The lamp is dark and the base is cracked. With the right parts it can shine again." The repair takes the lens, 6 glass, 8 pig iron and 4 rope (`js/handelser.js`, `FYR`). The button is "Laga och tänd fyren" / "Repair and light the lighthouse". Lighting it says "Stora fyren lyser igen!" / "The Great Lighthouse shines again!"
 
-The lens is the item Fyrlins / Lighthouse lens (`js/data.js`, `lins`). It is not for sale. There is no item key `fyrlins`. It drops when the Old Crab is defeated, and it flies to the keeper so it cannot be left in the cave (`js/handelser.js`, `die`; `js/simulering.js`). That drop is what the game does today. The choice under new canon replaces it, and it is not on screen yet.
+The lens is the item Fyrlins / Lighthouse lens (`js/data.js`, `lins`). It is not for sale. There is no item key `fyrlins`. The Spare/Slay choice is on screen (`js/krabban.js`). Spare puts the lens in the bag. Slay leaves it in the nest, and the keeper takes it from there. It is not a drop when the crab falls. A drop whose key is `lins` would still fly to the keeper (`js/simulering.js`). The fight does not make that drop.
 
 ### Fogkins
 
@@ -100,7 +100,7 @@ They are small pale shapes with dark eyes. They come at night, outdoors, once th
 
 **Exception, approved by William on 2026-12-17.** This is the second exception. The first is the veil on Varärjag, under **What the game already says about the dark**. The sentences above stay, and so do `fyrLit` and `winText`. They are not rewritten. Varärjag is the one place they do not cover. Many more fogkins come there at night than on any other island, because the fog lies thickest there. That is true before the lighthouse is lit, and after it. After the light, they stop on every other island. Varärjag is the one island that stays dangerous at night. Dawn, sleep and a lit lantern still undo the ones that are out. The full telling is under **Varärjag, where the fog lies thickest**.
 
-The keeper's sign already warns of them at night, from the first day on Hemskär.
+The keeper's sign does not warn of them. The warning is a toast, once, on the first evening: "Dimman tätnar. Vakta dig för dimlingar." / "The fog thickens. Beware of fogkins." (`fogWarn`, flag `dimvarn`). The sign is the welcome, above.
 
 ### The cave on Nypö
 
@@ -110,7 +110,7 @@ The lower room holds three small crabs and two bats. Clearing them opens a gate:
 
 The middle room holds four shell braziers. The game never names them. In code they are `skal` (`js/varld.js`, `js/handelser.js`, `js/pixelkonst.js`). One is already alight. Striking one toggles it and its neighbours. When all four burn, the second gate opens, with the same line.
 
-The upper room holds the Old Crab, Gammelkrabban / The Old Crab. It has 46 health (`js/varld.js`, `FOE.boss`). It stands at tile 10.5, 5 (`caveSet`). Entering the room shows only the name (`js/simulering.js`, `tr('boss')`, once the keeper has come up into that room, `P.y < 10*TS`). It never speaks. On defeat: "Gammelkrabban är besegrad!" / "The Old Crab is defeated!" (`boss`, `bossDown`). It drops the lighthouse lens and 60 skärv. The goal "find the lens" completes at that defeat (`js/data.js`, `QU`, the check `g.fl.boss`). The upper room has no nest.
+The upper room holds the Old Crab, Gammelkrabban / The Old Crab. It has 46 health (`js/varld.js`, `FOE.boss`). It stands at tile 10.5, 5 (`caveSet`). Entering the room shows only the name (`js/simulering.js`, `tr('boss')`, once the keeper has come up into that room, `P.y < 10*TS`). It never speaks. At 0 health it lies still (`js/krabban.js`, `krabbStilla`). The keeper chooses Spare or Slay. Spare gives the lens and sets `g.fl.boss`. Slay removes the crab, pays the 60 skärv through `die`, and leaves the lens in a nest of shells (`bo`) until the keeper takes it, which sets `g.fl.boss`. Goal 9 completes when `g.fl.boss` is set (`js/data.js`, `QU`). The string `bossDown`, "Gammelkrabban är besegrad!" / "The Old Crab is defeated!", is still in `js/sprak.js` and is not shown. The branches are under **The choice**.
 
 The game says the lens was stolen. It shows that the Old Crab has it. It does not say the crab is the thief. That history is new canon, below. The ending, once its health runs out, is new canon too, under **The choice**.
 
@@ -159,7 +159,7 @@ Thor, the valkyrie, Ragnarök, Valhalla, Fenrir, Völund, Jarl and Midas appear 
 
 ## New canon (William, 2026-12-17)
 
-Decided by William on 2026-12-17. This is canon for the story of Dimskär. It is not on screen yet.
+Decided by William on 2026-12-17. This is canon for the story of Dimskär. Some of it is on screen. Each section below says which.
 
 ### The fog and the crab
 
@@ -182,7 +182,7 @@ How this sits on top of the game. The fog, the theft and the braziers sit on wha
 - Dimskär is a place where the sea breathes fog out over the islands. The Great Lighthouse has always been what pushes that fog back. With the lens gone, the fog has lain thick, which is what the keeper's sign already says.
 - Fogkins are not a people and not an invasion. They are scraps of that fog, come alive in the dark. That is why they come at night, why a lantern and the dawn undo them, and why they stop once the lighthouse shines again, except on Varärjag. The game already has them flee light and end when the tower is lit. The new canon is why. The Varärjag exception is under **Fogkins**, above, and under **Varärjag, where the fog lies thickest**.
 - The four shell braziers in the middle room are the crab's attempts at a softer light, one that didn't hurt. The game already has those four braziers, unnamed, and one of them is already burning. Decided by William on 2026-12-17, later the same day: those attempts came before the theft. The crab tried them first. They failed. Then it took the lens. The sentence in the table does not say "earlier". The order is this paragraph. The archived line about "earlier attempts to make its own light" is not the line to use. It stays in [open-questions.md](open-questions.md).
-- The Old Crab is not evil. Loneliness is what the dark did to it, not the reason it took the lens. In the game today the only ending of the meeting is still the fight, the line "Gammelkrabban är besegrad!", and the lens on the ground. The ending that replaces that is **The choice**, below. Both branches are canon.
+- The Old Crab is not evil. Loneliness is what the dark did to it, not the reason it took the lens. The ending in the game is **The choice**, below. Both branches are canon, and both are on screen (`js/krabban.js`).
 
 The keeper is not told this on Hemskär. The intro cards name no thief. Three finds carry the motive. The structure is canon. The exact sentences are proposed wording, in the dialogue files, and William has not locked the commas.
 
@@ -211,7 +211,7 @@ The buttons are "Skona" / "Spare" and "Döda" / "Slay".
 | Gammelkrabban är borta. | The Old Crab is gone. |
 | Linsen ligger bland skalen i boet. | The lens lies among the shells in its nest. |
 
-The second line is what the keeper reads at the nest. Picking the lens up gives Fyrlins / the Lighthouse lens (the existing item `lins`) and completes the goal "find the lens". The two thoughts play then, after the nest line, and not before the buttons. The lens stays in the nest until then. Leaving the cave and coming back does not put the crab back, and it does not take the lens away. Slaying the crab, on its own, does not complete the goal. There is no nest in the game today. The upper room holds only the crab.
+The second line is what the keeper reads at the nest. Picking the lens up gives Fyrlins / the Lighthouse lens (the existing item `lins`) and completes the goal "find the lens". The two thoughts play then, after the nest line, and not before the buttons. The lens stays in the nest until then. Leaving the cave and coming back does not put the crab back, and it does not take the lens away. Slaying the crab, on its own, does not complete the goal. The nest is in the game: on Slay, `krabbDod` places an object `bo` in the upper room (`js/krabban.js`, `js/pixelkonst.js`, `S.bo`).
 
 **Spare.** The crab lives, and it gives up the lens. The lens is given, and the goal completes. The crab creeps away. It does not stay in the upper room, and the cave fight does not have it again. The two thoughts play after the line below, and not before the buttons.
 
@@ -219,15 +219,15 @@ The second line is what the keeper reads at the nest. Picking the lens up gives 
 | --- | --- |
 | Gammelkrabban släpper linsen och kryper undan. | The Old Crab lets go of the lens and creeps away. |
 
-The line the game uses today, "Gammelkrabban är besegrad!" / "The Old Crab is defeated!", belongs to neither branch.
+"Gammelkrabban är besegrad!" / "The Old Crab is defeated!" (`js/sprak.js`, `bossDown`) belongs to neither branch. The string is still in the language file and is not shown.
 
 How this sits on the game:
 
-- The code still ends the fight in `die` (`js/handelser.js`). At 0 health `skada` calls `die`, the crab is removed, `g.fl.boss` is set, a `lins` drop appears on the crab, the toast is `bossDown`, and 60 skärv drop with it (`FOE.boss.c` is `[60,60]`). This canon replaces that moment with the crab lying still and the two buttons. The two thoughts come after the branch, not before the buttons. On Spare they follow the spare line. On Slay they follow the nest line, at the moment the lens is picked up. Decided by William on 2026-12-17: only Slay pays those 60 skärv. Spare pays nothing. The lens is still given on Spare, and goal 9 still completes. Kaparbrev and the kill bonuses apply only on Slay. The note for the developer is under **The 60 skärv**, below.
+- At 0 health `skada` calls `krabbStilla`, not `die` (`js/handelser.js`, `js/krabban.js`). The crab lies still and the two buttons are shown. Spare does not call `die`: no skärv, no kill and no xp, the lens is given, and `g.fl.boss` is set. Slay calls `die`, which pays the 60 skärv (`FOE.boss.c` is `[60,60]`), the kill and 60 xp, then `krabbDod`. That does not drop the lens, does not set `g.fl.boss` and does not show `bossDown`. The two thoughts come after the branch, not before the buttons. On Spare they follow the spare line. On Slay they follow the nest line, at the moment the lens is picked up. Decided by William on 2026-12-17: only Slay pays those 60 skärv. Spare pays nothing. The lens is still given on Spare, and goal 9 still completes. Kaparbrev and the kill bonuses apply only on Slay. The note for the developer is under **The 60 skärv**, below.
 - Goal 9 completes in the code when `g.fl.boss` is set, which is the same moment as that defeat (`js/data.js`, `QU`). Under this canon the goal completes when the lens is picked up from the nest, or when the crab is spared and the lens is given. The goal's own pay is still 80 skärv, on whichever branch completes it. That pay is not the 60.
 - A save that already has `g.fl.boss` has finished the meeting the old way. The crab is already gone, and the lens was already dropped. The choice is for a meeting that has not ended. The flag is not renamed.
-- `g.fl.boss` does two jobs today: `caveSet` skips the crab when it is set, and the goal check is the flag itself. On Slay those two moments are no longer the same one. The clash is in [open-questions.md](open-questions.md).
-- A `lins` drop flies to the keeper, so it cannot be left in the cave (`js/simulering.js`). The nest line cannot be that drop. The lens waits in the nest until the keeper picks it up. That clash is in the same place.
+- `caveSet` skips the crab when `g.fl.boss` or `g.fl.krabba` is set (`js/varld.js`). Goal 9 checks `g.fl.boss` only. On Slay, `g.fl.krabba` is `doda` at once, and `g.fl.boss` waits until the nest is taken. One flag no longer does both jobs.
+- A `lins` drop would still fly to the keeper (`js/simulering.js`). The nest is not that drop. The lens waits in the nest until the keeper takes it, and `taLinsen` puts it in the bag.
 - The motive is the beam that gave no rest, then the braziers, which failed, then the lens. In the dark the crab grew lonely, and it is not evil. It still never meets the old keeper. Neither branch makes it a follower. The two thoughts are the same in both branches, and they come after the branch line.
 - Decided by William on 2026-12-17. Only the spare branch, and only after the Great Lighthouse is lit: the Old Crab sits at the foot of the tower on Fyrskär. It is harmless. It does not fight, and it does not follow. It is not in the cave. This is the visible reminder of the choice. There is no epilogue line, and the win text does not change. Slay leaves no crab here. Decided by William on 2026-12-17, later the same day: the spoken echo is one whisper on Skvallerskär, once, and only for the branch the keeper chose. That whisper is the single spoken reminder, for Spare and for Slay. Slay's later trace is that one whisper. The exact sentences are a proposal, in [dialogue/skvallerskar.md](dialogue/skvallerskar.md). A save with `g.fl.boss` and no `g.fl.krabba` hears neither. Before the light is lit, a spared crab has crept away. It is not already waiting on Fyrskär. The prompt is "Undersök" / "Inspect". The picture is canon. The inspect line is proposed wording, in [dialogue/old-crab.md](dialogue/old-crab.md).
 
@@ -288,7 +288,7 @@ He got lost in the fog and died on Varärjag. The island's name is already the p
 
 His skeleton rests on Varärjag. He is drawn gently, and he still wears a keeper's clothes. He is not a bare skeleton. He sits against a rock. The lantern in his lap is unlit: dark, no glow. The picture is quiet. Nothing in the drawing is there to startle. He has no personal name. The lantern stays in the drawing. It is the one he carried. It is not the lighthouse lens, and it is not the lantern the player crafts (`js/data.js`, `lykta`). It does not drop.
 
-Looking at him uses the prompt "Undersök" / "Inspect" (`js/sprak.js`, `use.fyr`). William approved the line on 2026-12-17. The words are in [dialogue/old-keeper.md](dialogue/old-keeper.md).
+Looking at him uses the prompt "Undersök" / "Inspect" (`js/sprak.js`, `use.vaktare`). The lighthouse prompt is a different key, `use.fyr`, with the same words. His line is the key `vaktare`. William approved the line on 2026-12-17. The words are in [dialogue/old-keeper.md](dialogue/old-keeper.md).
 
 | Swedish | English |
 | --- | --- |
@@ -342,11 +342,11 @@ For the developer: do not edit the win lines. On Varärjag, draw a thicker fog t
 
 ### Sylttoppen
 
-Decided by William on 2026-12-17. This is canon. In the game since 2026-12-17 (`js/sylttoppen.js`), with the proposed lines. Choices made in the code until William and Cristian say otherwise: the lid shows no mark, only a tied cloth; the flock line plays the first time the keeper is on Sylttoppen with the flock there; each of the six has 6 health, gives 1 to 3 coins and 6 xp, hurts like the other foes, and does not scale with the day. The lines are in [dialogue/islands.md](dialogue/islands.md). That the beats happen is canon. The sentences are a proposal. William has not locked the commas.
+Decided by William on 2026-12-17. This is canon. In the game since 2026-12-17 (`js/sylttoppen.js`). The jar and capercaillie lines are in `js/sprak.js` (`syltburk`, `tjVaktar`, `tjFlyger`, `tjFlock`) and in [dialogue/islands.md](dialogue/islands.md). Choices made in the code until William and Cristian say otherwise: the lid shows no mark, only a tied cloth; the flock line plays the first time the keeper is on Sylttoppen with the flock there; each of the six has 6 health, gives 1 to 3 coins and 6 xp, hurts like the other foes, and does not scale with the day. That the beats happen is canon. The sentences are a proposal. William has not locked the commas.
 
 Sylttoppen was the old keeper's lingonberry spot. He picked berries there every autumn. The island is the one in the table: key `l`, north of Hemskär. Lingonberries grow there, with some granite, birch and reed. The ground is the green in `DEF`. Heather flowers are painted on that green, the same flowers as on Skvallerskär. The flowers are not the ground colour.
 
-Once the island is bought and can be walked, a flat stone is visible. On it sits a forgotten jar of lingonberry jam. The lid bears the keeper's mark. What the mark looks like is not decided. It is in [open-questions.md](open-questions.md). Looking at the jar uses the prompt "Undersök" / "Inspect". The proposed line:
+Once the island is bought and can be walked, a flat stone is visible. On it sits a forgotten jar of lingonberry jam. The line says the lid bears the keeper's mark. The sprite is a tied cloth and shows no mark (`js/pixelkonst.js`, `S.syltburk`). That clash is open, in [open-questions.md](open-questions.md), section 13b. Looking at the jar uses the prompt "Undersök" / "Inspect". The line in the game:
 
 | Swedish | English |
 | --- | --- |
@@ -376,16 +376,16 @@ Then, after a random 1 to 5 in-game days, six capercaillies settle on Sylttoppen
 
 How this sits on the game:
 
-- `fixed` in `js/varld.js` places nothing on island `l`. The jar, the flat stone and the birds are new. There is no Sylttoppen string in `js/sprak.js`.
+- `fixed` in `js/varld.js` places nothing on island `l`. `nyaPlatser` places the jar (`syltburk`). The lines are in `js/sprak.js`: `syltburk`, `tjVaktar`, `tjFlyger`, `tjFlock`, and the prompt `use.syltburk`.
 - The flat stone is not a granite node. Granite on the island is `granit` (`NODE.granit`, 6 health) and it can be broken for stone. Breaking that granite leaves the jar where it sits.
 - Buying the island clears its fog (`owned`). The jar and the old bird are there from the moment the island can be walked.
-- The old keeper's inspect is an object of type `vaktare`. The prompt is "Undersök" / "Inspect" (`use.vaktare`). Using it calls `msg(tr('vaktare'))` (`js/handelser.js`). The jar and the bird use that same prompt, and the line is a toast of the same kind. The words above are the proposals for those toasts.
+- The old keeper's inspect is an object of type `vaktare`. The prompt is "Undersök" / "Inspect" (`use.vaktare`). Using it calls `msg(tr('vaktare'))` (`js/handelser.js`). The jar's prompt is `use.syltburk`, and the toast is `syltburk`. Standing near the old bird uses that same prompt and the toast `tjVaktar`. The fly-away is `tjFlyger`. The flock's line is `tjFlock`. The words above are those strings. William has not locked the commas.
 - Ducks are not saved. They are made again each time the game starts (`js/djur.js`). The old capercaillie stays until it is hit. The hit, the countdown and the fact of the flock have to live in the save. `g.fl` is the flag bag inside `g` (`js/spara.js`). A save with no such flag still has the bird and the jar. Do not rename the save key `dimskar-2`.
 - Decided by William on 2026-12-17: the capercaillie countdown of 1 to 5 days, and the flock's return the next day, use the day counter. That counter is `g.dag` (`js/spara.js`). A new game starts it at 1. It increases by one when `g.day` wraps (`js/simulering.js`) and by one when the keeper sleeps (`sova` in `js/handelser.js`). The HUD shows "Dag N" / "Day N" (`dayN`). The countdown is chosen once, at the hit, and kept in the save. It counts steps of `g.dag`. Closing the game does not spend it. Old saves without `g.dag` guess it from play time.
-- Foes in `FOE` (`js/varld.js`) are the small crabs, the fogkins, the bats and the Old Crab. Spiders are added beside that (`js/trollo.js`, `FOE.spindel`) and `spindelStopp` keeps them on Trollö. The six are a new foe. They attack on Sylttoppen, and they stay on that island. The decision does not set their health, their coins or their xp. The old bird is not one of them: one hit, it flies, and it drops nothing.
+- Foes in `FOE` (`js/varld.js`) are the small crabs, the fogkins, the bats and the Old Crab. Spiders are added beside that (`js/trollo.js`, `FOE.spindel`) and `spindelStopp` keeps them on Trollö. The six are a foe in `js/sylttoppen.js`. They attack on Sylttoppen, and they stay on that island. Each has 6 health, 6 xp and 1 to 3 skärv (`FOE.tjader`, `c:[1,3]`). They do not scale with the day. The old bird is not one of them: one hit, it flies, and it drops nothing (`FOE.gtjader` is 1 health, 0 xp and no coins).
 - The flock returns the next day on that day counter. Defeating all six does not set a flag that clears the island. The old bird's absence is the flag that stays.
 
-For the developer: draw a jar of lingonberry jam on a flat stone on Sylttoppen, visible once the island is owned. The prompt is "Undersök" / "Inspect", and the toast is the jar line in the language already chosen. The mark on the lid is not decided. Draw an old capercaillie, big and black, with a brow as red as the lingonberries (`#e23b3b`). It struts among the bushes and stays near the jar, and it steps aside when the keeper comes close. The same prompt shows the thought. It does not speak, and it does not flee. One hit plays a fly-away. Set a saved flag so the old bird never comes back, and store a random countdown of 1 to 5 days, chosen once. The countdown depends on `g.dag`, the day counter in `js/spara.js`. Do not count days from `g.day`. When `g.dag` reaches the chosen day, spawn six hostile capercaillies on Sylttoppen, gathered around the jar. They can be defeated, and the next step of `g.dag` brings six back. Show the arrival line once, as a toast, the first time the keeper is on Sylttoppen after they have settled. If the keeper is already standing there when the days run out, that is the moment. A morning toast was the other way named for that line. It is still open, in [open-questions.md](open-questions.md). The recommendation is the first visit.
+For the developer: the jar, the old bird, the flock and the four lines are already in the game. The mark on the cloth is still open, in [open-questions.md](open-questions.md), section 13b. What was asked, and is now drawn: a jar of lingonberry jam on a flat stone on Sylttoppen, visible once the island is owned. The prompt is "Undersök" / "Inspect", and the toast is the jar line in the language already chosen. The mark on the lid is not decided. Draw an old capercaillie, big and black, with a brow as red as the lingonberries (`#e23b3b`). It struts among the bushes and stays near the jar, and it steps aside when the keeper comes close. The same prompt shows the thought. It does not speak, and it does not flee. One hit plays a fly-away. Set a saved flag so the old bird never comes back, and store a random countdown of 1 to 5 days, chosen once. The countdown depends on `g.dag`, the day counter in `js/spara.js`. Do not count days from `g.day`. When `g.dag` reaches the chosen day, spawn six hostile capercaillies on Sylttoppen, gathered around the jar. They can be defeated, and the next step of `g.dag` brings six back. Show the arrival line once, as a toast, the first time the keeper is on Sylttoppen after they have settled. If the keeper is already standing there when the days run out, that is the moment. A morning toast was the other way named for that line. It is still open, in [open-questions.md](open-questions.md). The recommendation is the first visit.
 
 ### Skvallerskär
 

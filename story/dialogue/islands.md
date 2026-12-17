@@ -28,7 +28,7 @@ The jar and the old capercaillie are there once Sylttoppen is bought and can be 
 
 ### The jar
 
-A forgotten jar of lingonberry jam on a flat stone. The lid has the keeper's mark. What the mark looks like is open, in [open-questions.md](../open-questions.md).
+A forgotten jar of lingonberry jam on a flat stone. The line says the lid has the keeper's mark. The sprite is a tied cloth and shows no mark (`js/pixelkonst.js`, `S.syltburk`). That clash is open, in [open-questions.md](../open-questions.md), section 13b.
 
 **Proposed wording.** That the jar is there, and that inspecting it shows a line, is canon.
 

@@ -28,7 +28,7 @@ Looking at him, the prompt is "Undersök" / "Inspect". William approved the line
 
 The secret chest under the granite boulder on that island holds his belongings. The toast and the 25 skärv and 3 amber stay as the game has them. He is already in view before that boulder breaks. The rock and the boulder are two stones.
 
-Sylttoppen was where he picked lingonberries every autumn. A forgotten jar of lingonberry jam sits on a flat stone there, with his mark on the lid, once the island can be walked. What the mark depicts is open. The capercaillie that waits by the jar is below. The full place is in [world.md](world.md), under **Sylttoppen**.
+Sylttoppen was where he picked lingonberries every autumn. A forgotten jar of lingonberry jam sits on a flat stone there, once the island can be walked. The line says his mark is on the lid. The sprite is a tied cloth and shows no mark. That clash is open, in [open-questions.md](open-questions.md), section 13b. The capercaillie that waits by the jar is below. The full place is in [world.md](world.md), under **Sylttoppen**.
 
 The keeper's sign can be read as a board left on his island. The words do not say that, and the words stay as they are.
 
@@ -42,11 +42,11 @@ He is not the skill called Jarl (`js/data.js`, `SK` and `KOMBO`). Jarl is a powe
 
 ## The longship
 
-**New canon (William, 2026-12-17).** The ship that brings the new keeper. It lies at anchor off Hemskär for the opening, and the keeper steps from it onto the shore. It is not a character, and it has no lines.
+**New canon (William, 2026-12-17).** The ship that brings the new keeper. It lies at anchor off Hemskär for the opening, and the keeper steps from it onto the shore. It is not a character, and it has no lines. It is in the game (`js/intro.js`, the sprite `LANGSKEPP` in `js/pixelkonst.js`).
 
 It is not the morning ship from Trade fleet. That one is only the toast "Ett skepp" / "A ship" (`js/sprak.js`, `ship`), and it never stands on the map.
 
-Whether this longship stays at anchor after the keeper is ashore, or sails away, is not decided. See [open-questions.md](open-questions.md).
+It sails away into the fog once the keeper is ashore, and it is not saved. That was decided by William on 2026-12-17. See [open-questions.md](open-questions.md), section 8.
 
 ## The troll
 
@@ -61,7 +61,7 @@ Nothing says where it came from. That question is open.
 
 ## The Old Crab
 
-Gammelkrabban / The Old Crab. It waits in the upper room of the crab cave on Nypö. A large crab, 46 health, and it never speaks. When the keeper comes in, the game says only its name. When it falls: "Gammelkrabban är besegrad!" / "The Old Crab is defeated!" The lighthouse lens and 60 skärv drop there (`js/varld.js`, `js/handelser.js`, `js/sprak.js`).
+Gammelkrabban / The Old Crab. It waits in the upper room of the crab cave on Nypö. A large crab, 46 health, and it never speaks. When the keeper comes in, the game says only its name. At 0 health it lies still, and the keeper chooses Spare or Slay (`js/krabban.js`). The lens is given on Spare, or taken from the nest on Slay. It is not dropped when the crab falls.
 
 **New canon (William, 2026-12-17).** Every night, for a hundred years, the beam of the Great Lighthouse swept into its cave on Nypö and gave it no rest. It first tried a softer light of its own, with the four shell braziers. That failed. Only then did it climb the tower and take the lens. In the dark it grew lonely. It is not evil. The tower was untended, because the old keeper was already gone, which is how the climb was possible. It never meets him. The keeper learns this from three clues, and the two thoughts come after the choice. The full telling is in [world.md](world.md).
 
@@ -71,9 +71,9 @@ Spare: it lives. It lets go of the lens and creeps away. The lens is given, and 
 
 Slay: it is gone. The lens is not dropped by the crab. It lies in the nest in the upper room, among the shells. "Linsen ligger bland skalen i boet." / "The lens lies among the shells in its nest." Picking it up gives the lens and completes goal 9. The crab disappearing does not, on its own, complete the goal. Slay pays the crab's 60 skärv. Kaparbrev and the kill bonuses apply only on this branch.
 
-The game has not caught up. The fight still ends on "Gammelkrabban är besegrad!" / "The Old Crab is defeated!", with the lens and 60 skärv on the ground. The brazier room has no written line. It has the crab's claw marks, and the proposed inspect words are in the dialogue file. The crab still never speaks. The thoughts after the choice are the keeper's.
+The fight in the game is that choice (`js/krabban.js`). "Gammelkrabban är besegrad!" / "The Old Crab is defeated!" (`bossDown`) is still in `js/sprak.js` and is not shown. The brazier room has no written line. It has the crab's claw marks, and the inspect words are in the dialogue file. The crab still never speaks. The thoughts after the choice are the keeper's.
 
-**New canon, the same day.** Only if the crab was spared, and only after the Great Lighthouse is lit: it sits at the foot of the tower on Fyrskär, and it is harmless. It does not fight, and it does not follow. It is not in the cave. This is the visible reminder of the choice. There is no epilogue line. Slay leaves no crab there. Decided later the same day: the spoken echo is one whisper on Skvallerskär, once, for the branch the keeper chose. Slay's later trace is that whisper. The sentences are a proposal, in [dialogue/skvallerskar.md](dialogue/skvallerskar.md). The prompt is "Undersök" / "Inspect", the same word as the old keeper and the lighthouse (`js/sprak.js`, `use.vaktare`, `use.fyr`). The picture is canon. The inspect line is proposed wording.
+**New canon, the same day.** Only if the crab was spared, and only after the Great Lighthouse is lit: it sits at the foot of the tower on Fyrskär, and it is harmless. It does not fight, and it does not follow. It is not in the cave. This is the visible reminder of the choice. There is no epilogue line. Slay leaves no crab there. Decided later the same day: the spoken echo is one whisper on Skvallerskär, once, for the branch the keeper chose. Slay's later trace is that whisper. The sentences are a proposal, in [dialogue/skvallerskar.md](dialogue/skvallerskar.md). The prompt is "Undersök" / "Inspect" (`js/sprak.js`, `use.gkrabba`). The line is `krabbFyr`. The old keeper's prompt is `use.vaktare`, and the lighthouse prompt is `use.fyr`. The picture is canon. The inspect line is proposed wording.
 
 | Swedish | English |
 | --- | --- |
@@ -115,7 +115,7 @@ Decided the same day: the keeper can hit it. It does not fight back. It drops no
 | --- | --- |
 | Tjädrarna har kommit. De glömmer inte. | The capercaillies have come. They don't forget. |
 
-Whether that line is a first-visit toast or a morning toast is open in [open-questions.md](open-questions.md). The 1 to 5 days, and the return the next day, use `g.dag`, the day counter in `js/spara.js`. Health, coins and xp for the six are not decided. The old bird's one hit is not a fight.
+Whether that line is a first-visit toast or a morning toast is open in [open-questions.md](open-questions.md). The game plays it the first time the keeper is on Sylttoppen with the flock there (`tjFlock`). The 1 to 5 days, and the return the next day, use `g.dag`, the day counter in `js/spara.js`. In the game each of the six has 6 health, 6 xp and 1 to 3 skärv (`js/sylttoppen.js`, `FOE.tjader`). They do not scale with the day. The old bird's one hit is not a fight.
 
 ## Crabs
 
@@ -133,7 +133,7 @@ Spiders on Trollö, by day and by night, with more of them after dark (`js/troll
 
 Järnträl / iron thrall. Machines in the shape of a Viking, built of steel and rusty copper: horned helmet, braided beard, glowing blue eyes, runes (`js/pixelkonst.js`, the `tral` sprite). They are not people.
 
-A rune workshop wakes them. One works at the first level of the workshop, two at the second, three at the third. They chop trees and stone on that island and carry the load home (`js/data.js`, `runverk`; `js/byggnader.js`). The player is told: "Väcker en järnträl som hugger träd och sten på ön och bär hem det åt dig." / "Wakes an iron thrall that chops trees and stone on the island and carries it home for you." When one delivers, the pop is "Järnträlen bar hem …" / "The iron thrall brought home …" (`js/sprak.js`). They are not saved. They wake again beside their workshop each time the game starts.
+A rune workshop wakes them. One works at the first level of the workshop, two at the second, three at the third. They chop trees and stone on that island and carry the load to the nearest storehouse with room, on their island or one next to it, or else to the rune workshop (`js/data.js`, `runverk`; `js/byggnader.js`, `lagerFor`). The player is told: "Väcker en järnträl som hugger träd och sten på ön och bär det till förrådshuset. Verkstaden rymmer själv 20 saker." / "Wakes an iron thrall that chops trees and stone on the island and carries it to the storehouse. The workshop itself holds 20 items." When one delivers, the pop is "Järnträlen lämnade …" / "The iron thrall left …" (`js/sprak.js`, `tralHem`). They are not saved. They wake again beside their workshop each time the game starts.
 
 ## The wind on Skvallerskär
 
