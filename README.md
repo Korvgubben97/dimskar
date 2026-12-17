@@ -64,7 +64,7 @@ Vikingen har tio platser: huvudhand, andra handen, hjälm, rustning, mantel, bä
 
 ### Klasser och kunskaper
 
-`SK` i `js/data.js` har fyra klasser med tolv passiva kunskaper var. Plats 4, 5, 10 och 11 är milstolpar och plats 12 är legendarisk. `RANG` säger vilka platser som är milstolpar eller legendariska, och `KFARG` ger klassens färger. Engelska namn står i `EN_DATA.SK` i `js/sprak.js`, i samma ordning.
+`SK` i `js/data.js` har fem klasser med tolv passiva kunskaper var. Den femte, Runmästare, gör runverkstadens järnträlar bättre (`js/byggnader.js`). Plats 4, 5, 10 och 11 är milstolpar och plats 12 är legendarisk. `RANG` säger vilka platser som är milstolpar eller legendariska, och `KFARG` ger klassens färger. Engelska namn står i `EN_DATA.SK` i `js/sprak.js`, i samma ordning.
 
 `KOMBO` i `js/data.js` listar vilka två milstolpar som väcker en kombination. Effekten skrivs i `js/kombo.js` och den engelska texten i `EN_DATA.KOMBO`.
 

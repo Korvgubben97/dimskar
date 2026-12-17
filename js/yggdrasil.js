@@ -1,6 +1,6 @@
 /* ========== YGGDRASIL: kunskapsträdet ==========
    Ett enda träd för alla klasser. Världsträdet står i mitten, och varje klass har sitt eget hörn:
-   Bärsärk uppe till vänster, Strövare uppe till höger, Köpman nere till höger och Smed nere till vänster.
+   Bärsärk och Strövare uppe bland grenarna, Köpman, Runmästare och Smed nere bland rötterna.
    Stigarna hänger ihop, och broar mellan hörnen gör att man kan gå över till en annan klass.
    Noder:
    - de tolv kunskaperna i varje klass (SK i data.js). Vanliga kunskaper med [a|b|c] i texten har tre steg,
@@ -9,7 +9,8 @@
    En nod går att ta när den sitter ihop med något man redan har (roten i mitten räknas som tagen).
    Spelaren ser vad noderna intill har gör. Resten är dolda. */
 const YE=66,YW=1200,YC=600;   /* bildpunkter per steg, världens storlek, mitten */
-const YRIKT=[225,315,135,45]; /* riktningen för varje klass i grader (0 = höger, 90 = ned) */
+const YRIKT=[234,306,162,18,90]; /* riktningen för varje klass i grader (0 = höger, 90 = ned): Bärsärk, Strövare, Smed, Köpman, Runmästare */
+const YVARV=[0,1,3,4,2];       /* klasserna medurs runt trädet. Broar går mellan grannar */
 /* platsen för kunskap 1 till 12: [ut från mitten, åt sidan] */
 const YPOS=[,[1.5,0],[2.5,-.9],[2.5,.9],[3.5,-1.35],[3.5,1.35],[4.6,-1.55],[4.6,1.55],[5.7,-1.45],[5.7,1.45],[6.8,-1.1],[6.8,1.1],[8,0]];
 /* stigarna mellan kunskaperna. På varje stig sitter en liten nod */
@@ -17,8 +18,8 @@ const YSTIG=[[1,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,9],[8,10],[9,11],[10,1
 /* små noder i mitten som binder ihop de två grenarna: [ut, åt sidan, kunskap, kunskap] */
 const YKORS=[[4.05,0,4,5],[6.25,0,8,9]];
 /* små nodernas bonusar per klass, i tur och ordning. Samma namn som utrustningens bonusar (UTR) */
-const YBON=[[['skada',.5],['hj',1],['skydd',.04]],[['fart',.05],['samla',.06],['ork',.06]],[['trad',.1],['samla',.06],['ork',.06]],[['salj',.06],['xp',.06],['mat',.1]]],YBRO=['xp',.08];
-const YIKON={skada:'flamma',hj:'hj',skydd:'skold',fart:'stovel',samla:'ved',ork:'lingon',trad:'hammare',salj:'skarv',xp:'runa',mat:'paj'};
+const YBON=[[['skada',.5],['hj',1],['skydd',.04]],[['fart',.05],['samla',.06],['ork',.06]],[['trad',.1],['samla',.06],['ork',.06]],[['salj',.06],['xp',.06],['mat',.1]],[['tfart',.05],['tslag',.5],['tbat',2]]],YBRO=['xp',.08];
+const YIKON={skada:'flamma',hj:'hj',skydd:'skold',fart:'stovel',samla:'ved',ork:'lingon',trad:'hammare',salj:'skarv',xp:'runa',mat:'paj',tfart:'stovel',tslag:'hammare',tbat:'gnista'};
 const YN={},YG={},YL=[];
 {
   const nod=n=>{YN[n.id]=n;YG[n.id]=[]},lank=(a,b)=>{YL.push([a,b]);YG[a].push(b);YG[b].push(a)};
@@ -29,8 +30,8 @@ const YN={},YG={},YL=[];
     lank('rot',k[1][0]);
     for(const[a,b]of YSTIG){const[u1,v1]=YPOS[a],[u2,v2]=YPOS[b];sma((u1+u2)/2,(v1+v2)/2,k[a][0],k[b][0])}
     for(const[u,v,a,b]of YKORS)sma(u,v,k[a][0],k[b][0])});
-  /* broar mellan klasserna, medurs: Bärsärk, Strövare, Köpman, Smed. Kunskap 7 i en klass möter kunskap 6 i nästa */
-  [[0,1],[1,3],[3,2],[2,0]].forEach(([c,d],i)=>{const a=(YRIKT[c]+45)*PI/180,id='b'+i;nod({id,c:-1,x:YC+cos(a)*5.1*YE,y:YC+sin(a)*5.1*YE,max:1,b:YBRO});lank(SK[c][7][0],id);lank(id,SK[d][6][0])});
+  /* broar mellan grannar medurs. Kunskap 7 i en klass möter kunskap 6 i nästa */
+  YVARV.forEach((c,i)=>{const d=YVARV[(i+1)%YVARV.length],a=(YRIKT[c]+180/YVARV.length)*PI/180,id='b'+i;nod({id,c:-1,x:YC+cos(a)*5.1*YE,y:YC+sin(a)*5.1*YE,max:1,b:YBRO});lank(SK[c][7][0],id);lank(id,SK[d][6][0])});
 }
 const yHar=id=>id=='rot'||has(id),yNas=id=>!yHar(id)&&YG[id].some(yHar),
   yKan=id=>g.sp>0&&(yNas(id)||has(id)&&rk(id)<YN[id].max),
@@ -39,7 +40,7 @@ const yHar=id=>id=='rot'||has(id),yNas=id=>!yHar(id)&&YG[id].some(yHar),
   yRotter=()=>g.sk.filter(id=>YN[id]).length,yAlla=Object.keys(YN).length-1;
 /* texten för ett steg: [a|b|c] blir värdet för steg r. alla = visa alla steg med det aktuella fetstilt */
 const yText=(t,r,alla)=>t.replace(/\[([^\]]+)\]/g,(_,m)=>{const d=m.split('|');return alla?d.map((v,i)=>i==max(0,r-1)?`<b>${v}</b>`:v).join(' / '):d[max(0,r-1)]});
-const yBonusText=b=>tr('bon')[b[0]](b[0]=='skada'||b[0]=='hj'?b[1]:round(b[1]*100));
+const yBonusText=b=>tr('bon')[b[0]](['skada','hj','tslag','tbat'].includes(b[0])?b[1]:round(b[1]*100));
 
 /* Lägg en poäng i en nod. Firar milstolpar, den legendariska och kombinationer */
 let yNy='';
@@ -67,9 +68,9 @@ function yggRita(){
   const bag=(x1,y1,x2,y2,k)=>{const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,h=(hash(round(x1),round(y2))-.5)*.35;return`M${x1|0},${y1|0}Q${(mx-dy*h)|0},${(my+dx*h)|0} ${x2|0},${y2|0}`};
   let bak=`<circle cx="${YC}" cy="${YC}" r="${4.25*YE}" class="ring"/><circle cx="${YC}" cy="${YC}" r="${7.45*YE}" class="ring"/>`;
   /* grenar uppåt mot Bärsärk och Strövare, rötter nedåt mot Smed och Köpman. Varje gren böjer först upp eller ned och sedan ut */
-  for(const c of[0,1,2,3]){const upp=c<2,sx=YC+(YRIKT[c]==225||YRIKT[c]==135?-16:16),sy=YC+(upp?-70:80);
-    for(let k=0;k<5;k++){const a=(YRIKT[c]+(k-2)*13)*PI/180,ex=YC+cos(a)*8.5*YE,ey=YC+sin(a)*8.5*YE,w=22-abs(k-2)*5;
-      bak+=`<path class="gren" style="stroke-width:${w}" d="M${sx},${sy}C${sx},${sy+(upp?-170:170)} ${(ex*.65+sx*.35)|0},${(ey*.8+sy*.2)|0} ${ex|0},${ey|0}"/>`}}
+  SK.forEach((_,c)=>{const ri=YRIKT[c]*PI/180,upp=sin(ri)<0,sx=YC+round(cos(ri)*16),sy=YC+(upp?-70:80);
+    for(let k=0;k<5;k++){const a=(YRIKT[c]+(k-2)*11)*PI/180,ex=YC+cos(a)*8.5*YE,ey=YC+sin(a)*8.5*YE,w=22-abs(k-2)*5;
+      bak+=`<path class="gren" style="stroke-width:${w}" d="M${sx},${sy}C${sx},${sy+(upp?-170:170)} ${(ex*.65+sx*.35)|0},${(ey*.8+sy*.2)|0} ${ex|0},${ey|0}"/>`}});
   bak+=`<path class="stam" d="M528,712C560,660 546,590 558,530C566,490 586,474 600,452C614,474 634,490 642,530C654,590 640,660 672,712C640,700 620,690 600,700C580,690 560,700 528,712Z"/><path class="bark" d="M580,520C584,560 576,610 584,660M618,515C614,560 624,610 616,665"/><text x="${YC}" y="${YC+64}" class="stamruna">ᚠ ᛉ ᛟ</text>`;
   const linjer=YL.map(([a,b])=>{const A=YN[a],B=YN[b],c=A.c>=0?A.c:B.c,p=ljus(a)&&ljus(b);return`<path d="${bag(A.x,A.y,B.x,B.y)}" class="${p?'p':yNas(a)&&ljus(b)||yNas(b)&&ljus(a)?'n':''}" style="--k:${farg(c)[0]}"/>`}).join('');
   const noder=Object.values(YN).map(n=>{const har=yHar(n.id),kan=yNas(n.id),syns=har||kan,typ=n.id=='rot'?'rot':n.b?'sma':n.rang==2?'leg':n.rang?'mil':'sk',r=rk(n.id),f=farg(n.c);
