@@ -2,6 +2,8 @@
 let dirty=1,shake=0,saveT=0;const cam={x:0,y:0},view={x:0,y:0};
 /* varje ny dag blir nattens fiender 1 % fler, snabbare att dyka upp och tåligare (dag 1 = 1) */
 const svar=()=>1+.01*((g.dag||1)-1);
+/* fiendernas hälsa: 1 % mer per dag, och efter att fyren tänts 10 % mer för varje ny dag därefter */
+const hpSvar=()=>{const d=g.dag||1,w=g.fl.winDag;return w?1+.01*(w-1)+.1*max(0,d-w):svar()};
 const night=()=>{const d=g.day;return cl(min((d-.62)/.1,(1-d)/.08),0,1)};
 function step(dt){
   time+=dt;g.t+=dt;if(M==over&&g.en<100&&(P.vila=(P.vila||0)+dt)>.5){P.vila=0;for(const l of over.obj.values())if(l.t=='langhus'&&!l.ref&&hypot((l.x+1)*TS-P.x,(l.y+1)*TS-P.y)<70){g.en=min(100,g.en+3);dirty=1;break}}g.day+=dt/240;if(g.day>=1){g.day-=1;g.dag=(g.dag||1)+1;msg(tr('dayN',g.dag));dirty=1;const n=min(V('ranta',[40,60,80]),floor(g.c*V('ranta',[.05,.07,.09])));if(n){g.c+=n;dirty=1;msg(tr('interest',n))}if(has('handelsflotta')){const s=10*g.own.length*(harKombo('tvillingskepp')?2:1);g.c+=s;dirty=1;msg(tr('ship',s));tune([392,523,659,784])}}shake=max(0,shake-dt);

@@ -100,7 +100,7 @@ function krabbVidFyren(){const Z=plots.find(p=>p?.k=='z');if(Z&&g.fl?.krabba=='s
 function caveSet(){cave.obj.clear();cave.en=[];cave.pr=[];put(cave,10,27,{t:'ut'});put(cave,10,18,{t:'grind',id:1,open:g.fl.g1});put(cave,10,10,{t:'grind',id:2,open:g.fl.g2});[7,9,11,13].forEach((x,n)=>put(cave,x,13,{t:'skal',n,on:!!g.fl.g2||n==1}));
   if(!g.fl.g1)for(const[t,x,y]of[['krabba',5,21],['krabba',15,21],['fladdra',8,20],['fladdra',13,20],['krabba',10,20]])foe(cave,t,x*TS+8,y*TS+8);if(!g.fl.boss&&!g.fl.krabba)foe(cave,'boss',10.5*TS,5*TS);krabbGrotta()}
 const FOE={krabba:{hp:4,sp:24,xp:4,c:[1,3]},dimling:{hp:4,sp:25,xp:5,c:[2,4],fly:1},fladdra:{hp:3,sp:44,xp:4,c:[1,3],fly:1},boss:{hp:46,sp:20,xp:60,c:[60,60]}};
-function foe(m,t,x,y){m.en.push({t,x,y,hp:FOE[t].hp*(m==over&&(t=='dimling'||t=='spindel'||t=='dimvarg')?svar():1),kx:0,ky:0,cd:R(.5,2),a:R(0,6),hit:0,st:'w',b:random()*9})}
+function foe(m,t,x,y){m.en.push({t,x,y,hp:FOE[t].hp*(m==over&&(t=='dimling'||t=='spindel'||t=='dimvarg')?hpSvar():1),kx:0,ky:0,cd:R(.5,2),a:R(0,6),hit:0,st:'w',b:random()*9});const e=m.en.at(-1);e.mx=e.hp}
 /* vägar: grusrutor som spelaren bygger. De ritas på marken, kopplas ihop med grannar
    och med stigen på Hemskär, och man går 30 % fortare på dem (och på stigen) */
 const vagRuta=(x,y)=>{const i=y*WW+x,o=over.obj.get(i);return STIG.has(i)||o?.t=='vag'};
