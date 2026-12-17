@@ -1,6 +1,6 @@
 /* ========== DATA ========== */
 const NAME={ved:'Ved',trollved:'Trollved',granit:'Granit',lingon:'Lingon',svamp:'Kantareller',vass:'Vass',malm:'Järnmalm',kol:'Kol',sand:'Sand',barnsten:'Bärnsten',potatis:'Potatis',fisk:'Fisk',tackjarn:'Tackjärn',glas:'Glas',rep:'Rep',rokt:'Rökt fisk',paj:'Lingonpaj',lins:'Fyrlins',honung:'Honung',mjod:'Mjöd'};
-const PRICE={ved:1,trollved:30,granit:1,lingon:2,svamp:4,vass:2,malm:4,kol:3,sand:2,barnsten:14,potatis:3,fisk:5,tackjarn:12,glas:10,rep:7,rokt:14,paj:20,honung:12,mjod:30};
+const PRICE={ved:1,trollved:30,granit:1,lingon:2,svamp:4,vass:2,malm:4,kol:3,sand:2,barnsten:14,potatis:3,fisk:5,tackjarn:12,glas:10,rep:7,rokt:14,paj:20,honung:7,mjod:24};
 const FOOD={lingon:[8,0],svamp:[14,0],potatis:[12,0],rokt:[45,1],paj:[70,2],honung:[20,0],mjod:[80,2]};
 const NODE={bjork:{hp:5,d:{ved:[1,2]},xp:2,s:1},tall:{hp:7,d:{ved:[2,3]},xp:3,s:1},trolltall:{hp:16,d:{ved:[3,5]},xp:7,s:1,sall:{trollved:.01}},granit:{hp:6,d:{granit:[1,2]},xp:2,s:1},lingon:{hp:1,d:{lingon:[1,2]},xp:1},svamp:{hp:1,d:{svamp:[1,2]},xp:1},vass:{hp:2,d:{vass:[1,2]},xp:1},jarn:{hp:10,d:{malm:[1,1],granit:[0,1]},xp:5,s:1},kolb:{hp:8,d:{kol:[1,2]},xp:4,s:1},sand:{hp:3,d:{sand:[1,2]},xp:2},barn:{hp:18,d:{barnsten:[1,1]},xp:12,s:1,tier:1}};
 /* \u00ad i öarnas namn är osynliga brytpunkter, så att långa namn kan delas på kartan */
