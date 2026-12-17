@@ -26,6 +26,9 @@ const BLD={slojd:{n:'Slöjdbänk',w:2,c:{ved:8,granit:5},t:'Gör rep och bättre
  utkikstorn:{n:'Utkikstorn',w:2,c:{ved:30,granit:10,rep:3},t:'Visar var malm, bärnsten och kistor finns på öarna runt omkring.'},
  bastu:{n:'Bastu',w:2,c:{ved:30,granit:15,tackjarn:2},t:'Står du nära läker du ett hjärta i taget.'},
  forrad:{n:'Förrådshus',w:2,c:{ved:30,granit:15,rep:3},t:'Järnträlarna lämnar här det de fäller och slår. Öppna och ta det du vill ha.'}};
+/* Byggnadernas kategorier, som flikar i Bygg. Namnen står i sprak.js (kat). En byggnad som saknas här syns bara under Alla */
+const KATER=['prod','mat','handel','hem','on'],
+ BKAT={slojd:'prod',assja:'prod',rokeri:'prod',runverk:'prod',odl:'mat',nat:'mat',bikupa:'mat',bod:'handel',forrad:'handel',vedbod:'hem',stenbod:'hem',langhus:'hem',bastu:'hem',brygga:'on',lykta:'on',utkikstorn:'on'};
 /* Verkstäder kan byggas ut till nivå 3. NIVA[byggnad] = [kostnad för nivå 2, kostnad för nivå 3].
    Verkstäder arbetar 1,5 och 2 gånger så snabbt, boden betalar 15 och 30 % mer och runverkstaden väcker 2 och 3 järnträlar och förrådshuset rymmer 200 och 400 saker. Utrustning av järn kräver ässja nivå 2 och av bärnsten nivå 3 */
 const NIVA={slojd:[{ved:25,granit:10,rep:4},{ved:40,tackjarn:6,rep:8}],assja:[{granit:30,ved:10,tackjarn:4},{granit:50,tackjarn:10,glas:4}],
