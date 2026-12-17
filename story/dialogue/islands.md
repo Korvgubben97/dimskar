@@ -1,6 +1,6 @@
 # Islands
 
-The first step onto Varärjag is canon, decided by William on 2026-12-17. Not on screen yet. The game does not read this file. A line here reaches the player only after it is also written into the game.
+The first step onto Varärjag is canon, decided by William on 2026-12-17. In the game since 2026-12-17 (`js/sprak.js`, `varTanke`), with the proposed wording below. The game does not read this file. A line here reaches the player only after it is also written into the game.
 
 The keeper does not speak it aloud. It is the hero's thought, shown as a toast the first time they step onto Varärjag. It plays once, in the language already chosen on the start screen. It is not the buy toast "[name] stiger ur dimman" / "[name] rises from the fog". The island name Varärjag stays Swedish in both languages, and it is not in the thought. The Swedish question is the one the island is named for.
 
