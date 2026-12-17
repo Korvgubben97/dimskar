@@ -62,10 +62,10 @@ const SK=[
   ['gesall','Gesällprov','Utrustning kostar [50|60|70] % mindre att tillverka','tackjarn'],['hardat','Härdat stål','Utrustningens bonusar blir [50|75|100] % starkare','skold'],
   ['runsmed','Runsmed','Varje sak du har på dig gör dina slag 1 hårdare','runa'],['mastarverk','Mästerverk','Var femte sak från en verkstad blir tre','lins'],
  ['eldglod','Evig glöd','En färdig sak kan göra klart hela kön på en gång','flamma']],
- ['Köpman',['prutare','Prutare','Nya öar kostar [20|30|40] % mindre','skarv'],['kramare','Krämare','Sälj för [50|75|100] % mer','skarv'],['fynd','Skattletare','Träd och stenar har [10|15|20] % chans att ge skärv','barnsten'],
+ ['Köpman',['prutare','Prutare','Nya öar kostar [10|15|20] % mindre','skarv'],['kramare','Krämare','Sälj för [25|50|75] % mer','skarv'],['fynd','Skattletare','Träd och stenar har [10|15|20] % chans att ge skärv','barnsten'],
   ['tvilling','Tvillinglycka','Saker du plockar upp kan dubbleras','tvilling'],['guldregn','Guldregn','En försäljning kan ge dubbelt betalt','guld'],
   ['ranta','Ränta','Varje morgon växer dina skärv med [5|7|9] %, högst [40|60|80]','skarv'],['matglad','Matsäck','Mat ger [50|75|100] % mer ork','paj'],
-  ['kapare','Kaparbrev','Fiender tappar [2|3|4] gånger så mycket skärv','skarv'],['tull','Tullfrihet','Byggnader kostar [25|35|45] % mindre','guld'],
+  ['kapare','Kaparbrev','Fiender tappar [2|3|4] gånger så mycket skärv','skarv'],['tull','Tullfrihet','Byggnader kostar [15|25|35] % mindre','guld'],
   ['handelsflotta','Handelsflottan','Varje morgon kommer ett skepp med 10 skärv för varje ö du äger','skepp'],['guldfeber','Guldfeber','Dina slag blir 1 hårdare för varje 100 skärv du har, upp till 5','guld'],
  ['jarl','Jarl','Allt på dina öar växer fortare','krona']],
  /* Runmästare: gör runverkstadens järnträlar bättre. Trälarna byggs fortfarande i runverkstaden */
