@@ -3,16 +3,18 @@ let hpS='';
 function hud(){if(!dirty)return;dirty=0;const m=maxHp(),s=g.hp+'/'+m;if(s!=hpS){hpS=s;$('hp').innerHTML=Array.from({length:m},(_,i)=>`<img alt="" src="${URL_[i<g.hp?'hj':'hjt']}">`).join('')}$('xp').style.width=g.xp/need()*100+'%';$('lv').textContent=tr('hud.level',g.lv,SK[klass()]?.[0]);$('qt').textContent=touch?QU[g.q][0].replace(tr('holdMouse'),tr('holdTouch')):QU[g.q][0];$('coin').innerHTML=img('skarv')+g.c;
   $('mini').innerHTML=Object.keys(NAME).filter(k=>count(k)).slice(0,9).map(k=>`<span>${img(k)}${count(k)}</span>`).join('');$('pts').hidden=!g.sp;$('pts').textContent=g.sp;$('pts').className=storVantar()?'mil':'';if(panel)draw()}
 let last=0;
-function tick(dt){if(started&&!panel)step(dt);else time+=dt;const f=min(1,dt*7);const tx=started?P.x:P.x+sin(time*.12)*30,ty=started?P.y:P.y+(VH*.1);cam.x+=(tx-cam.x)*f;cam.y+=(ty-cam.y)*f;if(M==cave){cam.x=VW>=CV.w*TS?CV.w*TS/2:cl(cam.x,VW/2,CV.w*TS-VW/2);cam.y=VH>=CV.h*TS?CV.h*TS/2:cl(cam.y,VH/2-16,CV.h*TS-VH/2+16)}hud();$('en').style.width=g.en+'%';if(panel?.q)draw()}
+function tick(dt){if(started&&!panel)step(dt);else time+=dt;scenTick(dt);const f=min(1,dt*7);const tx=started||scen?P.x:P.x+sin(time*.12)*30,ty=started||scen?P.y:P.y+(VH*.1);cam.x+=(tx-cam.x)*f;cam.y+=(ty-cam.y)*f;if(M==cave){cam.x=VW>=CV.w*TS?CV.w*TS/2:cl(cam.x,VW/2,CV.w*TS-VW/2);cam.y=VH>=CV.h*TS?CV.h*TS/2:cl(cam.y,VH/2-16,CV.h*TS-VH/2+16)}hud();$('en').style.width=g.en+'%';if(panel?.q)draw()}
 function frame(t){requestAnimationFrame(frame);const dt=cl((t-last)/1000,0,.05);last=t;tick(dt||.016);render()}
-function go(){audio();started=true;$('start').hidden=true;$('hud').hidden=false;dirty=1;if(!g.q&&!g.t)msg('Hemskär')}
+/* ny = en ny resa: då spelas introt först (inte i testerna) */
+function go(ny){audio();if(ny&&!window.__test)return intro();borja();if(!g.q&&!g.t)msg(tr('hemToast'))}
+function borja(){started=true;$('start').hidden=true;$('hud').hidden=false;dirty=1}
 /* Startskärmen: tre sparplatser. Den senast spelade laddas i bakgrunden. */
 const VALD='dimskar-plats',info=n=>{try{return JSON.parse(localStorage.getItem(nyckel(n)))?.g||null}catch(e){return null}};
 let laddad=0,radera=0;
 function visaPlatser(){$('slots').innerHTML=[1,2,3].map(n=>{const s=info(n);return`<div class="slot"><b>${tr('slot',n)}</b><small>${s?tr('slotInfo',s.lv,s.own.length,round(s.t/60)):tr('slotEmpty')}</small><div class="sb"><button id="plats${n}" data-p="${n}">${tr(s?'start.cont':'start.new')}</button>${s?`<button class="del" data-del="${n}">${tr(radera==n?'slotSure':'slotDelete')}</button>`:''}</div></div>`}).join('')}
 $('slots').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.del){const n=+b.dataset.del;if(radera!=n){radera=n;visaPlatser();return}radera=0;try{localStorage.removeItem(nyckel(n))}catch(x){}if(laddad==n){laddad=0;fresh()}visaPlatser();return}
-  const n=+b.dataset.p;plats=n;try{localStorage.setItem(VALD,n)}catch(x){}if(!info(n))fresh();else if(laddad!=n&&!load())fresh();laddad=n;go()};
+  const n=+b.dataset.p,ny=!info(n);plats=n;try{localStorage.setItem(VALD,n)}catch(x){}if(ny)fresh();else if(laddad!=n&&!load())fresh();laddad=n;go(ny)};
 plats=[1,2,3].includes(+localStorage.getItem(VALD))?+localStorage.getItem(VALD):1;if(info(plats)&&load())laddad=plats;else fresh();visaPlatser();
 /* språkval på startskärmen */
 $('lang').onclick=e=>{const b=e.target.closest('[data-lang]');if(!b)return;radera=0;setLang(b.dataset.lang);visaPlatser();dirty=1};

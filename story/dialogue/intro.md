@@ -14,7 +14,11 @@ Play begins where a new game already places them, on the gravel path by the cott
 
 A save that has already begun does not play the cards and does not show the step ashore. It enters the game as it does today.
 
-The longship is the ship they arrived on. It is not the morning ship from Trade fleet, which is only the toast "Ett skepp" / "A ship". Whether the longship stays at anchor or sails away is open, in [open-questions.md](../open-questions.md).
+The longship is the ship they arrived on. It is not the morning ship from Trade fleet, which is only the toast "Ett skepp" / "A ship". It sails away into the fog once the keeper is ashore, and it is not saved.
+
+## In the game (2026-12-17)
+
+Built in `js/intro.js`, with the cards as the `tr` key `intro` in `js/sprak.js`. Each card is typed one letter at a time, fast, with a short pause after commas and a longer one after a full stop. A click, a tap, Space or Enter finishes the card or goes on to the next. "Hoppa över" / "Skip" ends the intro at once. Only a new journey plays it; a saved game goes straight to play. The longship is the sprite `LANGSKEPP` in `js/pixelkonst.js`.
 
 ## Cards
 

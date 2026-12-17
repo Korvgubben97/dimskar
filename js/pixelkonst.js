@@ -218,3 +218,10 @@ S.trolltall=spr(30,46,q=>{q.r(12,34,6,10,'#5a3a2a').r(16,34,2,10,'#46301f').r(9,
     /* en mörk skugga under nivån ovanför */q.on().r(0,by+1,30,1,'#0f2b27').off()}
   for(const[x,y]of[[2,39],[8,40],[24,40],[27,38],[5,31],[23,31],[9,23],[21,24],[12,16],[18,17]])q.p('#9aae94',x,y).p('#7d907a',x,y+1)});
 
+/* Långskeppet som fyrvaktaren kommer med i introt. Fören med drakhuvudet pekar åt höger. */
+const LANGSKEPP=spr(78,38,q=>{const tra='#8f5a36',mork='#6b4228',ljus='#a8703f';
+  /* drakhals och huvud i fören, svans i aktern */for(let k=0;k<12;k++){q.r(64+round(k*.7),24-round(k*1.5),3,2,tra);q.r(11-round(k*.7),24-round(k*1.4),3,2,tra)}
+  q.r(70,5,6,3,tra).r(74,7,3,2,tra).p(INK,72,6).p('#c8452f',76,8).p(ljus,71,5,73,5).r(3,6,3,3,tra).p(tra,6,9,2,9);
+  /* mast, rå och randigt segel */q.r(38,1,2,23,'#5a3526').r(25,3,28,2,'#5a3526');q.r(26,5,26,15,'#f1ebe0');for(let y=6;y<20;y+=4)q.r(26,y,26,2,'#c8452f');q.on().e(39,13,12,6,'#ffffff22').off();q.r(26,19,26,1,'#d8c3a0');
+  /* skrov av överlappande plankor */q.r(10,24,58,5,tra).e(39,28,30,6,mork).r(10,24,58,1,ljus);for(const y of[26,29,31])q.r(13,y,52,1,'#5a3520');q.on().e(39,33,30,3,'#4e3422').off();
+  /* sköldar längs relingen */const f=['#c8452f','#e0a93a','#2f5f9d','#f1ebe0'];for(let i=0;i<9;i++){const x=15+i*6;q.e(x,24,2.6,2.6,f[i%4]).p('#d8c3a0',x,24)}});
