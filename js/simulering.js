@@ -22,7 +22,7 @@ function step(dt){
   fx=fx.filter(f=>{f.t-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=(f.g??220)*dt;return f.t>0});fl=fl.filter(f=>(f.t+=dt)<1.3);
   foes(dt);kombon(dt);djur(dt);byggnader(dt);leaveCheck();krabbTick();sylttopp(dt);vargar(dt);
   if(!g.fl.dimvarn&&M==over&&night()>.3){g.fl.dimvarn=1;msg(tr("fogWarn"))}
-  if(!g.fl.vsteg&&M==over&&plotAt(floor(P.x/TS),floor(P.y/TS))?.k=='v'){g.fl.vsteg=1;msg(tr('varTanke'))}
+  if(!g.fl.vsteg&&M==over&&plotAt(floor(P.x/TS),floor(P.y/TS))?.k=='v'){g.fl.vsteg=1;tanke(['varTanke'])}
   const q=QU[g.q];if(q[1]()){g.c+=q[2];g.q++;if(q[2]){msg(tr('goalDone',q[2]));tune([659,784,988])}dirty=1}
   if((saveT+=dt)>12){saveT=0;save()}
 }

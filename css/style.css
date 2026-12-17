@@ -101,6 +101,14 @@ img.i{width:28px;height:28px;image-rendering:pixelated;vertical-align:middle;fle
 /* verkstadens nivå och nästa ö på kartan */
 .niva{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#fff;border:3px solid #ffd65c;border-radius:14px;padding:10px 14px;margin-bottom:10px}.niva small{display:block;font-size:14px;color:#33575c}.niva .max{font-weight:700;color:#2b6a70}
 .krav{color:#a8432f!important;font-weight:700}.nasta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:-4px 0 10px;font-size:14px}.nasta .cost{margin:0}
+/* tankebubblan: spelet står still och texten skrivs fram ovanför fyrvaktaren (tanke.js) */
+#tanke{position:fixed;inset:0;z-index:6;background:#05090b80;cursor:pointer;transition:opacity .5s}#tanke[hidden]{display:none}#tanke.ut{opacity:0;pointer-events:none}
+#tanke .bubbla{position:absolute;left:50%;bottom:calc(50% + 70px);max-height:40vh;transform:translateX(-50%);width:min(560px,calc(100vw - 40px));background:#f4ecd8;color:#2a2230;border:3px solid #1a1420;border-radius:40px;padding:18px 26px;box-shadow:0 6px 0 #1a142055}
+#tankeT{font-family:"Tiny5","Pixelify Sans","Atkinson Hyperlegible",system-ui,sans-serif;font-weight:700;font-size:clamp(17px,3vw,24px);line-height:1.35;text-align:center;margin:0;min-height:2.7em;display:grid;place-items:center}
+#tanke .bubbla i{position:absolute;background:#f4ecd8;border:3px solid #1a1420;border-radius:50%;left:calc(50% + var(--px,0px))}
+#tanke .bubbla i:nth-of-type(1){width:22px;height:18px;bottom:-26px;margin-left:-14px}#tanke .bubbla i:nth-of-type(2){width:14px;height:12px;bottom:-44px;margin-left:-6px}#tanke .bubbla i:nth-of-type(3){width:8px;height:8px;bottom:-58px;margin-left:-2px}
+#tanke.klar .bubbla::after{content:'▸';position:absolute;right:16px;bottom:8px;font-size:14px;opacity:.6;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
 /* introt: svart skärm, texten skrivs fram en bokstav i taget */
 #intro{position:fixed;inset:0;background:#05090b;z-index:6;display:flex;align-items:center;justify-content:center;padding:24px;cursor:pointer;transition:opacity 1.6s}
 #intro[hidden]{display:none}#intro.ut{opacity:0;pointer-events:none}

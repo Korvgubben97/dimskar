@@ -9,7 +9,7 @@ function hud(){if(!dirty)return;dirty=0;const m=maxHp(),s=g.hp+'/'+m;if(s!=hpS){
   $('tr').addEventListener('pointerleave',e=>{if(e.pointerType=='mouse')lapp.hidden=true});
   $('tr').addEventListener('pointerdown',e=>{visa(e);clearTimeout(tid);if(e.pointerType!='mouse')tid=setTimeout(()=>lapp.hidden=true,1600)})}
 let last=0;
-function tick(dt){if(started&&!panel)step(dt);else time+=dt;scenTick(dt);const f=started&&!scen?1:min(1,dt*7);const tx=started||scen?P.x:P.x+sin(time*.12)*30,ty=started||scen?P.y:P.y+(VH*.1);cam.x+=(tx-cam.x)*f;cam.y+=(ty-cam.y)*f;if(M==cave){cam.x=VW>=CV.w*TS?CV.w*TS/2:cl(cam.x,VW/2,CV.w*TS-VW/2);cam.y=VH>=CV.h*TS?CV.h*TS/2:cl(cam.y,VH/2-16,CV.h*TS-VH/2+16)}hud();$('en').style.width=g.en+'%';
+function tick(dt){if(started&&!panel&&!tankeNu)step(dt);else time+=dt;scenTick(dt);const f=started&&!scen?1:min(1,dt*7);const tx=started||scen?P.x:P.x+sin(time*.12)*30,ty=started||scen?P.y:P.y+(VH*.1);cam.x+=(tx-cam.x)*f;cam.y+=(ty-cam.y)*f;if(M==cave){cam.x=VW>=CV.w*TS?CV.w*TS/2:cl(cam.x,VW/2,CV.w*TS-VW/2);cam.y=VH>=CV.h*TS?CV.h*TS/2:cl(cam.y,VH/2-16,CV.h*TS-VH/2+16)}hud();$('en').style.width=g.en+'%';
   /* målrutan: i grottan syns bara ett mål som hör till grottan, och under striden mot bossen syns den inte alls */
   const qd=M==cave&&(QU[g.q]?.[3]!='grotta'||M.en.some(e=>e.t=='boss'&&e.aw&&e.hp>0));if($('quest').hidden!=qd)$('quest').hidden=qd;if(panel?.q)draw()}
 function frame(t){requestAnimationFrame(frame);const dt=cl((t-last)/1000,0,.05);last=t;tick(dt||.016);render()}

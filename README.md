@@ -39,6 +39,7 @@ Spelet sparas i webbläsaren. En sparning från webbversionen följer inte med h
 | `js/simulering.js` | Det som händer varje ögonblick: rörelse, tillväxt, fiender |
 | `js/ritning.js` | Ritar världen, mörkret och dimman |
 | `js/intro.js` | Introt för en ny resa: texten som skrivs fram, långskeppet och steget i land |
+| `js/tanke.js` | Fyrvaktarens tankar i en tankebubbla: spelet står still och texten skrivs fram (efter Gammelkrabban och på Varärjag) |
 | `js/start.js` | Mätare, spelloop, uppstart och sparplatserna på startskärmen |
 
 Filerna laddas i den ordning som står i `index.html`. Behåll den ordningen.

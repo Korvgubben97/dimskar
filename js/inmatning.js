@@ -2,7 +2,7 @@
 const keys={},mouse={x:0,y:0,on:0,down:0};let touch=matchMedia('(pointer:coarse)').matches,joy=[0,0],bs=0;
 const clearIn=()=>{for(const k in keys)keys[k]=0;mouse.down=0;bs=0};
 const front=()=>[floor(P.x/TS)+[0,0,P.f?-1:1][P.d]*(1)+0,floor((P.y-4)/TS)+[1,-1,0][P.d]];
-addEventListener('keydown',e=>{if(!started)return;if(!$('fira').hidden){if(/^(Escape|Enter| |e|E)$/.test(e.key)&&!e.repeat){e.preventDefault();slutaFira()}return}const k=e.key.length==1?e.key.toLowerCase():e.key;if(k=='Escape'){if(build){build=null;hint('')}else if(panel)close();else open('meny');return}
+addEventListener('keydown',e=>{if(!started||tankeNu)return;if(!$('fira').hidden){if(/^(Escape|Enter| |e|E)$/.test(e.key)&&!e.repeat){e.preventDefault();slutaFira()}return}const k=e.key.length==1?e.key.toLowerCase():e.key;if(k=='Escape'){if(build){build=null;hint('')}else if(panel)close();else open('meny');return}
   if(panel){if({b:'bygg',i:'vaska',k:'kunskap',m:'karta'}[k]==panel||(k=='e'&&panel))close();return}
   if(/^(Arrow|\s$)/.test(k))e.preventDefault();if(e.repeat)return;keys[k]=1;if(k=='e')build?place(...front()):use(scan(o=>USE[o.t],2.1));if(k==' '&&build)place(...front());if(k=='q')eat();const t={b:'bygg',i:'vaska',k:'kunskap',m:'karta'}[k];if(t)open(t)});
 addEventListener('keyup',e=>{keys[e.key.length==1?e.key.toLowerCase():e.key]=0});addEventListener('blur',clearIn);
