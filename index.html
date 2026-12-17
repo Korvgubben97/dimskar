@@ -11,14 +11,15 @@
 <div id="hud" hidden>
   <div id="stat"><div id="hp"></div><div class="bar"><i id="en" style="background:#7ed49a"></i></div><span data-t="hud.energy">Ork</span><div class="bar"><i id="xp" style="background:#ffd65c"></i></div><span id="lv">Nivå 1</span></div>
   <div id="quest"><b data-t="hud.goal">Mål</b><span id="qt"></span></div>
-  <div id="tr"><div id="coin" class="px"></div><div id="mini"></div></div>
+  <div id="tr"><div id="coin" class="px"></div><div id="mini"></div></div><div id="namnlapp" hidden></div>
   <div id="msg" class="px" aria-live="polite"></div><div id="hint" hidden><span></span></div>
   <div id="stick"><i></i></div><div id="tb"><button id="bE" data-t="btn.use">Använd</button><button id="bS" data-t="btn.hit">Slå</button></div>
   <div id="nav"><button data-tab="bygg" data-t="nav.bygg">Bygg</button><button data-tab="vaska" data-t="nav.vaska">Väska</button><button data-tab="kunskap"><span data-t="nav.kunskap">Kunskap</span><em id="pts" hidden></em></button><button data-tab="karta" data-t="nav.karta">Karta</button><button data-tab="meny" data-t="nav.meny">Meny</button></div>
 </div>
 
-<div id="panel" role="dialog" aria-labelledby="ph" hidden><header><h2 id="ph"></h2><button data-a="close" data-t="btn.close">Stäng</button></header><div id="pb"></div></div>
-<div id="ygg" role="dialog" aria-labelledby="yh" hidden></div>
+<!-- Alla menyer använder samma vikingapanel (.vik). Huvudet byggs av vikHuvud() i sprak.js -->
+<div id="panel" class="vik" role="dialog" aria-labelledby="ph" hidden><div id="pb"></div></div>
+<div id="ygg" class="vik vhel" role="dialog" aria-labelledby="yh" hidden></div>
 <div id="fira" role="dialog" aria-modal="true" aria-labelledby="fh" hidden></div>
 <div id="sov" hidden><span data-t="sleepZ">Zzz</span></div>
 <div id="intro" hidden><p id="introT" aria-live="polite"></p><button id="introHopp">Hoppa över</button></div>

@@ -1,13 +1,15 @@
 /* ========== PANELER ========== */
-const cost=c=>'<div class="cost">'+Object.keys(c).map(k=>`<span class="${count(k)<c[k]?'no':''}">${img(k)}${count(k)}/${c[k]}</span>`).join('')+'</div>';
+/* kostnad: grön när man har nog, röd när det saknas */
+const cost=c=>'<div class="cost">'+Object.keys(c).map(k=>`<span class="${count(k)<c[k]?'no':'ok'}">${img(k)}${count(k)}/${c[k]}</span>`).join('')+'</div>';
 const bimg=k=>{const s=k=='brygga'?null:S[k];return s?`<img class="b" alt="" src="${sprURL[k]??=(Array.isArray(s)?s[s.length-1]:s).toDataURL()}">`:img('ved')};
 let html=null,mapPick=null;
 /* Liten bild av en ö, klippt ur terrängen. Visas på kartan i mobilen i stället för namnet. */
 const ISLE={},islePic=q=>`<img class="isle" alt="" src="${ISLE[q.i]??=(()=>{const c=document.createElement('canvas');c.width=64;c.height=56;const x=c.getContext('2d');x.fillStyle='#2a8d96';x.fillRect(0,0,c.width,c.height);x.drawImage(terrain,q.x*PW*TS,q.y*PH*TS,PW*TS,PH*TS,0,0,c.width,c.height);return c.toDataURL()})()}">`;
 function show(t,h){panel='info';$('ph').textContent=t;$('pb').innerHTML=h;$('panel').hidden=false;clearIn();focusIn()}
 const focusIn=()=>$('panel').querySelector('header button').focus({preventScroll:true});
+$('panel').insertAdjacentHTML('afterbegin',vikHuvud('ph','','data-a="close"'));
 function open(p){if(p=='kunskap'){if(panel)close();panel=p;clearIn();yggOppna();ton(600,.05,.06,'triangle');return}yggStang();const n=$('panel').hidden;panel=p;$('pb').scrollTop=0;draw();$('panel').hidden=false;clearIn();if(n)focusIn();ton(600,.05,.06,'triangle')}
-function close(){panel=null;$('panel').hidden=true;yggStang();document.activeElement?.blur?.()}
+function close(){panel=null;rivFraga=null;$('panel').hidden=true;yggStang();document.activeElement?.blur?.()}
 /* Firandet när man väljer en milstolpe eller legendarisk kunskap, eller väcker en kombination. Flera ställs i kö */
 let firaKo=[];
 function fira(q,ikoner,namn,text,farg,farg2){firaKo.push([q,ikoner,namn,text,farg,farg2]);if(firaKo.length==1)visaFira()}
@@ -53,9 +55,10 @@ function draw(){
     else if(p.t=='forrad'||p.t=='runverk')h=lagerHtml(p);
     else h=`<p>${BLD[p.t].t}</p>`;
     if(NIVA[p.t])h=nivaHtml(p)+h;
-    if(BLD[p.t])h+=`<button data-a="raze" class="riv">${tr('raze')}</button>`}
+    /* rivning frågar först: Är du säker? */
+    if(BLD[p.t])h+=rivFraga==p?`<div class="rivfraga" role="alert"><p>${tr('razeSure',BLD[p.t].n)}</p><div class="acts"><button data-a="rivJa" class="riv">${tr('razeYes')}</button><button data-a="rivNej">${tr('razeNo')}</button></div></div>`:`<button data-a="raze" class="riv">${tr('raze')}</button>`}
   $('ph').textContent=t;if(h!=html||$('pb').dataset.p!=t){$('pb').innerHTML=h;html=h;$('pb').dataset.p=t}}
-let wipe=0;
+let wipe=0,rivFraga=null;
 $('panel').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const k=b.dataset.k,n=+b.dataset.n,a=b.dataset.a;if(a!='wipe')wipe=0;
   if(a=='close')return close();if(a=='build'){build=k;close();hint(tr(touch?'placeTouch':'placeMouse'));return}if(a=='eat')eat(k);if(a=='isle')mapPick=+k;if(a=='land'){buy(plots[k]);close();return}
   if(a=='uppgr'){const o=panel,l=o.lv||1,c=NIVA[o.t]?.[l-1];if(c&&can(c)){pay(c);o.lv=l+1;msg(tr('upgraded',BLD[o.t].n,o.lv));tune([392,523,659,784,1047]);bits((o.x+1)*TS,o.y*TS,'#ffd65c',18);xp(8)}}
@@ -66,11 +69,18 @@ $('panel').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)re
   if(a=='make'){const r=REC[panel.t][k];for(let i=0;i<n&&can(r.c);i++){if(random()<V('atervinn',[.2,.3,.4])){msg(tr('free'));ton(1000,.15,.1,'triangle',1500)}else pay(r.c);(panel.q||=[]).push(+k)}ton(400,.08)}
   if(a=='tool'){const r=REC[panel.t][k];pay(r.c);g.tool=r.tool;msg(r.n+'!');tune([523,784,1047])}
   if(a=='ta')taLager(panel,[k]);if(a=='taAllt')taLager(panel,Object.keys(panel.inv||{}));
-  if(a=='raze'){const o=panel,c=BLD[o.t].c;taLager(o,Object.keys(o.inv||{}));for(const r of(o.q||[]))for(const[i,m]of Object.entries(REC[o.t][r].c))g.inv[i]=count(i)+m;for(const i in c)g.inv[i]=count(i)+floor(c[i]/2);rem(over,o);close();dirty=1;return}
+  if(a=='raze'){rivFraga=panel;ton(200,.08,.08,'square',140)}if(a=='rivNej')rivFraga=null;
+  if(a=='rivJa'&&rivFraga==panel){rivFraga=null;const o=panel,c=BLD[o.t].c;taLager(o,Object.keys(o.inv||{}));for(const r of(o.q||[]))for(const[i,m]of Object.entries(REC[o.t][r].c))g.inv[i]=count(i)+m;for(const i in c)g.inv[i]=count(i)+floor(c[i]/2);rem(over,o);close();dirty=1;return}
   if(a=='win'){pay(FYR);g.fl.win=1;g.day=.8;over.en=[];close();msg(tr('winMsg'));tune([392,523,659,784,1047,1319]);for(const p of plots)if(p&&!owned(p))p.thin=1;save();const m=round(g.t/60);setTimeout(()=>show(tr('winTitle'),tr('winText',m,g.lv,g.own.length,g.st.kills||0)),3500)}
   dirty=1;draw()};
 $('nav').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){build=null;panel==b.dataset.tab?close():open(b.dataset.tab)}};
 function hint(s){$('hint').hidden=!s;if(s)$('hint').firstChild.textContent=s}
-function okBuild(k,x,y){const b=BLD[k];if(M!=over||hypot(x+b.w/2-P.x/TS,y+b.w/2-P.y/TS)>7)return false;for(let j=0;j<b.w;j++)for(let i=0;i<b.w;i++){const X=x+i,Y=y+j;if(X<0||Y<0||X>=WW||Y>=WH)return false;const t=over.tile[key(X,Y,over)],p=plotAt(X,Y);if(!owned(p)||over.obj.has(key(X,Y,over)))return false;if(b.water?t!=0:t!=1)return false;if(k!='brygga'&&P.x+5>X*TS&&P.x-5<X*TS+TS&&P.y+2>Y*TS&&P.y-4<Y*TS+TS)return false}
+/* Byggnadernas bilder är ofta högre än rutorna de står på. En ny byggnad får inte placeras så att bilden överlappar en annan byggnads bild */
+const HUS=new Set(['stuga','brunn','fyr']),husBild=t=>{let s=t=='stuga'?STUGA[0]:t=='brunn'?BRUNN:S[t];return Array.isArray(s)?husBild0(s):s},husBild0=s=>Array.isArray(s)?husBild0(s[0]):s,
+  husRuta=(t,x,y,w)=>{const s=husBild(t);if(!s)return null;const cx=(x+w/2)*TS,by=(y+w)*TS;return[cx-s.width/2+1,by-s.height+1,cx+s.width/2-1,by]};
+function husKrock(k,x,y,w){const r=husRuta(k,x,y,w);if(!r)return false;const sett=new Set();
+  for(let j=y-5;j<=y+w+5;j++)for(let i=x-4;i<=x+w+4;i++){const o=i>=0&&j>=0&&i<WW&&j<WH&&at(i,j,over);if(!o||sett.has(o)||!(BLD[o.t]||HUS.has(o.t))||o.t=='brygga')continue;sett.add(o);
+    const q=husRuta(o.t,o.x,o.y,o.w);if(q&&r[0]<q[2]&&q[0]<r[2]&&r[1]<q[3]&&q[1]<r[3])return true}return false}
+function okBuild(k,x,y){const b=BLD[k];if(M!=over||hypot(x+b.w/2-P.x/TS,y+b.w/2-P.y/TS)>7)return false;if(k!='brygga'&&husKrock(k,x,y,b.w))return false;for(let j=0;j<b.w;j++)for(let i=0;i<b.w;i++){const X=x+i,Y=y+j;if(X<0||Y<0||X>=WW||Y>=WH)return false;const t=over.tile[key(X,Y,over)],p=plotAt(X,Y);if(!owned(p)||over.obj.has(key(X,Y,over)))return false;if(b.water?t!=0:t!=1)return false;if(k!='brygga'&&P.x+5>X*TS&&P.x-5<X*TS+TS&&P.y+2>Y*TS&&P.y-4<Y*TS+TS)return false}
   if(b.water)return[[1,0],[-1,0],[0,1],[0,-1]].some(([i,j])=>over.tile[key(x+i,y+j,over)]);return true}
 function place(x,y){const b=BLD[build];if(!okBuild(build,x,y)){pop((x+.5)*TS,y*TS,tr('cantBuild'),'#ffb5a8');ton(140,.1);return}pay(bKost(b.c));if(build=='brygga')over.tile[key(x,y,over)]=2;else{put(over,x,y,{t:build,...(build=='odl'?{gr:0,tm:0}:build=='nat'?{n:0,tm:0}:build=='bikupa'?{h:0,tm:0}:{})},b.w);xp(4)}g.st[build]=(g.st[build]||0)+1;bits((x+b.w/2)*TS,(y+b.w)*TS,'#e6dcc0',12);ton(180,.12,.16,'square',90);dirty=1;if(build!='brygga'&&build!='odl'&&build!='nat'&&build!='bikupa'||!can(b.c)){build=null;hint('')}save()}

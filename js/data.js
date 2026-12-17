@@ -96,8 +96,9 @@ const KOMBO=[
  ['midas','guldfeber','mastarverk','Midasslaget','Varje slag mot träd och sten kan släppa skärv']];
 /* klassens färger: [ljus, mörk]. Vikingen får samma färg på kolten */
 const KFARG=[['#a83246','#6b1c2e'],['#3d7f49','#245433'],['#9a5f26','#633a14'],['#6d4ca6','#452d73'],['#2f86a8','#1b5068']];
+/* mål: [text, när det är klart, skärv i belöning, och grotta om målet hör till grottan (då syns det i grottan)] */
 const QU=[['Samla 8 ved och 5 granit. Håll ned musknappen eller mellanslag.',()=>g.inv.ved>=8&&g.inv.granit>=5||g.st.slojd,5],['Öppna Bygg och ställ ut en slöjdbänk.',()=>g.st.slojd,5],['Bygg en handelsbod.',()=>g.st.bod,8],['Sälj varor i boden och köp din första ö på kartan.',()=>g.own.length>1,10],
- ['Ta reda på var det finns järnmalm och kol.',()=>g.st.malm>0,15],['Bygg en ässja och smält 4 tackjärn.',()=>g.st.tackjarn>=4,20],['Slöjda en järnhacka vid slöjdbänken.',()=>g.tool>0,30],['Lös runornas gåta på Klurskär.',()=>g.fl.runes,50],['Hitta fyrlinsen i grottan på Nypö.',()=>g.fl.boss,80],
+ ['Ta reda på var det finns järnmalm och kol.',()=>g.st.malm>0,15],['Bygg en ässja och smält 4 tackjärn.',()=>g.st.tackjarn>=4,20],['Slöjda en järnhacka vid slöjdbänken.',()=>g.tool>0,30],['Lös runornas gåta på Klurskär.',()=>g.fl.runes,50],['Hitta fyrlinsen i grottan på Nypö.',()=>g.fl.boss,80,'grotta'],
  ['Laga Stora fyren på Fyrskär.',()=>g.fl.win,0],['Skärgården lyser igen. Utforska fritt!',()=>0,0]];
 const ORDER=[2,0,3,1],GL=['trekant','ring','fyrkant','kryss'];
 /* ========== UTRUSTNING ==========

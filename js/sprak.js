@@ -89,7 +89,7 @@ sv:{
   soundOn:'Slå på ljud',soundOff:'Stäng av ljud',wipeSure:'Säker? Tryck igen för att börja om',wipe:'Börja om från början',
   lighthouse:'Stora fyren',each:(n,v)=>n+' st, '+v+' skärv styck',sell:n=>'Sälj '+n,nothingToSell:'Du har inget att sälja just nu.',
   fyrLit:'<p>Fyren lyser över hela Dimskär. Dimlingarna vågar sig inte längre hit.</p>',fyrDark:'<p>Lyktan är mörk och sockeln sprucken. Med rätt delar kan den lysa igen.</p>',fyrFix:'Laga och tänd fyren',
-  done:'Klar',craft:'Slöjda',make:n=>'Gör '+n,working:(s,n)=>`Arbetar med ${s.toLowerCase()}, ${n} kvar i kön.`,queueEmpty:'Kön är tom.',raze:'Riv, få tillbaka hälften',
+  done:'Klar',craft:'Slöjda',make:n=>'Gör '+n,working:(s,n)=>`Arbetar med ${s.toLowerCase()}, ${n} kvar i kön.`,queueEmpty:'Kön är tom.',raze:'Riv, få tillbaka hälften',razeSure:b=>'Är du säker? '+b+' rivs och du får tillbaka hälften av materialet.',razeYes:'Ja, riv',razeNo:'Avbryt',
   placeTouch:'Tryck där det ska stå',placeMouse:'Klicka där det ska stå. Esc avbryter',cantBuild:'Går inte här',
   winMsg:'Stora fyren lyser igen!',winTitle:'Stora fyren lyser',
   winText:(m,lv,n,k)=>`<p>Du har väckt Dimskär. Dimlingarna är borta och ljuset syns på varje ö.</p><p><b>${m}</b> minuter, nivå <b>${lv}</b>, <b>${n}</b> av 13 öar och <b>${k}</b> besegrade fiender.</p><p>Du kan fortsätta spela så länge du vill.</p>`},
@@ -133,7 +133,7 @@ en:{
   soundOn:'Turn sound on',soundOff:'Turn sound off',wipeSure:'Sure? Press again to start over',wipe:'Start over from the beginning',
   lighthouse:'The Great Lighthouse',each:(n,v)=>n+' in bag, '+v+(v==1?' coin':' coins')+' each',sell:n=>'Sell '+n,nothingToSell:'You have nothing to sell right now.',
   fyrLit:'<p>The lighthouse shines over all of Dimskär. The fogkins no longer dare to come here.</p>',fyrDark:'<p>The lamp is dark and the base is cracked. With the right parts it can shine again.</p>',fyrFix:'Repair and light the lighthouse',
-  done:'Done',craft:'Craft',make:n=>'Make '+n,working:(s,n)=>`Working on ${s.toLowerCase()}, ${n} left in the queue.`,queueEmpty:'The queue is empty.',raze:'Demolish, get half back',
+  done:'Done',craft:'Craft',make:n=>'Make '+n,working:(s,n)=>`Working on ${s.toLowerCase()}, ${n} left in the queue.`,queueEmpty:'The queue is empty.',raze:'Demolish, get half back',razeSure:b=>'Are you sure? The '+b.toLowerCase()+' will be torn down and you get half the materials back.',razeYes:'Yes, demolish',razeNo:'Cancel',
   placeTouch:'Tap where it should go',placeMouse:'Click where it should go. Esc cancels',cantBuild:"Can't build here",
   winMsg:'The Great Lighthouse shines again!',winTitle:'The Great Lighthouse shines',
   winText:(m,lv,n,k)=>`<p>You have woken Dimskär. The fogkins are gone and the light can be seen on every island.</p><p><b>${m}</b> minutes, level <b>${lv}</b>, <b>${n}</b> of 13 islands and <b>${k}</b> enemies defeated.</p><p>You can keep playing for as long as you like.</p>`}};
@@ -144,6 +144,9 @@ let flagN=0;
 const FLAG={
   sv:()=>'<svg viewBox="0 0 16 10" aria-hidden="true"><rect width="16" height="10" fill="#006aa7"/><rect x="5" width="2" height="10" fill="#fecc02"/><rect y="4" width="16" height="2" fill="#fecc02"/></svg>',
   en:()=>{const id='uk'+(++flagN);return`<svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="${id}"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#${id})" stroke="#c8102e" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#c8102e" stroke-width="6"/></svg>`}};
+/* Vikingapanelens huvud, samma för alla menyer: drakhuvuden runt rubriken, knutband, runrad och en sköld med ett kryss som stänger (ordet Stäng finns kvar för skärmläsare).
+   stang är knappens attribut, till exempel data-a="close" */
+const vikHuvud=(id,titel,stang)=>`<header class="vhuvud"><h2 id="${id}">${titel}</h2><button class="vstang" ${stang} data-ta="btn.close" aria-label="${tr('btn.close')}"><span class="sr" data-t="btn.close">${tr('btn.close')}</span></button></header>`;
 const langButtons=(a='')=>[['sv','SWE','Svenska'],['en','ENG','English']].map(([l,k,n])=>`<button data-lang="${l}" lang="${l}" aria-label="${k}, ${n}" aria-pressed="${l==lang}" ${a.replace('$',l)}>${FLAG[l]()}${k}</button>`).join('');
 $('lang').innerHTML=langButtons();
 
@@ -155,6 +158,6 @@ const SV_DATA={NAME:{...NAME},BLD:Object.fromEntries(Object.entries(BLD).map(([k
 function useData(d){Object.assign(NAME,d.NAME);for(const k in d.BLD)[BLD[k].n,BLD[k].t]=d.BLD[k];for(const r of REC.slojd)if(r.tool)[r.n,r.t]=d.TOOLS[r.tool];
   SK.forEach((c,i)=>{c[0]=d.SK[i][0];for(let j=1;j<c.length;j++)[c[j][1],c[j][2]]=d.SK[i][j]});QU.forEach((q,i)=>q[0]=d.QU[i]);d.GL.forEach((w,i)=>GL[i]=w);for(const k of KOMBO)[k[3],k[4]]=d.KOMBO[k[0]];Object.assign(PNAMN,d.PNAMN);for(const k in UTR)UTR[k].n=d.UTR[k]}
 function setLang(l){lang=l;try{localStorage.setItem(SPRAK,l)}catch(e){}useData(l=='en'?EN_DATA:SV_DATA);document.documentElement.lang=l;
-  for(const e of document.querySelectorAll('[data-t]'))e.textContent=tr(e.dataset.t);$('c').setAttribute('aria-label',tr('canvas'));
+  for(const e of document.querySelectorAll('[data-t]'))e.textContent=tr(e.dataset.t);for(const e of document.querySelectorAll('[data-ta]'))e.setAttribute('aria-label',tr(e.dataset.ta));$('c').setAttribute('aria-label',tr('canvas'));
   for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',b.dataset.lang==l)}
 setLang(lang);

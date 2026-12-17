@@ -33,8 +33,8 @@ img.i{width:28px;height:28px;image-rendering:pixelated;vertical-align:middle;fle
 @media(max-width:560px){#msg{top:34%}#nav button{padding:6px 8px;font-size:14px}#mini span:nth-child(n+6){display:none}}
 
 /* ========== Paneler och startskärm ========== */
-#panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(680px,calc(100vw - 20px));max-height:min(700px,calc(100% - 24px));background:var(--foam);border-radius:22px;border:4px solid var(--ink);box-shadow:0 10px 30px #0b1f2459;display:flex;flex-direction:column;overflow:hidden}
-#panel header{background:var(--oil);padding:8px 8px 8px 16px;display:flex;justify-content:space-between;align-items:center}#panel header h2{font-size:26px}#panel header button{background:var(--ink);color:#fff;border-color:#071a1e;border-radius:99px;padding:6px 18px}
+#panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(680px,calc(100vw - 20px));max-height:min(700px,calc(100% - 24px));display:flex;flex-direction:column;z-index:4}
+
 #pb{padding:14px 16px 18px;overflow:auto}#pb p{margin:0 0 12px;max-width:62ch}
 .row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:2px solid var(--line)}.row:first-child{border-top:0}.row small{display:block;font-size:14px;color:#33575c}.row img.b{width:34px;height:34px;object-fit:contain;image-rendering:pixelated}
 .cost{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:14px;font-weight:700}.cost span{display:flex;align-items:center;gap:2px}.cost img{width:20px;height:20px}.cost .no{color:#b02c18}
@@ -109,12 +109,8 @@ img.i{width:28px;height:28px;image-rendering:pixelated;vertical-align:middle;fle
 #introHopp:hover{border-color:#fff;color:#fff}
 /* ========== Yggdrasil: kunskapsträdet i helskärm ========== */
 #ygg{position:fixed;inset:0;z-index:4;background:radial-gradient(ellipse at 50% 55%,#1d2a24 0%,#101814 45%,#06090a 100%);color:#e9e2cf;overflow:hidden;touch-action:none}
-#ygg header{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 12px;background:linear-gradient(#06090aee,#06090a00)}
-#ygg header h2{font-size:28px;color:#f1d58a;text-shadow:0 0 12px #c98a2a88;margin-right:auto}
-#ygg header span{font:700 15px "Pixelify Sans",sans-serif;padding:6px 12px;border:2px solid #6b5636;border-radius:10px;background:#15110bcc}
+#ygg .yrad span{font:700 15px "Pixelify Sans",sans-serif;padding:6px 12px;border:2px solid var(--brun);border-radius:8px;background:var(--tram) 0 0/128px 40px;color:var(--kram);box-shadow:inset 0 0 0 1px #8a5a33aa}
 #ygg .ypts.har{border-color:#ffd65c;color:#ffe9a6;box-shadow:0 0 12px #ffd65c66;animation:ylys 1.6s ease-in-out infinite}
-#ygg header button{background:#2a2218;color:#f1d58a;border:2px solid #6b5636;border-bottom-width:4px}#ygg header button[aria-pressed=true]{background:#6b5636;color:#fff}
-#ygg header button:hover:not(:disabled){background:#3a2f20}
 .yv{position:absolute;inset:0;cursor:grab}.yv:active{cursor:grabbing}
 .yw{position:absolute;left:0;top:0;width:1200px;height:1200px;transform-origin:0 0}
 .yw svg{position:absolute;left:0;top:0;overflow:visible}
@@ -147,8 +143,7 @@ img.i{width:28px;height:28px;image-rendering:pixelated;vertical-align:middle;fle
 .yplus{width:56px;height:56px;min-height:0;padding:0;font:700 34px/1 "Pixelify Sans",sans-serif;border-radius:50%;flex:none}
 .ykombo{position:absolute;right:10px;top:64px;bottom:140px;z-index:3;width:min(420px,calc(100vw - 20px));overflow:auto;padding:4px 14px 14px;background:#f3efe2;color:var(--ink);border:3px solid #6b5636;border-radius:16px}
 .ytips{position:absolute;left:0;right:0;bottom:6px;margin:0;text-align:center;font-size:13px;color:#a89a7c;pointer-events:none}
-#ygg header button{order:1}#ygg header span{order:2}
-@media(max-width:560px){#ygg header{gap:6px 8px;padding:8px}#ygg header h2{font-size:20px}#ygg header button{min-height:36px;padding:4px 10px;font-size:14px}#ygg header span{font-size:12px;padding:3px 8px}.ytips{bottom:auto;top:92px}.ykort{bottom:28px;padding:10px}.ykort b{font-size:17px}.ykort small{font-size:14px}.ytips{font-size:11px}}
+@media(max-width:560px){.yrad{gap:6px;top:72px}.yrad button{min-height:36px;padding:4px 10px;font-size:14px}#ygg .yrad span{font-size:12px;padding:3px 8px}.ytips{bottom:14px;top:auto;padding:0 16px}#ygg .ykort{bottom:62px}.ykort{bottom:28px;padding:10px}.ykort b{font-size:17px}.ykort small{font-size:14px}.ytips{font-size:11px}}
 /* förrådshuset: hur fullt det är och knappen Ta allt */
 .lager{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#fff;border:3px solid #b5d3cb;border-radius:14px;padding:10px 14px;margin-bottom:10px;font-size:14px}
 .lager i{flex:1 1 120px;height:10px;border-radius:6px;background:#dceae6;overflow:hidden}.lager em{display:block;height:100%;background:#6fb08a;border-radius:6px}
@@ -157,23 +152,23 @@ img.i{width:28px;height:28px;image-rendering:pixelated;vertical-align:middle;fle
    Bilderna (--tra, --tram, --knut, --horn…, --drake, --draker) ritas i pixelkonst.js */
 :root{--kram:#f6e7c1;--guld:#ffd27a;--brun:#2a170c;--bl:#3b2414}
 /* knappar i menyerna: mörkt trä, järnkant och guldtext */
-:where(#panel,#nav,#tb) button{background:var(--tram) 0 0/128px 40px;color:var(--guld);border:3px solid #25272c;border-bottom-width:5px;border-radius:8px;box-shadow:inset 0 0 0 2px #8a5a33aa,inset 0 2px 0 3px #0003;text-shadow:0 2px 0 var(--brun);image-rendering:pixelated}
-:where(#panel,#nav,#tb) button:hover:not(:disabled){background:var(--tra) 0 0/128px 40px;color:#fff1c4}
-:where(#panel,#nav,#tb) button:disabled{background:#5a4c40;color:#bfae94;border-color:#3a3530;box-shadow:none;text-shadow:none}
-:where(#panel,#nav,#tb) button:focus-visible{outline:3px solid var(--guld)}
+:where(.vik,#nav,#tb) button{background:var(--tram) 0 0/128px 40px;color:var(--guld);border:3px solid #25272c;border-bottom-width:5px;border-radius:8px;box-shadow:inset 0 0 0 2px #8a5a33aa,inset 0 2px 0 3px #0003;text-shadow:0 2px 0 var(--brun);image-rendering:pixelated}
+:where(.vik,#nav,#tb) button:hover:not(:disabled){background:var(--tra) 0 0/128px 40px;color:#fff1c4}
+:where(.vik,#nav,#tb) button:disabled{background:#5a4c40;color:#bfae94;border-color:#3a3530;box-shadow:none;text-shadow:none}
+:where(.vik,#nav,#tb) button:focus-visible{outline:3px solid var(--guld)}
 /* järnhörn på fyra hörn: läggs på med bakgrunder */
-.beslag,#panel::after,.niva,.lager,#stat,#quest{--hs:14px}
-#panel{background:var(--tram) 0 0/128px 40px;border:4px solid var(--brun);border-radius:10px;padding:0 10px 10px;box-shadow:0 0 0 2px #8a5a33,0 14px 40px #000a;image-rendering:pixelated;overflow:visible}
-#panel::after{content:"";position:absolute;inset:-8px;pointer-events:none;background:var(--hornv) 0 0/28px no-repeat,var(--hornh) 100% 0/28px no-repeat,var(--hornnv) 0 100%/28px no-repeat,var(--hornnh) 100% 100%/28px no-repeat;image-rendering:pixelated}
-#panel header{position:relative;justify-content:center;min-height:74px;padding:10px 74px;margin:0 -10px;background:var(--knut) center/32px 24px repeat-x,var(--tram) 0 0/128px 40px;border-bottom:4px solid var(--brun);border-radius:6px 6px 0 0;image-rendering:pixelated}
-#panel header h2{display:flex;align-items:center;gap:8px;padding:0 6px;font-size:32px;color:var(--kram);text-shadow:0 3px 0 var(--brun),2px 0 0 var(--brun),-2px 0 0 var(--brun),0 -2px 0 var(--brun);background:var(--tram) 0 0/128px 40px;text-align:center}
-#panel header h2::before,#panel header h2::after{content:"";width:48px;height:48px;flex:none;background:var(--drake) center/contain no-repeat;image-rendering:pixelated;margin:-8px 0}
-#panel header h2::after{background-image:var(--draker)}
+.beslag,.vik::after,.niva,.lager,#stat,#quest{--hs:14px}
+.vik{background:var(--tram) 0 0/128px 40px;border:4px solid var(--brun);border-radius:10px;padding:0 10px 10px;box-shadow:0 0 0 2px #8a5a33,0 14px 40px #000a;image-rendering:pixelated;overflow:visible}
+.vik::after{content:"";position:absolute;inset:-8px;pointer-events:none;background:var(--hornv) 0 0/28px no-repeat,var(--hornh) 100% 0/28px no-repeat,var(--hornnv) 0 100%/28px no-repeat,var(--hornnh) 100% 100%/28px no-repeat;image-rendering:pixelated}
+.vhuvud{position:relative;display:flex;align-items:center;justify-content:center;min-height:74px;padding:10px 74px;margin:0 -10px;background:var(--knut) center/32px 24px repeat-x,var(--tram) 0 0/128px 40px;border-bottom:4px solid var(--brun);border-radius:6px 6px 0 0;image-rendering:pixelated}
+.vhuvud h2{display:flex;align-items:center;gap:8px;padding:0 6px;font-size:32px;color:var(--kram);text-shadow:0 3px 0 var(--brun),2px 0 0 var(--brun),-2px 0 0 var(--brun),0 -2px 0 var(--brun);background:var(--tram) 0 0/128px 40px;text-align:center}
+.vhuvud h2::before,.vhuvud h2::after{content:"";width:48px;height:48px;flex:none;background:var(--drake) center/contain no-repeat;image-rendering:pixelated;margin:-8px 0}
+.vhuvud h2::after{background-image:var(--draker)}
 /* stängknappen är en rund sköld med järnkant */
-#panel header button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:70px;height:70px;min-height:0;padding:0;border-radius:50%;font-size:15px;color:var(--kram);
+.vstang{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:70px;height:70px;min-height:0;padding:0;border-radius:50%;font-size:15px;color:var(--kram);
   background:radial-gradient(circle,#0000 0 54%,#25272c 55% 58%,#0000 59%),repeating-linear-gradient(90deg,#7a4a2a 0 9px,#5e3820 9px 11px),#7a4a2a;border:4px solid #4d525b;box-shadow:0 0 0 3px var(--brun),inset 0 0 0 2px #9aa1ab,0 4px 8px #0008}
-#panel header button:hover:not(:disabled){background:radial-gradient(circle,#0000 0 54%,#25272c 55% 58%,#0000 59%),repeating-linear-gradient(90deg,#94603a 0 9px,#6e4426 9px 11px),#94603a}
-#panel header button:active:not(:disabled){transform:translateY(-50%) scale(.95)}
+.vstang:hover:not(:disabled){background:radial-gradient(circle,#0000 0 54%,#25272c 55% 58%,#0000 59%),repeating-linear-gradient(90deg,#94603a 0 9px,#6e4426 9px 11px),#94603a}
+.vstang:active:not(:disabled){transform:translateY(-50%) scale(.95)}
 /* pergamentet inne i panelen */
 #pb{margin-top:8px;color:var(--bl);border:3px solid var(--brun);border-radius:4px;background:radial-gradient(ellipse at 50% 40%,#f2e2bd 40%,#e4cb98 85%,#c9a66b),#ecd9b0;box-shadow:inset 0 0 18px #8a5a3355}
 #pb p,.tips,.agd{color:var(--bl)}
@@ -212,9 +207,50 @@ img.i{width:28px;height:28px;image-rendering:pixelated;vertical-align:middle;fle
 #hint span{color:var(--kram);border-radius:8px}
 #nav button{border-radius:8px;box-shadow:inset 0 0 0 2px #8a5a33aa,0 4px 12px #0007}
 #tb button{border-radius:50%}
-@media(max-width:560px){#panel{padding:0 6px 6px}
-#panel header{min-height:60px;padding:8px 62px 8px 8px;margin:0 -6px;justify-content:flex-start}
-#panel header h2{font-size:22px;gap:4px}
-#panel header h2::before,#panel header h2::after{width:24px;height:24px;margin:0}
-#panel header button{width:56px;height:56px;font-size:13px}
+@media(max-width:560px){.vik{padding:0 6px 6px}
+.vhuvud{min-height:60px;padding:8px 62px 8px 8px;margin:0 -6px;justify-content:flex-start}
+.vhuvud h2{font-size:22px;gap:4px}
+.vhuvud h2::before,.vhuvud h2::after{width:24px;height:24px;margin:0}
+.vstang{width:56px;height:56px;font-size:13px}
 }
+/* runraden under huvudet, och Yggdrasil i samma ram: helskärm med ramen ovanpå trädet */
+.vhuvud{z-index:1}
+.vhuvud::after{content:"";position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);width:144px;height:18px;background:var(--runor) center/144px 18px no-repeat,var(--tram) 0 0/128px 40px;border:2px solid var(--brun);border-radius:4px;image-rendering:pixelated;pointer-events:none}
+#pb{padding-top:20px}
+.vik.vhel{border:0;padding:0;border-radius:0;box-shadow:none}
+.vhel::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border:10px solid #5c3921;box-shadow:inset 0 0 0 3px var(--brun),inset 0 0 24px #000a}
+.vhel::after{inset:2px;z-index:3}
+.vhel>.vhuvud{position:absolute;left:0;right:0;top:0;margin:0;z-index:4;border-radius:0}
+.yrad{position:absolute;left:14px;right:14px;top:92px;z-index:4;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+#ygg .ykombo{top:140px}
+.ykort{background:var(--tram) 0 0/128px 40px;border:3px solid var(--brun);border-radius:8px;box-shadow:inset 0 0 0 2px #8a5a33aa,0 8px 24px #000a;image-rendering:pixelated}
+.ykombo{background:radial-gradient(ellipse at 50% 40%,#f2e2bd 40%,#e4cb98 85%,#c9a66b),#ecd9b0;border:3px solid var(--brun);border-radius:4px}
+.ytips{bottom:14px}
+#ygg .ykort{bottom:44px}
+/* stängknappen: ett järnkryss på skölden. Texten finns kvar för skärmläsare */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.vstang::before,.vstang::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:8px;margin:-4px 0 0 -17px;background:linear-gradient(#c9ced6 0 2px,#8a919c 2px 6px,#4d525b 6px);border:2px solid var(--brun);border-radius:2px;transform:rotate(45deg)}
+.vstang::after{transform:rotate(-45deg)}
+.vstang:hover:not(:disabled)::before,.vstang:hover:not(:disabled)::after{background:linear-gradient(#fff 0 2px,#ffd27a 2px 6px,#c8913f 6px)}
+@media(max-width:560px){.vstang::before,.vstang::after{width:26px;height:7px;margin:-3.5px 0 0 -13px}}
+/* höger sida av spelvyn: en bit in från kanten så att inget klipps. Namnlappen visar vad en ikon är */
+#tr{top:max(14px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right));max-width:calc(50vw - 20px)}
+#coin{white-space:nowrap;padding:6px 14px 6px 10px;font-size:22px;flex:none}
+#mini span{white-space:nowrap;padding:2px 10px 2px 4px;flex:none}
+#coin,#mini span{pointer-events:auto;cursor:help}
+#namnlapp{position:fixed;z-index:3;transform:translateY(-50%);pointer-events:none;background:var(--tram) 0 0/128px 40px;color:var(--kram);border:2px solid var(--brun);border-radius:6px;padding:3px 10px;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:inset 0 0 0 1px #8a5a33aa,0 3px 8px #0008;text-shadow:0 1px 0 var(--brun);image-rendering:pixelated}
+/* kostnader: grönt när man har nog, rött när det saknas. Ljusare på trä, mörkare på pergament */
+.cost .ok{color:#2f7a2a}.cost .no{color:#b02c18}
+:is(.row,.niva,.lager,.inv div) .cost .ok{color:#a6ef86}
+:is(.row,.niva,.lager,.inv div) .cost .no{color:#ff9d8a}
+/* rivning är farligt: rödbrun knapp, och en fråga innan något rivs */
+#pb .riv{background:linear-gradient(#a8432f,#7a2a1c);color:#ffe3d6;border:3px solid #3a120b;border-bottom-width:5px;box-shadow:inset 0 0 0 2px #d06a4f88;text-shadow:0 2px 0 #3a120b;margin-top:8px}
+#pb .riv:hover:not(:disabled){background:linear-gradient(#c24e37,#8f3322);color:#fff}
+.rivfraga{margin-top:10px;padding:10px 14px;border:3px solid #7a2a1c;border-radius:6px;background:#f6d9c8}
+.rivfraga p{margin:0 0 8px!important;font-weight:700;color:#5a1a10!important}
+.rivfraga .acts{justify-content:flex-start}.rivfraga .riv{margin-top:0}
+/* meddelanden mitt på skärmen (Dimman tätnar, bossens namn, Mål klart): mörk platta bakom och tjock kontur */
+#msg{left:0;right:0;margin:auto;width:fit-content;max-width:calc(100vw - 32px);padding:6px 16px 8px;border-radius:10px;background:#140c068c;text-shadow:0 3px 0 #143239,3px 0 0 #143239,-3px 0 0 #143239,0 -3px 0 #143239,2px 2px 0 #143239,-2px 2px 0 #143239;box-shadow:0 4px 14px #0006}
+/* hjärtana får plats bredvid knutbandet, och mätarplankan klipps inte */
+#hp{padding-right:54px}
+@media(max-width:560px){#stat{background:var(--tra) 0 0/128px 40px}#hp{padding-right:0}}

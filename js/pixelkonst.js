@@ -277,8 +277,13 @@ S.vaktare=spr(32,26,q=>{
     '..olmmmmmdo.............','..ollmmmmdo.............','...olmmmmmdo............','...ollmmmmdo............','..oolllmmmddoo..........','.oooooooooooooo.........'];
   const FG={o:'#2a170c',l:'#e3b467',m:'#b97a3e',d:'#7a4824',e:'#ffd65c',t:'#f3ead2'};
   const drake=v=>duk(24,24,p=>DR.forEach((r,y)=>[...r].forEach((c,x)=>{if(FG[c])p(FG[c],v?23-x:x,y)})));
+  /* runrad: nio runor ur den äldre futharken, ristade i trä (ljus ristning med mörk skugga) */
+  const RUN=[['#...#','#..#.','#.#.#','##.#.','#.#..','##...','#....'],['###..','#..#.','#...#','#...#','#...#','#...#','#...#'],['#....','##...','#.#..','#..#.','#.#..','##...','#....'],
+    ['###..','#..#.','#..#.','###..','#.#..','#..#.','#...#'],['...#.','..#..','.#...','#....','.#...','..#..','...#.'],['.....','#...#','.#.#.','..#..','.#.#.','#...#','.....'],
+    ['#.#.#','.###.','..#..','..#..','..#..','..#..','..#..'],['..#..','.###.','#.#.#','..#..','..#..','..#..','..#..'],['..#..','.#.#.','#...#','.#.#.','..#..','.#.#.','#...#']];
+  const runor=duk(RUN.length*8,9,p=>RUN.forEach((r,i)=>r.forEach((rad,y)=>[...rad].forEach((c,x)=>{if(c=='#'){p('#2a170c',i*8+x+2,y+2);p('#e3b467',i*8+x+1,y+1)}}))));
   const s=document.documentElement.style,u=(k,c)=>s.setProperty(k,`url(${c.toDataURL()})`);
-  u('--tra',tra('#8a5832','#956139','#7c4e2c','#3b2414'));u('--tram',tra('#5c3921','#654027','#52331d','#24150b'));u('--knut',knut);u('--horn',horn);u('--drake',drake(1));u('--draker',drake(0));
+  u('--tra',tra('#8a5832','#956139','#7c4e2c','#3b2414'));u('--tram',tra('#5c3921','#654027','#52331d','#24150b'));u('--knut',knut);u('--runor',runor);u('--horn',horn);u('--drake',drake(1));u('--draker',drake(0));
   const hv=(k,c)=>{const m=duk(c.width,c.height,(p,x)=>{x.translate(c.width,0);x.scale(-1,1);x.drawImage(c,0,0)});u(k,m)};
   hv('--hornh',horn);u('--hornv',horn);
   const ned=(k,c,flip)=>{const m=duk(c.width,c.height,(p,x)=>{x.translate(flip?c.width:0,c.height);x.scale(flip?-1:1,-1);x.drawImage(c,0,0)});u(k,m)};

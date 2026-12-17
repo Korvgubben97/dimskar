@@ -1,9 +1,17 @@
 /* ========== START: mätare, spelloop och uppstart ========== */
 let hpS='';
-function hud(){if(!dirty)return;dirty=0;const m=maxHp(),s=g.hp+'/'+m;if(s!=hpS){hpS=s;$('hp').innerHTML=Array.from({length:m},(_,i)=>`<img alt="" src="${URL_[i<g.hp?'hj':'hjt']}">`).join('')}$('xp').style.width=g.xp/need()*100+'%';$('lv').textContent=tr('hud.level',g.lv,SK[klass()]?.[0]);$('qt').textContent=touch?QU[g.q][0].replace(tr('holdMouse'),tr('holdTouch')):QU[g.q][0];$('coin').innerHTML=img('skarv')+g.c;
-  $('mini').innerHTML=Object.keys(NAME).filter(k=>count(k)).slice(0,9).map(k=>`<span>${img(k)}${count(k)}</span>`).join('');$('pts').hidden=!g.sp;$('pts').textContent=g.sp;$('pts').className=storVantar()?'mil':'';if(panel)draw()}
+function hud(){if(!dirty)return;dirty=0;const m=maxHp(),s=g.hp+'/'+m;if(s!=hpS){hpS=s;$('hp').innerHTML=Array.from({length:m},(_,i)=>`<img alt="" src="${URL_[i<g.hp?'hj':'hjt']}">`).join('')}$('xp').style.width=g.xp/need()*100+'%';$('lv').textContent=tr('hud.level',g.lv,SK[klass()]?.[0]);$('qt').textContent=touch?QU[g.q][0].replace(tr('holdMouse'),tr('holdTouch')):QU[g.q][0];$('coin').innerHTML=img('skarv')+g.c;$('coin').dataset.namn=tr('skarvNamn');
+  $('mini').innerHTML=Object.keys(NAME).filter(k=>count(k)).slice(0,9).map(k=>`<span data-namn="${NAME[k]}">${img(k)}${count(k)}</span>`).join('');$('pts').hidden=!g.sp;$('pts').textContent=g.sp;$('pts').className=storVantar()?'mil':'';if(panel)draw()}
+/* namnet på en resurs syns i en lapp när man hovrar med musen eller håller fingret på ikonen */
+{const lapp=$('namnlapp');let tid=0;
+  const visa=e=>{const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-namn]');if(!el){lapp.hidden=true;return}const r=el.getBoundingClientRect();lapp.textContent=el.dataset.namn;lapp.style.top=r.top+r.height/2+'px';lapp.style.right=innerWidth-r.left+8+'px';lapp.hidden=false};
+  $('tr').addEventListener('pointermove',e=>{if(e.pointerType=='mouse')visa(e)});
+  $('tr').addEventListener('pointerleave',e=>{if(e.pointerType=='mouse')lapp.hidden=true});
+  $('tr').addEventListener('pointerdown',e=>{visa(e);clearTimeout(tid);if(e.pointerType!='mouse')tid=setTimeout(()=>lapp.hidden=true,1600)})}
 let last=0;
-function tick(dt){if(started&&!panel)step(dt);else time+=dt;scenTick(dt);const f=min(1,dt*7);const tx=started||scen?P.x:P.x+sin(time*.12)*30,ty=started||scen?P.y:P.y+(VH*.1);cam.x+=(tx-cam.x)*f;cam.y+=(ty-cam.y)*f;if(M==cave){cam.x=VW>=CV.w*TS?CV.w*TS/2:cl(cam.x,VW/2,CV.w*TS-VW/2);cam.y=VH>=CV.h*TS?CV.h*TS/2:cl(cam.y,VH/2-16,CV.h*TS-VH/2+16)}hud();$('en').style.width=g.en+'%';if(panel?.q)draw()}
+function tick(dt){if(started&&!panel)step(dt);else time+=dt;scenTick(dt);const f=min(1,dt*7);const tx=started||scen?P.x:P.x+sin(time*.12)*30,ty=started||scen?P.y:P.y+(VH*.1);cam.x+=(tx-cam.x)*f;cam.y+=(ty-cam.y)*f;if(M==cave){cam.x=VW>=CV.w*TS?CV.w*TS/2:cl(cam.x,VW/2,CV.w*TS-VW/2);cam.y=VH>=CV.h*TS?CV.h*TS/2:cl(cam.y,VH/2-16,CV.h*TS-VH/2+16)}hud();$('en').style.width=g.en+'%';
+  /* målrutan: i grottan syns bara ett mål som hör till grottan, och under striden mot bossen syns den inte alls */
+  const qd=M==cave&&(QU[g.q]?.[3]!='grotta'||M.en.some(e=>e.t=='boss'&&e.aw&&e.hp>0));if($('quest').hidden!=qd)$('quest').hidden=qd;if(panel?.q)draw()}
 function frame(t){requestAnimationFrame(frame);const dt=cl((t-last)/1000,0,.05);last=t;tick(dt||.016);render()}
 /* ny = en ny resa: då spelas introt först (inte i testerna) */
 function go(ny){audio();if(ny&&!window.__test)return intro();borja();if(!g.q&&!g.t)msg(tr('hemToast'))}
