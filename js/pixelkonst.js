@@ -324,21 +324,18 @@ S.syltburk=spr(28,20,q=>{
   q.e(14,15,13,4.5,'#8d8f96').e(13,13.5,11,3,'#a4a6ac').p('#c3c5ca',6,12,9,11,18,11).p('#6d8a4e',2,17,3,18,24,18,25,17);
   q.r(10,4,8,9,'#cfe3e6').r(11,5,6,7,'#b3283a').r(11,5,2,6,'#d1495b').p('#7c1525',15,10,16,8,13,9).p('#f6fbfb',16,5,16,6);
   q.r(9,2,10,3,'#e8dcc0').r(9,4,10,1,'#c9b896').r(13,1,2,1,'#c9b896').p('#9a8a6a',10,3,17,3)});
-/* muspekaren: ett litet drakhuvud snidat i trä, i profil som en långskeppsstäv. Formen ritas som en mask,
-   och sedan får varje bit trä sin färg: ljus kant uppåt, skugga nedåt, ådring, och inskurna detaljer. */
-const MUSDRAKE=(()=>{const W=20,H=18,
-  inne=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&(
-    (y>=3&&y<=6&&x>=1&&x<=11)||(y==2&&x>=3&&x<=10)||(x==1&&y==2)||  // överkäken med uppvikt nostipp
-    (y>=8&&y<=9&&x>=3&&x<=10)||(x==2&&y==8)||                        // underkäken
-    (y==7&&(x==3||x==5||x==7||x>=9))||                                // tänderna och käkleden
-    ((x-13)**2/21+(y-6)**2/17<=1)||                                   // huvudet
-    (y>=9&&y<=17&&abs(x-13-(y-9)*.75)<=2.4)||                         // halsen i en båge
-    [[16,1],[17,0],[18,0],[18,1],[19,9],[19,12],[20,14]].some(([a,b])=>a==x&&b==y)), // horn och kam
-  ristat=new Set(['11,3','12,2','13,3','12,4','2,4','10,6','9,6','8,6','14,11','15,13','16,15','13,12','14,14','15,16']);
+/* muspekaren: en vanlig muspil, snidad i trä, med ett litet drakhuvud längst ut på skaftet.
+   Formen ritas som en mask, och sedan får varje bit trä sin färg: ljus kant uppåt, skugga nedåt,
+   ådring och inskurna linjer. Pilspetsen uppe till vänster är klickpunkten. */
+const MUSDRAKE=(()=>{const W=15,H=23,
+  spets=(x,y)=>x>=0&&x<=floor(y*.75)&&y<=15-x*.5,
+  skaft=(x,y)=>y>=11&&y<=19&&abs(x-4-(y-11)*.55)<=1.5,
+  drake=(x,y)=>((x-10)**2/5+(y-20)**2/3.2<=1)||(y==20&&x>=12&&x<=13)||(y==21&&x==13)||(x==9&&y==17)||(x==8&&y==18),
+  inne=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&(spets(x,y)||skaft(x,y)||drake(x,y)),
+  ristat=(x,y)=>(y>=4&&y<=11&&x==floor(y*.75)-2&&x>=2)||(x==2&&y>=4&&y<=12)||(x==10&&y==19);
   return spr(W,H,q=>{for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!inne(x,y))continue;
-    let c=!inne(x,y-1)?'#dca36b':(!inne(x,y+1)||!inne(x+1,y))?'#7f4a26':((x*2+y*3)%7==0?'#a0652f':'#b5763f');
-    if(ristat.has(x+','+y))c='#5e3418';if(y==7&&x<9)c='#e6c493';
-    q.p(c,x,y)}
-    q.p('#f0c47a',12,3)})})();// ögat: en inskuren ring med ljus mitt
-function musPekare(){const s=document.createElement('style');s.textContent=`html,body,canvas,button,a,label,[data-a],[data-tab]{cursor:url(${MUSDRAKE.toDataURL()}) 2 3,auto!important}`;document.head.append(s)}
+    let c=!inne(x,y-1)||!inne(x-1,y)?'#dca36b':(!inne(x,y+1)||!inne(x+1,y))?'#7f4a26':((x*2+y*3)%7==0?'#a0652f':'#b5763f');
+    if(ristat(x,y))c='#5e3418';q.p(c,x,y)}
+    q.p('#f0c47a',10,19).p('#e6c493',13,21)})})();
+function musPekare(){const s=document.createElement('style');s.textContent=`html,body,canvas,button,a,label,[data-a],[data-tab]{cursor:url(${MUSDRAKE.toDataURL()}) 1 1,auto!important}`;document.head.append(s)}
 musPekare();
