@@ -73,7 +73,8 @@ $('panel').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)re
   if(a=='raze'){rivFraga=panel;ton(200,.08,.08,'square',140)}if(a=='rivNej')rivFraga=null;
   if(a=='flik'){byggFlik=k;$('pb').scrollTop=0}
   if(a=='rivJa'&&rivFraga==panel){rivFraga=null;const o=panel,c=BLD[o.t].c;taLager(o,Object.keys(o.inv||{}));for(const r of(o.q||[]))for(const[i,m]of Object.entries(REC[o.t][r].c))g.inv[i]=count(i)+m;for(const i in c)g.inv[i]=count(i)+floor(c[i]/2);rem(over,o);close();dirty=1;return}
-  if(a=='win'){pay(FYR);g.fl.win=1;g.day=.8;over.en=[];close();msg(tr('winMsg'));tune([392,523,659,784,1047,1319]);for(const p of plots)if(p&&!owned(p))p.thin=1;save();const m=round(g.t/60);setTimeout(()=>show(tr('winTitle'),tr('winText',m,g.lv,g.own.length,g.st.kills||0)),3500)}
+  if(a=='skona'||a=='doda')return krabbVal(a);
+  if(a=='win'){pay(FYR);g.fl.win=1;krabbVidFyren();g.day=.8;over.en=[];close();msg(tr('winMsg'));tune([392,523,659,784,1047,1319]);for(const p of plots)if(p&&!owned(p))p.thin=1;save();const m=round(g.t/60);setTimeout(()=>show(tr('winTitle'),tr('winText',m,g.lv,g.own.length,g.st.kills||0)),3500)}
   dirty=1;draw()};
 $('nav').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){build=null;panel==b.dataset.tab?close():open(b.dataset.tab)}};
 function hint(s){$('hint').hidden=!s;if(s)$('hint').firstChild.textContent=s}

@@ -289,3 +289,24 @@ S.vaktare=spr(32,26,q=>{
   const ned=(k,c,flip)=>{const m=duk(c.width,c.height,(p,x)=>{x.translate(flip?c.width:0,c.height);x.scale(flip?-1:1,-1);x.drawImage(c,0,0)});u(k,m)};
   ned('--hornnv',horn,0);ned('--hornnh',horn,1);
 })();
+/* Gammelkrabbans bo i övre salen: en ring av gamla skal. Med linsen kvar glimmar den blå i mitten. */
+S.bo=[1,0].map(lins=>spr(24,12,q=>{
+  q.e(12,7,11,4.5,'#4e4060').e(12,7,8,3,'#3a2f4a');
+  for(const[x,y,c]of[[3,6,'#e7c7c9'],[6,9,'#d9a5b5'],[10,10,'#f0dcd2'],[15,10,'#e7c7c9'],[19,8,'#d9a5b5'],[20,5,'#f0dcd2'],[16,3,'#e7c7c9'],[7,3,'#d9a5b5'],[12,2,'#f0dcd2']])q.e(x,y,1.6,1.2,c).p('#a8788a',x,y+1);
+  if(lins)q.e(12,6.5,3,2.2,'#7fd8ff').e(11,6,1.4,1,'#d8f6ff').p('#ffffff',10,5).p('#3f8fb8',14,8,13,8)}));
+/* klorepor i golvet vid skalen, ritade som små solar */
+S.klor=spr(16,14,q=>{const c='#b8aed2',d='#4a3f5e';
+  for(const[x,y]of[[4,4],[12,9]]){q.e(x,y,1.5,1.5,c);for(const[a,b]of[[0,-3],[0,3],[-3,0],[3,0],[-2,-2],[2,2],[-2,2],[2,-2]])q.p(c,x+a,y+b);q.p(d,x,y)}
+  q.p(c,8,2,9,3,10,4,1,11,2,12,3,13)},0);
+/* Gammelkrabban vid fyrens fot: samma krabba, stilla, med blicken uppåt */
+S.gkrabba=spr(34,22,q=>{const sk='#b5485e',lj='#d06c80',mk='#7d2a3e';
+  // benen, vilande
+  for(const x of[6,9,25,28])q.r(x,17,2,4,mk);
+  // klorna vilar mot marken
+  q.e(4,15,3.5,3,sk).e(30,15,3.5,3,sk).p(lj,3,13,29,13).r(2,16,3,1,mk).r(29,16,3,1,mk);
+  // skalet, runt och lugnt
+  q.e(17,13,10,6,sk).e(17,11,8,3.5,lj).p('#e89aa8',13,9,14,9,20,9);
+  // ögonstjälkar och ögon som tittar uppåt mot ljuset
+  q.r(13,4,2,5,mk).r(19,4,2,5,mk).e(14,3,2.2,2.2,'#fff6ea').e(20,3,2.2,2.2,'#fff6ea').p('#2a2230',14,2,20,2).p('#2a2230',13,2,21,2);
+  // en liten mun
+  q.r(16,15,3,1,mk)});

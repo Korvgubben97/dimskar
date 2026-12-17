@@ -194,7 +194,7 @@ Two other tellings of the theft were set aside on the same day. They are not can
 
 ### The choice
 
-Decided by William on 2026-12-17, after the fog and the crab. This is canon. It is not on screen yet. The lines are in [dialogue/old-crab.md](dialogue/old-crab.md).
+Decided by William on 2026-12-17, after the fog and the crab. This is canon. In the game since 2026-12-17 (`js/krabban.js`): the crab lies still at 0 health, Spare and Slay are buttons, Slay leaves the lens in a nest of shells in the upper room, the claw marks can be inspected, and a spared crab sits by the tower once the light is lit. The lines are in [dialogue/old-crab.md](dialogue/old-crab.md).
 
 The fight in the upper room still happens. The Old Crab still has 46 health, and it still never speaks. Coming into the room still shows only the name. When its health runs out, the crab lies still and looks at the keeper. The keeper chooses. The game's line for that moment is:
 
@@ -274,7 +274,7 @@ What now reads oddly, and is left as it stands:
 
 ### The old keeper and the chief
 
-Decided by William on 2026-12-17, after the fog and the arrival. This is canon. It is not on screen yet.
+Decided by William on 2026-12-17, after the fog and the arrival. This is canon. The old keeper and card 4 are in the game.
 
 The Viking chief sent the new keeper. In Swedish he is hövdingen. He has no personal name. He stands on no island. This decision gives him no sprite. Card 4 of the intro is the line that names him. The other four cards stay as they were first approved. The words are in [dialogue/intro.md](dialogue/intro.md). Decided by William on 2026-12-17, later the same day: he never appears. He stays off screen permanently. No portrait, no landing, and no message when the lighthouse is lit. Card 4 is the whole of him.
 
@@ -312,7 +312,7 @@ Option C under the theft, in [open-questions.md](open-questions.md), once gave t
 
 ### Varärjag, where the fog lies thickest
 
-Decided by William on 2026-12-17. This is canon. It is not on screen yet. It is an exception to the rule in **What the game already says about the dark**: lighting the Great Lighthouse wakes Dimskär. That rule is not rewritten. The win lines stay. Varärjag is the exception.
+Decided by William on 2026-12-17. This is canon. In the game since 2026-12-17: thicker fog on Varärjag (also when owned), a thin veil there after the light, 2.5 times as many fogkins at once and 3 times as often, after the win only there, and the first-step thought as a toast (`js/ritning.js`, `js/simulering.js`). It is an exception to the rule in **What the game already says about the dark**: lighting the Great Lighthouse wakes Dimskär. That rule is not rewritten. The win lines stay. Varärjag is the exception.
 
 Varärjag is where the fog lies thickest in all of Dimskär. The island's name comes from everyone who has stood there and asked "var är jag?". The name was already that phrase written as one word, above. This decision is where the phrase came from. That is why the old keeper never found his way home. The beam pushes the fog back and then sweeps on, so a keeper can lose the way while the lighthouse still works. This decision names the place: the light never quite reaches Varärjag. The thick dark after the theft came later. He was already gone when it settled.
 

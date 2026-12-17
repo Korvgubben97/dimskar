@@ -1,6 +1,6 @@
 # The Old Crab
 
-New canon, decided by William on 2026-12-17. Not on screen yet. The game does not read this file. A line here reaches the player only after it is also written into the game.
+New canon, decided by William on 2026-12-17. In the game since 2026-12-17 (`js/krabban.js`, lines in `js/sprak.js`), with the proposed wording below where nothing else was locked. The game does not read this file. A line here reaches the player only after it is also written into the game.
 
 The Old Crab never speaks. The buttons are the keeper's choice. The thoughts are the keeper's. The full telling is in [world.md](../world.md).
 

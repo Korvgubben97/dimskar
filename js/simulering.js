@@ -20,20 +20,22 @@ function step(dt){
   const mag=V('magnet',[34,44,54],14);drops=drops.filter(d=>{d.t+=dt;d.z+=d.vz*dt;d.vz-=260*dt;if(d.z<0){d.z=0;d.vz=d.vz<-40?-d.vz*.4:0}d.vx*=.94;d.vy*=.94;const dx=P.x-d.x,dy=P.y-4-d.y,l=hypot(dx,dy)||1;if(d.t>.45&&(l<mag||d.k=='lins')){const s=d.k=='lins'?170:260;d.x+=dx/l*s*dt;d.y+=dy/l*s*dt}else{d.x+=d.vx*dt;d.y+=d.vy*dt}
     if(d.t>.4&&l<9){if(has('ekorre'))xp(V('ekorre',[1,2,3]));if(d.k=='skarv'){g.c++;ton(1100,.06,.06,'triangle',1500)}else{let n=1;if(has('tvilling')&&d.k!='lins'&&random()<.2){n=2;pop(P.x,P.y-34,tr('doubled'),'#ffc04a');ton(1200,.12,.08,'triangle',1800)}gain(d.k,n);ton(700+random()*120,.05,.05,'triangle',1000)}const q=fl.find(f=>f.k==d.k&&f.t<.6);if(q){q.n++;q.t=min(q.t,.2);q.s='+'+q.n+' '+(q.k=='skarv'?tr('coins',q.n):q.nm)}else{const nm=d.k=='skarv'?tr('coins',1):NAME[d.k].toLowerCase();fl.push({x:P.x,y:P.y-24-fl.filter(f=>f.k&&f.t<.5).length*7,s:'+1 '+nm,nm,k:d.k,n:1,c:d.k=='skarv'?'#ffe36b':'#fff',t:0})}dirty=1;return false}return true});
   fx=fx.filter(f=>{f.t-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=(f.g??220)*dt;return f.t>0});fl=fl.filter(f=>(f.t+=dt)<1.3);
-  foes(dt);kombon(dt);djur(dt);byggnader(dt);leaveCheck();
+  foes(dt);kombon(dt);djur(dt);byggnader(dt);leaveCheck();krabbTick();
   if(!g.fl.dimvarn&&M==over&&night()>.3){g.fl.dimvarn=1;msg(tr("fogWarn"))}
+  if(!g.fl.vsteg&&M==over&&plotAt(floor(P.x/TS),floor(P.y/TS))?.k=='v'){g.fl.vsteg=1;msg(tr('varTanke'))}
   const q=QU[g.q];if(q[1]()){g.c+=q[2];g.q++;if(q[2]){msg(tr('goalDone',q[2]));tune([659,784,988])}dirty=1}
   if((saveT+=dt)>12){saveT=0;save()}
 }
 function foes(dt){
-  const n=night();if(M==over&&!g.fl.win&&n>.6&&over.en.filter(e=>e.t=='dimling').length<round(min(5,1+floor(g.own.length/2))*svar())&&random()<dt*.22*svar()&&g.lv>1){const a=R(0,6.3),x=P.x+cos(a)*150,y=P.y+sin(a)*120;foe(over,'dimling',x,y)}
+  /* på Varärjag ligger dimman tätast: där kommer många fler dimlingar, och efter att fyren tänts kommer de bara dit */
+  const n=night(),vj=M==over&&plotAt(floor(P.x/TS),floor(P.y/TS))?.k=='v';if(M==over&&(!g.fl.win||vj)&&n>.6&&over.en.filter(e=>e.t=='dimling').length<round(min(5,1+floor(g.own.length/2))*(vj?2.5:1)*svar())&&random()<dt*.22*(vj?3:1)*svar()&&g.lv>1){const a=R(0,6.3),x=P.x+cos(a)*150,y=P.y+sin(a)*120;foe(over,'dimling',x,y)}
   if(M==over&&random()<dt*.02){const p=plots.find(p=>p&&owned(p)&&p.k==pick(['b','d']));if(p&&over.en.filter(e=>e.t=='krabba').length<4)foe(over,'krabba',...inP(p,RI(5,10)+.5,RI(5,9)+.5).map(v=>v*TS))}
   const lam=M==over?[...over.obj.values()].filter(o=>o.t=='lykta'):[];
   for(const e of[...M.en]){const f=FOE[e.t];e.hit-=dt;e.cd-=dt;e.b+=dt;const dx=P.x-e.x,dy=P.y-e.y,l=hypot(dx,dy)||1;let vx=0,vy=0;
     if(e.t=='krabba'){if(l<66){vx=dx/l*f.sp*1.25;vy=dy/l*f.sp*1.25}else{if(e.cd<0){e.cd=R(1,2.6);e.a=R(0,6.3);e.go=random()<.6}if(e.go){vx=cos(e.a)*f.sp;vy=sin(e.a)*f.sp*.4}}}
     if(e.t=='dimling'){const w=sin(e.b*2)*.5;vx=(dx/l-dy/l*w)*f.sp;vy=(dy/l+dx/l*w)*f.sp;for(const o of lam){const ax=e.x-(o.x+.5)*TS,ay=e.y-(o.y+.5)*TS,r=hypot(ax,ay);if(r<84){vx=ax/r*50;vy=ay/r*50}}if(n<.1){e.hp-=dt*4;if(e.hp<=0){M.en=M.en.filter(q=>q!=e);bits(e.x,e.y-8,'#e8f4f8',8);continue}}}
     if(e.t=='fladdra'){if(l<130){const s=sin(e.b*3);vx=dx/l*f.sp+cos(e.b*5)*30*s;vy=dy/l*f.sp+sin(e.b*4)*36}}
-    if(e.t=='boss'&&P.y<10*TS){if(!e.aw){e.aw=1;e.cd=1.2;msg(tr('boss'))}const rage=e.hp<f.hp/2;
+    if(e.t=='boss'&&e.still)continue;if(e.t=='boss'&&P.y<10*TS){if(!e.aw){e.aw=1;e.cd=1.2;msg(tr('boss'))}const rage=e.hp<f.hp/2;
       if(e.st=='w'){vx=dx/l*f.sp*(rage?1.5:1);vy=dy/l*f.sp*(rage?1.5:1);if(e.cd<0){e.st=random()<.5?'t':'s';e.cd=e.st=='t'?.75:.5;e.dx=dx/l;e.dy=dy/l;ton(120,.4,.14,'sawtooth',200)}}
       else if(e.st=='t'){e.hit=sin(e.b*40)>0?.05:0;if(e.cd<0){e.st='c';e.cd=.75}}else if(e.st=='c'){vx=e.dx*150;vy=e.dy*150;if(e.cd<0){e.st='z';e.cd=rage?.7:1.2}}
       else if(e.st=='s'){if(e.cd<0){const c=rage?12:8;for(let i=0;i<c;i++){const a=i/c*6.283+e.b;cave.pr.push({x:e.x,y:e.y-8,vx:cos(a)*62,vy:sin(a)*62,t:2.6})}ton(500,.2,.12,'square',200);e.st='z';e.cd=.8}}else if(e.cd<0){e.st='w';e.cd=R(1,1.8)}}
