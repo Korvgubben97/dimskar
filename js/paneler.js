@@ -1,5 +1,6 @@
 /* ========== PANELER ========== */
-const cost=c=>'<div class="cost">'+Object.keys(c).map(k=>`<span class="${count(k)<c[k]?'no':''}">${img(k)}${count(k)}/${c[k]}</span>`).join('')+'</div>';
+/* kostnad: grön när man har nog, röd när det saknas */
+const cost=c=>'<div class="cost">'+Object.keys(c).map(k=>`<span class="${count(k)<c[k]?'no':'ok'}">${img(k)}${count(k)}/${c[k]}</span>`).join('')+'</div>';
 const bimg=k=>{const s=k=='brygga'?null:S[k];return s?`<img class="b" alt="" src="${sprURL[k]??=(Array.isArray(s)?s[s.length-1]:s).toDataURL()}">`:img('ved')};
 let html=null,mapPick=null;
 /* Liten bild av en ö, klippt ur terrängen. Visas på kartan i mobilen i stället för namnet. */
