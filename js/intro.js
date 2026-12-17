@@ -22,14 +22,14 @@ function intro(){const e=$('intro'),T=$('introT'),kort=tr('intro'),s={i:0,n:0,kl
   visa('');s.tm=setTimeout(skriv,700)}
 
 /* hitta öppet vatten närmast starten på Hemskär, och vägen därifrån upp till stigen */
-function landstigning(){const[hx,hy]=home(),tx=floor(hx/TS),ty=floor(hy/TS),vatten=(x,y)=>x>=0&&y>=0&&x<WW&&y<WH&&over.tile[y*WW+x]===0;let b=null,bd=1e9;
-  for(let j=-20;j<=20;j++)for(let i=-22;i<=22;i++){const x=tx+i,y=ty+j;let ok=1;for(let q=-1;q<=1&&ok;q++)for(let p=-3;p<=3;p++)if(!vatten(x+p,y+q)){ok=0;break}const d=hypot(i,j);if(ok&&d<bd){bd=d;b=[x,y]}}
-  if(!b)return null;const sx=(b[0]+.5)*TS,sy=(b[1]+.9)*TS,l=hypot(hx-sx,hy-sy);let k=0;while(k<l&&vatten(floor((sx+(hx-sx)*k/l)/TS),floor((sy+(hy-sy)*k/l)/TS)))k+=2;
-  return{sx,sy,land:[sx+(hx-sx)*(k+6)/l,sy+(hy-sy)*(k+6)/l],hem:[hx,hy]}}
+/* Skeppet lägger till vid bryggan söder om startplatsen (KAJ i varld.js). Fyrvaktaren kliver av på bryggans
+   yttersta planka och går bryggan och stigen upp till startplatsen. */
+function landstigning(){const[hx,hy]=home(),x=(KAJ.x+.5)*TS,ut=(KAJ.y+3.5)*TS;
+  return{sx:x-3.2*TS,sy:(KAJ.y+3.3)*TS,mal:[[x,ut],[x,(KAJ.y+.5)*TS],[x,(KAJ.hem[1]+.5)*TS],[hx,hy]]}}
 
 function ankomst(){const v=landstigning(),e=$('intro');if(!v){e.classList.add('ut');setTimeout(()=>e.hidden=true,1700);borja();msg(tr('hemToast'));return}
-  const f=v.sx>v.hem[0];skeppet={x:v.sx,y:v.sy,f,a:1,seg:0,v:f?1:-1};
-  P.x=v.sx+(f?-10:10);P.y=v.sy-4;cam.x=P.x;cam.y=P.y;scen={t:0,mal:[v.land,v.hem]};e.classList.add('ut');setTimeout(()=>e.hidden=true,1700)}
+  skeppet={x:v.sx,y:v.sy,f:0,a:1,seg:0,v:-1};
+  P.x=v.sx+8;P.y=v.sy-6;cam.x=P.x;cam.y=P.y;scen={t:0,mal:v.mal};e.classList.add('ut');setTimeout(()=>e.hidden=true,1700)}
 /* körs varje bildruta från tick: fyrvaktaren går i land, och efteråt seglar skeppet bort och bleknar */
 function scenTick(dt){if(skeppet?.seg){skeppet.x+=skeppet.v*16*dt;skeppet.a-=dt/8;if(skeppet.a<=0)skeppet=null}
   if(!scen)return;scen.t+=dt;if(scen.t<1.6)return;const[mx,my]=scen.mal[0],dx=mx-P.x,dy=my-P.y,l=hypot(dx,dy),s=52*dt;

@@ -9,12 +9,16 @@ const pIdx=(tx,ty)=>tx<0||ty<0||tx>=WW||ty>=WH?-1:floor(ty/PH)*5+floor(tx/PW),pl
 const land=new Uint8Array(WW*WH);
 /* Hemskär: stugan (3×3 rutor), brunnen och stigen från stugans dörr till startplatsen */
 const STUGPLATS=inP(plots[12],11,4).map(round),BRUNNPLATS=inP(plots[12],10,6.5).map(round);
-const STIG=(()=>{const[sx,sy]=STUGPLATS,[px,py]=inP(plots[12],8,7).map(floor),s=new Set(),ad=(x,y)=>s.add(y*WW+x);let x=sx+1,y=sy+3;ad(x,y);y++;ad(x,y);while(x!=px){x+=sign(px-x);ad(x,y)}while(y!=py){y+=sign(py-y);ad(x,y)}return s})();
 for(const p of plots)if(p){const cx=p.x*PW+(PW-1)/2,cy=p.y*PH+(PH-1)/2,s=p.i*1.7;for(let y=1;y<PH-1;y++)for(let x=1;x<PW-1;x++){const dx=p.x*PW+x-cx,dy=p.y*PH+y-cy,a=atan2(dy,dx),n=1+.13*sin(a*3+s)+.1*sin(a*5+s*2.3);if((dx/(6.1*OS*n))**2+(dy/(4.9*OS*n))**2<1)land[(p.y*PH+y)*WW+p.x*PW+x]=1}}
+/* Bryggan där långskeppet lägger till: söder om startplatsen, en bit väster om bron så att de inte möts.
+   Stigen går ner dit, och bryggan är tre plankrutor (2) ut i vattnet. Den finns i alla sparningar. */
+const KAJ=(()=>{const[px,py]=inP(plots[12],8,7).map(floor),x=px-5;let y=py;while(land[(y+1)*WW+x]==1)y++;return{x,y,hem:[px,py]}})();
+for(let k=1;k<=3;k++)land[(KAJ.y+k)*WW+KAJ.x]=2;
+const STIG=(()=>{const[sx,sy]=STUGPLATS,[px,py]=inP(plots[12],8,7).map(floor),s=new Set(),ad=(x,y)=>s.add(y*WW+x);let x=sx+1,y=sy+3;ad(x,y);y++;ad(x,y);while(x!=px){x+=sign(px-x);ad(x,y)}while(y!=py){y+=sign(py-y);ad(x,y)}{const[px,py]=KAJ.hem;let x=px,y=py;while(x!=KAJ.x){x+=sign(KAJ.x-x);ad(x,y)}while(y<KAJ.y){y++;ad(x,y)}}return s})();
 const over={w:WW,h:WH,tile:land.slice(),obj:new Map(),en:[],id:'over'};
 let terrain;{
   terrain=document.createElement('canvas');terrain.width=WW*TS;terrain.height=WH*TS;const G=terrain.getContext('2d'),W=WW*TS,Hh=WH*TS,im=G.createImageData(W,Hh),D=im.data,m=new Uint8Array(W*Hh);
-  const L=(x,y)=>x<0||y<0||x>=WW||y>=WH?0:land[y*WW+x],rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+  const L=(x,y)=>x<0||y<0||x>=WW||y>=WH?0:land[y*WW+x]==1?1:0,rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
   for(const p of plots)if(p)p.rgb=p.g.map(rgb);
   for(let y=0;y<Hh;y++)for(let x=0;x<W;x++){const fx=x/TS-.5,fy=y/TS-.5,ix=floor(fx),iy=floor(fy),u=fx-ix,v=fy-iy;const a=(L(ix,iy)*(1-u)+L(ix+1,iy)*u)*(1-v)+(L(ix,iy+1)*(1-u)+L(ix+1,iy+1)*u)*v;m[y*W+x]=a+.07*sin(x*.31+y*.17)+.05*sin(y*.43-x*.11)>.4?1:0}
   const set=(i,c,a=255)=>{D[i*4]=c[0];D[i*4+1]=c[1];D[i*4+2]=c[2];D[i*4+3]=a};const R1=rgb('#b08e8c'),R2=rgb('#8d6f78'),R3=rgb('#6a5566');
@@ -81,6 +85,8 @@ function nyaPlatser(){
   const H=plots[12],T=plots.find(p=>p?.k=='t');
   lagg(H,...STUGPLATS,{t:'stuga',id:'stuga'},3);lagg(H,...BRUNNPLATS,{t:'brunn',id:'brunn'},1);
   if(!g.fl?.troll)lagg(T,...inP(T,8,6).map(round),{t:'troll',id:'troll'},2);lagg(T,...inP(T,5,8).map(round),{t:'skylt',id:'troll'},1);
+  /* den gamle fyrvaktaren vilar på Varärjag, en bit från stenblocket med kistan */
+  const V=plots.find(p=>p?.k=='v');if(V)lagg(V,...inP(V,10,8).map(round),{t:'vaktare',id:'vaktare'},2);
   for(const i of STIG){const o=at(i%WW,floor(i/WW),over);if(o&&NODE[o.t])rem(over,o)}
   /* skogen på Trollö är trolltallar, också i sparningar från innan de fanns */
   for(const o of over.obj.values())if(o.t=='tall'&&plotAt(o.x,o.y)==T&&random()<.8){o.t='trolltall';o.hp=NODE.trolltall.hp*o.hp/NODE.tall.hp}}
