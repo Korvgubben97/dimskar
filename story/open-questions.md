@@ -6,7 +6,7 @@ Later the same day he closed most of what this file still had open. Only Slay pa
 
 Later the same day he accepted the atlas. The themes, the five eras and all twelve puzzles are decided, in section 15. Canon lives in [world.md](world.md), under **The archipelago**, and the puzzle structure lives in [quests.md](quests.md). Trollö's origin was not part of that decision. It stays in section 4.
 
-Still open: the hint on the keeper's sign (section 3; William skipped it, so it stays as it was), the small lore in section 4, including where the troll came from, and the developer inconsistencies in section 5 and section 11. The coins and the kill bonuses are no longer part of section 11. They are decided in 2c. On Sylttoppen, still open: whether the jar can be taken, what the keeper's mark looks like, and whether the flock's line is a first-visit toast or a morning toast (section 13). The day count is decided, in 13g: the counter is `g.dag`, and the capercaillie countdown and the flock's return use it. On Skvallerskär, still open (section 14): how a whisper is heard, whether a wind direction picks the line, and whether one whisper plays once after the light, with no loot. The recommendation is still to inspect in the ring, once per `g.dag`, with no wind compass. Who raised the stones, the fog at night, and the crab echo are decided. Proposed wording is still not locked: the logbook page, the claw marks, the two thoughts, the first step onto Varärjag, the inspect line for the crab at the tower, the four Sylttoppen lines, the two crab whispers, the other Skvallerskär lines, and the twelve puzzle hints. The ring, the stones' secret, the wind as the only voice, the fact of the two echoes, the island themes, the deep history and the puzzle structures are canon. The hint sentences are not.
+Still open: the hint on the keeper's sign (section 3; William skipped it, so it stays as it was), the small lore in section 4, including where the troll came from, and the developer inconsistencies in section 5 and section 11. The coins and the kill bonuses are no longer part of section 11. They are decided in 2c. On Sylttoppen, still open: whether the jar can be taken, what the keeper's mark looks like, and whether the flock's line is a first-visit toast or a morning toast (section 13). The day count is decided, in 13g: the counter is `g.dag`, and the capercaillie countdown and the flock's return use it. On Skvallerskär, still open (section 14): how a whisper is heard, whether a wind direction picks the line, and whether one whisper plays once after the light, with no loot. The recommendation is still to inspect in the ring, once per `g.dag`, with no wind compass. Who raised the stones, the fog at night, and the crab echo are decided. Proposed wording is still not locked: the logbook page, the claw marks, the two thoughts, the first step onto Varärjag, the inspect line for the crab at the tower, the four Sylttoppen lines, the two crab whispers, the other Skvallerskär lines, and the twelve puzzle hints. The ring, the stones' secret, the wind as the only voice, the fact of the two echoes, the island themes, the deep history and the puzzle structures are canon. The hint sentences are not. A payoff for the twelve puzzles is a proposal in section 17. It is not canon.
 
 Each question has options and a recommendation. This branch does not change the game.
 
@@ -863,3 +863,76 @@ The notes below are the questions as they stood. They are history. They are not 
 ## 16. Mismatches
 
 A separate cleanup handles the mismatches between the story files and the game. They are not corrected in this decision, and they are not listed here.
+
+## 17. A payoff for the twelve puzzles
+
+Proposal only. Not canon. The write-up is in [quests.md](quests.md), under **PROPOSAL: what the twelve puzzles lead to**. The lines are in [dialogue/puzzle-payoff.md](dialogue/puzzle-payoff.md). The twelve puzzle structures, and their loot, stay as decided in section 15. This section does not replace them. Trollö's origin stays in section 4. Vilseskär and Kråkskär stay in section 4 too, unused, unless (e) is later given one of those names on purpose.
+
+Checked against canon, so a yes does not break it by accident:
+
+- The fifth stone on Klurskär stays blank and is not a `runa`. Cups sit around it. Puzzle 4's hollow underneath still pays the 15 skärv and is not the token ring.
+- The ducks' fear of feet stays. A perk that deleted the flee would rewrite the Kvackholmen page in [world.md](world.md).
+- The win text counts 13 islands. A new plot in `ISL` would change that count.
+- Nobody knows who raised the stones on Skvallerskär. No line here names them.
+- The builders of the lighthouse stay unnamed. The old keeper does not speak and does not leave this prize. The chief does not appear. Nothing here is older than about a hundred years.
+- The fog stays the sea's breath. The veil on Varärjag is not lifted.
+
+### a. What is the token called?
+
+1. **Öbit / Isle bit.** A piece of the island. Not the coin.
+2. **Skärspån / Skerry shaving.** A wood word, on materials that are not all wood.
+3. **Holmbit / Holm bit.** Close to option 1.
+
+**Recommendation.** Option 1.
+
+### b. Does each token look different?
+
+1. **Yes.** Each is cut from its island's own material. Amber, iron, reed, birch, sand, heather wood, pine, shell, bell metal, a grey pebble, a shore shell.
+2. **No.** One shape, twelve times. The material is only in the text.
+3. **Two shapes.** Stone islands share one, growing islands share another.
+
+**Recommendation.** Option 1. The difference is the point of carrying twelve.
+
+### c. Where do they sit?
+
+1. **In cups in the turf around the blank stone.** The face stays blank. Puzzle 4's hollow stays the coin cache.
+2. **In round dimples in the side of the stone,** under the blank face.
+3. **In holes in the face.** That reads as a new set of runes.
+
+**Recommendation.** Option 1. Option 2 is safe if the bits should be in the stone itself. Option 3 is the one that breaks the canon.
+
+### d. What perk do the ducks get?
+
+Canon says they fear the keeper's feet and the flee stays.
+
+1. **They still startle, and they come back sooner.** `LUGN` shrinks after puzzle 6. The flee is not deleted.
+2. **They stop fleeing.** A rewrite of the Kvackholmen page.
+3. **No perk.** The 15 skärv and the reed bit are the whole reward.
+
+**Recommendation.** Option 1. Option 2 is the stronger reading of "no longer flee", and it needs a yes that changes the atlas sentence.
+
+### e. What is the finale at 12?
+
+1. **The shelf.** Walkable stone in the sea east of Klurskär, once, and it stays. Not a new island in `ISL`. Not Vilseskär or Kråkskär. No tide cycle. The game has none.
+2. **The bowl.** The ground beside the stone held a bowl: 1 amber and 15 skärv, and no letter. The stone does not open.
+3. **The evening.** The twelve bits shine for one copper hour, each in its own colour. The sea breathes as before. Varärjag is not cleared.
+
+**Recommendation.** Option 1. The puzzles lead to a place. Option 3 is the one to pick if no new ground should exist. Option 2 is the one to pick if the prize should be a handful of things and not a walk.
+
+Giving the shelf the name Vilseskär or Kråkskär would decide section 4. Do not do that inside option 1.
+
+### f. How does the keeper hear about the cups?
+
+1. **Empty cups on Klurskär, and the first token's thought.** No new whisper.
+2. **Those two, plus one spare whisper on Skvallerskär,** only if section 14's hearing is accepted. The line names no raiser.
+3. **A line on the keeper's sign on Hemskär.** That sign was left as it stands.
+
+**Recommendation.** Option 1. Option 2 can be added later without being the only teacher. Option 3 opens the sign again, which section 3 left alone.
+
+### g. Are the tokens items in the bag?
+
+1. **No.** Flags on `g.fl`. Inspecting the cups seats every solved puzzle. No sell price. They cannot fall in the sea.
+2. **Yes, twelve item keys.** They can be dropped, sold, or left behind. Old saves would have to accept the keys.
+3. **One stack, `öbit`, from 1 to 12.** They look the same in the bag.
+
+**Recommendation.** Option 1. The different look is on the ground at Klurskär. Option 3 throws away (b).
