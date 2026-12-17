@@ -36,6 +36,10 @@ const S={
  /* utkikstorn: ett högt torn av trä med plattform och flagga */
  utkikstorn:spr(30,46,q=>{q.r(5,16,3,30,'#8f5a36').r(22,16,3,30,'#8f5a36');for(let y=18;y<44;y+=9)for(let i=0;i<14;i++)q.p('#a86d40',8+i,y+i*.5|0,21-i,y+i*.5|0);q.r(1,14,28,4,'#a86d40').r(1,17,28,1,'#7a4b34').r(2,9,1,5,'#8f5a36').r(27,9,1,5,'#8f5a36').r(2,9,26,1,'#8f5a36')
    .t(0,10,15,3,30,10,'#7a3b2e').t(5,10,15,5,25,10,'#94503c').r(14,0,1,4,'#5a3526').r(15,0,6,3,'#c8452f')}),
+ /* förrådshus: ett härbre av timmer på stolpar med torvtak, säckar och tunnor vid dörren */
+ forrad:spr(30,28,q=>{q.r(4,21,3,7,'#5a3526').r(23,21,3,7,'#5a3526').r(13,21,3,7,'#5a3526').r(3,20,24,2,'#a9a3a5');q.r(3,10,24,10,'#8f5a36');for(let y=12;y<20;y+=3)q.r(3,y,24,1,'#6b3f2a');
+   q.t(0,11,15,1,30,11,'#4f6b3c').t(4,11,15,3,26,11,'#6a8a4e').r(12,13,6,7,'#3a2a2a').r(14,15,2,1,'#d9a441').r(14,22,2,6,'#7a4b34').r(13,24,4,1,'#7a4b34').r(13,26,4,1,'#7a4b34')
+   .e(25,25,3,3,'#a86d40').r(22,24,6,1,'#5a3526').e(5,25,3,3,'#e6dcc0').p('#b9a37a',5,23,4,26)}),
  /* bastu: en låg timmerstuga med ånga ur skorstenen */
  bastu:spr(30,24,q=>{q.r(1,12,28,12,'#7a4b34');for(let y=14;y<24;y+=3)q.r(1,y,28,1,'#5a3526');q.t(0,13,15,3,30,13,'#4f6b3c').t(5,13,15,5,25,13,'#6a8a4e').r(21,3,3,7,'#8f8a90').r(12,16,5,8,'#3a2a2a').r(20,16,4,3,'#ffcf7a').r(20,16,4,1,'#5a3526').p('#e8eeee',21,1,23,0,22,-1)}),
  /* järnträl: en vikingarobot av stål och rostig koppar. Hornhjälm, flätat skägg, lysande blå ögon och runor.
