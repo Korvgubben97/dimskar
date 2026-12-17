@@ -4,7 +4,7 @@ This file is the lore bible, and it holds canon only. Proposals, unused options 
 
 Island names and the word Dimskär stay Swedish in both languages. Player-facing lines are quoted as they stand in the code, Swedish and English side by side.
 
-Two layers are marked below. **Existing in-game canon** is what the game already says and does. **New canon** is what William decided on 2026-12-17, and it is not on screen yet. The first decision is the fog and the crab. The second, under the same heading, is the arrival: the hero is the keeper who has just been sent, comes by longship, and finds the old keeper's cottage. The third, still under that heading, is the chief and the old keeper's rest: hövdingen sent the new keeper, and the old keeper was already gone, lost in the fog, and rests on Varärjag. Later the same day the inspect line was approved, and the drawing was set: a skeleton in a keeper's clothes, with an unlit lantern in his lap. The fourth, still the same day, is the end of the fight in the upper room: when the Old Crab's health runs out it lies still, and the keeper chooses to spare it or to slay it. Later the same day the motive was revised, and the keeper learns it from three clues, with the two thoughts after the choice. The new layer adds motive, history and the opening. It does not replace the lines the player can already read.
+Two layers are marked below. **Existing in-game canon** is what the game already says and does. **New canon** is what William decided on 2026-12-17, and it is not on screen yet. The first decision is the fog and the crab. The second, under the same heading, is the arrival: the hero is the keeper who has just been sent, comes by longship, and finds the old keeper's cottage. The third, still under that heading, is the chief and the old keeper's rest: hövdingen sent the new keeper, and the old keeper was already gone, lost in the fog, and rests on Varärjag. Later the same day the inspect line was approved, and the drawing was set: a skeleton in a keeper's clothes, with an unlit lantern in his lap. The fourth, still the same day, is the end of the fight in the upper room: when the Old Crab's health runs out it lies still, and the keeper chooses to spare it or to slay it. Later the same day the motive was revised, and the keeper learns it from three clues, with the two thoughts after the choice. The fifth, still the same day, is Varärjag: the fog lies thickest there, the name comes from everyone who asked "var är jag?", and a thin veil stays after the lighthouse is lit. That veil is an exception to the waking of Dimskär. The wake lines are not rewritten. The new layer adds motive, history and the opening. It does not replace the lines the player can already read.
 
 ## Existing in-game canon
 
@@ -46,6 +46,8 @@ When the Great Lighthouse is lit, the game says (`winText`, `fyrLit`):
 
 Lighting the lighthouse clears the fogkins, and the light can be seen on every island. Islands still unbought stay unwalkable, under a thinner fog (`js/paneler.js`, `thin`, drawn in `js/ritning.js`).
 
+**Exception, approved by William on 2026-12-17.** The sentences above stay, and so do the win lines in the table. They are not rewritten. Varärjag is the one place they do not cover. A thin veil remains over that island after the Great Lighthouse is lit, whether or not it has been bought. It is the one place the light never quite reaches. The rest of this rule is unchanged: the fogkins are gone, unbought islands stay unwalkable under a thinner fog, and the light is still said to be seen on every island. The full telling is **Varärjag, where the fog lies thickest**, under new canon.
+
 ### The thirteen islands
 
 The map is five by five. North is the first row. `.` is sea. The string is `ISL` in `js/data.js`, read left to right in `js/varld.js` (`x` is the column from the west, `y` the row from the north, both from 0).
@@ -58,7 +60,7 @@ Nypö           Trollö       Hemskär        Sandlådan    Skvallerskär
 .              .            Fyrskär        .            .
 ```
 
-Long names carry an invisible break (`U+00AD`) in `DEF`, so the map can split them. The name the player reads has no hyphen. Gruvliga skäret is the only name with a real space. Varärjag is the phrase "var är jag" written as one word.
+Long names carry an invisible break (`U+00AD`) in `DEF`, so the map can split them. The name the player reads has no hyphen. Gruvliga skäret is the only name with a real space. Varärjag is the phrase "var är jag" written as one word. Where that question came from is new canon, under **Varärjag, where the fog lies thickest**.
 
 What grows is the mix in `DEF` (`js/data.js`). The counts there are the mix, not a fixed number of trees. Fixed places (cottage, signs, cave, stones, the troll) are placed in `fixed` and `nyaPlatser` (`js/varld.js`).
 
@@ -73,7 +75,7 @@ What grows is the mix in `DEF` (`js/data.js`). The counts there are the mix, not
 | Hemskär | 2, 2 | Where you start. The cottage, the well, the gravel path, the keeper's sign. Birch, granite, lingonberries and a little reed. The centre. |
 | Sandlådan | 3, 2 | Sand, with a little reed and granite. Buying it brings two small crabs. East of Hemskär. |
 | Skvallerskär | 4, 2 | The weathered sign with the rune order. Amber, iron ore and birch, and heather flowers. The east edge. |
-| Varärjag | 1, 3 | Pines, lingonberries and granite. One granite boulder, with three times an ordinary boulder's health, hides a chest (`js/varld.js`, island `v`, `{t:'granit',hp:NODE.granit.hp*3,secret:1}`). Breaking it says "Något gömde sig under stenen!" / "Something was hiding under the stone!" (`js/sprak.js`, `secret`). The chest id is `hem2`. Opening it pays 25 skärv and 3 amber (`js/handelser.js`). The game gives that chest no story. Under the new canon it is the old keeper's belongings, and he rests on this island. |
+| Varärjag | 1, 3 | Pines, lingonberries and granite. One granite boulder, with three times an ordinary boulder's health, hides a chest (`js/varld.js`, island `v`, `{t:'granit',hp:NODE.granit.hp*3,secret:1}`). Breaking it says "Något gömde sig under stenen!" / "Something was hiding under the stone!" (`js/sprak.js`, `secret`). The chest id is `hem2`. Opening it pays 25 skärv and 3 amber (`js/handelser.js`). The game gives that chest no story. Under the new canon it is the old keeper's belongings, and he rests on this island. The fog lies thickest here, and a thin veil stays after the lighthouse is lit. That telling is **Varärjag, where the fog lies thickest**. |
 | Kvackholmen | 2, 3 | Reeds, birch and a little lingon. Five ducks. South of Hemskär, between Hemskär and Fyrskär. |
 | Skrothögen | 3, 3 | Iron ore, coal and granite. |
 | Fyrskär | 2, 4 | The Great Lighthouse. Granite, a little amber and reed. South of Hemskär, with Kvackholmen between them. |
@@ -270,7 +272,7 @@ The Viking chief sent the new keeper. In Swedish he is hövdingen. He has no per
 
 The old keeper had already disappeared before the lens was stolen. No one was left to tend the tower on Fyrskär. That is how the Old Crab could climb it. Why it climbed is the beam that swept into the cave and gave it no rest, told under **The fog and the crab**. The crab did not meet him. It is not evil. In the dark it grew lonely.
 
-He got lost in the fog and died on Varärjag. The island's name is already the phrase "var är jag" written as one word, above. It means roughly "where am I". The fog that took him is the one the sea has always breathed out. The beam pushes it back and then sweeps on, so a keeper can lose the way while the lighthouse still works. The thick dark after the theft came later. He was already gone when it settled.
+He got lost in the fog and died on Varärjag. The island's name is already the phrase "var är jag" written as one word, above. It means roughly "where am I". William decided, the same day, that the name comes from everyone who has stood there and asked that, and that this is why he never found his way home. The fog lies thickest there. The veil that stays after the light is under **Varärjag, where the fog lies thickest**. The fog that took him is the one the sea has always breathed out. The beam pushes it back and then sweeps on, so a keeper can lose the way while the lighthouse still works. The thick dark after the theft came later. He was already gone when it settled.
 
 His skeleton rests on Varärjag. He is drawn gently, and he still wears a keeper's clothes. He is not a bare skeleton. He sits against a rock. The lantern in his lap is unlit: dark, no glow. The picture is quiet. Nothing in the drawing is there to startle. He has no personal name. The lantern stays in the drawing. It is the one he carried. It is not the lighthouse lens, and it is not the lantern the player crafts (`js/data.js`, `lykta`). It does not drop.
 
@@ -280,11 +282,11 @@ Looking at him uses the prompt "Undersök" / "Inspect" (`js/sprak.js`, `use.fyr`
 | --- | --- |
 | Han sitter mot stenen med lyktan i knät. Dimman fann honom. | He sits against the stone with the lantern in his lap. The fog found him. |
 
-For the developer: draw that clothed skeleton on Varärjag, lantern unlit in his lap. The inspect prompt is "Undersök" / "Inspect", and it shows the line above in the language the player already chose. Do not change the chest toast or the 25 skärv and 3 amber.
+For the developer: draw that clothed skeleton on Varärjag, lantern unlit in his lap. The inspect prompt is "Undersök" / "Inspect", and it shows the line above in the language the player already chose. Do not change the chest toast or the 25 skärv and 3 amber. A thin veil stays over him after the lighthouse is lit. That draw is the exception in **Varärjag, where the fog lies thickest**.
 
 The secret chest on Varärjag holds his belongings. The game already has the chest, and this decision does not change what it pays or what it says. The boulder over it is the one in the island table: three times the health of ordinary granite, chest id `hem2`, 25 skärv and 3 amber. Breaking the boulder still says "Något gömde sig under stenen!" / "Something was hiding under the stone!" What is new is whose things they were.
 
-The rock he sits against and the boulder over the chest are not said to be the same stone. Where the figure stands is not chosen yet: whether he is visible as soon as Varärjag can be walked, or only after the boulder breaks. For now the game shows him from the start, a few steps from the boulder, until William and Cristian choose. A logbook page in the chest is decided: it is one of the three clues, and the chest still pays 25 skärv and 3 amber. The proposed sentences are in [dialogue/old-keeper.md](dialogue/old-keeper.md). Any later word from the chief, and a nod in the win text or on the keeper's sign, are not chosen. Those sit in [open-questions.md](open-questions.md). The nod is still a proposal in the same dialogue file.
+The rock he sits against and the boulder over the chest are not said to be the same stone. Where the figure stands is not chosen yet: whether he is visible as soon as Varärjag can be walked, or only after the boulder breaks. For now the game shows him from the start, a few steps from the boulder, until William and Cristian choose. A logbook page in the chest is decided: it is one of the three clues, and the chest still pays 25 skärv and 3 amber. The proposed sentences are in [dialogue/old-keeper.md](dialogue/old-keeper.md). Any later word from the chief, and a nod in the win text or on the keeper's sign, are not chosen. Those sit in [open-questions.md](open-questions.md). The nod is still a proposal in the same dialogue file. Its sentence, "Ljuset når även Varärjag." / "The light reaches Varärjag too.", now contradicts the veil and is not to be used.
 
 How this sits on what the game already says:
 
@@ -295,3 +297,31 @@ How this sits on what the game already says:
 - The chest toast and the drop stay. The game still does not say, in the toast, that the things were his. The inspect line is the sentence that tells who is sitting there.
 
 Option C under the theft, in [open-questions.md](open-questions.md), once gave this chest to a lost sailor. That telling was not chosen. The chest is the old keeper's.
+
+### Varärjag, where the fog lies thickest
+
+Decided by William on 2026-12-17. This is canon. It is not on screen yet. It is an exception to the rule in **What the game already says about the dark**: lighting the Great Lighthouse wakes Dimskär. That rule is not rewritten. The win lines stay. Varärjag is the exception.
+
+Varärjag is where the fog lies thickest in all of Dimskär. The island's name comes from everyone who has stood there and asked "var är jag?". The name was already that phrase written as one word, above. This decision is where the phrase came from. That is why the old keeper never found his way home. The beam pushes the fog back and then sweeps on, so a keeper can lose the way while the lighthouse still works. This decision names the place: the light never quite reaches Varärjag. The thick dark after the theft came later. He was already gone when it settled.
+
+The first time the new keeper steps onto Varärjag, a toast shows the hero's thought. That the toast plays, once, is canon. The words are a proposal. William has not locked the commas. They are in [dialogue/islands.md](dialogue/islands.md).
+
+| Swedish | English |
+| --- | --- |
+| Dimman ligger tätare här. Var är jag? | The fog lies thicker here. Where am I? |
+
+The fog stays on Varärjag after the Great Lighthouse is lit. A thin veil remains over the island, the one place the light never quite reaches, where the old keeper sits. Bought islands otherwise clear. Unbought islands otherwise stay unwalkable, under the thinner fog the game already draws when the light is lit. The veil is that same fog, thinned, and it does not leave. It is not a second night, and it does not bring the thick dark of the theft back over the archipelago.
+
+How this sits on the game:
+
+- Buying an island fades its fog to nothing (`js/handelser.js`, `buy`, `p.fade`; `js/simulering.js`). The toast stays "[name] stiger ur dimman" / "[name] rises from the fog" (`rises`). Varärjag does that today, so the first step is onto a clear island, and the thought would be false. The buy toast stays. The thought is a second line, the first time the keeper's feet are on the island, in the language already chosen. It is not tied to the buy button. A save that already owns Varärjag has never been shown the thought. The next time the keeper is there is the first time for that line. A new flag on `g.fl` is enough: absence means not yet shown, so old saves still load.
+- Before the light, the fog on Varärjag is thicker than the fog on any other island, including after it has been bought and can be walked. That is what the thought says. Unbought islands already share one fog (`p.fog` is 1). This island is the thick one.
+- Lighting the lighthouse sets `p.thin=1` only on islands the keeper does not own (`js/paneler.js`, the `win` button). Thin fog is drawn at less than half the usual fog (`js/ritning.js`, `p.fog*(p.thin?.45:.95)`). A bought island has `p.fog` 0 and no overlay. After the light, Varärjag keeps a thin veil even when it is owned. The other islands stay as the rule above describes them.
+- `p.thin` is not in the save. `load` in `js/spara.js` sets `p.fog` from ownership alone (`owned` is 0, otherwise 1) and never sets `thin`, so a reload draws every unbought island in full fog again, even after a win. `g.fl.win` is inside `g`, and that is saved. Draw the veil from "this island is Varärjag" and from `g.fl.win`, and apply it again on load. Do not copy `p.thin` as a one-time flag.
+- The win text and `fyrLit` still say the light can be seen on every island, and that the lighthouse shines over all of Dimskär. Those lines are not changed. The veil is what the player sees on Varärjag. It is not a new ending sentence.
+- Fogkins come only while the lighthouse is dark (`js/simulering.js`, `!g.fl.win`). After the light, none come, on Varärjag or anywhere else. Whether the veil should stay free of them is open, in [open-questions.md](open-questions.md). The recommendation is yes: no fogkins, only the veil, so the island stays cozy.
+- Whether anything later lifts the veil is open in the same place. Lighting the old keeper's lantern is the example to leave for a possible later quest. The lantern in his lap stays unlit. It does not drop, and this decision does not light it.
+- The lookout tower shows ore, amber and chests on unbought islands that still have fog (`js/byggnader.js`, `syns` asks `p.fog>0` and `!owned`). A veil on an owned Varärjag is not that list. This decision does not change the tower.
+- The proposal "Ljuset når även Varärjag." / "The light reaches Varärjag too." ([dialogue/old-keeper.md](dialogue/old-keeper.md)) now says the opposite of the veil. It is not to be used.
+
+For the developer: do not edit the win lines. On Varärjag, draw a thicker fog than on the other islands, including once the keeper owns it and can walk it. After the lighthouse is lit, do not clear it. Leave a thin veil: still there, thin enough that the old keeper can be seen where he sits, and still the one place the light never quite reaches. Apply it again whenever a save loads. The first time the keeper steps onto Varärjag, show the thought as a toast, Swedish or English as already chosen. The wording is still a proposal.
