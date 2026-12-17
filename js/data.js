@@ -1,6 +1,6 @@
 /* ========== DATA ========== */
 const NAME={ved:'Ved',trollved:'Trollved',granit:'Granit',lingon:'Lingon',svamp:'Kantareller',vass:'Vass',malm:'Järnmalm',kol:'Kol',sand:'Sand',barnsten:'Bärnsten',potatis:'Potatis',fisk:'Fisk',tackjarn:'Tackjärn',glas:'Glas',rep:'Rep',rokt:'Rökt fisk',paj:'Lingonpaj',lins:'Fyrlins',honung:'Honung',mjod:'Mjöd'};
-const PRICE={ved:1,trollved:30,granit:1,lingon:2,svamp:4,vass:2,malm:4,kol:3,sand:2,barnsten:14,potatis:3,fisk:5,tackjarn:12,glas:10,rep:7,rokt:14,paj:20,honung:12,mjod:30};
+const PRICE={ved:1,trollved:30,granit:1,lingon:2,svamp:4,vass:2,malm:4,kol:3,sand:2,barnsten:14,potatis:3,fisk:5,tackjarn:12,glas:10,rep:7,rokt:14,paj:20,honung:7,mjod:24};
 const FOOD={lingon:[8,0],svamp:[14,0],potatis:[12,0],rokt:[45,1],paj:[70,2],honung:[20,0],mjod:[80,2]};
 const NODE={bjork:{hp:5,d:{ved:[1,2]},xp:2,s:1},tall:{hp:7,d:{ved:[2,3]},xp:3,s:1},trolltall:{hp:16,d:{ved:[3,5]},xp:7,s:1,sall:{trollved:.01}},granit:{hp:6,d:{granit:[1,2]},xp:2,s:1},lingon:{hp:1,d:{lingon:[1,2]},xp:1},svamp:{hp:1,d:{svamp:[1,2]},xp:1},vass:{hp:2,d:{vass:[1,2]},xp:1},jarn:{hp:10,d:{malm:[1,1],granit:[0,1]},xp:5,s:1},kolb:{hp:8,d:{kol:[1,2]},xp:4,s:1},sand:{hp:3,d:{sand:[1,2]},xp:2},barn:{hp:18,d:{barnsten:[1,1]},xp:12,s:1,tier:1}};
 /* \u00ad i öarnas namn är osynliga brytpunkter, så att långa namn kan delas på kartan */
@@ -11,11 +11,11 @@ const ISL='..r...gls.dtHbk.vam...z..',DEF={
  v:{n:'Var\u00adär\u00adjag',g:['#679f62','#78b06d','#578f57'],c:{tall:6,lingon:4,granit:2}},r:{n:'Glitter\u00adbyxan',g:['#d8c08e','#e4cf9f','#c6ac7a'],c:{barn:4,sand:5,granit:3}},d:{n:'Nypö',g:['#8d8796','#9d97a4','#7b7586'],c:{granit:5,kolb:3,tall:1}},
  k:{n:'Skvaller\u00adskär',g:['#9fb07a','#b0c089','#8b9d69'],c:{barn:2,jarn:3,bjork:3}},z:{n:'Fyr\u00adskär',g:['#b39d98','#c3aea6','#9f8985'],c:{granit:5,barn:1,vass:2}}};
 /* Priserna är 10 % högre sedan öarna blev dubbelt så stora (OS=2), så att spelet går lika fort som förut */
-const LAND=[15,35,60,100,150,210,285,375,475,585,715,880];
+const LAND=[15,35,60,110,190,310,480,720,1050,1450,1950,2600];
 /* material som varje ö kostar utöver skärv, i samma ordning som LAND. Tackjärn, glas och bärnsten krävs först när
    man har fått tag i dem någon gång. Innan dess kostar ön granit i stället (se landMat i varld.js) */
 const LANDMAT=[{ved:10},{ved:15,granit:8},{ved:20,granit:12,vass:6},{ved:25,granit:15,rep:3},{granit:20,rep:5,tackjarn:2},{ved:35,rep:6,tackjarn:4},
- {granit:30,tackjarn:6,glas:2},{ved:45,rep:8,glas:4},{tackjarn:10,glas:4,rep:8},{granit:40,tackjarn:12,barnsten:2},{ved:60,glas:6,barnsten:4},{tackjarn:16,glas:8,barnsten:6}];
+ {granit:60,tackjarn:6,glas:2},{ved:90,rep:8,glas:4},{ved:60,granit:60,tackjarn:10,glas:4,rep:8},{granit:80,tackjarn:12,barnsten:2},{ved:120,granit:40,glas:6,barnsten:4},{ved:100,granit:100,tackjarn:16,glas:8,barnsten:6}];
 const BLD={slojd:{n:'Slöjdbänk',w:2,c:{ved:8,granit:5},t:'Gör rep och bättre verktyg.'},bod:{n:'Handelsbod',w:2,c:{ved:12,granit:8},t:'Sälj det du samlat för skärv.'},assja:{n:'Ässja',w:2,c:{granit:18,ved:8},t:'Smälter malm, bränner kol och blåser glas.'},
  nat:{n:'Fiskenät',w:1,c:{rep:2,ved:4},t:'Ställs i vattnet. Fångar fisk på egen hand.',sk:'fiskare',water:1},rokeri:{n:'Rökeri',w:2,c:{ved:16,granit:8,tackjarn:2},t:'Lagar mat som ger mycket ork.',sk:'fiskare'},odl:{n:'Odlingslåda',w:1,c:{ved:6,vass:4},t:'Ger potatis om och om igen.',sk:'odlare'},
  vag:{n:'Väg',w:1,c:{granit:2},t:'En grusad väg. Du går fortare på den.'},lykta:{n:'Lykta',w:1,c:{tackjarn:1,glas:1,ved:2},t:'Håller dimlingar borta och får ön att växa snabbare.',sk:'tandare'},brygga:{n:'Brygga',w:1,c:{ved:3},t:'En gångbar ruta över vatten.',water:1},
@@ -62,10 +62,10 @@ const SK=[
   ['gesall','Gesällprov','Utrustning kostar [50|60|70] % mindre att tillverka','tackjarn'],['hardat','Härdat stål','Utrustningens bonusar blir [50|75|100] % starkare','skold'],
   ['runsmed','Runsmed','Varje sak du har på dig gör dina slag 1 hårdare','runa'],['mastarverk','Mästerverk','Var femte sak från en verkstad blir tre','lins'],
  ['eldglod','Evig glöd','En färdig sak kan göra klart hela kön på en gång','flamma']],
- ['Köpman',['prutare','Prutare','Nya öar kostar [20|30|40] % mindre','skarv'],['kramare','Krämare','Sälj för [50|75|100] % mer','skarv'],['fynd','Skattletare','Träd och stenar har [10|15|20] % chans att ge skärv','barnsten'],
+ ['Köpman',['prutare','Prutare','Nya öar kostar [10|15|20] % mindre','skarv'],['kramare','Krämare','Sälj för [25|50|75] % mer','skarv'],['fynd','Skattletare','Träd och stenar har [10|15|20] % chans att ge skärv','barnsten'],
   ['tvilling','Tvillinglycka','Saker du plockar upp kan dubbleras','tvilling'],['guldregn','Guldregn','En försäljning kan ge dubbelt betalt','guld'],
   ['ranta','Ränta','Varje morgon växer dina skärv med [5|7|9] %, högst [40|60|80]','skarv'],['matglad','Matsäck','Mat ger [50|75|100] % mer ork','paj'],
-  ['kapare','Kaparbrev','Fiender tappar [2|3|4] gånger så mycket skärv','skarv'],['tull','Tullfrihet','Byggnader kostar [25|35|45] % mindre','guld'],
+  ['kapare','Kaparbrev','Fiender tappar [2|3|4] gånger så mycket skärv','skarv'],['tull','Tullfrihet','Byggnader kostar [15|25|35] % mindre','guld'],
   ['handelsflotta','Handelsflottan','Varje morgon kommer ett skepp med 10 skärv för varje ö du äger','skepp'],['guldfeber','Guldfeber','Dina slag blir 1 hårdare för varje 100 skärv du har, upp till 5','guld'],
  ['jarl','Jarl','Allt på dina öar växer fortare','krona']],
  /* Runmästare: gör runverkstadens järnträlar bättre. Trälarna byggs fortfarande i runverkstaden */
