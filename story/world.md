@@ -4,7 +4,7 @@ This file is the lore bible, and it holds canon only. Proposals, unused options 
 
 Island names and the word Dimskär stay Swedish in both languages. Player-facing lines are quoted as they stand in the code, Swedish and English side by side.
 
-Two layers are marked below. **Existing in-game canon** is what the game already says and does. **New canon** is what William decided on 2026-12-17, and it is not on screen yet. The first decision is the fog and the crab. The second, under the same heading, is the arrival: the hero is the keeper who has just been sent, comes by longship, and finds the old keeper's cottage. The third, still under that heading, is the chief and the old keeper's rest: hövdingen sent the new keeper, and the old keeper was already gone, lost in the fog, and rests on Varärjag. Later the same day the inspect line was approved, and the drawing was set: a skeleton in a keeper's clothes, with an unlit lantern in his lap. The fourth, still the same day, is the end of the fight in the upper room: when the Old Crab's health runs out it lies still, and the keeper chooses to spare it or to slay it. Later the same day the motive was revised, and the keeper learns it from three clues, with the two thoughts after the choice. The fifth, still the same day, is Varärjag: the fog lies thickest there, the name comes from everyone who asked "var är jag?", and a thin veil stays after the lighthouse is lit. That veil is an exception to the waking of Dimskär. The wake lines are not rewritten. Later the same day he closed most of what was still open. Only Slay pays the crab's 60 skärv. A spared crab sits at the foot of the tower once the light is lit, and that is the visible reminder of the choice. The shell braziers came before the theft. The old keeper is visible as soon as Varärjag can be walked. The chief never appears. Fogkins come thickest on Varärjag, and they still come there after the light, which is a second exception. The veil never lifts. The hint on the keeper's sign stays open. Later the same day he decided Sylttoppen. It was the old keeper's lingonberry spot. A forgotten jar of lingonberry jam, with the keeper's mark on the lid, sits on a flat stone once the island can be walked. An old capercaillie waits by the jar. One hit and that bird flies away and does not return. After a random 1 to 5 in-game days, six hostile capercaillies settle on the island, gather around the jar, and return the next day if they are defeated. The new layer adds motive, history and the opening. It does not replace the lines the player can already read. Later the same day he decided Skvallerskär. A ring of hollow stones stands there. The wind whistles through them and carries gossip and whispers from the other islands. That is the source of the voices on Skvallerskär, and only the wind speaks through the stones. Nobody knows who raised them. The same day he allowed one spoken echo of the crab choice there: one whisper, once, for the branch the keeper chose. Slay's later trace is that whisper. What the other voices say, and how the keeper hears them, is not decided.
+Two layers are marked below. **Existing in-game canon** is what the game already says and does. **New canon** is what William decided on 2026-12-17, and it is not on screen yet. The first decision is the fog and the crab. The second, under the same heading, is the arrival: the hero is the keeper who has just been sent, comes by longship, and finds the old keeper's cottage. The third, still under that heading, is the chief and the old keeper's rest: hövdingen sent the new keeper, and the old keeper was already gone, lost in the fog, and rests on Varärjag. Later the same day the inspect line was approved, and the drawing was set: a skeleton in a keeper's clothes, with an unlit lantern in his lap. The fourth, still the same day, is the end of the fight in the upper room: when the Old Crab's health runs out it lies still, and the keeper chooses to spare it or to slay it. Later the same day the motive was revised, and the keeper learns it from three clues, with the two thoughts after the choice. The fifth, still the same day, is Varärjag: the fog lies thickest there, the name comes from everyone who asked "var är jag?", and a thin veil stays after the lighthouse is lit. That veil is an exception to the waking of Dimskär. The wake lines are not rewritten. Later the same day he closed most of what was still open. Only Slay pays the crab's 60 skärv. A spared crab sits at the foot of the tower once the light is lit, and that is the visible reminder of the choice. The shell braziers came before the theft. The old keeper is visible as soon as Varärjag can be walked. The chief never appears. Fogkins come thickest on Varärjag, and they still come there after the light, which is a second exception. The veil never lifts. The hint on the keeper's sign stays open. Later the same day he decided Sylttoppen. It was the old keeper's lingonberry spot. A forgotten jar of lingonberry jam, with the keeper's mark on the lid, sits on a flat stone once the island can be walked. An old capercaillie waits by the jar. One hit and that bird flies away and does not return. After a random 1 to 5 in-game days, six hostile capercaillies settle on the island, gather around the jar, and return the next day if they are defeated. The new layer adds motive, history and the opening. It does not replace the lines the player can already read. Later the same day he decided Skvallerskär. A ring of hollow stones stands there. The wind whistles through them and carries gossip and whispers from the other islands. That is the source of the voices on Skvallerskär, and only the wind speaks through the stones. Nobody knows who raised them. The same day he allowed one spoken echo of the crab choice there: one whisper, once, for the branch the keeper chose. Slay's later trace is that whisper. What the other voices say, and how the keeper hears them, is not decided. Later the same day he accepted an atlas of every island, and a deep history of five eras. The builders of the lighthouse stay unnamed. Nothing in that history is older than about a hundred years. Trollö's origin was not decided. Twelve puzzles were accepted. Their structure is canon, in [quests.md](quests.md). The hint lines are still a proposal. The telling is **The archipelago**.
 
 ## Existing in-game canon
 
@@ -66,18 +66,18 @@ What grows is the mix in `DEF` (`js/data.js`). The counts there are the mix, not
 
 | Name | x, y | What is there |
 | --- | --- | --- |
-| Glitterbyxan | 2, 0 | Amber, sand and granite, on pale ground. The north edge of the map. |
-| Gruvliga skäret | 1, 1 | Iron ore, coal and granite. Grey rock. |
+| Glitterbyxan | 2, 0 | Amber, sand and granite, on pale ground. The north edge of the map. Under the new canon the amber is sunlight that sat down in the sand. See **The archipelago**. |
+| Gruvliga skäret | 1, 1 | Iron ore, coal and granite. Grey rock. Under the new canon this is the iron that went to the tower. No carrier is named. See **The archipelago**. |
 | Sylttoppen | 2, 1 | Lingonberries, with some granite, birch and reed. The ground is the green in `DEF` (`#8fa868`, `#a3b877`, `#7b9659`). Heather flowers are painted on it, the same flowers as on Skvallerskär (`js/varld.js`, the paint for islands `l` and `k`: `#b05c9c` and `#cb7cb4`). `nyaPlatser` places a jar (`syltburk`). The jar and capercaillie lines are in `js/sprak.js` (`syltburk`, `tjVaktar`, `tjFlyger`, `tjFlock`). Under the new canon it was the old keeper's lingonberry spot: a jar on a flat stone, and an old capercaillie. See **Sylttoppen**. |
-| Klurskär | 3, 1 | Four rune stones around a locked chest. Granite, birch and lingonberries. |
-| Nypö | 0, 2 | The crab cave. Granite, coal and a little pine. Buying it brings three small crabs (`js/handelser.js`, `buy`). The west edge. |
-| Trollö | 1, 2 | The sleeping troll, a warning sign, troll-pines, a few ordinary pines, chanterelles, spiders. West of Hemskär. |
+| Klurskär | 3, 1 | Four rune stones around a locked chest. Granite, birch and lingonberries. Under the new canon it is a polite trick, with one blank stone outside the four. That stone is not a rune. See **The archipelago**. |
+| Nypö | 0, 2 | The crab cave. Granite, coal and a little pine. Buying it brings three small crabs (`js/handelser.js`, `buy`). The west edge. The small crabs are not the Old Crab. Under the new canon the young ones drift to Sandlådan. See **The archipelago**. |
+| Trollö | 1, 2 | The sleeping troll, a warning sign, troll-pines, a few ordinary pines, chanterelles, spiders. West of Hemskär. Where the troll came from is not decided. See **The archipelago**. |
 | Hemskär | 2, 2 | Where you start. The cottage, the well, the gravel path, the keeper's sign. Birch, granite, lingonberries and a little reed. The centre. |
-| Sandlådan | 3, 2 | Sand, with a little reed and granite. Buying it brings two small crabs. East of Hemskär. |
+| Sandlådan | 3, 2 | Sand, with a little reed and granite. Buying it brings two small crabs. East of Hemskär. Under the new canon it is a nursery beach for those young shore crabs. See **The archipelago**. |
 | Skvallerskär | 4, 2 | The weathered sign with the rune order. Amber, iron ore and birch, and heather flowers. The east edge. Under the new canon a ring of hollow stones stands here, and the wind through them is the source of the voices. See **Skvallerskär**. |
 | Varärjag | 1, 3 | Pines, lingonberries and granite. One granite boulder, with three times an ordinary boulder's health, hides a chest (`js/varld.js`, island `v`, `{t:'granit',hp:NODE.granit.hp*3,secret:1}`). Breaking it says "Något gömde sig under stenen!" / "Something was hiding under the stone!" (`js/sprak.js`, `secret`). The chest id is `hem2`. Opening it pays 25 skärv and 3 amber (`js/handelser.js`). The game gives that chest no story. Under the new canon it is the old keeper's belongings, and he rests on this island. The fog lies thickest here, and a thin veil stays after the lighthouse is lit. That telling is **Varärjag, where the fog lies thickest**. |
-| Kvackholmen | 2, 3 | Reeds, birch and a little lingon. Five ducks. South of Hemskär, between Hemskär and Fyrskär. |
-| Skrothögen | 3, 3 | Iron ore, coal and granite. |
+| Kvackholmen | 2, 3 | Reeds, birch and a little lingon. Five ducks. South of Hemskär, between Hemskär and Fyrskär. Under the new canon the ducks fear feet, not the fog. See **The archipelago**. |
+| Skrothögen | 3, 3 | Iron ore, coal and granite. Under the new canon the scrap is unnamed wrecks from the dark years. See **The archipelago**. |
 | Fyrskär | 2, 4 | The Great Lighthouse. Granite, a little amber and reed. South of Hemskär, with Kvackholmen between them. |
 
 The first islands you can buy from Hemskär are Trollö (west), Sylttoppen (north), Sandlådan (east) and Kvackholmen (south).
@@ -407,4 +407,118 @@ The voices are the wind. No person stands in the ring to speak them. The old kee
 
 What the other voices say, and how the keeper comes to hear one, are not canon. Still open, in [open-questions.md](open-questions.md), section 14: standing in the ring and using "Undersök" / "Inspect", one whisper per `g.dag`, no wind compass, and one whisper once after the light, with no loot. The other proposed lines are in the same dialogue file.
 
-For the developer: draw a ring of hollow stones on Skvallerskär, visible once the island can be walked. Leave the middle walkable. Keep the pictures clear of the weathered sign, and do not move the sign. Do not change `runesText`. The stones are not granite nodes. They are not mined, and they drop nothing. Do not make them four, and do not carve the Klurskär shapes on them. Do not name who raised them. The lookout tower shows ore, amber and chests. The ring is none of those, and this decision does not change the tower. Do not add a whisper spoken by the fog, and do not gate a line on `night()`. When the keeper hears a whisper here, and `g.fl.krabba` is `skona`, the spare line may play once. When it is `doda`, the slay line may play once. Never both. If `g.fl.boss` is set and `g.fl.krabba` is absent, play neither. The commas of those two lines are not locked. The other whispers are proposals. Leave old saves on `dimskar-2`.
+For the developer: draw a ring of hollow stones on Skvallerskär, visible once the island can be walked. Leave the middle walkable. Keep the pictures clear of the weathered sign, and do not move the sign. Do not change `runesText`. The stones are not granite nodes. They are not mined, and they drop nothing. Do not make them four, and do not carve the Klurskär shapes on them. Do not name who raised them. The lookout tower shows ore, amber and chests. The ring is none of those, and this decision does not change the tower. Do not add a whisper spoken by the fog, and do not gate a line on `night()`. When the keeper hears a whisper here, and `g.fl.krabba` is `skona`, the spare line may play once. When it is `doda`, the slay line may play once. Never both. If `g.fl.boss` is set and `g.fl.krabba` is absent, play neither. The commas of those two lines are not locked. The other whispers are proposals. Leave old saves on `dimskar-2`. One stone in that ring has a shell wedged in it. That shell is puzzle 9, under **The twelve puzzles** in [quests.md](quests.md).
+
+## The archipelago
+
+Decided by William on 2026-12-17. This is canon. It is the atlas of every island, and the deep history under it. It is not on screen yet, except where an earlier decision in this file is already in the game. The twelve puzzles that sit on these places are canon in their structure. The hint lines are not. Both are in [quests.md](quests.md).
+
+The options that were not chosen are in [open-questions.md](open-questions.md), section 15. Trollö's origin is not among the decisions. It stays open, in section 4 of that file.
+
+### Deep history
+
+Decided by William on 2026-12-17. Five eras. The builders of the lighthouse are unnamed. Nothing in the history is older than about a hundred years. That span is the hundred years the beam swept into the cave on Nypö. The sentence "Stora fyren har alltid drivit dimman tillbaka." / "The Great Lighthouse has always pushed the fog back." stays. "Always" is this span. It is not a time before it.
+
+**Before the lighthouse.** Still inside that span, at the start of it. The sea already breathed fog over the skerries, and the rock, the sand and the bushes already held what they hold now. No first people are named. No god put the islands down. Whether fogkins already stood up on a dark night before the tower is not said. They are scraps of fog, not a people.
+
+**The building of it.** A tower was raised on Fyrskär. Who raised it is not known, and this decision does not name them. The old keeper is not the builder. He kept the light. The repair the new keeper makes, the lens and 6 glass and 8 pig iron and 4 rope, is the repair. It is not a list of what the first builders used. The iron could have been cut on Gruvliga skäret. That is the theme of that island, below. It still names no carrier.
+
+**The old keeper's years.** He kept the light from the cottage on Hemskär. He picked lingonberries on Sylttoppen every autumn and left the jar. He was already lost on Varärjag, and already dead, while the lighthouse still worked. The page in his chest is the clue that the beam reached the cave and that something down there stirred. The commas of that page are still a proposal. He never met the crab.
+
+**The dark after the lens.** The tower stood empty, which is how the climb was possible. The crab tried the four shell braziers first. That failed. Then it took the lens. In the dark it grew lonely. It is not evil. The fog lay thick, and fogkins came at night. The wrecks on Skrothögen, below, are from this dark. They are part of this decision.
+
+**Now.** The chief sent the new keeper. The longship brought them to Hemskär and sailed away. The work is the work the game already gives, and then the light. The veil on Varärjag stays. Fogkins stay there at night. A spared crab at the foot of the tower is the visible reminder. The whisper on Skvallerskär is the spoken echo.
+
+### Glitterbyxan
+
+The north edge, key `r`. Only Sylttoppen lies to the south. Pale gold ground (`#d8c08e`, `#e4cf9f`, `#c6ac7a`). Amber, sand and granite. Amber in the ground still needs an iron pick.
+
+The amber is sunlight that sat down. It is the day's warmth, kept in the sand after the sky has moved on. It is not a shard of the lens, and it is not a skärv. A skärv stays a coin. The name is a sailors' joke for that pale shore: a pair of glittering trousers. The island is drawn like the others, a rough oval. The trousers are the name.
+
+The mood is bright, a little foolish, warm in the hand. The mystery is a seam of amber in the open sand that is warm while the sky is copper and cold again after. Nobody buried a relic there. That seam is puzzle 1. After the light, dusk still comes, because the copper hour is `g.day` and not the fog. The seam still glints then.
+
+### Gruvliga skäret
+
+Key `g`. Grey rock (`#a89a94`, `#b7aaa2`, `#958783`). Iron ore, coal and granite. Sylttoppen is to the east. Trollö is to the south. The name holds both a mine and a dread.
+
+This is the rock that fed the tower. People cut iron here and took it south. No one who carried it is named. The dread is the quiet after the hammers, not a monster in the rock. Coal is the fuel of that work. The iron is the beams.
+
+On the east face, toward the berries, one seam is paler than the rock around it. A length of iron was taken out, and the scar never weathered even. That seam is puzzle 2. It is not the boulder on Varärjag, and it is not a secret chest. After the light the quarry does not start again by itself. Fogkins stop here, as they stop everywhere except Varärjag.
+
+### Sylttoppen
+
+Already decided, under **Sylttoppen** above. North of Hemskär. The jar, the old capercaillie and the flock of six stay as they are. The light does not fetch the jar and does not send the flock away.
+
+One ring of heather near the jar is too neat to be the random paint. It is where feet stopped scratching. The old keeper did not plant it. The heather whisper on Skvallerskär, if that proposal is heard, still does not say he planted the flowers. The neat ring is puzzle 7.
+
+Neighbours: Glitterbyxan north, Gruvliga skäret west, Klurskär east, Hemskär south.
+
+### Klurskär
+
+Key `s`. East of Sylttoppen, north of Sandlådan. Blue-green ground (`#7fa88a`, `#90b898`, `#6c967b`). Granite, birch and lingonberries. Four rune stones around a locked chest. The shapes are not futhark. The order is on the weathered sign on Skvallerskär. Who carved that sign stays open.
+
+The island is a polite trick. The answer is written on another island, a wrong press only goes dark, and the chest does not bite. A fifth stone sits outside the circle. It has no shape. It was never part of the order. It is not a `runa`, and a press on it must not enter `g.fl.rs`. That stone is puzzle 4. The menu futhark in `js/pixelkonst.js` is decoration. It is not these shapes.
+
+The sign that solves the trick is not a neighbour. It is two bridges east, past Sandlådan. After the light the chest stays as the keeper left it. The shapes do not gain a new meaning.
+
+### Nypö
+
+Key `d`, the west edge. Only Trollö to the east. The cave, the braziers, the Old Crab and the choice stay as they are, under **The fog and the crab** and **The choice**.
+
+The small crabs are ordinary pinches. "Nypa" sits in the name for them, not for the Old Crab's motive. They are not the Old Crab's young. Young crabs from this shore drift to the soft sand on Sandlådan. The game already spawns shore crabs only on these two islands (`b` and `d`). The walk between them is Trollö, then Hemskär.
+
+Three shells sit in the rock above the cave mouth. Two open outward. One is turned the wrong way. They are not the braziers, not the nest, and not a gate. They are puzzle 12. After the light the cave stays a cave. The Old Crab is not put back in it. The shore crabs still wander.
+
+### Trollö
+
+Key `t`, west of Hemskär. The sleeper, the sign, the troll-pines, the chanterelles and the spiders stay as the game has them. The sign calls it a stone, and the stone has a nose. That is the theme.
+
+Where the troll came from is not decided. The question stays in [open-questions.md](open-questions.md), section 4. This decision does not choose an origin.
+
+The back of the warning sign has scratches and a few coins. It does not say where the troll came from. That back is puzzle 8. Neighbours: Nypö west, Gruvliga skäret north, Hemskär east, Varärjag south. After the light, spiders still come. They are not fogkins. A friend stays a friend. A stone stays a stone. The light does not wake the troll.
+
+### Hemskär
+
+The centre, and the home after the longship. The cottage, the well, the gravel, the jetty and the sign stay as they are. The sign does not gain a line. The melancholy is the empty post. The hope is that the bed is still a bed.
+
+The well has had no line. A reed is tied around the bucket in a plain lashing, the same lashing as on one rib on Skrothögen. It is a mend. It is not the keeper's mark, and the knot is not one of the four rune shapes. That pair is puzzle 3. Neighbours: Trollö, Sylttoppen, Sandlådan, Kvackholmen. The tower is not a neighbour. Kvackholmen is between Hemskär and Fyrskär. After the light the cottage is still where the keeper sleeps. The ship does not come back.
+
+### Sandlådan
+
+Key `b`, east of Hemskär. Pale sand (`#ead7a0`, `#f3e4b6`, `#dcc68b`). A little reed and granite. Buying it brings two small crabs.
+
+It is a nursery beach. The young crabs from Nypö's shore practice pinching in sand that gives. They are not the Old Crab's young. A wooden box lies tipped in the sand. Nobody claims it. If the crabs are left alone through a day, the morning sand holds a spiral. That spiral is puzzle 5. The name means the sandbox.
+
+Neighbours: Hemskär west, Klurskär north, Skvallerskär east, Skrothögen south. After the light the crabs do not leave, and they do not become brave. The sand is only easier to see.
+
+### Skvallerskär
+
+Already decided, under **Skvallerskär** above. The east edge. Only Sandlådan to the west. Gossip comes across open water. The ring and the weathered sign are two objects. The shell in one hollow stone is puzzle 9. It is not a new whisper, and it does not name a raiser. After the light the wind does not retire, and the fog still does not speak.
+
+### Varärjag
+
+Already decided, under **Varärjag, where the fog lies thickest**. The sleeper is to the north. The ducks are to the east. Fyrskär is not a neighbour.
+
+Beside the old keeper's rock, not on his lantern and not on the boulder over the chest, the damp holds a bird's foot. Three toes. It is not writing. He does not speak. It does not lift the veil and it does not light the lantern. That scratch is puzzle 11. It can still be read at night after the light, because this is the night the light did not cancel.
+
+### Kvackholmen
+
+Key `a`. South of Hemskär, north of Fyrskär, between them. Bright green (`#86b86c`, `#99c97b`, `#70a55f`). Reeds, birch, a little lingon. Five ducks, two plumages. They quack, flee to the water, and swim back. That flee stays. They are afraid of the keeper's feet. They are not afraid of the fog. A foggy night does not empty the reeds. They have no lines, and they are not messengers.
+
+A stone duck sits at the edge of the reeds. It does not hatch and it does not quack. It is puzzle 6. Neighbours: Hemskär north, Fyrskär south, Varärjag west, Skrothögen east. The only road from home to the tower passes this quacking. After the light they still flee the keeper. No toast is added for them when the tower is lit.
+
+### Skrothögen
+
+Key `m`. Dusty mauve ground (`#a39096`, `#b3a1a4`, `#8f7d85`). Iron ore, coal and granite. Kvackholmen is to the west. Sandlådan is to the north. South and east are sea.
+
+The scrap is wrecks from the dark years, after the lens was taken and boats could not see the next skerry. The ribs have no names. The crews are not given names. This is not the old keeper's boat. He was lost on foot, on Varärjag, while the light still worked. This is not the lost sailor who was not chosen as the thief. The wood is still good in a fire.
+
+Three ribs, three bells, different sizes. Which rib still has a dry locker is the mystery. The bells are puzzle 10. One rib wears the lashing from the well on Hemskär. That is a shared mend, not a shared owner. After the light the wrecks stay scrap. The dark years are over, and the ribs are only ribs.
+
+### Fyrskär
+
+Already decided. The south edge. Only Kvackholmen to the north. The Great Lighthouse, the repair, and the spared crab at its foot once the light is lit. There is no puzzle on this island. Goal 10 is the repair. The crab, on the spare branch, is a picture. The amber here is the same mineral as on Glitterbyxan, in a smaller amount. The tower was not built of it.
+
+### What the developer draws
+
+The new places are the seam on Glitterbyxan, the east face on Gruvliga skäret, the blank stone on Klurskär, the three shells above the cave on Nypö, the back of the sign on Trollö, the lashing on the well and on one rib, the tipped box on Sandlådan, the shell in the ring on Skvallerskär, the scratch on Varärjag, the stone duck on Kvackholmen, and the three bells on Skrothögen. How each one is solved, what it pays, and which of today's mechanics it uses, are in [quests.md](quests.md). The hint sentences there are a proposal. Do not rename `dimskar-2`. A new field on `g.fl` is enough for each puzzle. Absence means not solved.

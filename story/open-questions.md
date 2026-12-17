@@ -4,7 +4,9 @@ Decisions waiting for William and Cristian. Nothing in this file is canon. Canon
 
 Later the same day he closed most of what this file still had open. Only Slay pays the crab's 60 skärv. Kaparbrev and the kill bonuses apply only on Slay. A spared crab sits at the foot of the tower on Fyrskär once the light is lit, and that is the visible reminder of the choice. Later the same day the stones on Skvallerskär were given one spoken echo, a single whisper for the branch the keeper chose, so Slay's later trace is that whisper. The braziers came before the theft. The old keeper is visible as soon as Varärjag can be walked, against a rock of his own. The chief never appears, and the win text is left alone: the figure on Varärjag is the nod. Many more fogkins come on Varärjag at night than on any other island, before the light and after it, and after the light that island is the one place they still come. That is a second exception. Sylttoppen is decided the same day: the old keeper's lingonberry jar, the capercaillie that waits by it, the hit that sends that bird away, and the six hostile birds that settle afterwards. Questions that were open and are now decided are marked below, and the options are kept as history. Later the same day he decided Skvallerskär. A ring of hollow stones stands there. Only the wind speaks through them, and it carries gossip from the other islands. Nobody knows who raised the stones. The fog does not speak there. One whisper each for Spare and for Slay is canon as a beat. The other lines, and how they are heard, are still proposals in [dialogue/skvallerskar.md](dialogue/skvallerskar.md). The open points are section 14.
 
-Still open: the hint on the keeper's sign (section 3; William skipped it, so it stays as it was), the small lore in section 4, and the developer inconsistencies in section 5 and section 11. The coins and the kill bonuses are no longer part of section 11. They are decided in 2c. On Sylttoppen, still open: whether the jar can be taken, what the keeper's mark looks like, and whether the flock's line is a first-visit toast or a morning toast (section 13). The day count is decided, in 13g: the counter is `g.dag`, and the capercaillie countdown and the flock's return use it. On Skvallerskär, still open (section 14): how a whisper is heard, whether a wind direction picks the line, and whether one whisper plays once after the light, with no loot. The recommendation is still to inspect in the ring, once per `g.dag`, with no wind compass. Who raised the stones, the fog at night, and the crab echo are decided. Proposed wording is still not locked: the logbook page, the claw marks, the two thoughts, the first step onto Varärjag, the inspect line for the crab at the tower, the four Sylttoppen lines, the two crab whispers, and the other Skvallerskär lines. The ring, the stones' secret, the wind as the only voice, and the fact of the two echoes are canon. The other whispers are not.
+Later the same day he accepted the atlas. The themes, the five eras and all twelve puzzles are decided, in section 15. Canon lives in [world.md](world.md), under **The archipelago**, and the puzzle structure lives in [quests.md](quests.md). Trollö's origin was not part of that decision. It stays in section 4.
+
+Still open: the hint on the keeper's sign (section 3; William skipped it, so it stays as it was), the small lore in section 4, including where the troll came from, and the developer inconsistencies in section 5 and section 11. The coins and the kill bonuses are no longer part of section 11. They are decided in 2c. On Sylttoppen, still open: whether the jar can be taken, what the keeper's mark looks like, and whether the flock's line is a first-visit toast or a morning toast (section 13). The day count is decided, in 13g: the counter is `g.dag`, and the capercaillie countdown and the flock's return use it. On Skvallerskär, still open (section 14): how a whisper is heard, whether a wind direction picks the line, and whether one whisper plays once after the light, with no loot. The recommendation is still to inspect in the ring, once per `g.dag`, with no wind compass. Who raised the stones, the fog at night, and the crab echo are decided. Proposed wording is still not locked: the logbook page, the claw marks, the two thoughts, the first step onto Varärjag, the inspect line for the crab at the tower, the four Sylttoppen lines, the two crab whispers, the other Skvallerskär lines, and the twelve puzzle hints. The ring, the stones' secret, the wind as the only voice, the fact of the two echoes, the island themes, the deep history and the puzzle structures are canon. The hint sentences are not.
 
 Each question has options and a recommendation. This branch does not change the game.
 
@@ -751,3 +753,113 @@ The notes below are the question as it stood. They are history. They are not a s
 **Recommendation at the time.** Option 1 until the echo was wanted.
 
 **What was chosen.** Option 2. Both echoes, once each, only the branch the keeper chose. Option 1 and option 3 were not chosen. The first wording of section 2d, that the tower was the only memory and that Slay left no trace, is revised by this.
+
+## 15. The archipelago atlas
+
+**Decided by William on 2026-12-17.** The themes, the deep history and all twelve puzzles. Canon lives in [world.md](world.md), under **The archipelago**. The puzzle structure lives in [quests.md](quests.md). The hint lines stay a proposal. Trollö's origin was not decided. It stays in section 4. This branch does not change the game.
+
+The notes below are the questions as they stood. They are history. They are not a second canon.
+
+### a. Glitterbyxan
+
+1. **Kept sunlight.** Amber is the day's warmth, still in the sand. It is not the lens, and it is not a skärv. The name is the sailors' joke. The island is not drawn as a pair of trousers.
+2. **Only the joke.** Amber stays a mineral.
+3. **Old resin.** A midden of pines that are gone.
+
+**What was chosen.** Option 1.
+
+### b. Gruvliga skäret
+
+1. **Iron for the tower.** No named carriers. The dread is the quiet of a quarry.
+2. **Only the dread.** No link to Fyrskär.
+3. **Coal first.** The iron is incidental.
+
+**What was chosen.** Option 1.
+
+### c. Kvackholmen
+
+1. **They do not fear the fog.** They still fear feet. They have no lines.
+2. **A thatch island.** The ducks have no opinion about fog.
+3. **A ford.** Colour only. The game has no shallow water.
+
+**What was chosen.** Option 1.
+
+### d. Sandlådan
+
+1. **A nursery.** Young crabs from Nypö's shore practice in the soft sand. A tipped box has no owner.
+2. **Glass sand.** The beach is where the tower's glass begins.
+3. **The name is only a joke.** No box and no kinship.
+
+**What was chosen.** Option 1, together with (g).
+
+### e. Skrothögen
+
+1. **Wrecks from the dark years.** Ribs with no names. Not the old keeper's boat, and not the sailor who was not chosen as the thief.
+2. **A smith's heap.** No boats.
+3. **A second quarry.** No story.
+
+**What was chosen.** Option 1.
+
+### f. Klurskär
+
+1. **A polite trick.** A fifth stone with no shape sits outside the circle and is not a `runa`.
+2. **A listening island.** The stones hum.
+3. **No extra mood.** The four stones are the whole island.
+
+**What was chosen.** Option 1. Who carved the sign on Skvallerskär stays section 4.
+
+### g. The young crabs
+
+1. **They drift from Nypö's shore to Sandlådan.** They are not the Old Crab's young.
+2. **Same animal, no journey.**
+3. **The Old Crab's young.**
+
+**What was chosen.** Option 1.
+
+### h. Amber
+
+1. **Kept sunlight.** Not a piece of the lens. A skärv stays a coin, as section 4 recommends.
+2. **Ordinary amber.**
+3. **A shard of the lighthouse.**
+
+**What was chosen.** Option 1.
+
+### i. Who built the Great Lighthouse?
+
+1. **Leave the builders unnamed.**
+2. **The old keeper built it.**
+3. **Name a crew.**
+
+**What was chosen.** Option 1. The old keeper kept the light. He did not raise the tower.
+
+### j. Which puzzles to keep
+
+1. **Keep all twelve.**
+2. **Keep nine.** Drop the east face, the fifth stone and the turned shell.
+3. **Drop the night scratch on Varärjag and the shell in the ring.**
+
+**What was chosen.** Option 1. The structure is canon. The hint wording is not. Fyrskär has no puzzle. That was part of the same decision.
+
+### k. The wet scratch and the neat heather
+
+1. **Keep both inside the twelve.** The scratch is a bird's foot, not a letter. The heather was not planted by the old keeper.
+2. **Cut both.**
+3. **Keep them as coins only,** with no picture in the lore.
+
+**What was chosen.** Option 1. They are puzzles 11 and 7.
+
+### l. The deep history
+
+1. **Five eras.** Builders unnamed. Nothing older than about a hundred years.
+2. **A named age before the tower.**
+3. **No deep history.** The island entries are enough.
+
+**What was chosen.** Option 1. The hundred years are the years the beam swept into the cave. "Always", in the lighthouse sentence, is that span.
+
+### Where the troll came from
+
+**Not decided.** Section 4 still holds it. The atlas calls Trollö the sleeper and stops there. Do not write an origin into [world.md](world.md) from this section.
+
+## 16. Mismatches
+
+A separate cleanup handles the mismatches between the story files and the game. They are not corrected in this decision, and they are not listed here.
