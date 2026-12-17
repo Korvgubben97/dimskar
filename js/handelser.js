@@ -15,6 +15,7 @@ function hitObj(o,kedja,m=1){
     if(o.hp<=0){rem(M,o);const pa=M==over?plotAt(o.x,o.y):null,bod=pa&&{ved:finns('vedbod',pa),granit:finns('stenbod',pa)};if(bod)bod.malm=bod.kol=bod.granit;
       for(const k in n.d){const c=RI(...n.d[k])+(bod?.[k]&&!(o.t=='jarn'&&k=='granit')?1:0)+(random()<V('plockare',[.5,.7,.9])?1:0)+(random()<utr('samla')?1:0);for(let i=0;i<c;i++)dropIt(k,cx,cy)}
       for(const k in n.sall||{})if(random()<n.sall[k]){dropIt(k,cx,cy);bits(cx,cy-8,'#b9f0c4',18);pop(cx,cy-22,NAME[k]+'!','#b9f0c4');tune([659,880,1175])}
+      if(n.s&&random()<FYNDCHANS)sallsyntFynd(o,cx,cy);
       if(has('skordefest')&&(g.st.fall=(g.st.fall||0)+1)%(harKombo('skordemane')&&P.full?5:15)==0){for(const k in n.d)for(let i=RI(...n.d[k])*2;i--;)dropIt(k,cx,cy);if(harKombo('guldskord'))for(let i=6;i--;)dropIt('skarv',cx,cy);pop(cx,cy-22,tr('feast'),'#ffd65c');tune([523,659,784,1047]);ringar.push({x:cx,y:cy,t:0,r:22,c:'255,214,92'})}
       xp(n.xp);if(random()<V('fynd',[.1,.15,.2]))for(let i=2;i--;)dropIt('skarv',cx,cy);if(random()<V('gava',[.15,.22,.3])){g.en=min(100,g.en+6);pop(cx,cy-20,tr('energy',6),'#b9f0c4')}if(has('skordare')&&!kedja){ringar.push({x:cx,y:cy,t:0,r:30,c:'150,225,110'});ton(260,.18,.12,'triangle',120);for(let j=-2;j<3;j++)for(let i=-2;i<3;i++){const q=at(o.x+i,o.y+j);if(q&&q!=o&&NODE[q.t]&&g.tool>=(NODE[q.t].tier||0))hitObj(q,1,2)}}bits(cx,cy-6,COL[o.t],12);ton(420,.12,.1,'triangle',700);
       if(o.secret){put(M,o.x,o.y,{t:'kista',id:'hem2'});msg(tr('secret'));tune([392,523,659])}}}
@@ -24,6 +25,13 @@ function hitObj(o,kedja,m=1){
   else if(o.t=='runa'&&!g.fl.runes){const s=g.fl.rs||(g.fl.rs=[]);if(s.includes(o.n))return;s.push(o.n);ton([392,494,587,740][o.n],.5,.16,'sine');if(s.some((v,i)=>v!=ORDER[i])){if(s.length==4||s[s.length-1]!=ORDER[s.length-1])setTimeout(()=>{g.fl.rs=[];msg(tr('runesOff'));ton(160,.3,.1,'square',80)},500)}else if(s.length==4){g.fl.runes=1;for(const q of over.obj.values())if(q.id=='rk')q.lock=0;msg(tr('runesOn'));tune([523,659,784,1047,1319])}}
   else if(o.t=='skal'&&!g.fl.g2){for(const q of cave.obj.values())if(q.t=='skal'&&abs(q.n-o.n)<=1)q.on=!q.on;ton(500,.15,.12,'sine',800);if([...cave.obj.values()].every(q=>q.t!='skal'||q.on)){g.fl.g2=1;gates();msg(tr('gate'))}}
 }
+/* sällsynta fynd när spelaren fäller träd eller sten för hand (3 %). Räknas inte med plockare, samla, vedbod, skördefest eller fynd.
+   Bärnsten bara om man har stenhacka eller redan hittat bärnsten, annars blir öarna dyrare i förtid (landMat i varld.js) */
+let FYNDCHANS=.03;
+function sallsyntFynd(o,cx,cy){const bs=g.tool>=1||g.st.barnsten,L=TRAD.has(o.t)?[['honung',2,5],['trollved',1,2],['runsten',0,3]]:[[bs?'barnsten':'malm',bs?1:2,4],['malm',2,3],['runsten',0,3]];
+  let r=random()*L.reduce((s,v)=>s+v[2],0);const[k,c]=L.find(v=>(r-=v[2])<0)||L[0];
+  if(k=='runsten'){const N=NODE[o.t].xp*5;xp(N);pop(cx,cy-30,tr('runsten',N),'#ffe36b')}else{for(let i=c;i--;)dropIt(k,cx,cy);pop(cx,cy-30,NAME[k]+'!','#ffe36b')}
+  bits(cx,cy-8,'#ffe36b',24);tune([784,988,1319]);ringar.push({x:cx,y:cy,t:0,r:22,c:'255,227,107'})}
 function gates(){for(const o of cave.obj.values())if(o.t=='grind')o.open=g.fl['g'+o.id];tune([196,262,330],'square')}
 const HITTABLE=o=>o&&(NODE[o.t]||o.t=='odl'&&o.gr>=2||o.t=='nat'&&o.n>0||o.t=='bikupa'&&o.h>0||o.t=='runa'&&!g.fl.runes||o.t=='skal'&&!g.fl.g2);
 /* Saker man kan använda. Texten som visas står i sprak.js (use.…) */
@@ -32,7 +40,7 @@ function scan(test,rng){let b=null,bs=1e9;const px=P.x/TS,py=(P.y-4)/TS,dx=[0,0,
 const mouseTile=()=>[floor((mouse.x/Z+view.x)/TS),floor((mouse.y/Z+view.y)/TS)];
 function target(){if(P.valt&&at(P.valt.x,P.valt.y)==P.valt&&hypot(P.valt.x+1-P.x/TS,P.valt.y+1-(P.y-4)/TS)<2.8)return P.valt;if(mouse.on&&!touch){const[x,y]=mouseTile(),o=x>=0&&y>=0&&x<M.w&&y<M.h&&at(x,y);if(kanVacka(o)&&hypot(o.x+1-P.x/TS,o.y+1-(P.y-4)/TS)<2.8)return o;if(HITTABLE(o)&&hypot(o.x+.5-P.x/TS,o.y+.5-(P.y-4)/TS)<2.4)return o}return scan(HITTABLE,1.75)}
 function swing(){
-  if(P.sw>0||build)return;P.sw=(g.en>0?.3:.5)*(has('vrede')&&g.hp<=2?V('vrede',[.6,.5,.4]):1)/(1+.06*(P.rytm||0));const ork=(V('uthallig',[.22,.18,.14],.45))*(1-min(.8,utr('ork')));P.hitT=.1;const t=target(),e=M.en.filter(e=>hypot(e.x-P.x,e.y-P.y)<(e.t=='boss'||e.t=='troll'?38:28)).sort((a,b)=>hypot(a.x-P.x,a.y-P.y)-hypot(b.x-P.x,b.y-P.y))[0];P.tg=t;if(e)P.vap=time;else if(t)P.vap=-9;if(e)face(e.x-P.x,e.y-P.y);else if(t){const dx=t.x+t.w/2-P.x/TS,dy=t.y+t.w/2-(P.y-4)/TS;face(dx,dy)}else if(mouse.on&&mouse.down&&!touch)face(mouse.x/Z+view.x-P.x,mouse.y/Z+view.y-P.y+6);if(g.en>0&&g.en<=ork)msg(tr(touch?'tiredTouch':'tired'));g.en=max(0,g.en-ork);ton(700,.05,.03,'sawtooth',300)}
+  if(P.sw>0||build)return;P.sw=(g.en>0?.3:.5)*(has('vrede')&&g.hp<=2?V('vrede',[.6,.5,.4]):1)/(1+.06*(P.rytm||0));const ork=(V('uthallig',[.22,.18,.14],.45))*(1-min(.8,utr('ork')));P.hitT=.1;/* ett nytt tryck medan fönstret är öppet blir ett perfekt slag */P.perf=P.tryck&&P.fon>0?1:0;if(P.perf)P.fon=0;const t=target(),e=M.en.filter(e=>hypot(e.x-P.x,e.y-P.y)<(e.t=='boss'||e.t=='troll'?38:28)).sort((a,b)=>hypot(a.x-P.x,a.y-P.y)-hypot(b.x-P.x,b.y-P.y))[0];P.tg=t;/* Flyt: 50 % snabbare hugg mot träd och sten */if(P.flyt>0&&t&&NODE[t.t])P.sw/=1.5;if(e)P.vap=time;else if(t)P.vap=-9;if(e)face(e.x-P.x,e.y-P.y);else if(t){const dx=t.x+t.w/2-P.x/TS,dy=t.y+t.w/2-(P.y-4)/TS;face(dx,dy)}else if(mouse.on&&mouse.down&&!touch)face(mouse.x/Z+view.x-P.x,mouse.y/Z+view.y-P.y+6);if(g.en>0&&g.en<=ork)msg(tr(touch?'tiredTouch':'tired'));g.en=max(0,g.en-ork);ton(700,.05,.03,'sawtooth',300)}
 const face=(x,y)=>{if(abs(x)>=abs(y)){P.d=2;P.f=x<0}else P.d=y<0?1:0};
 /* skada en fiende och knuffa den bort från (x,y) */
 function skada(e,d,x,y){if(e.still)return;if(e.t=='gtjader'){tjaderFlyger(e);return}e.hp-=d;e.hit=.15;const ex=e.x-x,ey=e.y-y,l=hypot(ex,ey)||1,k=e.t=='boss'?20:e.t=='troll'?6:e.t=='dimvarg'?60:130;e.kx=ex/l*k;e.ky=ey/l*k;pop(e.x,e.y-16,''+d,'#ffe36b');ton(220,.08,.14,'square',110);if(e.hp<=0){if(e.t=='boss')krabbStilla(e);else die(e)}}
@@ -51,7 +59,11 @@ function efterSlag(){
   if(has('rytm')){P.rytm=min(10,(P.rytm||0)+1);P.rytmT=1.5;if(P.rytm==10&&!P.full){P.full=1;pop(P.x,P.y-26,tr('rhythm'),'#b9e07a');ton(880,.12,.1,'triangle',1320)}}
   if(has('blixt')&&random()<.2||harKombo('fenrir')&&raseri()){const t=P.tg&&!M.en.some(e=>e.hit>0)?[(P.tg.x+.5)*TS,(P.tg.y+.4)*TS]:[P.x,P.y-6];kastaBlixt(...t)}
   if(has('ragnarok')&&(P.slag=(P.slag||0)+1)>=10){P.slag=0;ringar.push({x:P.x,y:P.y,t:0});shake=.35;pop(P.x,P.y-28,tr('quake'),'#ffe36b');ton(70,.6,.3,'sawtooth',28);ton(140,.35,.2,'square',40);for(const m of inom(P.x,P.y-4,52))m.o?at(m.o.x,m.o.y)==m.o&&hitObj(m.o,1,3):skada(m.e,vkraft()*3,P.x,P.y)}}
-function strike(){const dx=[0,0,P.f?-1:1][P.d],dy=[1,-1,0][P.d];let any=0;const runt=has('virvel');for(const e of[...M.en]){const r=(e.t=='boss'||e.t=='troll'?36:25)+(runt?9:0),ex=e.x-P.x,ey=e.y-P.y;if(hypot(ex,ey)<r&&(runt||ex*dx+ey*dy>-10)){let d=vkraft()*(V('slag',[2,2.5,3],1));any=1;skada(e,d,P.x,P.y)}}if(!any&&P.tg&&at(P.tg.x,P.tg.y)==P.tg){any=1;hitObj(P.tg);eko(P.tg)}if(any)efterSlag();if(has('stormvind'))vindpust(dx,dy)}
+function strike(){const dx=[0,0,P.f?-1:1][P.d],dy=[1,-1,0][P.d];let any=0;const runt=has('virvel');for(const e of[...M.en]){const r=(e.t=='boss'||e.t=='troll'?36:25)+(runt?9:0),ex=e.x-P.x,ey=e.y-P.y;if(hypot(ex,ey)<r&&(runt||ex*dx+ey*dy>-10)){let d=vkraft()*(V('slag',[2,2.5,3],1));any=1;skada(e,d,P.x,P.y)}}if(!any&&P.tg&&at(P.tg.x,P.tg.y)==P.tg){any=1;if(NODE[P.tg.t])perfektHugg(P.tg);else hitObj(P.tg);eko(P.tg)}if(any)efterSlag();if(has('stormvind'))vindpust(dx,dy)}
+/* tajmningshugg: ett perfekt slag ger dubbel skada, fem i rad ger Flyt i 10 sekunder */
+function perfektHugg(o){if(!P.perf||g.tool<(NODE[o.t].tier||0)){hitObj(o);P.serie=0;return}
+  const cx=(o.x+o.w/2)*TS,cy=(o.y+o.w/2)*TS;hitObj(o,0,2);P.serie++;pop(cx,cy-18,tr('perfekt'),'#ffe36b');shake=.08;ton(990,.06,.1,'triangle',1480);
+  if(P.serie>=5){P.flyt=10;P.serie=0;pop(P.x,P.y-30,tr('flyt'),'#ffe36b');tune([659,880,1175]);ringar.push({x:P.x,y:P.y,t:0,r:30,c:'255,227,107'})}}
 /* Stormvind: en vindpust tre rutor framåt som träffar träd, sten och fiender. Tromben blåser åt fyra håll, Åskvinden slutar med en blixt */
 function vindpust(dx,dy){const tx=floor(P.x/TS),ty=floor((P.y-4)/TS),dirs=harKombo('tromb')?[[1,0],[-1,0],[0,1],[0,-1]]:[[dx,dy]];
   for(const[a,b]of dirs){for(let k=1;k<=3;k++){const x=tx+a*k,y=ty+b*k,o=at(x,y),px=(x+.5)*TS,py=(y+.5)*TS;if(M==over&&!owned(plotAt(x,y)))break;if(o&&o!=P.tg&&NODE[o.t]&&g.tool>=(NODE[o.t].tier||0))hitObj(o,1);
