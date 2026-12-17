@@ -2,11 +2,13 @@
 
 The ring is canon, decided by William on 2026-12-17. It is not on screen yet. The full telling is in [world.md](../world.md), under **Skvallerskär**.
 
-A ring of hollow stones stands on the island. The wind whistles through them and carries gossip and whispers from the other islands. That is the source of the voices. The weathered sign stays as it is. It is still read with "Läs" / "Read", and it still holds the rune order. The ring does not say who carved that sign, and it does not say who raised the stones.
+A ring of hollow stones stands on the island. The wind whistles through them and carries gossip and whispers from the other islands. That is the source of the voices. The weathered sign stays as it is. It is still read with "Läs" / "Read", and it still holds the rune order. The ring does not say who carved that sign. Who raised the stones is decided just below.
 
-The whispers, and the way of hearing them, are a proposal. William has not locked the commas. The game does not read this file. A line here reaches the player only after it is also written into the game. Island names stay Swedish in both languages. Each whisper is at most about two short lines on screen. There are twelve whispers. The quiet line is only what the ring says when the keeper has already listened today.
+**Decided by William on 2026-12-17.** Nobody knows who raised the stones. Do not name a raiser. Only the wind speaks through them. The fog does not, by night or by day. There is no fog line.
 
-Four of the twelve wait on an open question: the two crab lines, the night line from the fog, and the once-only line. They are marked. They are not to be built until William and Cristian choose. The reasons are in [open-questions.md](../open-questions.md), section 14.
+**Decided by William on 2026-12-17.** The stones carry one spoken echo of the crab choice. Spare has one whisper, and Slay has one whisper. Each plays once, and only the branch the keeper chose is heard. The beats are canon. The sentences are a proposal. William has not locked the commas.
+
+How the keeper hears a whisper, one listen per day, and one extra whisper after the light, are still proposals. The game does not read this file. A line here reaches the player only after it is also written into the game. Island names stay Swedish in both languages. Each whisper is at most about two short lines on screen. The quiet line is only what the ring says when the keeper has already listened today.
 
 ## What is already on the island
 
@@ -20,9 +22,9 @@ The keeper is not speaking these lines. No one is standing in the ring. The old 
 
 The keeper stands in the ring and uses "Undersök" / "Inspect". That is the same prompt as the old keeper, the jar and the crab at the tower. It is not the sign's prompt. One whisper per in-game day. The day is `g.dag` in `js/spara.js`. It increases when `g.day` wraps, and again when the keeper sleeps (`sova`). A second listen on the same `g.dag` gets the quiet line, and nothing else.
 
-The day's line is chosen from the table whose condition is true. A line the keeper has never heard waits ahead of one they have heard, with three exceptions that go to the front the day they become true: the grudge, the crab echo (if it is allowed), and the once-only stones. Those three never play a second time. The others may come back on a later day. When nothing unheard is waiting, take the next line that may repeat. If the lens is still missing, and yesterday's line was not the Nypö line, prefer Nypö, so the hint comes back without being the only thing the island ever says.
+The day's line is chosen from the table whose condition is true. A line the keeper has never heard waits ahead of one they have heard. Two go to the front the day they become true, and they never play a second time: the grudge, and the crab echo for the branch the keeper chose. The once-only stones do the same, if that proposal is taken. The others may come back on a later day. When nothing unheard is waiting, take the next line that may repeat. If the lens is still missing, and yesterday's line was not the Nypö line, prefer Nypö, so the hint comes back without being the only thing the island ever says.
 
-Night, for the fog line only, is `night()` above 0.6 in `js/simulering.js`. That is the same threshold the fogkins use. The game has no wind direction. The proposal does not add one.
+The hour does not choose a line. The game has no wind direction. The proposal does not add one, and it does not add a night rule.
 
 A new field on `g.fl` is enough: the day last heard, and which once-lines have played. Absence means not yet, so an old save still loads. Do not rename the save key `dimskar-2`. Do not treat `g.fl.boss` on its own as Slay. A save from before the choice can have that flag, and it has no `g.fl.krabba`.
 
@@ -53,36 +55,32 @@ The Varärjag line is not "Ljuset når även Varärjag." / "The light reaches Va
 
 The Nypö line is a hint toward the cave. It is not one of the three clues. It does not say that the beam gave no rest, that the shell braziers failed, or that the crab grew lonely. "Den ville bara ha lite ljus." / "It only wanted a little light." is not used.
 
-## Whispers that wait
+## The spoken echo of the crab
 
-These are proposals in the same voice. The crab lines and the fog line meet a decision already written down. The once-only line is true only if nobody knows who raised the stones. Do not build any of them until section 14 says yes.
+**Decided by William on 2026-12-17.** One whisper, once, for the branch the keeper chose. Spare is not praised. Slay is not scolded. Neither line says the crab sits at the tower. That picture stays on Fyrskär, and only after the light, and only on Spare. The tower crab is the visible reminder. These lines are the spoken one. There is no epilogue, and the win text does not change.
 
-**The crab, after Spare.** Would play once, when `g.fl.krabba` is `skona`. It does not say that the crab sits at the tower. That picture is still found on Fyrskär, and only after the light.
+A save with `g.fl.boss` and no `g.fl.krabba` hears neither line. That save took the old ending. It is not Slay.
+
+**Proposed wording.** That each line plays once, on its own branch, is canon. These sentences are a proposal, not a lock from William on the commas.
+
+Spare, when `g.fl.krabba` is `skona`:
 
 | Swedish | English |
 | --- | --- |
 | Någon på Nypö såg Gammelkrabban krypa undan. | Someone on Nypö saw the Old Crab creep away. |
 
-**The crab, after Slay.** Would play once, when `g.fl.krabba` is `doda`. It does not play for a save that only has `g.fl.boss`.
+Slay, when `g.fl.krabba` is `doda`:
 
 | Swedish | English |
 | --- | --- |
 | På Nypö är grottan tyst. Gammelkrabban är borta. | On Nypö the cave is quiet. The Old Crab is gone. |
 
-Canon today says the spared crab at the foot of the tower is the only memory of the choice, and that Slay leaves no later trace. There is no epilogue line. These two whispers would be a second memory. They are not preachy on purpose: Spare is not praised, and Slay is not scolded. They still need an exception, written into [world.md](../world.md), before they are used. Until then they stay here so they are not put in the game by accident.
+## Still a proposal
 
-**The fog, at night, before the light.** Would be eligible when `night()` is above 0.6 and `g.fl.win` is unset. It would stop once the lighthouse is lit. It is not a fogkin speaking.
-
-| Swedish | English |
-| --- | --- |
-| Havet andas genom stenarna. Orden är bara dimma. | The sea breathes through the stones. The words are only fog. |
-
-Canon says the wind, carrying the other islands, is the source of the voices. The sea breathing fog is already true of Dimskär. A voice that is the fog itself would be a second source. Fogkins are scraps of fog, not a people, and they have no lines. This whisper needs a yes before it is used.
-
-**Once only, after the light.** Would play a single time, when `g.fl.win` is set, and then never again. No item. No hidden chest. Not the old keeper's voice. He does not speak.
+**Once only, after the light.** Would play a single time, when `g.fl.win` is set, and then never again. No item. No hidden chest. Not the old keeper's voice. He does not speak. Whether it plays is still open, in [open-questions.md](../open-questions.md), section 14d. It agrees with the decision that nobody knows who raised the stones. If that proposal is turned down, the stones still keep the secret. They just never say so.
 
 | Swedish | English |
 | --- | --- |
 | Stenarna minns inte vem som reste dem. De minns bara vinden. | The stones do not remember who raised them. They only remember the wind. |
 
-This line is the recommendation only if nobody knows who raised the stones. If a raiser is named later, do not use it. It would be a lie.
+**Decided by William on 2026-12-17:** nobody knows who raised the stones, so this sentence would be true. Whether the stones ever say it is still open. Do not name a raiser in its place.
