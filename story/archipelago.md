@@ -4,7 +4,7 @@ Decided by William on 2026-12-17. The atlas was accepted. The canon text is in [
 
 The builders of the lighthouse stay unnamed. Nothing in that history is older than about a hundred years. Trollö's origin was not decided. It stays in [open-questions.md](open-questions.md), section 4.
 
-The twelve puzzles are in [quests.md](quests.md). Their structure is canon. The hint lines are still a proposal.
+The twelve puzzles are in [quests.md](quests.md). Their structure is canon. The hint lines are still a proposal. A payoff that would lead on from them is a proposal in that same file. It is not canon.
 
 Skvallerskär's ring is canon in [world.md](world.md), under **Skvallerskär**. This file does not tell it again. The options that were not chosen for the other islands are in [open-questions.md](open-questions.md), section 15.
 
