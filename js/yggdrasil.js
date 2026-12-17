@@ -85,7 +85,7 @@ function yggRita(){
      <small>${n.rang?`<span class="yrang">${tr('rang')[n.rang]}</span> `:''}${n.b?yBonusText(n.b):yText(s[2],r,n.max>1)}</small>
      ${n.max>1?`<span class="ysteg">${[...Array(n.max)].map((_,i)=>`<i class="${i<r?'p':''}"></i>`).join('')} ${tr('ySteg',r,n.max)}</span>`:''}</div>
      <button class="yplus" data-y="plus" ${yKan(yVald)?'':'disabled'} aria-label="${tr('yPlus')}">+</button>`;
-  yE.innerHTML=`${vikHuvud('yh','Yggdrasil','data-y="stang"')}<div class="yrad"><span class="ypts ${g.sp?'har':''}">${tr('yPts',g.sp)}</span><span class="yrot">${tr('yRotter',yRotter(),yAlla)}</span><button data-y="kombo" aria-pressed="${yKombo}">${tr('kombo')}</button></div>
+  yE.innerHTML=`${vikHuvud('yh','Yggdrasil','data-y="stang"')}<div class="yrad"><span class="ypts ${g.sp?'har':''}">${nr(tr('yPts',g.sp))}</span><span class="yrot">${nr(tr('yRotter',yRotter(),yAlla))}</span><button data-y="kombo" aria-pressed="${yKombo}">${tr('kombo')}</button></div>
     <div class="yv"><div class="yw" style="transform:translate(${yVy.x}px,${yVy.y}px) scale(${yVy.s})"><svg viewBox="0 0 ${YW} ${YW}" width="${YW}" height="${YW}" aria-hidden="true"><g class="bak">${bak}</g><g class="lank">${linjer}</g></svg>${noder}</div></div>
     <div class="ykort">${kort}</div>${yKombo?`<div class="ykombo">${komboHtml()}</div>`:''}<p class="ytips">${tr(touch?'yTipsTouch':'yTipsMus')}</p>`}
 const yFlytta=()=>{const w=yE.querySelector('.yw');if(w)w.style.transform=`translate(${yVy.x}px,${yVy.y}px) scale(${yVy.s})`};

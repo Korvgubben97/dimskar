@@ -1,6 +1,6 @@
 /* ========== START: mätare, spelloop och uppstart ========== */
 let hpS='';
-function hud(){if(!dirty)return;dirty=0;const m=maxHp(),s=g.hp+'/'+m;if(s!=hpS){hpS=s;$('hp').innerHTML=Array.from({length:m},(_,i)=>`<img alt="" src="${URL_[i<g.hp?'hj':'hjt']}">`).join('')}$('xp').style.width=g.xp/need()*100+'%';$('lv').textContent=tr('hud.level',g.lv,SK[klass()]?.[0]);$('qt').textContent=touch?QU[g.q][0].replace(tr('holdMouse'),tr('holdTouch')):QU[g.q][0];$('coin').innerHTML=img('skarv')+g.c;$('dag').textContent=tr('dayN',g.dag||1);$('coin').dataset.namn=tr('skarvNamn');
+function hud(){if(!dirty)return;dirty=0;const m=maxHp(),s=g.hp+'/'+m;if(s!=hpS){hpS=s;$('hp').innerHTML=Array.from({length:m},(_,i)=>`<img alt="" src="${URL_[i<g.hp?'hj':'hjt']}">`).join('')}$('xp').style.width=g.xp/need()*100+'%';$('lv').textContent=tr('hud.level',g.lv,SK[klass()]?.[0]);$('qt').textContent=touch?QU[g.q][0].replace(tr('holdMouse'),tr('holdTouch')):QU[g.q][0];$('coin').innerHTML=img('skarv')+nr(g.c);$('dag').innerHTML=nr(tr('dayN',g.dag||1));$('coin').dataset.namn=tr('skarvNamn');
   $('mini').innerHTML=Object.keys(NAME).filter(k=>count(k)).slice(0,9).map(k=>`<span data-namn="${NAME[k]}">${img(k)}${count(k)}</span>`).join('');$('pts').hidden=!g.sp;$('pts').textContent=g.sp;$('pts').className=storVantar()?'mil':'';if(panel)draw()}
 /* namnet på en resurs syns i en lapp när man hovrar med musen eller håller fingret på ikonen */
 {const lapp=$('namnlapp');let tid=0;
@@ -19,7 +19,7 @@ function borja(){started=true;$('start').hidden=true;$('hud').hidden=false;dirty
 /* Startskärmen: tre sparplatser. Den senast spelade laddas i bakgrunden. */
 const VALD='dimskar-plats',info=n=>{try{return JSON.parse(localStorage.getItem(nyckel(n)))?.g||null}catch(e){return null}};
 let laddad=0,radera=0;
-function visaPlatser(){$('slots').innerHTML=[1,2,3].map(n=>{const s=info(n);return`<div class="slot"><b>${tr('slot',n)}</b><small>${s?tr('slotInfo',s.lv,s.own.length,round(s.t/60)):tr('slotEmpty')}</small><div class="sb"><button id="plats${n}" data-p="${n}">${tr(s?'start.cont':'start.new')}</button>${s?`<button class="del" data-del="${n}">${tr(radera==n?'slotSure':'slotDelete')}</button>`:''}</div></div>`}).join('')}
+function visaPlatser(){$('slots').innerHTML=[1,2,3].map(n=>{const s=info(n);return`<div class="slot"><b>${nr(tr('slot',n))}</b><small>${s?tr('slotInfo',s.lv,s.own.length,round(s.t/60)):tr('slotEmpty')}</small><div class="sb"><button id="plats${n}" data-p="${n}">${tr(s?'start.cont':'start.new')}</button>${s?`<button class="del" data-del="${n}">${tr(radera==n?'slotSure':'slotDelete')}</button>`:''}</div></div>`}).join('')}
 $('slots').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.del){const n=+b.dataset.del;if(radera!=n){radera=n;visaPlatser();return}radera=0;try{localStorage.removeItem(nyckel(n))}catch(x){}if(laddad==n){laddad=0;fresh()}visaPlatser();return}
   const n=+b.dataset.p,ny=!info(n);plats=n;try{localStorage.setItem(VALD,n)}catch(x){}if(ny)fresh();else if(laddad!=n&&!load())fresh();laddad=n;go(ny)};

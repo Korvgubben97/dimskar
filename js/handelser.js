@@ -1,6 +1,6 @@
 /* ========== HÄNDELSER ========== */
 const pop=(x,y,s,c='#fff')=>fl.push({x,y,s,c,t:0});
-function msg(s){const e=$('msg');e.textContent=s;e.classList.remove('on');e.offsetWidth;e.classList.add('on')}
+function msg(s){const e=$('msg');e.innerHTML=nr(s);e.classList.remove('on');e.offsetWidth;e.classList.add('on')}
 const bits=(x,y,c,n=6)=>{for(let i=0;i<n;i++)fx.push({x,y,vx:R(-45,45),vy:R(-70,-15),c,t:R(.3,.6),s:RI(1,2)})};
 function gain(k,n){g.inv[k]=count(k)+n;g.st[k]=(g.st[k]||0)+n;dirty=1}
 function xp(n){g.xp+=n*(1+utr('xp'));while(g.xp>=need()){g.xp-=need();g.lv++;g.sp+=2;g.hp=maxHp();msg(tr(storVantar()?'levelMil':'levelUp',g.lv));tune([523,659,784,1047])}dirty=1}

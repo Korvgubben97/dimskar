@@ -147,6 +147,8 @@ const FLAG={
 /* Vikingapanelens huvud, samma för alla menyer: drakhuvuden runt rubriken, knutband, runrad och en sköld med ett kryss som stänger (ordet Stäng finns kvar för skärmläsare).
    stang är knappens attribut, till exempel data-a="close" */
 const vikHuvud=(id,titel,stang)=>`<header class="vhuvud"><h2 id="${id}">${titel}</h2><button class="vstang" ${stang} data-ta="btn.close" aria-label="${tr('btn.close')}"><span class="sr" data-t="btn.close">${tr('btn.close')}</span></button></header>`;
+/* Siffror i pixeltypsnittet är svåra att läsa (5 ser ut som S). nr() lägger siffrorna i en text i <span class="nr">, som har ett tydligare typsnitt */
+const nr=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/\d+(?:[.,:]\d+)*/g,'<span class="nr">$&</span>');
 const langButtons=(a='')=>[['sv','SWE','Svenska'],['en','ENG','English']].map(([l,k,n])=>`<button data-lang="${l}" lang="${l}" aria-label="${k}, ${n}" aria-pressed="${l==lang}" ${a.replace('$',l)}>${FLAG[l]()}${k}</button>`).join('');
 $('lang').innerHTML=langButtons();
 

@@ -56,9 +56,11 @@ function render(){
   /* text i full upplösning */
   Y.setTransform(dpr,0,0,dpr,0,0);Y.clearRect(0,0,innerWidth,innerHeight);Y.textAlign='center';Y.lineJoin='round';
   /* text i världen: mörk halvgenomskinlig platta bakom och tjock kontur, så att den syns ovanpå figurer. Hålls innanför skärmkanterna */
-  const tx=(s,x,y,c,z,a=1)=>{Y.font=`700 ${z}px "Pixelify Sans","Atkinson Hyperlegible",sans-serif`;const w=Y.measureText(s).width,m=8;x=(x-view.x)*Z;y=(y-view.y)*Z;if(x<-w/2||x>innerWidth+w/2||y<0||y>innerHeight+z)return;x=cl(x,w/2+m,innerWidth-w/2-m);y=cl(y,z+m,innerHeight-m);
+  /* ord ritas i pixeltypsnittet och siffror i Atkinson Hyperlegible, så att 5 inte ser ut som S */
+  const PXF=z=>`700 ${z}px "Pixelify Sans","Atkinson Hyperlegible",sans-serif`,NRF=z=>`700 ${z}px "Atkinson Hyperlegible",sans-serif`;
+  const tx=(s,x,y,c,z,a=1)=>{const bit=String(s).split(/(\d+(?:[.,:]\d+)*)/).filter(Boolean).map(t=>{Y.font=/^\d/.test(t)?NRF(z):PXF(z);return[t,Y.font,Y.measureText(t).width]}),w=bit.reduce((v,b)=>v+b[2],0),m=8;x=(x-view.x)*Z;y=(y-view.y)*Z;if(x<-w/2||x>innerWidth+w/2||y<0||y>innerHeight+z)return;x=cl(x,w/2+m,innerWidth-w/2-m);y=cl(y,z+m,innerHeight-m);
     Y.globalAlpha=a*.55;Y.fillStyle='#140c06';Y.beginPath();Y.roundRect?Y.roundRect(x-w/2-6,y-z*.86,w+12,z*1.18,6):Y.rect(x-w/2-6,y-z*.86,w+12,z*1.18);Y.fill();
-    Y.globalAlpha=a;Y.lineWidth=6;Y.strokeStyle=INK;Y.strokeText(s,x,y);Y.fillStyle=c;Y.fillText(s,x,y);Y.globalAlpha=1};
+    Y.globalAlpha=a;Y.lineWidth=6;Y.strokeStyle=INK;Y.fillStyle=c;Y.textAlign='left';for(const steg of[0,1]){let bx=x-w/2;for(const[t,f,bw]of bit){Y.font=f;steg?Y.fillText(t,bx,y):Y.strokeText(t,bx,y);bx+=bw}}Y.textAlign='center';Y.globalAlpha=1};
   if(started){if(M==over)for(const p of plots)if(p&&!owned(p)&&adj(p)){tx(p.n.replace(/\u00ad/g,''),(p.x+.5)*PW*TS,(p.y+.47)*PH*TS,'#fff',24);tx(tr('cost',landCost()),(p.x+.5)*PW*TS,(p.y+.47)*PH*TS+26/Z,g.c>=landCost()?'#ffe36b':'#d6e4e4',19)}
     for(const f of fl)tx(f.s,f.x,f.y-f.t*12,f.c,17,min(1,(1.3-f.t)*3));
     if(!panel&&!build){const o=scan(o=>USE[o.t]&&!(o.t=='kista'&&o.open)&&!(o.t=='bo'&&o.tom)&&!['odl','nat','lykta'].includes(o.t),2.1);const tj=!o&&tjaderNara();if(tj)tx((touch?'':'E  ')+tr('use.syltburk'),tj.x,tj.y+14,'#ffe36b',17);if(o)tx((touch?'':'E  ')+tr(o.t=='troll'&&!o.sten&&count('svamp')?'use.trollMat':'use.'+o.t),(o.x+o.w/2)*TS,(o.y+o.w)*TS+14,'#ffe36b',17)}}
