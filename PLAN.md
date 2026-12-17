@@ -9,10 +9,11 @@ Den här filen visar vad som är klart och vad som kommer härnäst. Varning: de
 - Vikingen som spelfigur
 - Fem klasser med tolv kunskaper var: fyra milstolpar och en legendarisk kraft per klass, och sexton kombinationer
 - Femte klassen Runmästare gör järnträlarna snabbare och starkare. Trälarna arbetar 20 sekunder och vilar 5, och den legendariska kunskapen tar bort vilan
+- Förrådshus: järnträlarna lämnar det de fäller och slår i förrådshuset (100, 200 och 400 saker på nivå 1 till 3), eller i runverkstaden som rymmer 20. Man öppnar förrådet och tar en sort i taget eller allt. När allt är fullt väntar trälarna. Milstolpen Runsändning blev Runkärra: trälarna bär dubbelt så mycket per tur
 - Kunskapsträdet Yggdrasil: ett gemensamt träd i helskärm med dra och zoom, kunskaper i tre steg, små noder med bonusar och broar mellan klasserna
 - Tre sparplatser
 - Öar kostar skärv och material. Vedbod, stenhuggarbod och långhus ger bonusar, och verkstäder och handelsbod kan byggas ut till nivå 3
-- Saker dras inte längre till spelaren, man plockar upp det som ligger inom räckhåll (Långa armar ger längre räckhåll). Runverkstad med järnträlar som hugger och bär hem, bikupa med honung och mjöd, utkikstorn och bastu
+- Saker dras inte längre till spelaren, man plockar upp det som ligger inom räckhåll (Långa armar ger längre räckhåll). Runverkstad med järnträlar som hugger och bär till förrådet, bikupa med honung och mjöd, utkikstorn och bastu
 - Långhus med torvtak, drakhuvuden, stig och brunn på Hemskär. Sov i långhuset för att hoppa över natten
 - Ankor på Kvackholmen. På Trollö sover ett mossigt troll som ser ut som en sten, i en tät skog av trolltallar som är svåra att fälla. Kantareller växer i mossan. Ungefär en trolltall av hundra ger trollved till trollutrustning, som gör att träd faller fortare. Väck trollet för en svår strid och en kista, eller mata det med 50 kantareller så blir det en vän som slåss med en gren. Spindlar i trollskogen
 - Ett intro för en ny resa: fem kort som skrivs fram en bokstav i taget, sedan glider ett långskepp in vid Hemskär, skeppet lägger till vid en liten brygga, fyrvaktaren går stigen upp och skeppet seglar bort i dimman. Den gamle fyrvaktaren sitter på Varärjag med en släckt lykta i knät (Undersök). Skylten på Hemskär är bara välkomsten, och första kvällen varnar spelet för dimlingar. På kartan är öar du inte äger gråa och utan namn

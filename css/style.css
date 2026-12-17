@@ -149,3 +149,6 @@ img.i{width:28px;height:28px;image-rendering:pixelated;vertical-align:middle;fle
 .ytips{position:absolute;left:0;right:0;bottom:6px;margin:0;text-align:center;font-size:13px;color:#a89a7c;pointer-events:none}
 #ygg header button{order:1}#ygg header span{order:2}
 @media(max-width:560px){#ygg header{gap:6px 8px;padding:8px}#ygg header h2{font-size:20px}#ygg header button{min-height:36px;padding:4px 10px;font-size:14px}#ygg header span{font-size:12px;padding:3px 8px}.ytips{bottom:auto;top:92px}.ykort{bottom:28px;padding:10px}.ykort b{font-size:17px}.ykort small{font-size:14px}.ytips{font-size:11px}}
+/* förrådshuset: hur fullt det är och knappen Ta allt */
+.lager{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#fff;border:3px solid #b5d3cb;border-radius:14px;padding:10px 14px;margin-bottom:10px;font-size:14px}
+.lager i{flex:1 1 120px;height:10px;border-radius:6px;background:#dceae6;overflow:hidden}.lager em{display:block;height:100%;background:#6fb08a;border-radius:6px}

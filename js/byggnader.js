@@ -3,13 +3,20 @@
    Järnträlarna sparas inte. De vaknar på nytt vid sin runverkstad varje gång spelet startar.
    Trälarna arbetar TRALAKT sekunder och vilar sedan TRALVILA sekunder för att ladda batterierna.
    Klassen Runmästare (SK i data.js) gör dem snabbare, starkare och till sist outtröttliga.
-   Bikupans honung sparas i o.h (0 till BIHONUNG). */
+   Bikupans honung sparas i o.h (0 till BIHONUNG).
+   Trälarna lämnar det de bär i närmaste förrådshus med plats (på samma ö eller en ö bredvid), annars i runverkstaden.
+   Det som ligger i ett förråd sparas i o.inv. När allt är fullt står trälarna vid verkstaden och väntar. */
 const TRALFART=34,TRALBAR=6,TRALSLAG=1,TRALAKT=20,TRALVILA=5,BIHONUNG=3,BITID=25,BASTUTID=4,UTKIK=2; /* px/s, hur mycket en träl bär, sekunder mellan slagen, mest honung i en kupa, sekunder per honung, sekunder per hjärta i bastun, hur många öar bort tornet ser */
-const tralar=new Map(),hugger=new WeakMap();   /* hugger: vilken träl som har tagit ett träd eller en sten, så att två inte går till samma (sparas inte) */
+const tralar=new Map(),hugger=new WeakMap();let fulltSagt=-99;   /* hugger: vilken träl som har tagit ett träd eller en sten, så att två inte går till samma (sparas inte) */
 const allaTralar=()=>[...tralar.values()].flat();
-const mitt=o=>[(o.x+o.w/2)*TS,(o.y+o.w/2)*TS];
+const mitt=o=>[(o.x+o.w/2)*TS,(o.y+o.w/2)*TS],kvar=o=>over.obj.get(key(o.x,o.y,over))==o;
+/* förråd: förrådshuset och runverkstadens egen lilla plats */
+const lagerMax=o=>o.t=='forrad'?FORRAD[(o.lv||1)-1]:VERKLAGER,lagerN=o=>Object.values(o.inv||{}).reduce((a,b)=>a+b,0),lagerPlats=o=>lagerMax(o)-lagerN(o);
+function lagerFor(t,hem){const p=plotAt(hem.x,hem.y);let b=null,bl=1e9;
+  for(const o of over.obj.values()){if(o.ref||o.t!='forrad'||lagerPlats(o)<=0)continue;const q=plotAt(o.x,o.y);if(!q||!p||max(abs(q.x-p.x),abs(q.y-p.y))>1)continue;const[x,y]=mitt(o),l=hypot(x-t.x,y-t.y);if(l<bl){bl=l;b=o}}
+  return b||(lagerPlats(hem)>0?hem:null)}
 /* trälarnas värden med Runmästarens kunskaper och små noder */
-const tralFart=()=>TRALFART*(1+V('oljad',[.15,.25,.35])+yBonus('tfart')),tralBar=()=>V('barkorg',[8,10,12],TRALBAR),
+const tralFart=()=>TRALFART*(1+V('oljad',[.15,.25,.35])+yBonus('tfart')),tralBar=()=>V('barkorg',[8,10,12],TRALBAR)*(has('runsand')?2:1),
   tralAkt=()=>V('storbatteri',[25,30,35],TRALAKT)+yBonus('tbat'),tralVila=()=>TRALVILA*(has('snabbladd')?.5:1),
   tralSlag=()=>[1,2,3][g.tool]+V('starka',[1,2,3])+yBonus('tslag'),tralFiende=e=>!['boss','troll'].includes(e.t)&&e.hp>0;
 
@@ -36,12 +43,20 @@ function tral(t,hem,dt){
   /* ingen sak att plocka och inget att hugga: gå hem med det den bär */
   /* Järnvakten: slå fiender som kommer nära */
   if(has('tralvakt')){const e=over.en.find(e=>tralFiende(e)&&hypot(e.x-t.x,e.y-t.y)<70);if(e){if(ga(e.x,e.y,12)&&t.cd<=0){t.cd=.8;t.hugg=time;skada(e,2+tralSlag(),t.x,t.y)}return}}
-  if(t.bar.length>=tralBar()||t.hem){t.hem=1;if(ga(hx,hy+TS*.6,6)){if(t.bar.length){if(has('gnistor'))xp(t.bar.length*V('gnistor',[1,2,3]));for(const k of t.bar){if(k=='skarv')g.c++;else gain(k,1)}pop(hx,hy-TS,tr('tralHem',t.bar.length),'#bff4ff');ton(520,.1,.08,'triangle',780);t.bar=[];dirty=1}t.hem=0;t.mal=null;t.sak=null}return}
+  /* full korg: bär till förrådet. Finns ingen plats någonstans står trälen vid verkstaden och väntar */
+  if(t.bar.length>=tralBar()||t.hem){t.hem=1;if(!t.bar.length){t.hem=0;t.vantar=0;return}
+    if(t.lager&&(!kvar(t.lager)||lagerPlats(t.lager)<=0))t.lager=null;
+    if(!t.lager&&(!t.inget||(t.sok=(t.sok||0)-dt)<=0)){t.sok=.5;t.lager=lagerFor(t,hem);t.inget=!t.lager}
+    if(!t.lager){if(!t.vantar&&time-fulltSagt>30){fulltSagt=time;msg(tr('lagerFullt'))}t.vantar=1;ga(hx,hy+TS*.8,10);return}
+    t.vantar=0;const o=t.lager,[lx,ly]=mitt(o);
+    if(ga(lx,ly+TS*.6,6)){const inv=o.inv||(o.inv={});let n=0;while(t.bar.length&&lagerPlats(o)>0){const k=t.bar.shift();inv[k]=(inv[k]||0)+1;n++}
+      if(n){if(has('gnistor'))xp(n*V('gnistor',[1,2,3]));pop(lx,ly-TS,tr('tralHem',n),'#bff4ff');ton(520,.1,.08,'triangle',780);dirty=1}
+      t.lager=null;if(!t.bar.length){t.hem=0;t.mal=null;t.sak=null}}
+    return}
   /* plocka upp det som har legat en stund på ön */
   if(!t.sak||!drops.includes(t.sak)){t.sak=null;let b=1e9;for(const d of drops)if(d.t>1.5&&!d.tral&&d.m==over&&plotAt(floor(d.x/TS),floor(d.y/TS))==p){const l=hypot(d.x-t.x,d.y-t.y);if(l<b){b=l;t.sak=d}}if(t.sak)t.sak.tral=t}
   if(t.sak){if(ga(t.sak.x,t.sak.y,4)){const k=t.sak.k;drops=drops.filter(d=>d!=t.sak);t.sak=null;
-    /* Runsändning: saken hamnar direkt i väskan */
-    if(has('runsand')){if(k=='skarv')g.c++;else gain(k,1);if(has('gnistor'))xp(V('gnistor',[1,2,3]));bits(t.x,t.y-14,'#6fe0ff',5);ton(1050,.05,.04,'triangle',1400);dirty=1}else t.bar.push(k)}return}
+    t.bar.push(k)}return}
   /* hugg närmaste träd eller sten som går att rå på */
   if(!t.mal||!over.obj.has(key(t.mal.x,t.mal.y,over))||over.obj.get(key(t.mal.x,t.mal.y,over))!=t.mal){t.mal=null;let b=1e9;for(const o of over.obj.values()){const n=NODE[o.t];if(o.ref||!n||o.secret||hugger.has(o)&&hugger.get(o)!=t||(n.tier||0)>g.tool&&!has('bergtral')||plotAt(o.x,o.y)!=p)continue;const[x,y]=mitt(o),l=hypot(x-t.x,y-t.y);if(l<b){b=l;t.mal=o}}if(t.mal)hugger.set(t.mal,t)}
   if(!t.mal){if(t.bar.length)t.hem=1;else ga(hx+R(-1,1),hy+TS*.8,10);return}
@@ -52,9 +67,14 @@ function tral(t,hem,dt){
     for(const k in n.d){const c=(RI(...n.d[k])+(bod[k]&&!(o.t=='jarn'&&k=='granit')?1:0))*(dubbelt?2:1);for(let i=0;i<c;i++)dropIt(k,x,y)}bits(x,y-6,COL[o.t],12)}
 }
 
-/* yxbilden syns en kort stund efter varje hugg. Det trälen bär ligger på axeln */
-/* En vilande träl står still med ett batteri över huvudet som fylls på */
-function ritaTral(t){shad(t.x,t.y+1,6);const hugg=time-(t.hugg??-9)<.28;sp(S.tral[t.vila>0?0:hugg?2:floor(t.b*6)%2],t.x,t.y+2,t.f,0,t.vila>0?.8:1);if(t.bar.length)sp(I[t.bar[t.bar.length-1]],t.x+(t.f?5:-5),t.y-13);
+/* yxbilden syns en kort stund efter varje hugg. Det trälen bär ligger på axeln, eller i kärran med Runkärra */
+/* En vilande träl står still med ett batteri över huvudet som fylls på. En träl som väntar på plats i förrådet har ett rött utropstecken */
+function ritaTral(t){const k=t.bar[t.bar.length-1],karra=has('runsand');
+  if(karra){const wx=t.x+(t.f?11:-11),x=round(wx-view.x),y=round(t.y-view.y),r=floor(t.b*8)%2;shad(wx,t.y+1,6);X.fillStyle='#5a3526';X.fillRect(t.f?x-9:x+5,y-5,5,1);
+    X.fillStyle=INK;X.fillRect(x-6,y-9,12,7);X.fillStyle='#8f5a36';X.fillRect(x-5,y-8,10,5);X.fillStyle='#a86d40';X.fillRect(x-5,y-8,10,1);X.fillStyle='#6fe0ff';X.fillRect(x-1,y-6,2,1);
+    for(const hx of[x-4,x+2]){X.fillStyle=INK;X.fillRect(hx-1,y-3,4,4);X.fillStyle='#6b6570';X.fillRect(hx+r,y-2,1,1);X.fillRect(hx+1-r,y-1,1,1)}if(k)sp(I[k],wx,t.y-6)}
+  shad(t.x,t.y+1,6);const hugg=time-(t.hugg??-9)<.28;sp(S.tral[t.vila>0?0:hugg?2:floor(t.b*6)%2],t.x,t.y+2,t.f,0,t.vila>0?.8:1);if(k&&!karra)sp(I[k],t.x+(t.f?5:-5),t.y-13);
+  if(t.vantar&&floor(time*2)%2){const x=round(t.x-view.x),y=round(t.y-view.y)-31;X.fillStyle=INK;X.fillRect(x-2,y-1,5,10);X.fillStyle='#ff6b5a';X.fillRect(x-1,y,3,5);X.fillRect(x-1,y+6,3,2)}
   if(t.vila>0){const x=round(t.x-view.x)-6,y=round(t.y-view.y)-30,f=1-t.vila/tralVila();X.fillStyle=INK;X.fillRect(x-1,y-1,14,6);X.fillRect(x+13,y+1,2,2);X.fillStyle='#173f4a';X.fillRect(x,y,12,4);X.fillStyle=floor(time*4)%2?'#6fe0ff':'#bff4ff';X.fillRect(x,y,max(1,round(12*f)),4)}}
 
 /* Utkikstornet: ikoner för malm, bärnsten och kistor ovanpå dimman på öarna runt tornet */

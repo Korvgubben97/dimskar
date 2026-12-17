@@ -19,7 +19,12 @@ function komboHtml(){const n=KOMBO.filter(k=>harKombo(k[0])).length;
   return`<h3 class="kh">${tr('kombo')}</h3><p class="kinfo">${tr('komboText',n,KOMBO.length)}</p><div class="kombo">${KOMBO.map(([id,a,b,namn,t])=>{const p=x=>has(x)?img(kunskap(x)[3]):'<em>?</em>',h=harKombo(id),d=has(a)||has(b);return`<div class="${h?'hel':d?'halv':''}"><span>${p(a)}+${p(b)}</span><b>${h?namn:tr(d?'komboHalv':'komboDold')}</b>${h?`<small>${t}</small>`:''}</div>`}).join('')}</div>`}
 $('fira').onclick=slutaFira;
 /* Verkstadens nivå överst i panelen, med knapp för att bygga ut */
-function nivaHtml(o){const l=o.lv||1,n=NIVA[o.t][l-1];return`<div class="niva"><div><b>${tr('levelOf',l)}</b><small>${tr(o.t=='bod'?'lvBod':o.t=='runverk'?'lvRun':'lvVerk',l)}</small>${n?cost(n):''}</div>${n?`<button data-a="uppgr" ${can(n)?'':'disabled'}>${tr('upgrade',l+1)}</button>`:`<span class="max">${tr('maxLevel')}</span>`}</div>`}
+function nivaHtml(o){const l=o.lv||1,n=NIVA[o.t][l-1];return`<div class="niva"><div><b>${tr('levelOf',l)}</b><small>${tr(o.t=='bod'?'lvBod':o.t=='runverk'?'lvRun':o.t=='forrad'?'lvForrad':'lvVerk',l)}</small>${n?cost(n):''}</div>${n?`<button data-a="uppgr" ${can(n)?'':'disabled'}>${tr('upgrade',l+1)}</button>`:`<span class="max">${tr('maxLevel')}</span>`}</div>`}
+/* Förrådshuset och runverkstaden: det järnträlarna har lämnat. Man tar en sort i taget eller allt på en gång */
+function lagerHtml(o){const inv=o.inv||{},a=Object.keys(inv).filter(k=>inv[k]>0),n=lagerN(o),m=lagerMax(o);
+  return`<p>${BLD[o.t].t}</p><div class="lager"><span>${tr('lager',n,m)}</span><i><em style="width:${round(min(1,n/m)*100)}%"></em></i>${a.length?`<button data-a="taAllt">${tr('taAllt')}</button>`:''}</div>`
+   +(a.length?a.map(k=>`<div class="row">${img(k)}<div><b>${k=='skarv'?tr('skarvNamn'):NAME[k]}</b><small>×${inv[k]}</small></div><div class="acts"><button data-a="ta" data-k="${k}">${tr('taSort',inv[k])}</button></div></div>`).join(''):`<p class="tips">${tr('lagerTomt')}</p>`)}
+function taLager(o,sorter){const inv=o.inv||{};let n=0;for(const k of sorter){const c=inv[k]||0;if(!c)continue;if(k=='skarv')g.c+=c;else gain(k,c);delete inv[k];n+=c}if(n){ton(700,.08,.1,'triangle',1000);dirty=1}}
 /* Utrustning: bilder, text och vad som syns på vikingen */
 const uBild={},vBild={},uImg=id=>`<img class="i" alt="" src="${uBild[id]??=utrBild(UTR[id].p.replace(/\d/,''),UTR[id].f,id.endsWith('yxa')).toDataURL()}">`,
   vapenBild=id=>vBild[id]??=utrBild('hand',UTR[id].f,id.endsWith('yxa')),
@@ -45,6 +50,7 @@ function draw(){
     else if(p.t=='fyr')h=g.fl.win?tr('fyrLit'):`${tr('fyrDark')}${cost(FYR)}<p></p><button data-a="win" ${can(FYR)?'':'disabled'}>${tr('fyrFix')}</button>`;
     else if(REC[p.t]){const q=p.q||[];h=REC[p.t].map((r,i)=>{if(r.tool){const ow=g.tool>=r.tool,nx=g.tool==r.tool-1;return`<div class="row"><img class="b" alt="" src="${TOOL[r.tool].toDataURL()}"><div><b>${r.n}</b><small>${r.t}</small>${ow?'':cost(r.c)}</div><div class="acts"><button data-a="tool" data-k="${i}" ${ow||!nx||!can(r.c)?'disabled':''}>${tr(ow?'done':'craft')}</button></div></div>`}
         return`<div class="row">${img(r.o)}<div><b>${NAME[r.o]}</b>${cost(r.c)}</div><div class="acts"><button data-a="make" data-k="${i}" data-n="1" ${can(r.c)?'':'disabled'}>${tr('make',1)}</button><button data-a="make" data-k="${i}" data-n="5" ${can(r.c)?'':'disabled'}>${tr('make',5)}</button></div></div>`}).join('')+Object.keys(UTR).filter(id=>UTR[id].w==p.t).map(id=>{const u=UTR[id],n=(g.ut?.[id]||0)+Object.values(g.eq||{}).filter(e=>e==id).length;return`<div class="row">${uImg(id)}<div><b>${u.n}${n?` <i class="agd">${tr('owned',n)}</i>`:''}</b><small>${PNAMN[u.p=='ring'?'ring1':u.p]}: ${bonusText(u.b)}</small>${(u.lv||1)>(p.lv||1)?`<small class="krav">${tr('needLevel',u.lv)}</small>`:cost(uKost(u))}</div><div class="acts"><button data-a="gor" data-k="${id}" ${can(uKost(u))&&(u.lv||1)<=(p.lv||1)?'':'disabled'}>${tr('makeGear')}</button></div></div>`}).join('')+`<p style="margin:12px 0 8px">${q.length?tr('working',NAME[REC[p.t][q[0]].o],q.length):tr('queueEmpty')}</p>`}
+    else if(p.t=='forrad'||p.t=='runverk')h=lagerHtml(p);
     else h=`<p>${BLD[p.t].t}</p>`;
     if(NIVA[p.t])h=nivaHtml(p)+h;
     if(BLD[p.t])h+=`<button data-a="raze" style="background:#fff;border-color:#b5d3cb">${tr('raze')}</button>`}
@@ -59,7 +65,8 @@ $('panel').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)re
   if(a=='sell'){const c=min(n,count(k)),regn=has('guldregn')&&random()<.2,v=ceil(PRICE[k]*(V('kramare',[1.5,1.75,2],1))*(1+utr('salj'))*NPRIS[(panel.lv||1)-1]*c)*(regn?2:1);if(regn){msg(tr('goldRain',v));tune([784,988,1175,1568])}g.inv[k]-=c;g.c+=v;g.st.sold=(g.st.sold||0)+v;ton(900,.08,.1,'triangle',1300)}
   if(a=='make'){const r=REC[panel.t][k];for(let i=0;i<n&&can(r.c);i++){if(random()<V('atervinn',[.2,.3,.4])){msg(tr('free'));ton(1000,.15,.1,'triangle',1500)}else pay(r.c);(panel.q||=[]).push(+k)}ton(400,.08)}
   if(a=='tool'){const r=REC[panel.t][k];pay(r.c);g.tool=r.tool;msg(r.n+'!');tune([523,784,1047])}
-  if(a=='raze'){const o=panel,c=BLD[o.t].c;for(const r of(o.q||[]))for(const[i,m]of Object.entries(REC[o.t][r].c))g.inv[i]=count(i)+m;for(const i in c)g.inv[i]=count(i)+floor(c[i]/2);rem(over,o);close();dirty=1;return}
+  if(a=='ta')taLager(panel,[k]);if(a=='taAllt')taLager(panel,Object.keys(panel.inv||{}));
+  if(a=='raze'){const o=panel,c=BLD[o.t].c;taLager(o,Object.keys(o.inv||{}));for(const r of(o.q||[]))for(const[i,m]of Object.entries(REC[o.t][r].c))g.inv[i]=count(i)+m;for(const i in c)g.inv[i]=count(i)+floor(c[i]/2);rem(over,o);close();dirty=1;return}
   if(a=='win'){pay(FYR);g.fl.win=1;g.day=.8;over.en=[];close();msg(tr('winMsg'));tune([392,523,659,784,1047,1319]);for(const p of plots)if(p&&!owned(p))p.thin=1;save();const m=round(g.t/60);setTimeout(()=>show(tr('winTitle'),tr('winText',m,g.lv,g.own.length,g.st.kills||0)),3500)}
   dirty=1;draw()};
 $('nav').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){build=null;panel==b.dataset.tab?close():open(b.dataset.tab)}};

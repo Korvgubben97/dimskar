@@ -21,15 +21,18 @@ const BLD={slojd:{n:'Slöjdbänk',w:2,c:{ved:8,granit:5},t:'Gör rep och bättre
  lykta:{n:'Lykta',w:1,c:{tackjarn:1,glas:1,ved:2},t:'Håller dimlingar borta och får ön att växa snabbare.',sk:'tandare'},brygga:{n:'Brygga',w:1,c:{ved:3},t:'En gångbar ruta över vatten.',water:1},
  vedbod:{n:'Vedbod',w:2,c:{ved:20,granit:6},t:'Träd på den här ön ger 1 ved extra.'},stenbod:{n:'Stenhuggarbod',w:2,c:{granit:20,ved:10},t:'Sten, malm och kol på den här ön ger 1 extra.'},
  langhus:{n:'Långhus',w:2,c:{ved:40,granit:20,rep:4},t:'+1 hjärta. Står du nära fylls orken på av sig själv.'},
- runverk:{n:'Runverkstad',w:2,c:{granit:30,ved:20,tackjarn:6,glas:2},t:'Väcker en järnträl som hugger träd och sten på ön och bär hem det åt dig.'},
+ runverk:{n:'Runverkstad',w:2,c:{granit:30,ved:20,tackjarn:6,glas:2},t:'Väcker en järnträl som hugger träd och sten på ön och bär det till förrådshuset. Verkstaden rymmer själv 20 saker.'},
  bikupa:{n:'Bikupa',w:1,c:{ved:10,vass:6},t:'Bina gör honung av sig själva. Honung säljs dyrt och blir mjöd i rökeriet.'},
  utkikstorn:{n:'Utkikstorn',w:2,c:{ved:30,granit:10,rep:3},t:'Visar var malm, bärnsten och kistor finns på öarna runt omkring.'},
- bastu:{n:'Bastu',w:2,c:{ved:30,granit:15,tackjarn:2},t:'Står du nära läker du ett hjärta i taget.'}};
+ bastu:{n:'Bastu',w:2,c:{ved:30,granit:15,tackjarn:2},t:'Står du nära läker du ett hjärta i taget.'},
+ forrad:{n:'Förrådshus',w:2,c:{ved:30,granit:15,rep:3},t:'Järnträlarna lämnar här det de fäller och slår. Öppna och ta det du vill ha.'}};
 /* Verkstäder kan byggas ut till nivå 3. NIVA[byggnad] = [kostnad för nivå 2, kostnad för nivå 3].
-   Verkstäder arbetar 1,5 och 2 gånger så snabbt, boden betalar 15 och 30 % mer och runverkstaden väcker 2 och 3 järnträlar. Utrustning av järn kräver ässja nivå 2 och av bärnsten nivå 3 */
+   Verkstäder arbetar 1,5 och 2 gånger så snabbt, boden betalar 15 och 30 % mer och runverkstaden väcker 2 och 3 järnträlar och förrådshuset rymmer 200 och 400 saker. Utrustning av järn kräver ässja nivå 2 och av bärnsten nivå 3 */
 const NIVA={slojd:[{ved:25,granit:10,rep:4},{ved:40,tackjarn:6,rep:8}],assja:[{granit:30,ved:10,tackjarn:4},{granit:50,tackjarn:10,glas:4}],
  rokeri:[{ved:30,granit:15,tackjarn:3},{ved:40,tackjarn:6,glas:3}],bod:[{ved:30,granit:20,rep:4},{ved:40,tackjarn:6,glas:4}],
- runverk:[{granit:30,tackjarn:8,glas:3},{tackjarn:12,glas:4,barnsten:4}]},NFART=[1,1.5,2],NPRIS=[1,1.15,1.3];
+ runverk:[{granit:30,tackjarn:8,glas:3},{tackjarn:12,glas:4,barnsten:4}],forrad:[{ved:40,granit:25,tackjarn:4},{ved:60,tackjarn:10,glas:3}]},NFART=[1,1.5,2],NPRIS=[1,1.15,1.3];
+/* Hur många saker förrådshuset rymmer på nivå 1, 2 och 3, och hur många runverkstaden själv rymmer */
+const FORRAD=[100,200,400],VERKLAGER=20;
 const REC={slojd:[{o:'rep',n:1,c:{vass:3},s:2},{tool:1,c:{tackjarn:4,rep:2,ved:8},n:'Järnhacka',t:'Dubbel kraft. Rår på bärnsten.'},{tool:2,c:{barnsten:6,tackjarn:4,rep:3},n:'Bärnstenshacka',t:'Fyra gånger kraften.'}],
  assja:[{o:'tackjarn',n:1,c:{malm:2,kol:1},s:5},{o:'glas',n:1,c:{sand:2,kol:1},s:5},{o:'kol',n:1,c:{ved:3},s:4}],rokeri:[{o:'rokt',n:1,c:{fisk:1,ved:1},s:5},{o:'paj',n:1,c:{lingon:4,potatis:1,ved:1},s:7},{o:'mjod',n:1,c:{honung:2,ved:1},s:6}]};
 /* Klasser: [namn, tolv passiva kunskaper som [id, namn, beskrivning, ikon]].
@@ -67,7 +70,7 @@ const SK=[
   ['snabbladd','Snabbladdning','Järnträlarna laddar upp batterierna på halva tiden','gnista'],['extratral','Fjärde trälen','Varje runverkstad väcker en järnträl till','tral'],
   ['storbatteri','Stora batterier','Järnträlarna arbetar [25|30|35] sekunder innan de vilar','gnista'],['trallycka','Trälens lycka','[10|20|30] % chans att det trälarna fäller ger dubbelt','klover'],
   ['gnistor','Lärande runor','Varje sak trälarna bär hem ger [1|2|3] erfarenhet','runa'],['bergtral','Bergträl','Järnträlarna rår på malm och bärnsten även om din hacka inte gör det','tral'],
-  ['tralvakt','Järnvakten','Järnträlarna slår dimlingar och krabbor som kommer nära dem','skold'],['runsand','Runsändning','Det trälarna plockar upp hamnar direkt i din väska','runa'],
+  ['tralvakt','Järnvakten','Järnträlarna slår dimlingar och krabbor som kommer nära dem','skold'],['runsand','Runkärra','Järnträlarna drar en kärra och bär dubbelt så mycket per tur till förrådet','runa'],
  ['evig','Evig gnista','Järnträlarna behöver aldrig vila','gnista']]];
 /* platsens rang: 0 = vanlig, 1 = milstolpe, 2 = legendarisk. Styr ramen och firandet */
 const RANG=[,0,0,0,1,1,0,0,0,0,1,1,2];

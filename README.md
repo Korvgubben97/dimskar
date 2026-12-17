@@ -30,7 +30,7 @@ Spelet sparas i webbläsaren. En sparning från webbversionen följer inte med h
 | `js/yggdrasil.js` | Kunskapsträdet Yggdrasil: noder, stigar, steg och helskärmsmenyn där man lägger poäng |
 | `js/djur.js` | Ankorna på Kvackholmen och det snarkande trollet på Trollö |
 | `js/trollo.js` | Trollö: striden mot trollet, kistan under det, trollet som vän och spindlarna |
-| `js/byggnader.js` | Byggnader som gör något själva: runverkstadens järnträlar, bikupan, bastun och utkikstornet |
+| `js/byggnader.js` | Byggnader som gör något själva: runverkstadens järnträlar, förrådshuset de lämnar saker i, bikupan, bastun och utkikstornet |
 | `js/paneler.js` | Bygg, Väska, Kunskap, Karta, Meny och verkstäder |
 | `js/inmatning.js` | Tangentbord, mus och pekskärm |
 | `js/simulering.js` | Det som händer varje ögonblick: rörelse, tillväxt, fiender |

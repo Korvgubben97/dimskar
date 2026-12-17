@@ -27,7 +27,7 @@ function hitObj(o,kedja,m=1){
 function gates(){for(const o of cave.obj.values())if(o.t=='grind')o.open=g.fl['g'+o.id];tune([196,262,330],'square')}
 const HITTABLE=o=>o&&(NODE[o.t]||o.t=='odl'&&o.gr>=2||o.t=='nat'&&o.n>0||o.t=='bikupa'&&o.h>0||o.t=='runa'&&!g.fl.runes||o.t=='skal'&&!g.fl.g2);
 /* Saker man kan använda. Texten som visas står i sprak.js (use.…) */
-const USE={slojd:'Slöjda',assja:'Smid',bod:'Handla',rokeri:'Laga mat',kista:'Öppna',skylt:'Läs',grotta:'Gå in',fyr:'Undersök',vaktare:'Undersök',ut:'Gå ut',lykta:'Lykta',odl:'Odling',nat:'Nät',stuga:'Sov',troll:'Lyssna'};
+const USE={slojd:'Slöjda',assja:'Smid',bod:'Handla',rokeri:'Laga mat',kista:'Öppna',skylt:'Läs',grotta:'Gå in',fyr:'Undersök',vaktare:'Undersök',ut:'Gå ut',lykta:'Lykta',odl:'Odling',nat:'Nät',stuga:'Sov',troll:'Lyssna',runverk:'Öppna',forrad:'Öppna'};
 function scan(test,rng){let b=null,bs=1e9;const px=P.x/TS,py=(P.y-4)/TS,dx=[0,0,P.f?-1:1][P.d],dy=[1,-1,0][P.d],n=ceil(rng)+1;for(let y=floor(py)-n;y<=py+n;y++)for(let x=floor(px)-n;x<=px+n;x++){if(x<0||y<0||x>=M.w||y>=M.h)continue;const o=at(x,y);if(!o||!test(o))continue;const ox=o.x+o.w/2-px,oy=o.y+o.w/2-py,d=hypot(ox,oy)-(o.w-1)*.5;if(d>rng)continue;const s=d-.5*(ox*dx+oy*dy)/(d+.5);if(s<bs){bs=s;b=o}}return b}
 const mouseTile=()=>[floor((mouse.x/Z+view.x)/TS),floor((mouse.y/Z+view.y)/TS)];
 function target(){if(P.valt&&at(P.valt.x,P.valt.y)==P.valt&&hypot(P.valt.x+1-P.x/TS,P.valt.y+1-(P.y-4)/TS)<2.8)return P.valt;if(mouse.on&&!touch){const[x,y]=mouseTile(),o=x>=0&&y>=0&&x<M.w&&y<M.h&&at(x,y);if(kanVacka(o)&&hypot(o.x+1-P.x/TS,o.y+1-(P.y-4)/TS)<2.8)return o;if(HITTABLE(o)&&hypot(o.x+.5-P.x/TS,o.y+.5-(P.y-4)/TS)<2.4)return o}return scan(HITTABLE,1.75)}
