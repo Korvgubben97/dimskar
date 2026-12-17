@@ -4,7 +4,7 @@ Decisions waiting for William and Cristian. Nothing in this file is canon. Canon
 
 Later the same day he closed most of what this file still had open. Only Slay pays the crab's 60 skärv. Kaparbrev and the kill bonuses apply only on Slay. A spared crab sits at the foot of the tower on Fyrskär once the light is lit, and that is the only memory of the choice. The braziers came before the theft. The old keeper is visible as soon as Varärjag can be walked, against a rock of his own. The chief never appears, and the win text is left alone: the figure on Varärjag is the nod. Many more fogkins come on Varärjag at night than on any other island, before the light and after it, and after the light that island is the one place they still come. That is a second exception. Sylttoppen is decided the same day: the old keeper's lingonberry jar, the capercaillie that waits by it, the hit that sends that bird away, and the six hostile birds that settle afterwards. Questions that were open and are now decided are marked below, and the options are kept as history.
 
-Still open: the hint on the keeper's sign (section 3; William skipped it, so it stays as it was), the small lore in section 4, and the developer inconsistencies in section 5 and section 11. The coins and the kill bonuses are no longer part of section 11. They are decided in 2c. On Sylttoppen, still open: whether the jar can be taken, what the keeper's mark looks like, what counts as one of the 1 to 5 days, and whether the flock's line is a first-visit toast or a morning toast (section 13). Proposed wording is still not locked: the logbook page, the claw marks, the two thoughts, the first step onto Varärjag, the inspect line for the crab at the tower, and the four Sylttoppen lines. The pictures and the beats those lines belong to are canon.
+Still open: the hint on the keeper's sign (section 3; William skipped it, so it stays as it was), the small lore in section 4, and the developer inconsistencies in section 5 and section 11. The coins and the kill bonuses are no longer part of section 11. They are decided in 2c. On Sylttoppen, still open: whether the jar can be taken, what the keeper's mark looks like, and whether the flock's line is a first-visit toast or a morning toast (section 13). The day count is decided, in 13g: an upcoming code merge adds a day counter, and the capercaillie countdown and the flock's return use it. Proposed wording is still not locked: the logbook page, the claw marks, the two thoughts, the first step onto Varärjag, the inspect line for the crab at the tower, and the four Sylttoppen lines. The pictures and the beats those lines belong to are canon.
 
 Each question has options and a recommendation. This branch does not change the game.
 
@@ -561,7 +561,7 @@ The hit sends the old bird away. After a random 1 to 5 in-game days, a group of 
 
 **(a) The flock is six.** Not three or four, which was the recommendation before he chose. Six capercaillies. They are not the old bird.
 
-**(b) They can be defeated, and they return the next day.** The island never fully forgives. Clearing them is one day. The next counted day puts six back around the jar. There is no flag that ends them.
+**(b) They can be defeated, and they return the next day.** The island never fully forgives. Clearing them lasts one day on the day counter from 13g. The next day on that counter puts six back around the jar. There is no flag that ends them.
 
 **(c) They gather around the jar.** The stone is where they stand. The jar stays. They do not ignore it.
 
@@ -612,14 +612,6 @@ The words are a proposal: "Tjädrarna har kommit. De glömmer inte." / "The cape
 
 ### g. What counts as a day?
 
-Proposal only. Not canon. Awaiting William and Cristian. Found while checking "1 to 5 in-game days" and "the next day" against the code.
+**Decided by William on 2026-12-17: the game gets a day counter in an upcoming code merge; the capercaillie 1–5 day countdown and the flock's daily return use that counter.**
 
-The game has no day counter. `g.day` in `js/spara.js` and `js/simulering.js` is the time of day. A new game starts it at `.12`. It advances by `dt/240`, so a full turn of the clock is 240 seconds, and wrapping past 1 is the morning that pays interest and the Trade fleet ship. Sleep (`sova` in `js/handelser.js`) runs from evening (`g.day >= .6`) and sets `g.day` to `.05`. It does not pass that wrap, so a slept night does not fire the morning. The keeper's usual night is a sleep.
-
-The countdown of 1 to 5 is chosen once, at the hit, and kept in the save. Closing the game does not spend it. The same clock is the flock's "next day".
-
-1. **Only the wrap.** A day is counted when `g.day` passes 1. A keeper who sleeps through every night never reaches the flock, and a cleared flock never returns.
-2. **Only sleep.** A day is counted when the keeper sleeps. A keeper who stays awake through midnight never advances it.
-3. **Either one.** Count a day when `g.day` wraps, and count a day when the keeper sleeps through the night. The two do not both fire for the same night, because sleep does not wrap the clock.
-
-**Recommendation.** Option 3. Sleep is how a night is skipped, and the wrap is a night spent awake. Each is one in-game day. Option 1 would hide the flock from anyone who sleeps, which is how the cottage works. The number lives in the save, on `g`, the way `g.fl` already does. Do not rename `dimskar-2`. This branch does not edit `js/`.
+The countdown is chosen once, at the hit, and kept in the save. Closing the game does not spend it. The same counter is the flock's next day. Today `g.day` is only the time of day (`js/spara.js`, `js/simulering.js`). Do not build the countdown on that clock. Wait for the day counter. This branch does not edit `js/`.

@@ -115,7 +115,7 @@ Decided the same day: the keeper can hit it. It does not fight back. It drops no
 | --- | --- |
 | Tjädrarna har kommit. De glömmer inte. | The capercaillies have come. They don't forget. |
 
-Whether that line is a first-visit toast or a morning toast, and what counts as a day, are open in [open-questions.md](open-questions.md). Health, coins and xp for the six are not decided. The old bird's one hit is not a fight.
+Whether that line is a first-visit toast or a morning toast is open in [open-questions.md](open-questions.md). The 1 to 5 days, and the return the next day, use the day counter William decided on 2026-12-17. It arrives in an upcoming code merge. Health, coins and xp for the six are not decided. The old bird's one hit is not a fight.
 
 ## Crabs
 
