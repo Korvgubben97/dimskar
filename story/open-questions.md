@@ -2,9 +2,9 @@
 
 Decisions waiting for William and Cristian. Nothing in this file is canon. Canon is [world.md](world.md): the text already in the game, plus what William decided on 2026-12-17. That is the fog and the crab, the arrival (a new keeper by longship, the old keeper's cottage, and the five intro cards), and, later the same day, the chief and the old keeper's rest. Hövdingen sent the new keeper. The old keeper had already vanished, and he rests on Varärjag. The Old Crab's ending is decided too: when its health runs out it lies still, and the keeper chooses to spare it or to slay it. The two thoughts come after that choice. The motive is the beam that gave no rest, then the shell braziers, which failed, then the lens, then loneliness in the dark. The keeper learns it from a logbook page, claw marks in the brazier room, and those thoughts. The structure of the three clues is canon. The exact sentences are proposed wording, in the dialogue files. The veil on Varärjag is decided: the fog lies thickest there, the name comes from "var är jag?", and a thin veil stays after the lighthouse is lit. That veil is an exception to the waking of Dimskär, and it never lifts. The wake lines are not rewritten.
 
-Later the same day he closed most of what this file still had open. Only Slay pays the crab's 60 skärv. Kaparbrev and the kill bonuses apply only on Slay. A spared crab sits at the foot of the tower on Fyrskär once the light is lit, and that is the only memory of the choice. The braziers came before the theft. The old keeper is visible as soon as Varärjag can be walked, against a rock of his own. The chief never appears, and the win text is left alone: the figure on Varärjag is the nod. Many more fogkins come on Varärjag at night than on any other island, before the light and after it, and after the light that island is the one place they still come. That is a second exception. Questions that were open and are now decided are marked below, and the options are kept as history.
+Later the same day he closed most of what this file still had open. Only Slay pays the crab's 60 skärv. Kaparbrev and the kill bonuses apply only on Slay. A spared crab sits at the foot of the tower on Fyrskär once the light is lit, and that is the only memory of the choice. The braziers came before the theft. The old keeper is visible as soon as Varärjag can be walked, against a rock of his own. The chief never appears, and the win text is left alone: the figure on Varärjag is the nod. Many more fogkins come on Varärjag at night than on any other island, before the light and after it, and after the light that island is the one place they still come. That is a second exception. Sylttoppen is decided the same day: the old keeper's lingonberry jar, the capercaillie that waits by it, the hit that sends that bird away, and the six hostile birds that settle afterwards. Questions that were open and are now decided are marked below, and the options are kept as history.
 
-Still open: the hint on the keeper's sign (section 3; William skipped it, so it stays as it was), the small lore in section 4, and the developer inconsistencies in section 5 and section 11. The coins and the kill bonuses are no longer part of section 11. They are decided in 2c. Proposed wording is still not locked: the logbook page, the claw marks, the two thoughts, the first step onto Varärjag, and the inspect line for the crab at the tower. The pictures and the beats those lines belong to are canon.
+Still open: the hint on the keeper's sign (section 3; William skipped it, so it stays as it was), the small lore in section 4, and the developer inconsistencies in section 5 and section 11. The coins and the kill bonuses are no longer part of section 11. They are decided in 2c. On Sylttoppen, still open: whether the jar can be taken, what the keeper's mark looks like, what counts as one of the 1 to 5 days, and whether the flock's line is a first-visit toast or a morning toast (section 13). Proposed wording is still not locked: the logbook page, the claw marks, the two thoughts, the first step onto Varärjag, the inspect line for the crab at the tower, and the four Sylttoppen lines. The pictures and the beats those lines belong to are canon.
 
 Each question has options and a recommendation. This branch does not change the game.
 
@@ -494,3 +494,132 @@ The notes below are the question as it stood. They are history. They are not a s
 Found while checking the veil against the code. Not a question for William. The story already says that unbought islands stay under a thinner fog once the lighthouse is lit (`p.thin` in `js/paneler.js`, drawn in `js/ritning.js`). That flag is set only in the win handler. It is not stored in the save. `load` in `js/spara.js` sets `p.fog` from ownership alone and never sets `thin`, so a reload draws unbought islands in full fog again. `g.fl.win` is saved, because it lives on `g`.
 
 The veil on Varärjag has to be drawn from the island and from `g.fl.win`, and applied again on load. It should not be a one-time `p.thin`, or it will vanish the same way. The same gap is why the existing thinner fog on unbought islands does not last past a reload. This branch does not edit `js/`.
+
+## 13. Sylttoppen
+
+The place is canon, decided by William on 2026-12-17. It lives in [world.md](world.md), under **Sylttoppen**, and the lines live in [dialogue/islands.md](dialogue/islands.md). Sylttoppen was the old keeper's lingonberry spot. He picked berries there every autumn. Once the island can be walked, a forgotten jar of lingonberry jam sits on a flat stone, with the keeper's mark on the lid. An old capercaillie waits by the jar. It does not speak. The sentences are proposals. The beats are canon.
+
+The jar questions below are still open. The bird questions are decided. The options are kept as history.
+
+### a. Can the jar be taken?
+
+Proposal only. Not canon. Awaiting William and Cristian.
+
+The jar is not an item. `NAME` and `FOOD` (`js/data.js`) have lingonberries (`lingon`, 8 energy and no hearts) and lingonberry pie (`paj`). They have no jam. The flock of six gathers around the jar. That gathering is decided, under (e).
+
+1. **Inspect only.** The jar stays on the stone, where he left it. "Undersök" / "Inspect" shows the line. Nothing is added to the bag.
+2. **Take it as a food item.** A new item, since there is no jam key. Eating it would need a new row in `FOOD`, and an old save would have to accept that key.
+3. **Take it, and place it in the old keeper's cottage.** The cottage on Hemskär was his. The jar can be carried home and set down there. That is a new placed object, and a journey for one jar.
+
+**Recommendation.** Option 1. Leave the jar where he left it. The melancholy is that he never fetched it, and the six birds gather around that stone. Taking it would move their centre, and the keeper can already eat lingonberries and pie. Option 3 is a kind picture, if a later day wants the jar to come home. It is a larger thing than this island needs now.
+
+### b. What is the keeper's mark?
+
+Proposal only. Not canon. Awaiting William and Cristian.
+
+The lid has his mark. The canon does not say what is drawn.
+
+1. **A small lighthouse,** drawn on the lid. The same small lighthouse could later sit on his logbook page and on the cottage, if that is wanted. It is not drawn there yet.
+2. **A rune.** One of the four shapes on Klurskär, or a mark of its own.
+3. **Leave it undescribed.** The line says "the keeper's mark" and the picture does not show a device.
+
+**Recommendation.** Option 1. A small lighthouse gives the developer something to draw, and it can recur later without a new symbol. A rune sits too close to the stones on Klurskär, which are a puzzle of their own. An undescribed mark leaves the lid blank.
+
+### c. Does the old capercaillie flee, or stay?
+
+**Decided by William on 2026-12-17.** It stays near the jar. When the keeper comes close it steps aside. It does not flee. The ducks on Kvackholmen run to the water and come back. This bird does not. The hit, under (d), is a different beat: that is when it flies, and the old bird does not return.
+
+The notes below are the question as it stood. They are history. They are not a second canon.
+
+1. **It flees like the ducks.** Close range sends it off, and it comes back when the keeper leaves. It would not be kept in the save, which is how the ducks work (`js/djur.js`).
+2. **It stays near the jar.** It steps aside, and it never flees. The picture stays a bird waiting by the jam.
+3. **It stays put.** It does not even step aside. The keeper walks through it, or it blocks the stone.
+
+**Recommendation at the time.** Option 2. A bird that runs like a duck is a startle, and this one is waiting. Option 3 makes the stone hard to reach.
+
+**What was chosen.** Option 2, until the keeper hits it. Option 1 was not chosen. Option 3 was not chosen.
+
+### d. Can the old capercaillie be hit?
+
+**Decided by William on 2026-12-17.** Yes. One hit, and it flies away. It does not fight back. It drops nothing. The old bird itself does not return. That absence is remembered in the save. The jar stays on the stone. The full consequence of the hit is the flock, under (e): after a random 1 to 5 in-game days, six hostile capercaillies settle on Sylttoppen. An earlier telling the same day said the bird never comes back and the jar is left alone from then on, and that was the whole ending. That ending was replaced. The fly-away still happens. The jar stands alone only until the flock arrives. The proposed thought for the fly-away stays: "Tjädern flyger bort. Burken står ensam nu." / "The capercaillie flies away. The jar stands alone now."
+
+The notes below are the question as it stood. They are history.
+
+1. **It cannot be hit.** It cannot be harmed, like a friend. The axe passes, or no prompt to strike it comes up. It stays by the jar for the whole game.
+2. **It can be hit, and it is gone.** It flies away and never comes back. The jar is left alone from then on. No flock.
+3. **It can be hit, and it fights.** A foe, with health, that strikes back.
+
+**Recommendation at the time.** Option 1. Leave it unharmed. It is waiting for him, and a cozy island does not ask the keeper to strike that bird.
+
+**What was chosen.** It can be hit, which is the shape of option 2, with one change. The old bird does not come back, and it does not fight (option 3 was not chosen). The jar is not left alone for good. The flock in (e) is the consequence that replaced "never comes back" as the whole ending. Option 1 was not chosen.
+
+### e. The hostile flock
+
+**Decided by William on 2026-12-17.** All three. Canon lives in [world.md](world.md), under **Sylttoppen**.
+
+The hit sends the old bird away. After a random 1 to 5 in-game days, a group of capercaillies settles on Sylttoppen. They are hostile. They attack the keeper on that island.
+
+**(a) The flock is six.** Not three or four, which was the recommendation before he chose. Six capercaillies. They are not the old bird.
+
+**(b) They can be defeated, and they return the next day.** The island never fully forgives. Clearing them is one day. The next counted day puts six back around the jar. There is no flag that ends them.
+
+**(c) They gather around the jar.** The stone is where they stand. The jar stays. They do not ignore it.
+
+The notes below are the options as they stood. They are history.
+
+Size:
+
+1. A pair.
+2. Three or four, a small flock.
+3. A crowd, enough to fill the island.
+
+**Recommendation at the time.** Option 2. Three or four reads as a small flock, and the island is a lingonberry patch, not a battlefield.
+
+**What was chosen.** Six. Larger than the recommendation, and still a group with a number. Option 1 and option 3 were not chosen.
+
+Defeat:
+
+1. They fight, and they return the next day. The island never fully forgives.
+2. Once all of them are defeated, they are gone for good.
+3. They never leave. Defeating them does not clear the island, even for a day.
+
+**Recommendation at the time.** Option 1. They can be beaten, and the morning brings them back, so the strike on the old bird is not a puzzle with a clean end.
+
+**What was chosen.** Option 1.
+
+The jar:
+
+1. They gather around the jar.
+2. They wander Sylttoppen and ignore the stone.
+3. They keep to the lingonberry bushes, and the jar stays a separate find.
+
+**Recommendation at the time.** Option 1. The old bird waited by the jam. The flock should stand where he stood.
+
+**What was chosen.** Option 1.
+
+Health, coins and xp for the six are not decided. Do not invent them here. The old bird drops nothing, and its one hit is not this fight.
+
+### f. When does the flock's line play?
+
+Proposal only. Not canon. Awaiting William and Cristian.
+
+The words are a proposal: "Tjädrarna har kommit. De glömmer inte." / "The capercaillies have come. They don't forget." Two ways to show them were named.
+
+1. **A first-visit toast.** The first time the keeper is on Sylttoppen after the six have settled. If the keeper is already standing there when the days run out, the toast plays then. It plays once.
+2. **A morning toast.** On the morning they arrive, wherever the keeper woke. It plays once, and it can be read on Hemskär before the birds are seen.
+
+**Recommendation.** Option 1. The line is about finding them. A morning toast on another island tells the keeper before the island does. The developer note in [world.md](world.md) follows this recommendation. Option 2 stays open until William chooses it.
+
+### g. What counts as a day?
+
+Proposal only. Not canon. Awaiting William and Cristian. Found while checking "1 to 5 in-game days" and "the next day" against the code.
+
+The game has no day counter. `g.day` in `js/spara.js` and `js/simulering.js` is the time of day. A new game starts it at `.12`. It advances by `dt/240`, so a full turn of the clock is 240 seconds, and wrapping past 1 is the morning that pays interest and the Trade fleet ship. Sleep (`sova` in `js/handelser.js`) runs from evening (`g.day >= .6`) and sets `g.day` to `.05`. It does not pass that wrap, so a slept night does not fire the morning. The keeper's usual night is a sleep.
+
+The countdown of 1 to 5 is chosen once, at the hit, and kept in the save. Closing the game does not spend it. The same clock is the flock's "next day".
+
+1. **Only the wrap.** A day is counted when `g.day` passes 1. A keeper who sleeps through every night never reaches the flock, and a cleared flock never returns.
+2. **Only sleep.** A day is counted when the keeper sleeps. A keeper who stays awake through midnight never advances it.
+3. **Either one.** Count a day when `g.day` wraps, and count a day when the keeper sleeps through the night. The two do not both fire for the same night, because sleep does not wrap the clock.
+
+**Recommendation.** Option 3. Sleep is how a night is skipped, and the wrap is a night spent awake. Each is one in-game day. Option 1 would hide the flock from anyone who sleeps, which is how the cottage works. The number lives in the save, on `g`, the way `g.fl` already does. Do not rename `dimskar-2`. This branch does not edit `js/`.
