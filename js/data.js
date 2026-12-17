@@ -11,7 +11,7 @@ const ISL='..r...gls.dtHbk.vam...z..',DEF={
  v:{n:'Var\u00adär\u00adjag',g:['#679f62','#78b06d','#578f57'],c:{tall:6,lingon:4,granit:2}},r:{n:'Glitter\u00adbyxan',g:['#d8c08e','#e4cf9f','#c6ac7a'],c:{barn:4,sand:5,granit:3}},d:{n:'Nypö',g:['#8d8796','#9d97a4','#7b7586'],c:{granit:5,kolb:3,tall:1}},
  k:{n:'Skvaller\u00adskär',g:['#9fb07a','#b0c089','#8b9d69'],c:{barn:2,jarn:3,bjork:3}},z:{n:'Fyr\u00adskär',g:['#b39d98','#c3aea6','#9f8985'],c:{granit:5,barn:1,vass:2}}};
 /* Priserna är 10 % högre sedan öarna blev dubbelt så stora (OS=2), så att spelet går lika fort som förut */
-const LAND=[15,35,60,100,150,210,285,375,475,585,715,880];
+const LAND=[15,35,60,110,190,310,480,720,1050,1450,1950,2600];
 /* material som varje ö kostar utöver skärv, i samma ordning som LAND. Tackjärn, glas och bärnsten krävs först när
    man har fått tag i dem någon gång. Innan dess kostar ön granit i stället (se landMat i varld.js) */
 const LANDMAT=[{ved:10},{ved:15,granit:8},{ved:20,granit:12,vass:6},{ved:25,granit:15,rep:3},{granit:20,rep:5,tackjarn:2},{ved:35,rep:6,tackjarn:4},
