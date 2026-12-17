@@ -14,10 +14,17 @@ def kolla(namn,ok,varde=''):
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1100,'height':760});pg.on('pageerror',lambda e:kolla('inga skriptfel',False,e));pg.route('https://**',lambda r:r.abort());pg.add_init_script('window.__test=1;localStorage["dimskar-sprak"]="sv"')
     pg.goto(SIDA);pg.click('#plats1');T='()=>{for(let i=0;i<10;i++)__g.tick(.0167);__g.render()}'
-    pg.evaluate('()=>{__g.g.sp=1;__g.g.sk=["seg","slag","blixt","odlare","tandare"];valdKlass=2}');pg.evaluate(T);pg.click('[data-tab=kunskap]')
-    lack=(pg.evaluate('()=>KOMBO.filter(k=>document.getElementById("pb").innerHTML.includes(k[3])||document.getElementById("pb").innerHTML.includes(k[4])).map(k=>k[0])'))
+    # Yggdrasil: Mästersmed sitter ihop med den lilla noden s2_3, som spelaren redan har
+    pg.evaluate('()=>{__g.g.sp=1;__g.g.sk=["seg","slag","blixt","odlare","s2_1","tandare","s2_3"]}');pg.evaluate(T);pg.click('[data-tab=kunskap]')
+    lack=(pg.evaluate('()=>KOMBO.filter(k=>document.getElementById("ygg").innerHTML.includes(k[3])||document.getElementById("ygg").innerHTML.includes(k[4])).map(k=>k[0])'))
     kolla('hemliga kombinationer läcker inte',lack==[],lack)
-    pg.evaluate('()=>document.getElementById("pb").scrollTop=999');pg.screenshot(path=BILD/'o1.png');pg.click('.rang.kan');print(pg.inner_text('.kort').split('\n')[:3]);pg.keyboard.press('Enter');pg.wait_for_timeout(900);print(pg.inner_text('.kort').split('\n'));pg.screenshot(path=BILD/'o2.png');pg.keyboard.press('Enter');print('stängt',not pg.is_visible('#fira'));pg.evaluate('()=>document.getElementById("pb").scrollTop=999');pg.screenshot(path=BILD/'o3.png');pg.click('[data-a=close]')
+    dold=pg.evaluate('()=>{const e=document.querySelector(".yn[data-y=runsmed]");return e.classList.contains("dold")&&!e.innerHTML.includes("<img")&&!document.getElementById("ygg").innerHTML.includes(SK[2][10][1])}')
+    kolla('djupa kunskaper är dolda',dold)
+    pg.screenshot(path=BILD/'o1.png');pg.click('.yn[data-y=mastare]');pg.click('.yplus');print(pg.inner_text('.kort').split('\n')[:3]);pg.keyboard.press('Enter');pg.wait_for_timeout(900);print(pg.inner_text('.kort').split('\n'));pg.screenshot(path=BILD/'o2.png');pg.keyboard.press('Enter');print('stängt',not pg.is_visible('#fira'));pg.screenshot(path=BILD/'o3.png')
+    kolla('poängen lades',pg.evaluate('()=>has("mastare")&&__g.g.sp==0'))
+    steg=pg.evaluate('()=>{const g=__g.g,f=[g.sk,g.rk,g.hp];g.sp=3;g.sk=["seg"];g.rk={seg:1};const a=maxHp();plussa("seg");plussa("seg");const b=maxHp(),c=plussa("seg"),r=[a,b,rk("seg"),c,g.sp];[g.sk,g.rk,g.hp]=f;g.sp=0;return r}')
+    kolla('kunskaper har tre steg',steg==[7,9,3,False,1],steg)
+    pg.click('[data-y=stang]')
     r=pg.evaluate('''()=>{const g=__g.g,r={};const x=Math.floor(P.x/16),y=Math.floor(P.y/16);
       g.hp=5;let n0=blixtar.length,slag=0,max=0,utanfor=0;const org=hitObj;const p=plotAt(x,y);for(let i=0;i<3600;i++){const f=blixtar.length;step(1/60);if(blixtar.length>f){slag++;max=Math.max(max,blixtar.length-f);for(const b of blixtar.slice(f)){const e=b.v[b.v.length-1];if(plotAt(Math.floor(e[0]/16),Math.floor(e[1]/16))!=p)utanfor++}}}r.moln60s=slag;r.maxPerGang=max;r.utanfor=utanfor;
       const K=(a,b,f)=>{g.sk=[];const u=f();g.sk=[a,b];const m=f();return[u,m]};const tom=()=>{for(const[k,o]of[...over.obj])if(NODE[(o.ref||o).t])over.obj.delete(k)};

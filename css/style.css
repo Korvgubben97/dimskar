@@ -107,3 +107,45 @@ img.i{width:28px;height:28px;image-rendering:pixelated;vertical-align:middle;fle
 #introT{font-family:"Pixelify Sans","Atkinson Hyperlegible",system-ui,sans-serif;font-weight:700;color:#e8f1ee;font-size:clamp(22px,4.4vw,38px);line-height:1.3;text-align:center;max-width:760px;min-height:2.6em;margin:0;text-shadow:0 0 18px #7fd8ff40}
 #introHopp{position:absolute;right:16px;bottom:16px;background:transparent;border:1px solid #ffffff40;color:#d6e4e4;padding:6px 12px;border-radius:6px;font:inherit;cursor:pointer}
 #introHopp:hover{border-color:#fff;color:#fff}
+/* ========== Yggdrasil: kunskapsträdet i helskärm ========== */
+#ygg{position:fixed;inset:0;z-index:4;background:radial-gradient(ellipse at 50% 55%,#1d2a24 0%,#101814 45%,#06090a 100%);color:#e9e2cf;overflow:hidden;touch-action:none}
+#ygg header{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 12px;background:linear-gradient(#06090aee,#06090a00)}
+#ygg header h2{font-size:28px;color:#f1d58a;text-shadow:0 0 12px #c98a2a88;margin-right:auto}
+#ygg header span{font:700 15px "Pixelify Sans",sans-serif;padding:6px 12px;border:2px solid #6b5636;border-radius:10px;background:#15110bcc}
+#ygg .ypts.har{border-color:#ffd65c;color:#ffe9a6;box-shadow:0 0 12px #ffd65c66;animation:ylys 1.6s ease-in-out infinite}
+#ygg header button{background:#2a2218;color:#f1d58a;border:2px solid #6b5636;border-bottom-width:4px}#ygg header button[aria-pressed=true]{background:#6b5636;color:#fff}
+#ygg header button:hover:not(:disabled){background:#3a2f20}
+.yv{position:absolute;inset:0;cursor:grab}.yv:active{cursor:grabbing}
+.yw{position:absolute;left:0;top:0;width:1200px;height:1200px;transform-origin:0 0}
+.yw svg{position:absolute;left:0;top:0;overflow:visible}
+.yw .ring{fill:none;stroke:#3a2c1e;stroke-width:14;opacity:.75}.yw .ring+.ring{stroke-width:18}
+.yw .gren{fill:none;stroke:#34271b;stroke-linecap:round;opacity:.85}.yw .bark{fill:none;stroke:#2a1d12;stroke-width:4;opacity:.7}
+.yw .stam{fill:#4d3726;stroke:#2a1d12;stroke-width:6}.yw .stamruna{fill:#ffcf6a;font:700 22px serif;text-anchor:middle;filter:drop-shadow(0 0 4px #ffb43a)}
+.yw .lank path{fill:none;stroke:#4a3c2c;stroke-width:5;stroke-linecap:round}
+.yw .lank path.n{stroke:#8a7650;stroke-dasharray:3 7}
+.yw .lank path.p{stroke:var(--k);stroke-width:6;filter:drop-shadow(0 0 5px var(--k))}
+.yn{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;background:#17120c;border:3px solid #5a4a36;box-shadow:inset 0 0 0 2px #0008;color:#bfae8a}
+.yn:hover:not(:disabled){background:#241c12}.yn:active:not(:disabled){transform:translate(-50%,-50%)}
+.yn img.i{width:26px;height:26px;opacity:.55;filter:grayscale(.7)}.yn em{font:700 20px "Pixelify Sans",sans-serif;font-style:normal;color:#6b5a40}
+.yn.sma{width:24px;height:24px;border-width:2px}.yn.sma img.i{width:14px;height:14px}.yn.sma em{font-size:12px}
+.yn.mil{width:62px;height:62px;border:4px double #b58a3a;box-shadow:0 0 0 4px #2a1f12,0 0 0 6px #7a5a26}.yn.mil img.i{width:36px;height:36px}
+.yn.leg{width:80px;height:80px;border:5px double #f1d58a;box-shadow:0 0 0 5px #2a1f12,0 0 0 8px #c98a2a,0 0 22px #c98a2a88}.yn.leg img.i{width:46px;height:46px}
+.yn.leg::before{content:"";position:absolute;inset:-16px;z-index:-1;background:conic-gradient(from 0deg,#c98a2a 0 6deg,transparent 6deg 30deg);border-radius:50%;-webkit-mask:radial-gradient(circle,transparent 52%,#000 53% 70%,transparent 71%);mask:radial-gradient(circle,transparent 52%,#000 53% 70%,transparent 71%)}
+.yn.rot{width:70px;height:70px;background:radial-gradient(#ffcf6a,#c98a2a 60%,#6b4a1c);border:4px solid #f1d58a;box-shadow:0 0 30px #ffb43a}.yn.rot em{font-size:34px;color:#3a2410}
+.yn.kan{border-color:var(--k);color:#fff;animation:ypuls 1.8s ease-in-out infinite}.yn.kan img.i{opacity:.9;filter:none}
+.yn.har{background:radial-gradient(color-mix(in srgb,var(--k) 55%,#000),#120d08 75%);border-color:var(--k);box-shadow:0 0 14px var(--k)}.yn.har img.i{opacity:1;filter:drop-shadow(0 0 3px #fff8)}
+.yn.mil.har{box-shadow:0 0 0 4px #2a1f12,0 0 0 6px #ffd65c,0 0 22px var(--k)}.yn.leg.har{box-shadow:0 0 0 5px #2a1f12,0 0 0 8px #ffe9a6,0 0 36px var(--k)}
+.yn.full{border-color:#ffe9a6}
+.yn.vald{outline:3px solid #fff;outline-offset:4px}.yn.ny{animation:yny .7s ease-out}
+.yn i{position:absolute;bottom:-14px;font:700 11px "Pixelify Sans",sans-serif;font-style:normal;color:#ffe9a6;background:#0c0906;border:1px solid var(--k);border-radius:6px;padding:0 4px;line-height:13px}
+@keyframes ypuls{50%{box-shadow:0 0 16px var(--k)}}@keyframes ylys{50%{box-shadow:0 0 22px #ffd65c}}@keyframes yny{0%{transform:translate(-50%,-50%) scale(1.6);filter:brightness(2.4)}}
+.ykort{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:2;width:min(620px,calc(100vw - 20px));display:flex;gap:12px;align-items:center;padding:12px 14px;background:#140f0aee;border:2px solid #6b5636;border-radius:16px;box-shadow:0 8px 30px #000a}
+.ykort>div:nth-child(2){flex:1;min-width:0}.ykort b{display:block;font:700 19px "Pixelify Sans",sans-serif;color:#f6e7c1}.ykort small{display:block;font-size:15px;color:#d8ccb0;margin-top:2px}.ykort small b{display:inline;font:inherit;color:#ffe36b}
+.yk-i{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;background:#0c0906;border:3px solid var(--k,#6b5636)}.yk-i img.i{width:32px;height:32px}.yk-i em{font:700 24px "Pixelify Sans",sans-serif;font-style:normal;color:#f1d58a}
+.yklass{display:inline-block;font:700 12px "Atkinson Hyperlegible",sans-serif;vertical-align:middle;padding:1px 7px;border-radius:8px;background:var(--k);color:#fff;margin-left:4px}
+.yrang{color:#f1d58a;font-weight:700}.ysteg{display:flex;align-items:center;gap:4px;font-size:13px;color:#bfae8a;margin-top:4px}.ysteg i{width:12px;height:12px;border-radius:50%;border:2px solid #8a7650}.ysteg i.p{background:#ffd65c;border-color:#ffd65c}
+.yplus{width:56px;height:56px;min-height:0;padding:0;font:700 34px/1 "Pixelify Sans",sans-serif;border-radius:50%;flex:none}
+.ykombo{position:absolute;right:10px;top:64px;bottom:140px;z-index:3;width:min(420px,calc(100vw - 20px));overflow:auto;padding:4px 14px 14px;background:#f3efe2;color:var(--ink);border:3px solid #6b5636;border-radius:16px}
+.ytips{position:absolute;left:0;right:0;bottom:6px;margin:0;text-align:center;font-size:13px;color:#a89a7c;pointer-events:none}
+#ygg header button{order:1}#ygg header span{order:2}
+@media(max-width:560px){#ygg header{gap:6px 8px;padding:8px}#ygg header h2{font-size:20px}#ygg header button{min-height:36px;padding:4px 10px;font-size:14px}#ygg header span{font-size:12px;padding:3px 8px}.ytips{bottom:auto;top:92px}.ykort{bottom:28px;padding:10px}.ykort b{font-size:17px}.ykort small{font-size:14px}.ytips{font-size:11px}}

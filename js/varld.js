@@ -46,21 +46,21 @@ const rem=(m,o)=>{for(let j=0;j<o.w;j++)for(let i=0;i<o.w;i++)m.obj.delete(key(o
 const owned=p=>p&&g.own.includes(p.i),SOLID=o=>o&&(NODE[o.t]?NODE[o.t].s:!['odl','brygga','ut'].includes(o.t)&&!(o.t=='grind'&&o.open));
 function solid(tx,ty){if(tx<0||ty<0||tx>=M.w||ty>=M.h||!M.tile[key(tx,ty)])return true;if(M==over&&!owned(plotAt(tx,ty)))return true;return SOLID(at(tx,ty))}
 const blocked=(x,y,r=4)=>solid(floor((x-r)/TS),floor((y-3)/TS))||solid(floor((x+r)/TS),floor((y-3)/TS))||solid(floor((x-r)/TS),floor((y+1)/TS))||solid(floor((x+r)/TS),floor((y+1)/TS));
-const has=s=>g.sk.includes(s),count=k=>g.inv[k]||0,can=c=>Object.keys(c).every(k=>count(k)>=c[k]),pay=c=>{for(const k in c)g.inv[k]-=c[k]};
+/* rk: hur många steg spelaren har i en kunskap (0 = inte tagen). V: värdet för det steget, eller b om kunskapen saknas */
+const has=s=>g.sk.includes(s),rk=id=>has(id)?min(3,g.rk?.[id]||1):0,V=(id,a,b=0)=>rk(id)?a[rk(id)-1]:b,count=k=>g.inv[k]||0,can=c=>Object.keys(c).every(k=>count(k)>=c[k]),pay=c=>{for(const k in c)g.inv[k]-=c[k]};
 /* passiva kunskaper som används på flera ställen */
 /* slagets kraft: hackan, Mästersmed, Runsmed (en per sak man har på sig) och Guldfeber. Bärsärkargång dubblar */
-const raseri=()=>has('bersark')&&time-(P.rus??-99)<6,kraft=()=>([1,2,4][g.tool]+(has('mastare')?1:0)+(has('runsmed')?Object.values(g.eq||{}).filter(Boolean).length:0)+(has('guldfeber')?min(5,floor(g.c/100)):0))*(raseri()?2:1),matork=k=>round(FOOD[k][0]*(has('matglad')?1.5:1)*(1+utr('mat')));
+const raseri=()=>has('bersark')&&time-(P.rus??-99)<6,kraft=()=>([1,2,4][g.tool]+(has('mastare')?1:0)+(has('runsmed')?Object.values(g.eq||{}).filter(Boolean).length:0)+(has('guldfeber')?min(5,floor(g.c/100)):0))*(raseri()?2:1),matork=k=>round(FOOD[k][0]*(V('matglad',[1.5,1.75,2],1))*(1+utr('mat')));
 /* utrustning: summan av bonusen b över allt vikingen har på sig. vkraft = skada mot fiender, med vapnet */
-const hardat=(b,v)=>has('hardat')?(b=='hj'?ceil(v*1.5):v*1.5):v,utr=b=>{let s=0;for(const p in g.eq||{})s+=hardat(b,UTR[g.eq[p]]?.b[b]||0);return s},vkraft=()=>kraft()+utr('skada');
+const hardat=(b,v)=>has('hardat')?(b=='hj'?ceil(v*V('hardat',[1.5,1.75,2])):v*V('hardat',[1.5,1.75,2])):v,utr=b=>{let s=yBonus(b);for(const p in g.eq||{})s+=hardat(b,UTR[g.eq[p]]?.b[b]||0);return s},vkraft=()=>kraft()+utr('skada');
 /* spelarens klass = den man har valt flest kunskaper i. Vid lika vinner den man började med. -1 = ingen än */
 function klass(){let b=-1,m=0;SK.forEach((c,i)=>{const ids=c.slice(1).map(k=>k[0]),n=ids.filter(has).length,f=g.sk.findIndex(s=>ids.includes(s));if(n>m||n&&n==m&&f<g.sk.findIndex(s=>SK[b].slice(1).some(k=>k[0]==s))){m=n;b=i}});return b}
-/* nås: vägen dit är öppen, så spelaren får se vad kunskapen gör. kanVelja: nås och det finns en poäng att lägga */
-const nas=(c,i)=>!has(SK[c][i][0])&&(!KRAV[i].length||KRAV[i].some(j=>has(SK[c][j][0]))),kanVelja=(c,i)=>g.sp>0&&nas(c,i);
 /* finns det en milstolpe eller legendarisk kunskap att välja just nu? */
-const storVantar=()=>SK.some((c,i)=>c.some((k,j)=>j&&RANG[j]&&kanVelja(i,j)));
-const maxHp=()=>5+(has('seg')?2:0)+utr('hj')+(finns('langhus')?1:0),need=()=>round(12*1.16**(g.lv-1)),landCost=()=>round((LAND[g.own.length-1]||999)*(has('prutare')?.8:1));
+/* en milstolpe eller den legendariska går att ta nu (yggdrasil.js) */
+const storVantar=()=>g.sp>0&&Object.values(YN).some(n=>n.rang&&yNas(n.id));
+const maxHp=()=>5+(V('seg',[2,3,4]))+utr('hj')+(finns('langhus')?1:0),need=()=>round(12*1.16**(g.lv-1)),landCost=()=>round((LAND[g.own.length-1]||999)*(V('prutare',[.8,.7,.6],1)));
 /* materialet nästa ö kostar. Det man aldrig har fått tag i byts mot granit, så att man inte kan fastna */
-const landMat=()=>{const m={};for(const[k,v]of Object.entries(LANDMAT[g.own.length-1]||{})){const q=['tackjarn','glas','barnsten'].includes(k)&&!g.st[k]?'granit':k,n=ceil(v*(q!=k?3:1)*(has('prutare')?.8:1));m[q]=(m[q]||0)+n}return m};
+const landMat=()=>{const m={};for(const[k,v]of Object.entries(LANDMAT[g.own.length-1]||{})){const q=['tackjarn','glas','barnsten'].includes(k)&&!g.st[k]?'granit':k,n=ceil(v*(q!=k?3:1)*(V('prutare',[.8,.7,.6],1)));m[q]=(m[q]||0)+n}return m};
 /* finns det en byggnad av sorten t, på ön p eller någonstans? */
 const finns=(t,p)=>{for(const o of over.obj.values())if(o.t==t&&!o.ref&&(!p||plotAt(o.x,o.y)==p))return o;return null};
 const adj=p=>plots.some(q=>q&&owned(q)&&abs(q.x-p.x)+abs(q.y-p.y)==1);

@@ -8,6 +8,7 @@ Den här filen visar vad som är klart och vad som kommer härnäst. Varning: de
 - Svenska och engelska
 - Vikingen som spelfigur
 - Fyra klasser med tolv kunskaper var: fyra milstolpar och en legendarisk kraft per klass, och sexton kombinationer
+- Kunskapsträdet Yggdrasil: ett gemensamt träd i helskärm med dra och zoom, kunskaper i tre steg, små noder med bonusar och broar mellan klasserna
 - Tre sparplatser
 - Öar kostar skärv och material. Vedbod, stenhuggarbod och långhus ger bonusar, och verkstäder och handelsbod kan byggas ut till nivå 3
 - Saker dras inte längre till spelaren, man plockar upp det som ligger inom räckhåll (Långa armar ger längre räckhåll). Runverkstad med järnträlar som hugger och bär hem, bikupa med honung och mjöd, utkikstorn och bastu
