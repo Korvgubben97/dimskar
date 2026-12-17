@@ -1,6 +1,6 @@
 # Characters
 
-People and creatures already in the game. No one new. No one has a conversation yet. What they "say" is a sign, a toast or a one-line pop, quoted in [world.md](world.md).
+People and creatures the story keeps. The Viking keeper, the troll, the Old Crab, the fogkins, the ducks, the crabs, the bats, the spiders and the iron thralls are already in the game. The old keeper is new canon, and is not on screen. The longship is a thing in the opening, not a person. No one has a conversation yet. What they "say" is a sign, a toast or a one-line pop, quoted in [world.md](world.md). The intro cards are narration, in [dialogue/intro.md](dialogue/intro.md).
 
 Names that belong to skills (Thor, the valkyrie, Fenrir, Völund, Jarl, Midas) are powers, not characters.
 
@@ -8,7 +8,25 @@ Names that belong to skills (Thor, the valkyrie, Fenrir, Völund, Jarl, Midas) a
 
 A little Viking lighthouse keeper with a horned helmet, a red beard and, at the start, a blue tunic. No personal name. The class they have trained most recolours the tunic: Berserker red, Ranger green, Smith brown, Merchant purple (`js/data.js`, `KFARG`).
 
-They begin on Hemskär and sleep in the cottage there. The page description, the README and the title of the keeper's sign all treat them as the lighthouse keeper (`index.html`, `README.md`, `js/sprak.js`). The sign itself welcomes "you" and does not tell a past life.
+**New canon (William, 2026-12-17).** They are the keeper who has just been sent. They come to find out what happened to the stolen lens, and to light the Great Lighthouse again. They arrive on a longship anchored off Hemskär and step ashore. The cards are in [dialogue/intro.md](dialogue/intro.md). Who sent them is open, in [open-questions.md](open-questions.md).
+
+In the game today a new journey still sets them down on the gravel path by the cottage, already standing (`js/spara.js`, `home`). They sleep in that cottage. The page description, the README and the title of the keeper's sign already treat them as the lighthouse keeper (`index.html`, `README.md`, `js/sprak.js`). The sign welcomes "you" and tells no past life, which still fits a keeper who has just arrived.
+
+## The old keeper
+
+**New canon (William, 2026-12-17).** An absent figure. Not in the game, and not on the intro cards. No personal name, and no lines. The cottage on Hemskär was theirs. The hero is the keeper sent after the light went out.
+
+Where they went is not decided. Nothing here says they died, and nothing here says the Old Crab met them. The crab stays lonely, not evil, and the theft stays the taking of a lens. The options are in [open-questions.md](open-questions.md).
+
+The keeper's sign can be read as a board left on their island. The words do not say that, and the words stay as they are.
+
+## The longship
+
+**New canon (William, 2026-12-17).** The ship that brings the new keeper. It lies at anchor off Hemskär for the opening, and the keeper steps from it onto the shore. It is not a character, and it has no lines.
+
+It is not the morning ship from Trade fleet. That one is only the toast "Ett skepp" / "A ship" (`js/sprak.js`, `ship`), and it never stands on the map.
+
+Whether this longship stays at anchor after the keeper is ashore, or sails away, is not decided. See [open-questions.md](open-questions.md).
 
 ## The troll
 

@@ -6,6 +6,18 @@ On a touch screen, goal 1 replaces its second sentence with "Håll ned Slå." / 
 
 Goals 1 to 9 pay 5, 5, 8, 10, 15, 20, 30, 50 and 80 skärv. Goals 10 and 11 pay nothing, and goal 11 never completes (`js/data.js`). Where a sentence asks for more than the check, the check is the quest the game plays. Those mismatches are in [open-questions.md](open-questions.md). They are not rewritten here.
 
+## Opening beat, before goal 1
+
+New canon (William, 2026-12-17). Not a twelfth goal. The eleven sentences below stay as they are. Once play has begun, the tracker still shows goal 1 first.
+
+A new journey opens on a black screen. Five cards play, in the language chosen on the start screen. The words are in [dialogue/intro.md](dialogue/intro.md). The screen fades in on a Viking longship at anchor off Hemskär. The keeper steps ashore. Then the game does what it already does: the toast Hemskär, and goal 1 in the tracker.
+
+The cards say the Great Lighthouse on Fyrskär has gone dark, that someone has stolen the lens, that the fog has lain thick since, and that you were sent to find out what happened and to light it again. They name no thief. Goal 9 is still where the lens, the cave on Nypö and the Old Crab meet.
+
+A journey already saved does not play this beat. The keeper is already ashore, and the tracker shows the goal that save had reached.
+
+## The eleven goals
+
 | # | Swedish | English |
 | --- | --- | --- |
 | 1 | Samla 8 ved och 5 granit. Håll ned musknappen eller mellanslag. | Gather 8 wood and 5 granite. Hold the mouse button or space. |
