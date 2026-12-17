@@ -15,6 +15,7 @@ function hitObj(o,kedja,m=1){
     if(o.hp<=0){rem(M,o);const pa=M==over?plotAt(o.x,o.y):null,bod=pa&&{ved:finns('vedbod',pa),granit:finns('stenbod',pa)};if(bod)bod.malm=bod.kol=bod.granit;
       for(const k in n.d){const c=RI(...n.d[k])+(bod?.[k]&&!(o.t=='jarn'&&k=='granit')?1:0)+(random()<V('plockare',[.5,.7,.9])?1:0)+(random()<utr('samla')?1:0);for(let i=0;i<c;i++)dropIt(k,cx,cy)}
       for(const k in n.sall||{})if(random()<n.sall[k]){dropIt(k,cx,cy);bits(cx,cy-8,'#b9f0c4',18);pop(cx,cy-22,NAME[k]+'!','#b9f0c4');tune([659,880,1175])}
+      if(n.s&&random()<FYNDCHANS)sallsyntFynd(o,cx,cy);
       if(has('skordefest')&&(g.st.fall=(g.st.fall||0)+1)%(harKombo('skordemane')&&P.full?5:15)==0){for(const k in n.d)for(let i=RI(...n.d[k])*2;i--;)dropIt(k,cx,cy);if(harKombo('guldskord'))for(let i=6;i--;)dropIt('skarv',cx,cy);pop(cx,cy-22,tr('feast'),'#ffd65c');tune([523,659,784,1047]);ringar.push({x:cx,y:cy,t:0,r:22,c:'255,214,92'})}
       xp(n.xp);if(random()<V('fynd',[.1,.15,.2]))for(let i=2;i--;)dropIt('skarv',cx,cy);if(random()<V('gava',[.15,.22,.3])){g.en=min(100,g.en+6);pop(cx,cy-20,tr('energy',6),'#b9f0c4')}if(has('skordare')&&!kedja){ringar.push({x:cx,y:cy,t:0,r:30,c:'150,225,110'});ton(260,.18,.12,'triangle',120);for(let j=-2;j<3;j++)for(let i=-2;i<3;i++){const q=at(o.x+i,o.y+j);if(q&&q!=o&&NODE[q.t]&&g.tool>=(NODE[q.t].tier||0))hitObj(q,1,2)}}bits(cx,cy-6,COL[o.t],12);ton(420,.12,.1,'triangle',700);
       if(o.secret){put(M,o.x,o.y,{t:'kista',id:'hem2'});msg(tr('secret'));tune([392,523,659])}}}
@@ -24,6 +25,13 @@ function hitObj(o,kedja,m=1){
   else if(o.t=='runa'&&!g.fl.runes){const s=g.fl.rs||(g.fl.rs=[]);if(s.includes(o.n))return;s.push(o.n);ton([392,494,587,740][o.n],.5,.16,'sine');if(s.some((v,i)=>v!=ORDER[i])){if(s.length==4||s[s.length-1]!=ORDER[s.length-1])setTimeout(()=>{g.fl.rs=[];msg(tr('runesOff'));ton(160,.3,.1,'square',80)},500)}else if(s.length==4){g.fl.runes=1;for(const q of over.obj.values())if(q.id=='rk')q.lock=0;msg(tr('runesOn'));tune([523,659,784,1047,1319])}}
   else if(o.t=='skal'&&!g.fl.g2){for(const q of cave.obj.values())if(q.t=='skal'&&abs(q.n-o.n)<=1)q.on=!q.on;ton(500,.15,.12,'sine',800);if([...cave.obj.values()].every(q=>q.t!='skal'||q.on)){g.fl.g2=1;gates();msg(tr('gate'))}}
 }
+/* sällsynta fynd när spelaren fäller träd eller sten för hand (3 %). Räknas inte med plockare, samla, vedbod, skördefest eller fynd.
+   Bärnsten bara om man har stenhacka eller redan hittat bärnsten, annars blir öarna dyrare i förtid (landMat i varld.js) */
+let FYNDCHANS=.03;
+function sallsyntFynd(o,cx,cy){const bs=g.tool>=1||g.st.barnsten,L=TRAD.has(o.t)?[['honung',2,5],['trollved',1,2],['runsten',0,3]]:[[bs?'barnsten':'malm',bs?1:2,4],['malm',2,3],['runsten',0,3]];
+  let r=random()*L.reduce((s,v)=>s+v[2],0);const[k,c]=L.find(v=>(r-=v[2])<0)||L[0];
+  if(k=='runsten'){const N=NODE[o.t].xp*5;xp(N);pop(cx,cy-30,tr('runsten',N),'#ffe36b')}else{for(let i=c;i--;)dropIt(k,cx,cy);pop(cx,cy-30,NAME[k]+'!','#ffe36b')}
+  bits(cx,cy-8,'#ffe36b',24);tune([784,988,1319]);ringar.push({x:cx,y:cy,t:0,r:22,c:'255,227,107'})}
 function gates(){for(const o of cave.obj.values())if(o.t=='grind')o.open=g.fl['g'+o.id];tune([196,262,330],'square')}
 const HITTABLE=o=>o&&(NODE[o.t]||o.t=='odl'&&o.gr>=2||o.t=='nat'&&o.n>0||o.t=='bikupa'&&o.h>0||o.t=='runa'&&!g.fl.runes||o.t=='skal'&&!g.fl.g2);
 /* Saker man kan använda. Texten som visas står i sprak.js (use.…) */
