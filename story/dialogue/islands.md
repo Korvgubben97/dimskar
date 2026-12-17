@@ -22,7 +22,7 @@ The old keeper does not say this. His inspect line stays in [old-keeper.md](old-
 
 ## Sylttoppen
 
-New canon, decided by William on 2026-12-17. Not on screen yet. The beats below are canon. The sentences are a proposal, not a lock from William on the commas. The full telling is in [world.md](../world.md), under **Sylttoppen**. Island names stay Swedish in both languages.
+New canon, decided by William on 2026-12-17. In the game since 2026-12-17 (`js/sylttoppen.js`, lines in `js/sprak.js`). The beats below are canon. The sentences are a proposal, not a lock from William on the commas. The full telling is in [world.md](../world.md), under **Sylttoppen**. Island names stay Swedish in both languages.
 
 The jar and the old capercaillie are there once Sylttoppen is bought and can be walked. The prompt on the jar, and the prompt on the bird, is "Undersök" / "Inspect". The keeper does not speak these lines aloud. The jar line and the bird's line are toasts, the same kind as the old keeper's inspect. The bird does not speak.
 

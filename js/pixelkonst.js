@@ -310,3 +310,31 @@ S.gkrabba=spr(34,22,q=>{const sk='#b5485e',lj='#d06c80',mk='#7d2a3e';
   q.r(13,4,2,5,mk).r(19,4,2,5,mk).e(14,3,2.2,2.2,'#fff6ea').e(20,3,2.2,2.2,'#fff6ea').p('#2a2230',14,2,20,2).p('#2a2230',13,2,21,2);
   // en liten mun
   q.r(16,15,3,1,mk)});
+/* tjädern på Sylttoppen: stor och svart, med ett ögonbryn lika rött som lingonen och ett solfjäderformat stjärtparti */
+S.tjader=[0,1].map(f=>spr(22,20,q=>{const sv='#1f1d26',gr='#3a3846',br='#5b4a3a';
+  q.e(5,9,4.5,5.5,sv).p(gr,3,6,4,8,5,11,6,7).p('#f2f0ea',4,13,6,12);// stjärten, lite utfälld
+  q.e(12,12,7,5,sv).e(13,11,4,2.5,gr).p('#2f5d4a',11,14,13,15,15,14);// kroppen med grönaktig glans på bröstet
+  q.r(16,4,4,8,sv).e(18,4,3,3,sv);// hals och huvud
+  q.r(17,2,3,1,'#e23b3b').p('#e23b3b',20,3);// det röda ögonbrynet
+  q.p('#f2f0ea',18,4).p('#e8dcc0',21,5,22,5,21,6);// öga och ljus näbb
+  q.r(10,16,1,3+f,br).r(14,16,1,4-f,br).r(9,19+f,3,1,br).r(13,20-f,3,1,br)}));
+S.gtjader=S.tjader;
+/* burken med lingonsylt på sin flata sten. Märket på locket är inte bestämt, så locket är bara knutet. */
+S.syltburk=spr(28,20,q=>{
+  q.e(14,15,13,4.5,'#8d8f96').e(13,13.5,11,3,'#a4a6ac').p('#c3c5ca',6,12,9,11,18,11).p('#6d8a4e',2,17,3,18,24,18,25,17);
+  q.r(10,4,8,9,'#cfe3e6').r(11,5,6,7,'#b3283a').r(11,5,2,6,'#d1495b').p('#7c1525',15,10,16,8,13,9).p('#f6fbfb',16,5,16,6);
+  q.r(9,2,10,3,'#e8dcc0').r(9,4,10,1,'#c9b896').r(13,1,2,1,'#c9b896').p('#9a8a6a',10,3,17,3)});
+/* muspekaren: ett snidat drakhuvud i trä som pekar snett uppåt vänster, nostippen är där man klickar */
+const MUSDRAKE=spr(16,16,q=>{const tr='#a86d40',lj='#c98a52',mk='#7a4b34',vit='#f2ead8';
+  q.t(12,16,16,11,9,9,tr).t(16,16,12,16,16,11,tr);// halsen
+  q.e(10,10,3.6,3.6,tr);// skallen
+  q.t(0,0,11,5,7,8,tr);// överkäken
+  q.t(1,5,9,8,5,12,mk).t(2,6,8,9,5,11,tr);// underkäken, gapet öppet mot nosen
+  q.t(9,6,11,0,12,7,lj).t(12,7,16,2,14,10,lj).t(13,11,16,8,16,13,lj);// kammen, tre taggar bakåt
+  q.p(lj,1,1,2,1,3,2,4,2,5,3,6,3,7,4);// ljus kant på nosen
+  q.p(vit,2,3,4,4,6,6,3,7,5,8).p('#d9433b',4,6);// tänder och tunga
+  q.p('#2c2230',2,1).p(mk,11,12,13,14,10,13);// näsborre och ådring
+  q.p('#f6bd2e',8,5).p('#2c2230',9,5,8,4,9,3,10,3)});// ögat och ögonbrynet
+function musPekare(){const c=document.createElement('canvas'),k=2;c.width=MUSDRAKE.width*k;c.height=MUSDRAKE.height*k;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(MUSDRAKE,0,0,c.width,c.height);
+  const s=document.createElement('style');s.textContent=`html,body,canvas,button,a,label,[data-a],[data-tab]{cursor:url(${c.toDataURL()}) 2 2,auto!important}`;document.head.append(s)}
+musPekare();
