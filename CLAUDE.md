@@ -36,6 +36,7 @@ Dimskär is a cozy 2D pixel-art game: a little Viking lighthouse keeper buys fog
 - Building categories (Cristian, 2026-12-17): the Build menu has tabs, All plus one per category: Production (workbench, forge, smokehouse, rune workshop), Farming and food (planter box, fishing net, beehive), Trade and storage (trading post, storehouse), Home and bonus (woodshed, stonecutter's hut, longhouse, sauna) and Island (jetty, lantern, lookout tower). The categories live in `BKAT` in `js/data.js`; give every new building one.
 
 - Harder gathering (William, 2026-12-16): on top of the halved drops above, trees and stones have a little more health (birch 5, pine 7, troll pine 16, granite 6, iron 10, coal 8, amber 18), and islands grow back every 5 to 8 seconds (it was 3.2 to 5). Troll wood sells for 30.
+- Days and difficulty (William, 2026-12-17): the game counts days ("Dag 3" under the coins, and a toast each morning). Each new day makes the night enemies, fogkins and the spiders on Trollö, 1% more: more of them at once, quicker to appear, and more health. No cap. Skills, gathering and prices do not scale. Saves from before the counter guess the day from play time.
 
 ## Not decided yet: ask, don't assume
 - How William and Cristian split work and review changes (branches, pull requests and so on).

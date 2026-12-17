@@ -47,7 +47,7 @@ const key=(x,y,m=M)=>y*m.w+x;
 const put=(m,x,y,o,w=1)=>{o.x=x;o.y=y;o.w=w;m.obj.set(key(x,y,m),o);for(let j=0;j<w;j++)for(let i=0;i<w;i++)if(i||j)m.obj.set(key(x+i,y+j,m),{ref:o});return o};
 const at=(x,y,m=M)=>{const o=m.obj.get(key(x,y,m));return o?.ref||o};
 const rem=(m,o)=>{for(let j=0;j<o.w;j++)for(let i=0;i<o.w;i++)m.obj.delete(key(o.x+i,o.y+j,m))};
-const owned=p=>p&&g.own.includes(p.i),SOLID=o=>o&&(NODE[o.t]?NODE[o.t].s:!['odl','brygga','ut'].includes(o.t)&&!(o.t=='grind'&&o.open));
+const owned=p=>p&&g.own.includes(p.i),SOLID=o=>o&&(NODE[o.t]?NODE[o.t].s:!['odl','brygga','ut','klor'].includes(o.t)&&!(o.t=='grind'&&o.open));
 function solid(tx,ty){if(tx<0||ty<0||tx>=M.w||ty>=M.h||!M.tile[key(tx,ty)])return true;if(M==over&&!owned(plotAt(tx,ty)))return true;return SOLID(at(tx,ty))}
 const blocked=(x,y,r=4)=>solid(floor((x-r)/TS),floor((y-3)/TS))||solid(floor((x+r)/TS),floor((y-3)/TS))||solid(floor((x-r)/TS),floor((y+1)/TS))||solid(floor((x+r)/TS),floor((y+1)/TS));
 /* rk: hur många steg spelaren har i en kunskap (0 = inte tagen). V: värdet för det steget, eller b om kunskapen saknas */
@@ -77,11 +77,12 @@ function fixed(){const pl=k=>plots.find(p=>p?.k==k),o=(k,dx,dy,ob,w=1)=>{const p
   o('d',6,3,{t:'grotta'},2);o('z',6,3,{t:'fyr'},2);/* runorna står tätt runt kistan, hur stor ön än är */[0,1,2,3].forEach(n=>o('s',7+([4,6,9,11][n]-7)/OS,5+([5,3,3,5][n]-5)/OS,{t:'runa',n}));o('s',7,5,{t:'kista',id:'rk',lock:1});o('k',8,4,{t:'skylt',id:'runor'});o('H',9,5,{t:'skylt',id:'hem'});o('v',4,4,{t:'granit',hp:NODE.granit.hp*3,secret:1});nyaPlatser()}
 /* Platser som kom till senare. De läggs också till i gamla sparningar när de laddas.
    Står något annat än träd och sten i vägen flyttas platsen till närmaste lediga ställe. */
-function nyaPlatser(){
-  const lagg=(p,x,y,ob,w)=>{for(const v of over.obj.values()){const o=v.ref||v;if(o.t==ob.t&&o.id==ob.id)return}
+function laggPlats(p,x,y,ob,w){for(const v of over.obj.values()){const o=v.ref||v;if(o.t==ob.t&&o.id==ob.id)return}
     for(let r=0;r<7;r++)for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){if(max(abs(i),abs(j))!=r)continue;const X=x+i,Y=y+j;let ok=true;
       for(let b=0;b<w&&ok;b++)for(let a=0;a<w&&ok;a++){const o=at(X+a,Y+b,over);if(o&&!NODE[o.t]||plotAt(X+a,Y+b)!=p||STIG.has((Y+b)*WW+X+a))ok=false}
-      if(ok){for(let b=0;b<w;b++)for(let a=0;a<w;a++){const o=at(X+a,Y+b,over);if(o)rem(over,o);over.tile[(Y+b)*WW+X+a]||=1}return put(over,X,Y,ob,w)}}};
+      if(ok){for(let b=0;b<w;b++)for(let a=0;a<w;a++){const o=at(X+a,Y+b,over);if(o)rem(over,o);over.tile[(Y+b)*WW+X+a]||=1}return put(over,X,Y,ob,w)}}}
+function nyaPlatser(){
+  const lagg=laggPlats;
   const H=plots[12],T=plots.find(p=>p?.k=='t');
   lagg(H,...STUGPLATS,{t:'stuga',id:'stuga'},3);lagg(H,...BRUNNPLATS,{t:'brunn',id:'brunn'},1);
   if(!g.fl?.troll)lagg(T,...inP(T,8,6).map(round),{t:'troll',id:'troll'},2);lagg(T,...inP(T,5,8).map(round),{t:'skylt',id:'troll'},1);
@@ -89,8 +90,11 @@ function nyaPlatser(){
   const V=plots.find(p=>p?.k=='v');if(V)lagg(V,...inP(V,10,8).map(round),{t:'vaktare',id:'vaktare'},2);
   for(const i of STIG){const o=at(i%WW,floor(i/WW),over);if(o&&NODE[o.t])rem(over,o)}
   /* skogen på Trollö är trolltallar, också i sparningar från innan de fanns */
-  for(const o of over.obj.values())if(o.t=='tall'&&plotAt(o.x,o.y)==T&&random()<.8){o.t='trolltall';o.hp=NODE.trolltall.hp*o.hp/NODE.tall.hp}}
+  for(const o of over.obj.values())if(o.t=='tall'&&plotAt(o.x,o.y)==T&&random()<.8){o.t='trolltall';o.hp=NODE.trolltall.hp*o.hp/NODE.tall.hp}
+  krabbVidFyren()}
+/* skonades Gammelkrabban sitter den vid foten av fyren på Fyrskär när ljuset är tänt */
+function krabbVidFyren(){const Z=plots.find(p=>p?.k=='z');if(Z&&g.fl?.krabba=='skona'&&g.fl?.win)laggPlats(Z,...inP(Z,8,5).map(round),{t:'gkrabba',id:'gkrabba'},2)}
 function caveSet(){cave.obj.clear();cave.en=[];cave.pr=[];put(cave,10,27,{t:'ut'});put(cave,10,18,{t:'grind',id:1,open:g.fl.g1});put(cave,10,10,{t:'grind',id:2,open:g.fl.g2});[7,9,11,13].forEach((x,n)=>put(cave,x,13,{t:'skal',n,on:!!g.fl.g2||n==1}));
-  if(!g.fl.g1)for(const[t,x,y]of[['krabba',5,21],['krabba',15,21],['fladdra',8,20],['fladdra',13,20],['krabba',10,20]])foe(cave,t,x*TS+8,y*TS+8);if(!g.fl.boss)foe(cave,'boss',10.5*TS,5*TS)}
+  if(!g.fl.g1)for(const[t,x,y]of[['krabba',5,21],['krabba',15,21],['fladdra',8,20],['fladdra',13,20],['krabba',10,20]])foe(cave,t,x*TS+8,y*TS+8);if(!g.fl.boss&&!g.fl.krabba)foe(cave,'boss',10.5*TS,5*TS);krabbGrotta()}
 const FOE={krabba:{hp:4,sp:24,xp:4,c:[1,3]},dimling:{hp:4,sp:25,xp:5,c:[2,4],fly:1},fladdra:{hp:3,sp:44,xp:4,c:[1,3],fly:1},boss:{hp:46,sp:20,xp:60,c:[60,60]}};
-function foe(m,t,x,y){m.en.push({t,x,y,hp:FOE[t].hp,kx:0,ky:0,cd:R(.5,2),a:R(0,6),hit:0,st:'w',b:random()*9})}
+function foe(m,t,x,y){m.en.push({t,x,y,hp:FOE[t].hp*(m==over&&(t=='dimling'||t=='spindel')?svar():1),kx:0,ky:0,cd:R(.5,2),a:R(0,6),hit:0,st:'w',b:random()*9})}

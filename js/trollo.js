@@ -72,7 +72,7 @@ function kompisTick(dt){if(g.fl.troll!='van'){kompis=null;return}
 
 /* ---- spindlarna ---- */
 function spindlar(dt){if(M!=over)return;const T=trollO();if(!owned(T))return;const n=night()>.3,antal=over.en.filter(e=>e.t=='spindel').length;
-  if(antal<(n?5:3)&&random()<dt*(n?.06:.025)){const[x,y]=inP(T,RI(2,13)+.5,RI(2,11)+.5).map(v=>v*TS);if(hypot(x-P.x,y-P.y)>90&&over.tile[key(floor(x/TS),floor(y/TS),over)])foe(over,'spindel',x,y)}}
+  if(antal<round((n?5:3)*svar())&&random()<dt*(n?.06:.025)*svar()){const[x,y]=inP(T,RI(2,13)+.5,RI(2,11)+.5).map(v=>v*TS);if(hypot(x-P.x,y-P.y)>90&&over.tile[key(floor(x/TS),floor(y/TS),over)])foe(over,'spindel',x,y)}}
 function spindelAI(e,dt,dx,dy,l){const f=FOE.spindel;
   if(e.st=='hopp'){if(e.cd<0){e.st='w';e.cd=R(.8,1.4)}return[e.vx,e.vy]}
   if(l<70){if(e.cd<0&&l<56){e.st='hopp';e.cd=.28;e.vx=dx/l*150;e.vy=dy/l*150;ton(900,.05,.05,'square',1400);return[e.vx,e.vy]}const w=sin(e.b*9)*.6;return[(dx/l-dy/l*w)*f.sp*1.2,(dy/l+dx/l*w)*f.sp*1.2]}

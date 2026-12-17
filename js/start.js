@@ -1,6 +1,6 @@
 /* ========== START: mätare, spelloop och uppstart ========== */
 let hpS='';
-function hud(){if(!dirty)return;dirty=0;const m=maxHp(),s=g.hp+'/'+m;if(s!=hpS){hpS=s;$('hp').innerHTML=Array.from({length:m},(_,i)=>`<img alt="" src="${URL_[i<g.hp?'hj':'hjt']}">`).join('')}$('xp').style.width=g.xp/need()*100+'%';$('lv').textContent=tr('hud.level',g.lv,SK[klass()]?.[0]);$('qt').textContent=touch?QU[g.q][0].replace(tr('holdMouse'),tr('holdTouch')):QU[g.q][0];$('coin').innerHTML=img('skarv')+g.c;$('coin').dataset.namn=tr('skarvNamn');
+function hud(){if(!dirty)return;dirty=0;const m=maxHp(),s=g.hp+'/'+m;if(s!=hpS){hpS=s;$('hp').innerHTML=Array.from({length:m},(_,i)=>`<img alt="" src="${URL_[i<g.hp?'hj':'hjt']}">`).join('')}$('xp').style.width=g.xp/need()*100+'%';$('lv').textContent=tr('hud.level',g.lv,SK[klass()]?.[0]);$('qt').textContent=touch?QU[g.q][0].replace(tr('holdMouse'),tr('holdTouch')):QU[g.q][0];$('coin').innerHTML=img('skarv')+g.c;$('dag').textContent=tr('dayN',g.dag||1);$('coin').dataset.namn=tr('skarvNamn');
   $('mini').innerHTML=Object.keys(NAME).filter(k=>count(k)).slice(0,9).map(k=>`<span data-namn="${NAME[k]}">${img(k)}${count(k)}</span>`).join('');$('pts').hidden=!g.sp;$('pts').textContent=g.sp;$('pts').className=storVantar()?'mil':'';if(panel)draw()}
 /* namnet på en resurs syns i en lapp när man hovrar med musen eller håller fingret på ikonen */
 {const lapp=$('namnlapp');let tid=0;
