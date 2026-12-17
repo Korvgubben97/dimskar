@@ -249,3 +249,8 @@ img.i{width:28px;height:28px;image-rendering:pixelated;vertical-align:middle;fle
 .rivfraga{margin-top:10px;padding:10px 14px;border:3px solid #7a2a1c;border-radius:6px;background:#f6d9c8}
 .rivfraga p{margin:0 0 8px!important;font-weight:700;color:#5a1a10!important}
 .rivfraga .acts{justify-content:flex-start}.rivfraga .riv{margin-top:0}
+/* meddelanden mitt på skärmen (Dimman tätnar, bossens namn, Mål klart): mörk platta bakom och tjock kontur */
+#msg{left:0;right:0;margin:auto;width:fit-content;max-width:calc(100vw - 32px);padding:6px 16px 8px;border-radius:10px;background:#140c068c;text-shadow:0 3px 0 #143239,3px 0 0 #143239,-3px 0 0 #143239,0 -3px 0 #143239,2px 2px 0 #143239,-2px 2px 0 #143239;box-shadow:0 4px 14px #0006}
+/* hjärtana får plats bredvid knutbandet, och mätarplankan klipps inte */
+#hp{padding-right:54px}
+@media(max-width:560px){#stat{background:var(--tra) 0 0/128px 40px}#hp{padding-right:0}}
