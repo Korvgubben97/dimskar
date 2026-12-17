@@ -47,7 +47,7 @@ const key=(x,y,m=M)=>y*m.w+x;
 const put=(m,x,y,o,w=1)=>{o.x=x;o.y=y;o.w=w;m.obj.set(key(x,y,m),o);for(let j=0;j<w;j++)for(let i=0;i<w;i++)if(i||j)m.obj.set(key(x+i,y+j,m),{ref:o});return o};
 const at=(x,y,m=M)=>{const o=m.obj.get(key(x,y,m));return o?.ref||o};
 const rem=(m,o)=>{for(let j=0;j<o.w;j++)for(let i=0;i<o.w;i++)m.obj.delete(key(o.x+i,o.y+j,m))};
-const owned=p=>p&&g.own.includes(p.i),SOLID=o=>o&&(NODE[o.t]?NODE[o.t].s:!['odl','brygga','ut','klor'].includes(o.t)&&!(o.t=='grind'&&o.open));
+const owned=p=>p&&g.own.includes(p.i),SOLID=o=>o&&(NODE[o.t]?NODE[o.t].s:!['odl','brygga','ut','klor','vag'].includes(o.t)&&!(o.t=='grind'&&o.open));
 function solid(tx,ty){if(tx<0||ty<0||tx>=M.w||ty>=M.h||!M.tile[key(tx,ty)])return true;if(M==over&&!owned(plotAt(tx,ty)))return true;return SOLID(at(tx,ty))}
 const blocked=(x,y,r=4)=>solid(floor((x-r)/TS),floor((y-3)/TS))||solid(floor((x+r)/TS),floor((y-3)/TS))||solid(floor((x-r)/TS),floor((y+1)/TS))||solid(floor((x+r)/TS),floor((y+1)/TS));
 /* rk: hur många steg spelaren har i en kunskap (0 = inte tagen). V: värdet för det steget, eller b om kunskapen saknas */
@@ -99,4 +99,14 @@ function krabbVidFyren(){const Z=plots.find(p=>p?.k=='z');if(Z&&g.fl?.krabba=='s
 function caveSet(){cave.obj.clear();cave.en=[];cave.pr=[];put(cave,10,27,{t:'ut'});put(cave,10,18,{t:'grind',id:1,open:g.fl.g1});put(cave,10,10,{t:'grind',id:2,open:g.fl.g2});[7,9,11,13].forEach((x,n)=>put(cave,x,13,{t:'skal',n,on:!!g.fl.g2||n==1}));
   if(!g.fl.g1)for(const[t,x,y]of[['krabba',5,21],['krabba',15,21],['fladdra',8,20],['fladdra',13,20],['krabba',10,20]])foe(cave,t,x*TS+8,y*TS+8);if(!g.fl.boss&&!g.fl.krabba)foe(cave,'boss',10.5*TS,5*TS);krabbGrotta()}
 const FOE={krabba:{hp:4,sp:24,xp:4,c:[1,3]},dimling:{hp:4,sp:25,xp:5,c:[2,4],fly:1},fladdra:{hp:3,sp:44,xp:4,c:[1,3],fly:1},boss:{hp:46,sp:20,xp:60,c:[60,60]}};
-function foe(m,t,x,y){m.en.push({t,x,y,hp:FOE[t].hp*(m==over&&(t=='dimling'||t=='spindel')?svar():1),kx:0,ky:0,cd:R(.5,2),a:R(0,6),hit:0,st:'w',b:random()*9})}
+function foe(m,t,x,y){m.en.push({t,x,y,hp:FOE[t].hp*(m==over&&(t=='dimling'||t=='spindel'||t=='dimvarg')?svar():1),kx:0,ky:0,cd:R(.5,2),a:R(0,6),hit:0,st:'w',b:random()*9})}
+/* vägar: grusrutor som spelaren bygger. De ritas på marken, kopplas ihop med grannar
+   och med stigen på Hemskär, och man går 30 % fortare på dem (och på stigen) */
+const vagRuta=(x,y)=>{const i=y*WW+x,o=over.obj.get(i);return STIG.has(i)||o?.t=='vag'};
+const paVag=()=>M==over&&vagRuta(floor(P.x/TS),floor((P.y-2)/TS));
+const VAGBILD={};
+function ritaVag(x,y){const n=(dx,dy)=>vagRuta(x+dx,y+dy),m=(n(-1,0)?1:0)|(n(1,0)?2:0)|(n(0,-1)?4:0)|(n(0,1)?8:0);
+  const c=VAGBILD[m]||=(()=>{const c=document.createElement('canvas');c.width=c.height=TS;const G=c.getContext('2d');
+    for(let j=0;j<TS;j++)for(let i=0;i<TS;i++){const e=min(m&1?9:i,m&2?9:TS-1-i,m&4?9:j,m&8?9:TS-1-j);if(e<1+hash(i+m*31,j)*2)continue;
+      const h=hash(i+7+m,j+3);G.fillStyle=e<3?'#b39466':h>.93?'#e6d2a6':h<.08?'#a8895a':'#cdb07c';G.fillRect(i,j,1,1)}return c})();
+  X.drawImage(c,round(x*TS-view.x),round(y*TS-view.y))}
