@@ -152,3 +152,69 @@ img.i{width:28px;height:28px;image-rendering:pixelated;vertical-align:middle;fle
 /* förrådshuset: hur fullt det är och knappen Ta allt */
 .lager{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#fff;border:3px solid #b5d3cb;border-radius:14px;padding:10px 14px;margin-bottom:10px;font-size:14px}
 .lager i{flex:1 1 120px;height:10px;border-radius:6px;background:#dceae6;overflow:hidden}.lager em{display:block;height:100%;background:#6fb08a;border-radius:6px}
+
+/* ========== Vikingamenyer: snidat trä, järnbeslag och pergament ==========
+   Bilderna (--tra, --tram, --knut, --horn…, --drake, --draker) ritas i pixelkonst.js */
+:root{--kram:#f6e7c1;--guld:#ffd27a;--brun:#2a170c;--bl:#3b2414}
+/* knappar i menyerna: mörkt trä, järnkant och guldtext */
+:where(#panel,#nav,#tb) button{background:var(--tram) 0 0/128px 40px;color:var(--guld);border:3px solid #25272c;border-bottom-width:5px;border-radius:8px;box-shadow:inset 0 0 0 2px #8a5a33aa,inset 0 2px 0 3px #0003;text-shadow:0 2px 0 var(--brun);image-rendering:pixelated}
+:where(#panel,#nav,#tb) button:hover:not(:disabled){background:var(--tra) 0 0/128px 40px;color:#fff1c4}
+:where(#panel,#nav,#tb) button:disabled{background:#5a4c40;color:#bfae94;border-color:#3a3530;box-shadow:none;text-shadow:none}
+:where(#panel,#nav,#tb) button:focus-visible{outline:3px solid var(--guld)}
+/* järnhörn på fyra hörn: läggs på med bakgrunder */
+.beslag,#panel::after,.niva,.lager,#stat,#quest{--hs:14px}
+#panel{background:var(--tram) 0 0/128px 40px;border:4px solid var(--brun);border-radius:10px;padding:0 10px 10px;box-shadow:0 0 0 2px #8a5a33,0 14px 40px #000a;image-rendering:pixelated;overflow:visible}
+#panel::after{content:"";position:absolute;inset:-8px;pointer-events:none;background:var(--hornv) 0 0/28px no-repeat,var(--hornh) 100% 0/28px no-repeat,var(--hornnv) 0 100%/28px no-repeat,var(--hornnh) 100% 100%/28px no-repeat;image-rendering:pixelated}
+#panel header{position:relative;justify-content:center;min-height:74px;padding:10px 74px;margin:0 -10px;background:var(--knut) center/32px 24px repeat-x,var(--tram) 0 0/128px 40px;border-bottom:4px solid var(--brun);border-radius:6px 6px 0 0;image-rendering:pixelated}
+#panel header h2{display:flex;align-items:center;gap:8px;padding:0 6px;font-size:32px;color:var(--kram);text-shadow:0 3px 0 var(--brun),2px 0 0 var(--brun),-2px 0 0 var(--brun),0 -2px 0 var(--brun);background:var(--tram) 0 0/128px 40px;text-align:center}
+#panel header h2::before,#panel header h2::after{content:"";width:48px;height:48px;flex:none;background:var(--drake) center/contain no-repeat;image-rendering:pixelated;margin:-8px 0}
+#panel header h2::after{background-image:var(--draker)}
+/* stängknappen är en rund sköld med järnkant */
+#panel header button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:70px;height:70px;min-height:0;padding:0;border-radius:50%;font-size:15px;color:var(--kram);
+  background:radial-gradient(circle,#0000 0 54%,#25272c 55% 58%,#0000 59%),repeating-linear-gradient(90deg,#7a4a2a 0 9px,#5e3820 9px 11px),#7a4a2a;border:4px solid #4d525b;box-shadow:0 0 0 3px var(--brun),inset 0 0 0 2px #9aa1ab,0 4px 8px #0008}
+#panel header button:hover:not(:disabled){background:radial-gradient(circle,#0000 0 54%,#25272c 55% 58%,#0000 59%),repeating-linear-gradient(90deg,#94603a 0 9px,#6e4426 9px 11px),#94603a}
+#panel header button:active:not(:disabled){transform:translateY(-50%) scale(.95)}
+/* pergamentet inne i panelen */
+#pb{margin-top:8px;color:var(--bl);border:3px solid var(--brun);border-radius:4px;background:radial-gradient(ellipse at 50% 40%,#f2e2bd 40%,#e4cb98 85%,#c9a66b),#ecd9b0;box-shadow:inset 0 0 18px #8a5a3355}
+#pb p,.tips,.agd{color:var(--bl)}
+.kh{color:var(--bl);padding-bottom:4px;border-bottom:3px double #8a5a33}
+/* rader, nivåruta och förrådsmätare är plankor av trä */
+.row,.niva,.lager,.inv div,.plats.har{background:var(--tra) 0 0/128px 40px;color:var(--kram);border:3px solid var(--brun);border-radius:6px;box-shadow:inset 0 0 0 2px #c08a5544,0 2px 0 #0003;image-rendering:pixelated;text-shadow:0 1px 0 var(--brun)}
+.row{padding:8px 12px;margin:8px 0;border-top:3px solid var(--brun)}
+.row:first-child{border-top:3px solid var(--brun)}
+.row small,.niva small,.inv div small,.plats.har small{color:#ead6ad}
+.row b,.niva b,.inv b{color:var(--kram)}
+.cost{text-shadow:0 1px 0 var(--brun)}
+.cost .no{color:#ffab8f}
+#pb>p .cost,.nasta .cost{text-shadow:none}
+.niva,.lager{position:relative;padding:12px 18px}
+.niva::after,.lager::after{content:"";position:absolute;inset:-5px;pointer-events:none;background:var(--hornv) 0 0/var(--hs) no-repeat,var(--hornh) 100% 0/var(--hs) no-repeat,var(--hornnv) 0 100%/var(--hs) no-repeat,var(--hornnh) 100% 100%/var(--hs) no-repeat;image-rendering:pixelated}
+.niva .max{color:var(--guld)}
+.lager i{height:16px;border-radius:3px;background:#1d130c;border:3px solid #4d525b;box-shadow:0 0 0 2px var(--brun)}
+.lager em{border-radius:0;background:var(--knut) 0 50%/16px 12px repeat-x,linear-gradient(#ffd65c,#c8913f);image-rendering:pixelated}
+.inv div{padding:8px}
+.inv div button{font-size:14px}
+.plats{background:#e4cb98;border:3px dashed #8a5a33;color:#5e3a22}
+.plats em{background:#c9a66b}
+.plats.har:hover:not(:disabled){background:var(--tra) 0 0/128px 40px;filter:brightness(1.1)}
+#pb .riv{background:#e4cb98;color:var(--bl);border-color:#8a5a33;text-shadow:none;box-shadow:none;margin-top:6px}
+#pb .riv:hover:not(:disabled){background:#f2e2bd;color:var(--bl)}
+.nasta{color:var(--bl)}
+/* spelvyn: mätarna på en träplanka, målet på pergament, menyraden av trä */
+#stat{position:relative;background:var(--knut) right 8px top 8px/48px 18px no-repeat,var(--tra) 0 0/128px 40px;border:3px solid var(--brun);border-radius:6px;box-shadow:inset 0 0 0 2px #c08a5544,0 4px 14px #0007;color:var(--kram);text-shadow:0 1px 0 var(--brun);image-rendering:pixelated}
+#stat .bar{height:12px;border-radius:2px;background:#1d130c;border:2px solid #4d525b;box-shadow:0 0 0 1px var(--brun)}
+#quest{position:relative;background:radial-gradient(ellipse at 50% 40%,#f2e2bd 40%,#e4cb98 90%),#ecd9b0;color:var(--bl);border:3px solid #6e4426;border-radius:4px;box-shadow:0 4px 14px #0007}
+#quest b{color:#6e4426}
+#stat::after,#quest::after{content:"";position:absolute;inset:-5px;pointer-events:none;background:var(--hornv) 0 0/12px no-repeat,var(--hornh) 100% 0/12px no-repeat,var(--hornnv) 0 100%/12px no-repeat,var(--hornnh) 100% 100%/12px no-repeat;image-rendering:pixelated}
+#coin,#mini span,#hint span{background:var(--tram) 0 0/128px 40px;border:2px solid var(--brun);box-shadow:inset 0 0 0 1px #8a5a33aa,0 3px 8px #0006;image-rendering:pixelated}
+#coin{color:var(--guld);border-radius:10px}
+#mini span{color:var(--kram);border-radius:8px}
+#hint span{color:var(--kram);border-radius:8px}
+#nav button{border-radius:8px;box-shadow:inset 0 0 0 2px #8a5a33aa,0 4px 12px #0007}
+#tb button{border-radius:50%}
+@media(max-width:560px){#panel{padding:0 6px 6px}
+#panel header{min-height:60px;padding:8px 62px 8px 8px;margin:0 -6px;justify-content:flex-start}
+#panel header h2{font-size:22px;gap:4px}
+#panel header h2::before,#panel header h2::after{width:24px;height:24px;margin:0}
+#panel header button{width:56px;height:56px;font-size:13px}
+}

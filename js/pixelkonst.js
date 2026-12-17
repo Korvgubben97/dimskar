@@ -252,3 +252,35 @@ S.vaktare=spr(32,26,q=>{
   // lyktan i knät: mörk järnram och mörkt glas, inget sken
   q.r(12,13,6,1,'#2b2b30').r(14,11,2,2,'#2b2b30').r(12,14,6,6,'#3b3b42').r(13,15,4,4,'#4a5258').p('#5c666c',13,15).r(12,20,6,1,'#2b2b30').r(14,15,1,4,'#2b2b30');
 });
+
+/* ========== MENYERNAS KONST ==========
+   Menyerna ser ut som snidat trä med järnbeslag och pergament. Bilderna ritas här och läggs i CSS-variabler:
+   --tra (ljust trä), --tram (mörkt trä), --knut (knutband), --horn (järnhörn), --drake och --draker (drakhuvud åt vänster och höger) */
+(()=>{
+  const duk=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');f((col,a,b,cw=1,ch=1)=>{x.fillStyle=col;x.fillRect(a,b,cw,ch)},x);return c};
+  let fro=7;const slump=()=>(fro=(fro*16807)%2147483647)/2147483647;
+  /* trä: en planka med ådring, kvistar och en mörk fog längst ned */
+  const tra=(bas,ljus,mork,fog)=>duk(64,20,p=>{p(bas,0,0,64,20);for(let y=0;y<19;y++)for(let x=0;x<64;){const l=10+floor(slump()*24),r=slump();if(r<.14)p(mork,x,y,l,1);else if(r<.24)p(ljus,x,y,l,1);x+=l}
+    for(const[kx,ky]of[[14,8],[47,12]]){p(mork,kx-2,ky-1,5,3);p(fog,kx-1,ky,3,1);p(ljus,kx-3,ky-2,7,1)}p(fog,0,19,64,1);p(ljus,0,0,64,1)});
+  /* knutband: två flätade band som går över och under varandra */
+  const knut=duk(16,12,p=>{const yv=(x,s)=>round(5.5+s*3.2*sin(x/16*PI*2)),dra=(s,f)=>{for(let x=0;x<16;x++){const a=yv(x,s),b=yv(x+1,s),lo=min(a,b),hi=max(a,b);p('#2a170c',x,lo-2,1,hi-lo+4);p(f,x,lo-1,1,hi-lo+2)}};
+    const A='#e3b467',B='#c8913f';dra(-1,B);dra(1,A);
+    /* vid andra korsningen går det andra bandet över */
+    for(let x=6;x<11;x++){const a=yv(x,-1),b=yv(x+1,-1),lo=min(a,b),hi=max(a,b);p('#2a170c',x,lo-2,1,hi-lo+4);p(B,x,lo-1,1,hi-lo+2)}});
+  /* järnhörn: ett vinkelbeslag med nitar */
+  const horn=duk(14,14,p=>{p('#25272c',0,0,14,5);p('#25272c',0,0,5,14);p('#666c76',1,1,12,3);p('#666c76',1,1,3,12);p('#9aa1ab',1,1,12,1);p('#9aa1ab',1,1,1,12);
+    for(const[x,y]of[[2,2],[10,2],[2,10]]){p('#25272c',x-1,y-1,3,3);p('#c9ced6',x,y)}p('#25272c',13,0,1,5);p('#25272c',0,13,5,1)});
+  /* drakhuvud som på en långskeppsstäv, snidat i trä. o kontur, l ljus, m mellan, d mörk, e öga, t tand */
+  const DR=['......oo..oo............','.....olo.olo............','.....ollooloo...........','....olllllllloo.........','...ollmmmmmmmmoooo......','...olmmmoeommmmmmmoo....',
+    '..ollmmmoooommmmmmmmoo..','..olmmmmmmmmmmmdddddddo.','..olmmmmmmmddoooootototo','.ollmmmmmmdo............','.olmmmmmmmdo.ototototo..','.olmmmmmmmmoooooooooo...',
+    '.olmmmmmmmmmmmmmmmmmo...','ollmmmmmdddddddooooo....','olmmmmmdo...............','olmmmmmdo...............','.olmmmmmdo..............','.ollmmmmdo..............',
+    '..olmmmmmdo.............','..ollmmmmdo.............','...olmmmmmdo............','...ollmmmmdo............','..oolllmmmddoo..........','.oooooooooooooo.........'];
+  const FG={o:'#2a170c',l:'#e3b467',m:'#b97a3e',d:'#7a4824',e:'#ffd65c',t:'#f3ead2'};
+  const drake=v=>duk(24,24,p=>DR.forEach((r,y)=>[...r].forEach((c,x)=>{if(FG[c])p(FG[c],v?23-x:x,y)})));
+  const s=document.documentElement.style,u=(k,c)=>s.setProperty(k,`url(${c.toDataURL()})`);
+  u('--tra',tra('#8a5832','#956139','#7c4e2c','#3b2414'));u('--tram',tra('#5c3921','#654027','#52331d','#24150b'));u('--knut',knut);u('--horn',horn);u('--drake',drake(1));u('--draker',drake(0));
+  const hv=(k,c)=>{const m=duk(c.width,c.height,(p,x)=>{x.translate(c.width,0);x.scale(-1,1);x.drawImage(c,0,0)});u(k,m)};
+  hv('--hornh',horn);u('--hornv',horn);
+  const ned=(k,c,flip)=>{const m=duk(c.width,c.height,(p,x)=>{x.translate(flip?c.width:0,c.height);x.scale(flip?-1:1,-1);x.drawImage(c,0,0)});u(k,m)};
+  ned('--hornnv',horn,0);ned('--hornnh',horn,1);
+})();
