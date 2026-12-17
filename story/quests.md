@@ -1,6 +1,6 @@
 # Quests
 
-The eleven goals, in order. The tracker shows one at a time. Swedish is `QU` in `js/data.js`. English is `EN_DATA.QU` in `js/sprak.js`. The words below are those strings. No new tracker goals. A proposal for optional puzzles is at the end of this file. Those are not goals.
+The eleven goals, in order. The tracker shows one at a time. Swedish is `QU` in `js/data.js`. English is `EN_DATA.QU` in `js/sprak.js`. The words below are those strings. No new tracker goals. Twelve optional puzzles at the end of this file were accepted by William on 2026-12-17. Their structure is canon. They are not goals. The hint lines are still a proposal.
 
 On a touch screen, goal 1 replaces its second sentence with "Håll ned Slå." / "Hold Hit." (`js/sprak.js`, `holdTouch`; `js/start.js`).
 
@@ -32,7 +32,7 @@ A journey already saved does not play this beat. The keeper is already ashore, a
 | 10 | Laga Stora fyren på Fyrskär. | Repair the Great Lighthouse on Fyrskär. |
 | 11 | Skärgården lyser igen. Utforska fritt! | The archipelago shines again. Explore freely! |
 
-Goal 8 is the stones on Klurskär. The carved order is on the sign on Skvallerskär. In the game today, goal 9 completes when the Old Crab is defeated, and the lens drops at that moment (`g.fl.boss` in `js/data.js`, `die` in `js/handelser.js`). Under the new canon it completes in either of two ways: the keeper picks the lens up from the nest, after Slay, or the crab is spared and gives the lens. Slay alone does not complete it. The sentence in the table stays. Goal 10 completes when the lighthouse is lit. The repair spends the lens, 6 glass, 8 pig iron and 4 rope. The 80 skärv on goal 9 is this goal's own pay, and it pays when the goal completes, on either branch. The crab's 60 skärv are a separate drop. Decided by William on 2026-12-17: only Slay pays them. Spare pays nothing. Kaparbrev and the kill bonuses apply only on Slay. The 80 is not that drop.
+Goal 8 is the stones on Klurskär. The carved order is on the sign on Skvallerskär. Proposed, not a new goal: the whispers in [dialogue/skvallerskar.md](dialogue/skvallerskar.md) do not change the eleven sentences, and they do not repeat that order. One of them, while the lens is still missing, points at the cave on Nypö. It does not say who took the lens, or why. The three clues still do that. Another, until the keeper has picked up coal, says the coal is not on Skvallerskär and that Gruvliga skäret mutters about it. Goal 5's check is still iron ore alone. In the game today, goal 9 completes when the Old Crab is defeated, and the lens drops at that moment (`g.fl.boss` in `js/data.js`, `die` in `js/handelser.js`). Under the new canon it completes in either of two ways: the keeper picks the lens up from the nest, after Slay, or the crab is spared and gives the lens. Slay alone does not complete it. The sentence in the table stays. Goal 10 completes when the lighthouse is lit. The repair spends the lens, 6 glass, 8 pig iron and 4 rope. The 80 skärv on goal 9 is this goal's own pay, and it pays when the goal completes, on either branch. The crab's 60 skärv are a separate drop. Decided by William on 2026-12-17: only Slay pays them. Spare pays nothing. Kaparbrev and the kill bonuses apply only on Slay. The 80 is not that drop.
 
 ## How the new lore colours goals 9 and 10
 
@@ -40,11 +40,13 @@ The goal sentences stay as they are. This is colour for anyone writing around th
 
 **Goal 9.** The words only ask the keeper to find the lens in the cave on Nypö. Under the new canon the lens is there because the beam of the Great Lighthouse swept into that cave every night and gave the Old Crab no rest. It first tried a softer light with the shell braziers. That failed. Only then did it climb the tower and take the lens. In the dark it grew lonely. The tower was empty that night because the old keeper was already lost in the fog. He does not meet the crab. A page in his chest, the claw marks, and two thoughts after the choice are how the keeper learns this. The thoughts do not play before the buttons. On Spare they follow the line that the crab lets go of the lens. On Slay they play when the lens is picked up from the nest, after the line about the shells. Walking in is walking into someone's only lamp, and the reason for that lamp is not said until the choice is already made. Spare, and it lets go of the lens and creeps away: the lens is given, the goal completes, and the crab pays nothing. Slay, and the crab is gone, and the lens is left among the shells in the nest: the goal completes when that lens is picked up, and Slay pays the 60 skärv. The melancholy is that the light has to go back to the tower, and that what the crab wanted was a light that didn't hurt. The game still ends the walk with the line that the Old Crab is defeated. That line is what the code says today. The new canon replaces it.
 
-**Goal 10.** The words ask the keeper to repair the Great Lighthouse on Fyrskär. Under the new canon that repair puts back the beam that has always pushed the fog back. Dimskär lies where the sea breathes out fog, and fogkins are scraps of that fog, alive in the dark. Lighting the tower is the hopeful end the start screen already promises: the archipelago wakes, the fogkins are gone, and the light can be seen on every island. Two exceptions, William, 2026-12-17. A thin veil stays over Varärjag, the one place the light never quite reaches, where the old keeper sits, and it never lifts. Fogkins still come there at night, many more than on any other island, and after the light it is the one island where they come. The win sentence is not rewritten. See [world.md](world.md). The lens the crab took, after the braziers failed, is the lens that pushes the living fog back. It does not clear Varärjag. A spared crab sitting at the foot of that tower afterwards is canon, and it is the only memory of the choice. It is not an epilogue line.
+**Goal 10.** The words ask the keeper to repair the Great Lighthouse on Fyrskär. Under the new canon that repair puts back the beam that has always pushed the fog back. Dimskär lies where the sea breathes out fog, and fogkins are scraps of that fog, alive in the dark. Lighting the tower is the hopeful end the start screen already promises: the archipelago wakes, the fogkins are gone, and the light can be seen on every island. Two exceptions, William, 2026-12-17. A thin veil stays over Varärjag, the one place the light never quite reaches, where the old keeper sits, and it never lifts. Fogkins still come there at night, many more than on any other island, and after the light it is the one island where they come. The win sentence is not rewritten. See [world.md](world.md). The lens the crab took, after the braziers failed, is the lens that pushes the living fog back. It does not clear Varärjag. A spared crab sitting at the foot of that tower afterwards is canon, and it is the visible reminder of the choice. The spoken echo is one whisper on Skvallerskär, once, for the branch the keeper chose. It is not an epilogue line.
 
-## PROPOSAL: puzzles of the archipelago
+## The twelve puzzles
 
-**Proposal only.** William decides which of these exist. They are not goals. The eleven sentences above stay as they are. Nothing here is added to `QU`. None of them is required to light the lighthouse. None of them is a new tracker entry. The places are in [archipelago.md](archipelago.md).
+**Decided by William on 2026-12-17.** All twelve are kept. The structure of each one is canon: the island, the setup, the solution and the reward. They are not goals. The eleven sentences above stay as they are. Nothing here is added to `QU`. None of them is required to light the lighthouse. The places are in [world.md](world.md), under **The archipelago**.
+
+**Proposed wording.** The hint tables below are a proposal. William has not locked the commas. The same is true of any toast named inside a puzzle that is not already a line in the game.
 
 Fyrskär has no puzzle. Goal 10 is the repair, and the spared crab at the foot of the tower is a picture, not a riddle.
 
@@ -221,11 +223,11 @@ Sound, where a puzzle has any, is `ton()` in code. Not a recorded voice.
 
 **Islands.** Skvallerskär, with a nudge toward Sandlådan. The nudge is a toast after the puzzle, not a second lock.
 
-**Kind.** Sound. It uses the ring from [PR #36](https://github.com/Korvgubben97/dimskar/pull/36). It does not add a whisper.
+**Kind.** Sound. It uses the ring of hollow stones, which is canon under **Skvallerskär** in [world.md](world.md). It does not add a whisper.
 
 **Setup.** One hollow stone, the one toward the open sea, has a pale shell wedged in it. The wind cannot get through that hole. The weathered sign stays where it is (`o('k', 8, 4)`). The shell is not a rune and not a mineable stone.
 
-**Solution.** Inspect the plugged stone. The shell comes loose, a short whistle plays, and the toast pays. Do this once. It does not spend the day's whisper, if that proposal from PR #36 is taken, and it does not play at night only. The fog does not speak.
+**Solution.** Inspect the plugged stone. The shell comes loose, a short whistle plays, and the toast pays. Do this once. It does not spend the day's whisper, if that hearing proposal in section 14 of [open-questions.md](open-questions.md) is taken, and it does not play at night only. The fog does not speak.
 
 **Reward.** 8 skärv, once. The toast may say the sand to the west is counting. That points at puzzle 5. Puzzle 5 does not require this toast.
 
@@ -235,7 +237,7 @@ Sound, where a puzzle has any, is `ton()` in code. Not a recorded voice.
 | --- | --- |
 | Ett skal täpper till en sten. Vinden vill igenom. | A shell stops one stone. The wind wants through. |
 
-**What the developer would need.** The ring is not on `main`. It is the proposal in PR #36. This puzzle waits on that ring. New, inside it: one shell, inspect, `ton()` for a whistle, coins once. Do not name a raiser. Do not add a whisper to the table in `story/dialogue/skvallerskar.md`. Do not gate it on `night()`. Do not make the stone a granite node. A flag on `g.fl`. If the ring is turned down, drop this puzzle. Do not build a ring only for the shell.
+**What the developer would need.** The ring is canon and not on screen yet. Draw it as [world.md](world.md) already asks, under **Skvallerskär**. New, inside it: one shell in the stone toward the open sea, inspect, `ton()` for a whistle, coins once. Do not name a raiser. Do not add a whisper to the table in [dialogue/skvallerskar.md](dialogue/skvallerskar.md). Do not gate it on `night()`. Do not make the stone a granite node. A flag on `g.fl`.
 
 ### 10. Three bells
 
@@ -296,7 +298,3 @@ Sound, where a puzzle has any, is `ton()` in code. Not a recorded voice.
 | Tre skal över grottan. Ett sitter felvänt. | Three shells above the cave. One sits turned the wrong way. |
 
 **What the developer would need.** New shells at the cave mouth on Nypö, outside `caveSet`. Not type `skal`. Those four already toggle. "Undersök" / "Inspect" on the turned one only. Coins once. Do not call `gates()`. A flag on `g.fl`.
-
-### If the set is cut
-
-The thinnest three, if a shorter list is wanted, are 2, 4 and 12. They are fair, and they are also the easiest to lose without hurting the atlas. Puzzle 9 goes away on its own if the ring in PR #36 is not accepted. The recommendation in [open-questions.md](open-questions.md) is to keep all twelve.

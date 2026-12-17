@@ -67,7 +67,7 @@ function kompisTick(dt){if(g.fl.troll!='van'){kompis=null;return}
   else if(d>(mal?18:30)){const s=26*(mal?1.3:1),nx=k.x+(tx-k.x)/d*s*dt,ny=k.y+(ty-k.y)/d*s*dt;if(over.tile[key(floor(nx/TS),floor(ny/TS),over)]){k.x=nx;k.y=ny;k.gar=1}else k.gar=0}else k.gar=0;
   k.f=tx<k.x;
   /* fiender som är nära tar på trollets hälsa */
-  for(const e of over.en)if(e.t!='gtjader'&&k.hit<0&&hypot(e.x-k.x,e.y-k.y)<18){const n=e.t=='troll'?4:e.t=='spindel'?2:1;k.hp-=n;k.hit=.8;pop(k.x,k.y-50,'-'+n,'#ffb5a8');ton(160,.1,.1,'square',90)}
+  for(const e of over.en)if(e.t!='gtjader'&&k.hit<0&&hypot(e.x-k.x,e.y-k.y)<18){const n=e.t=='troll'?4:e.t=='spindel'||e.t=='dimvarg'?2:1;k.hp-=n;k.hit=.8;pop(k.x,k.y-50,'-'+n,'#ffb5a8');ton(160,.1,.1,'square',90)}
   if(k.hp<=0){k.hp=0;k.st='vila';k.vt=20;msg(tr('trollRest'))}}
 
 /* ---- spindlarna ---- */

@@ -2,9 +2,11 @@
 
 Decisions waiting for William and Cristian. Nothing in this file is canon. Canon is [world.md](world.md): the text already in the game, plus what William decided on 2026-12-17. That is the fog and the crab, the arrival (a new keeper by longship, the old keeper's cottage, and the five intro cards), and, later the same day, the chief and the old keeper's rest. Hövdingen sent the new keeper. The old keeper had already vanished, and he rests on Varärjag. The Old Crab's ending is decided too: when its health runs out it lies still, and the keeper chooses to spare it or to slay it. The two thoughts come after that choice. The motive is the beam that gave no rest, then the shell braziers, which failed, then the lens, then loneliness in the dark. The keeper learns it from a logbook page, claw marks in the brazier room, and those thoughts. The structure of the three clues is canon. The exact sentences are proposed wording, in the dialogue files. The veil on Varärjag is decided: the fog lies thickest there, the name comes from "var är jag?", and a thin veil stays after the lighthouse is lit. That veil is an exception to the waking of Dimskär, and it never lifts. The wake lines are not rewritten.
 
-Later the same day he closed most of what this file still had open. Only Slay pays the crab's 60 skärv. Kaparbrev and the kill bonuses apply only on Slay. A spared crab sits at the foot of the tower on Fyrskär once the light is lit, and that is the only memory of the choice. The braziers came before the theft. The old keeper is visible as soon as Varärjag can be walked, against a rock of his own. The chief never appears, and the win text is left alone: the figure on Varärjag is the nod. Many more fogkins come on Varärjag at night than on any other island, before the light and after it, and after the light that island is the one place they still come. That is a second exception. Sylttoppen is decided the same day: the old keeper's lingonberry jar, the capercaillie that waits by it, the hit that sends that bird away, and the six hostile birds that settle afterwards. Questions that were open and are now decided are marked below, and the options are kept as history.
+Later the same day he closed most of what this file still had open. Only Slay pays the crab's 60 skärv. Kaparbrev and the kill bonuses apply only on Slay. A spared crab sits at the foot of the tower on Fyrskär once the light is lit, and that is the visible reminder of the choice. Later the same day the stones on Skvallerskär were given one spoken echo, a single whisper for the branch the keeper chose, so Slay's later trace is that whisper. The braziers came before the theft. The old keeper is visible as soon as Varärjag can be walked, against a rock of his own. The chief never appears, and the win text is left alone: the figure on Varärjag is the nod. Many more fogkins come on Varärjag at night than on any other island, before the light and after it, and after the light that island is the one place they still come. That is a second exception. Sylttoppen is decided the same day: the old keeper's lingonberry jar, the capercaillie that waits by it, the hit that sends that bird away, and the six hostile birds that settle afterwards. Questions that were open and are now decided are marked below, and the options are kept as history. Later the same day he decided Skvallerskär. A ring of hollow stones stands there. Only the wind speaks through them, and it carries gossip from the other islands. Nobody knows who raised the stones. The fog does not speak there. One whisper each for Spare and for Slay is canon as a beat. The other lines, and how they are heard, are still proposals in [dialogue/skvallerskar.md](dialogue/skvallerskar.md). The open points are section 14.
 
-Still open: the hint on the keeper's sign (section 3; William skipped it, so it stays as it was), the small lore in section 4, and the developer inconsistencies in section 5 and section 11. The coins and the kill bonuses are no longer part of section 11. They are decided in 2c. On Sylttoppen, still open: whether the jar can be taken, what the keeper's mark looks like, and whether the flock's line is a first-visit toast or a morning toast (section 13). The day count is decided, in 13g: the counter is `g.dag`, and the capercaillie countdown and the flock's return use it. Proposed wording is still not locked: the logbook page, the claw marks, the two thoughts, the first step onto Varärjag, the inspect line for the crab at the tower, and the four Sylttoppen lines. The pictures and the beats those lines belong to are canon. The archipelago atlas and its puzzles are proposals in section 15. Contradictions found while writing them are in section 16. They were flagged, not fixed.
+Later the same day he accepted the atlas. The themes, the five eras and all twelve puzzles are decided, in section 15. Canon lives in [world.md](world.md), under **The archipelago**, and the puzzle structure lives in [quests.md](quests.md). Trollö's origin was not part of that decision. It stays in section 4.
+
+Still open: the hint on the keeper's sign (section 3; William skipped it, so it stays as it was), the small lore in section 4, including where the troll came from, and the developer inconsistencies in section 5 and section 11. The coins and the kill bonuses are no longer part of section 11. They are decided in 2c. On Sylttoppen, still open: whether the jar can be taken, what the keeper's mark looks like, and whether the flock's line is a first-visit toast or a morning toast (section 13). The day count is decided, in 13g: the counter is `g.dag`, and the capercaillie countdown and the flock's return use it. On Skvallerskär, still open (section 14): how a whisper is heard, whether a wind direction picks the line, and whether one whisper plays once after the light, with no loot. The recommendation is still to inspect in the ring, once per `g.dag`, with no wind compass. Who raised the stones, the fog at night, and the crab echo are decided. Proposed wording is still not locked: the logbook page, the claw marks, the two thoughts, the first step onto Varärjag, the inspect line for the crab at the tower, the four Sylttoppen lines, the two crab whispers, the other Skvallerskär lines, and the twelve puzzle hints. The ring, the stones' secret, the wind as the only voice, the fact of the two echoes, the island themes, the deep history and the puzzle structures are canon. The hint sentences are not.
 
 Each question has options and a recommendation. This branch does not change the game.
 
@@ -115,7 +117,7 @@ Goal 9's own pay is a different 80 skärv (`QU` in `js/data.js`). That 80 alread
 
 ## 2d. Is the choice remembered later?
 
-**Decided by William on 2026-12-17.** Option 1, together with 2e. The spared crab at the foot of the tower on Fyrskär, after the lighthouse is lit, is the only place the choice is remembered. No epilogue line. No change to the win text. No line on the keeper's sign. Slay leaves no later trace. Canon lives in [world.md](world.md) and in [dialogue/old-crab.md](dialogue/old-crab.md).
+**Decided by William on 2026-12-17.** Option 1, together with 2e, was the first decision: the spared crab at the tower, no epilogue, win text unchanged. **Revised by William on 2026-12-17, later the same day** (section 14f). The crab at the foot of the tower on Fyrskär, after the lighthouse is lit, is the visible reminder, not the only one. The stones on Skvallerskär carry one whisper, once, for the branch the keeper chose. That whisper is the single spoken echo, for Spare and for Slay. Slay's later trace is that one whisper. Slay still leaves no crab at the tower. There is still no epilogue line, no change to the win text, and no line on the keeper's sign. A save with `g.fl.boss` and no `g.fl.krabba` hears no echo. The sentences are a proposal. Canon lives in [world.md](world.md), in [dialogue/old-crab.md](dialogue/old-crab.md), and in [dialogue/skvallerskar.md](dialogue/skvallerskar.md).
 
 The notes below are the proposal as it stood. They are history. They are not a second canon.
 
@@ -127,7 +129,7 @@ The decision, at the time of this question, said what happens in the cave. It di
 
 **Recommendation at the time.** Option 1. Only the Fyrskär crab, and nothing else. The cave has already said the thing. A second sentence at the end would repeat it. Option 3 is the one to pick if even that crab should stay a maybe that never lands. The crab itself still needs its own yes. It is not canon just because this recommendation points at it.
 
-**What was chosen.** Option 1, and the crab in 2e got its yes the same day. No epilogue. Slay leaves no trace.
+**What was chosen.** Option 1, and the crab in 2e got its yes the same day. No epilogue. That first wording said Slay leaves no trace. Later the same day William revised it: Slay's trace is the one whisper on Skvallerskär. The tower crab stays the visible reminder. See section 14f.
 
 ## 2e. The crab at the foot of the tower
 
@@ -147,7 +149,7 @@ The words were marked as a proposal. That mark now applies only to the commas. T
 
 **Recommendation at the time.** Yes, if any later picture is wanted. It is the picture named in 2d, and it should be the only one. It is a small, quiet end for the spare branch: the crab has a light again, and the light is the tower's, not a stolen lens. It needs a yes of its own. Until that yes, do not draw it.
 
-**What was chosen.** Yes. Draw it, on the spare branch, after the light. It is the only later picture. The inspect line stays a proposal.
+**What was chosen.** Yes. Draw it, on the spare branch, after the light. It is the only later picture, and the visible reminder. The spoken echo is the whisper on Skvallerskär, decided later the same day (section 14f). The inspect line stays a proposal.
 
 ## 3. A hint on the keeper's sign
 
@@ -182,7 +184,7 @@ The sign says "Någon har ristat i träet" / "Someone has carved into the wood."
 2. Decide it was an earlier keeper, and say so on the sign.
 3. Invent a named carver.
 
-**Recommendation.** Option 1. A named carver would be a new character. The old keeper rests on Varärjag, has no name, and is not this carver unless that is decided later. The goal already points at Klurskär. The sign can stay a board with an order on it.
+**Recommendation.** Option 1. A named carver would be a new character. The old keeper rests on Varärjag, has no name, and is not this carver unless that is decided later. The goal already points at Klurskär. The sign can stay a board with an order on it. The ring of hollow stones, decided later the same day, is a different question (section 14). Nobody knows who raised the stones, and that does not say who carved this sign. Option 1 still holds.
 
 ### Where did the troll come from?
 
@@ -618,198 +620,226 @@ That merge is in. The counter is `g.dag` (`js/spara.js`). A new game starts it a
 
 The countdown is chosen once, at the hit, and kept in the save. It counts steps of `g.dag`, not of `g.day`. Closing the game does not spend it. The flock's next day is the next step of `g.dag`. This branch does not edit `js/`.
 
+## 14. Skvallerskär
+
+The ring is canon, decided by William on 2026-12-17. It lives in [world.md](world.md), under **Skvallerskär**. A ring of hollow stones stands on the island. Only the wind speaks through them, and it carries gossip and whispers from the other islands. That is the source of the voices. Nobody knows who raised the stones. The fog does not speak there. One whisper each for Spare and for Slay is canon as a beat. The proposed lines are in [dialogue/skvallerskar.md](dialogue/skvallerskar.md). Questions still open are (b), (c) and (d). This branch does not change the game.
+
+Checked against what is already decided, so it is not overwritten by accident:
+
+- The weathered sign stays. The whispers do not repeat the carved order, and they do not say who carved it. Section 4 stays open. Who raised the stones is (a), and it does not answer section 4.
+- The Nypö line, while the lens is missing, names the cave. It does not tell the motive. The three clues still do that. "Den ville bara ha lite ljus." / "It only wanted a little light." is not used.
+- The Varärjag line stays eerie, before the light and after it. It is not "Ljuset når även Varärjag." / "The light reaches Varärjag too." That sentence stays unused. The whisper is not added to the win text.
+- The once-only line in (d) is the stones, not the old keeper. He does not speak. It agrees with (a). Whether it plays is still open.
+- The heather line is about the flowers already painted on this island and on Sylttoppen. It does not say he planted them here.
+- There is no fog line. The hour does not choose a whisper.
+
+### a. Who raised the stones?
+
+**Decided by William on 2026-12-17.** Option 1. Nobody knows. The stones keep their secret. Do not name a raiser. Canon lives in [world.md](world.md), under **Skvallerskär**. This does not say who carved the weathered sign. Section 4 stays as it was.
+
+The notes below are the question as it stood. They are history. They are not a second canon.
+
+The sign says someone carved the wood. It does not say they raised a ring. The old keeper rests on Varärjag, has no name, and does not speak. Section 4 still recommends leaving the carver as "someone".
+
+1. **Nobody knows.** The stones do not remember. The island gossips about every other place and not about this. Section 4 is left as it stands.
+2. **An earlier carver,** perhaps the same "someone" as the sign. That ties two open questions, and it is easy to slide into the old keeper. He is not this carver unless that is decided on its own.
+3. **The sea, or the fog, raised them.** No person. It makes the fog a builder. Fogkins are scraps of fog that come alive in the dark, not makers of monuments.
+
+**Recommendation at the time.** Option 1. Nobody knows. A named carver would be a new character, which section 4 already advised against, and the old keeper has been used for the chest, the lantern and the jar. The sea can keep breathing fog without having built the ring.
+
+**What was chosen.** Option 1. Do not name a raiser. Options 2 and 3 were not chosen.
+
+### b. How does the keeper hear a whisper?
+
+Proposal only. Not canon. Awaiting William and Cristian.
+
+The sign on the same island is "Läs" / "Read". The other story beats use "Undersök" / "Inspect". The day counter is `g.dag`. It increases when `g.day` wraps and when the keeper sleeps. There is no visit counter.
+
+1. **Stand in the ring and inspect.** One whisper per `g.dag`. A second listen that same day gets "Vinden har redan sagt sitt idag." / "The wind has already had its say today." The sign stays Read.
+2. **No button.** Standing in the ring when the wind picks up plays the line, still once per `g.dag`. The hour would have to be chosen. Easy to miss if the keeper only passes through.
+3. **Once per visit.** Leaving to Sandlådan and coming back hears another. No use of `g.dag`. Quick to repeat.
+
+**Recommendation.** Option 1. It is the same prompt as the old keeper, the jar and the crab at the tower, and the day counter is already how Sylttoppen counts a day. Option 3 makes the ring a button you can press by stepping off the island. The lines and the order they play are in the dialogue file. New fields on `g.fl` are enough. Absence means not yet heard, so an old save still loads. Do not rename `dimskar-2`.
+
+### c. Does the wind's direction choose the line?
+
+Proposal only. Not canon. Awaiting William and Cristian.
+
+The night-hour rule is closed. **Decided by William on 2026-12-17**, in (e): the fog does not speak, so the hour does not open a second voice. Do not gate a whisper on `night()`.
+
+Nothing in the game stores a wind direction. Stormvind is a skill, a gust in front of a swing, not weather.
+
+1. **No compass.** The game state picks the line, at any hour. The wind is the voice, not a dial.
+2. **Wind direction picks the island you hear.** A compass the game does not have. The larger build, for a toast.
+
+**Recommendation.** Option 1. Do not build a wind compass. Canon already says the wind carries the gossip. It does not say the keeper has to read the wind. William has not locked this.
+
+### d. Is there a reward, or one whisper that only plays once?
+
+Proposal only. Not canon. Awaiting William and Cristian.
+
+1. **Nothing extra.** The lines are the whole gift. No new item, no hidden chest. Varärjag already hides a chest under a boulder.
+2. **One whisper, once, and no loot.** After the lighthouse is lit, a single time: "Stenarna minns inte vem som reste dem. De minns bara vinden." / "The stones do not remember who raised them. They only remember the wind." Not a hidden spot. Not a voice.
+3. **A hidden spot, or the old keeper's voice,** very sparingly. One amber left in a hollow, once, or a sentence spoken as him.
+
+**Recommendation.** Option 2. It matches (a), which is now canon: nobody knows, and the stones are allowed to say so, once. Option 3 repeats the relic on Varärjag and the jar on Sylttoppen, and a voice would make the old keeper speak, which he does not. Do not name a raiser in place of the line. William has not locked whether the line plays.
+
+### e. Can the fog's breath also whisper there at night?
+
+**Decided by William on 2026-12-17.** Option 1. No. Only the wind speaks through the stones. The fog does not take a turn, by night or by day. Do not gate a whisper on the hour. Canon lives in [world.md](world.md), under **Skvallerskär**.
+
+The line below is not to be used. It stays here so it is not written into the game by accident.
+
+| Swedish | English |
+| --- | --- |
+| Havet andas genom stenarna. Orden är bara dimma. | The sea breathes through the stones. The words are only fog. |
+
+The notes below are the question as it stood. They are history. They are not a second canon.
+
+Canon names one source: the wind, carrying the other islands. The sea breathes out fog, and fogkins are scraps of that fog. They have no lines. They are not a people.
+
+1. **No.** Night on Skvallerskär is only the same gossip. The fog does not speak. After the light, the same rule. Varärjag stays the eerie island, in its own line.
+2. **Yes, at night, and only while the lighthouse is dark.** The retired line above. It would have been the sea's breath in the holes, not a fogkin talking, and it would have stopped when the light was lit.
+3. **Yes, every night, even after the light.** A fog voice that survives the waking. Varärjag is the island where fogkins still come. This one is not.
+
+**Recommendation at the time.** Option 2, if any fog voice was wanted.
+
+**What was chosen.** Option 1. Only the wind speaks. Options 2 and 3 were not chosen. The night-hour rule goes with them.
+
+### f. May a whisper remember the crab?
+
+**Decided by William on 2026-12-17.** Option 2. Yes, as a deliberate exception. The stones carry one one-time whisper for Spare and one one-time whisper for Slay, and only the branch the keeper chose. The spared crab at the foot of the tower is the visible reminder. This whisper is the single spoken echo, for both branches. Slay's later trace is that one whisper. There is still no epilogue line, and the win text does not change. Slay still leaves no crab at the tower. A save with `g.fl.boss` and no `g.fl.krabba` hears neither echo. That save took the old ending. It is not Slay. The beats are canon. The sentences are a proposal. William has not locked the commas. Canon lives in [world.md](world.md). The lines are in [dialogue/skvallerskar.md](dialogue/skvallerskar.md).
+
+**Proposed wording.**
+
+Spare, once, when `g.fl.krabba` is `skona`:
+
+| Swedish | English |
+| --- | --- |
+| Någon på Nypö såg Gammelkrabban krypa undan. | Someone on Nypö saw the Old Crab creep away. |
+
+Slay, once, when `g.fl.krabba` is `doda`:
+
+| Swedish | English |
+| --- | --- |
+| På Nypö är grottan tyst. Gammelkrabban är borta. | On Nypö the cave is quiet. The Old Crab is gone. |
+
+The notes below are the question as it stood. They are history. They are not a second canon.
+
+1. **No crab lines.** The ring never mentions the choice. The tower crab remains the only memory, and Slay still leaves no trace.
+2. **Both echoes, once each, as an exception.** Not an epilogue, not the win text, and not a second picture. Slay's trace is one overheard sentence, not a body.
+3. **Only Spare.** The tower already remembers that branch. Slay stays silent.
+
+**Recommendation at the time.** Option 1 until the echo was wanted.
+
+**What was chosen.** Option 2. Both echoes, once each, only the branch the keeper chose. Option 1 and option 3 were not chosen. The first wording of section 2d, that the tower was the only memory and that Slay left no trace, is revised by this.
+
 ## 15. The archipelago atlas
 
-Proposal only. Not canon. The text is in [archipelago.md](archipelago.md) and in the proposal section of [quests.md](quests.md). This branch does not change the game, and it does not add anything to [world.md](world.md).
+**Decided by William on 2026-12-17.** The themes, the deep history and all twelve puzzles. Canon lives in [world.md](world.md), under **The archipelago**. The puzzle structure lives in [quests.md](quests.md). The hint lines stay a proposal. Trollö's origin was not decided. It stays in section 4. This branch does not change the game.
 
-Skvallerskär is not decided here. The ring, the wind, the unknown raiser and the one crab echo are the subject of PR #36. The atlas summarises that and does not write a second version.
-
-Trollö's origin is not decided here either. Section 4 already has the options. The atlas keeps the sleeper and leaves the origin untold, which is that section's recommendation.
+The notes below are the questions as they stood. They are history. They are not a second canon.
 
 ### a. Glitterbyxan
 
-The island has amber, sand and granite, and no text. The name is the glitter-trousers.
+1. **Kept sunlight.** Amber is the day's warmth, still in the sand. It is not the lens, and it is not a skärv. The name is the sailors' joke. The island is not drawn as a pair of trousers.
+2. **Only the joke.** Amber stays a mineral.
+3. **Old resin.** A midden of pines that are gone.
 
-1. **Kept sunlight.** Amber is the day's warmth, still in the sand. It is not the lens, and it is not a skärv. The two pale coves are the trousers.
-2. **Only the joke.** The shape is the story. Amber stays a mineral with no warmth in it.
-3. **Old resin.** A midden of pines that are gone. No sunlight, and no trousers.
-
-**Recommendation.** Option 1. It gives the copper-hour puzzle something to be about, and it stays clear of the lens. Option 2 is the one to pick if even that warmth is too much story for a resource.
+**What was chosen.** Option 1.
 
 ### b. Gruvliga skäret
 
-Grey rock, iron, coal. The name is both a mine and a dread.
+1. **Iron for the tower.** No named carriers. The dread is the quiet of a quarry.
+2. **Only the dread.** No link to Fyrskär.
+3. **Coal first.** The iron is incidental.
 
-1. **Iron for the tower.** The pale east seam is a cut that went south. No named carriers. The dread is the quiet of a quarry, not a monster.
-2. **Only the dread.** No link to Fyrskär. A place you do not linger.
-3. **Coal first.** Fuel for the dark years. The iron is incidental.
-
-**Recommendation.** Option 1. The east face is a thing you can see, and the tower's repair already spends pig iron. Option 3 is the better cut if the tower should not gain a source.
+**What was chosen.** Option 1.
 
 ### c. Kvackholmen
 
-Five ducks. They flee the keeper. The code does not make them flee fog.
+1. **They do not fear the fog.** They still fear feet. They have no lines.
+2. **A thatch island.** The ducks have no opinion about fog.
+3. **A ford.** Colour only. The game has no shallow water.
 
-1. **They do not fear the fog.** They still fear feet. They are not messengers and they have no lines.
-2. **A thatch island.** The reeds are the story. The ducks have no opinion about fog.
-3. **A ford** between Hemskär and Fyrskär, colour only. The game has no shallow water.
-
-**Recommendation.** Option 1. It matches the code and the name. Do not stop them fleeing.
+**What was chosen.** Option 1.
 
 ### d. Sandlådan
 
-Pale sand. Buying it brings two small crabs.
+1. **A nursery.** Young crabs from Nypö's shore practice in the soft sand. A tipped box has no owner.
+2. **Glass sand.** The beach is where the tower's glass begins.
+3. **The name is only a joke.** No box and no kinship.
 
-1. **A nursery.** Young crabs from Nypö's shore, not the Old Crab's young, practice in the soft sand. A tipped box has no owner.
-2. **Glass sand.** The beach is where the tower's glass begins. The crabs stay ordinary.
-3. **The name is only a joke.** Sand, reed, two crabs. No box and no kinship.
-
-**Recommendation.** Option 1, with the fence in (g): same shores, no family. Option 2 ties another island to the tower, and Gruvliga already offers that if (b) is taken.
+**What was chosen.** Option 1, together with (g).
 
 ### e. Skrothögen
 
-Iron, coal, granite. No object and no text. The name means the scrap heap.
+1. **Wrecks from the dark years.** Ribs with no names. Not the old keeper's boat, and not the sailor who was not chosen as the thief.
+2. **A smith's heap.** No boats.
+3. **A second quarry.** No story.
 
-1. **Wrecks from the dark years.** Ribs with no names. Not the old keeper's boat. He was lost on foot, on Varärjag, while the light still worked. Not the sailor who was rejected as the thief.
-2. **A smith's heap.** Broken tools, no boats.
-3. **A second quarry.** No story of its own.
+**What was chosen.** Option 1.
 
-**Recommendation.** Option 1. It is the dark years without a new character. The bells and the locker are the puzzle, not a ghost.
+### f. Klurskär
 
-### f. Klurskär, beyond the four stones
-
-The four stones, the chest and the sign on Skvallerskär stay as they are. Who carved the sign stays section 4.
-
-1. **A polite trick.** Fair, a little pleased with itself. A fifth stone with no shape sits outside the circle and is not a `runa`.
-2. **A listening island.** The stones hum, and the chest is the smaller part.
+1. **A polite trick.** A fifth stone with no shape sits outside the circle and is not a `runa`.
+2. **A listening island.** The stones hum.
 3. **No extra mood.** The four stones are the whole island.
 
-**Recommendation.** Option 1. Option 2 starts to sound like Skvallerskär's wind. The fifth stone must not be type `runa`, or a press would spoil goal 8.
+**What was chosen.** Option 1. Who carved the sign on Skvallerskär stays section 4.
 
 ### g. The young crabs
 
-The small crabs on Nypö and on Sandlådan are the same code id, `krabba`. The Old Crab is `boss`.
+1. **They drift from Nypö's shore to Sandlådan.** They are not the Old Crab's young.
+2. **Same animal, no journey.**
+3. **The Old Crab's young.**
 
-1. **They drift from Nypö's shore to the soft sand.** They are not the Old Crab's young. The cave's story is not theirs.
-2. **Same animal, no journey.** The two islands both have crabs. Nothing swam from one to the other.
-3. **The Old Crab's young.** A family.
-
-**Recommendation.** Option 1. Option 3 puts children in the boss fight, and the canon says the small ones are separate. Option 2 is safer if even a drift is too much plot.
+**What was chosen.** Option 1.
 
 ### h. Amber
 
-1. **Kept sunlight.** Warm at the copper hour. Not a piece of the lens. Not a myth for the word skärv. Section 4 still recommends that a skärv is just a coin.
-2. **Ordinary amber.** No warmth and no story.
-3. **A shard of the lighthouse.** It glows because of the lens.
+1. **Kept sunlight.** Not a piece of the lens. A skärv stays a coin, as section 4 recommends.
+2. **Ordinary amber.**
+3. **A shard of the lighthouse.**
 
-**Recommendation.** Option 1, and only if (a) is option 1. Option 3 tangles the lens, which section 4 already warned against for the coin.
+**What was chosen.** Option 1.
 
 ### i. Who built the Great Lighthouse?
 
-The canon says the lighthouse has always pushed the fog back, and that the beam bothered the cave for a hundred years. It does not name a builder. The old keeper kept the light. He is not, in the canon, the one who raised the tower.
+1. **Leave the builders unnamed.**
+2. **The old keeper built it.**
+3. **Name a crew.**
 
-1. **Leave the builders unnamed.** Even if Gruvliga's iron is accepted, nobody carries a name.
-2. **The old keeper built it.** That would be new, and it crowds the man who already has the cottage, the jar, the page and the rock.
-3. **Name a crew.** New people.
-
-**Recommendation.** Option 1. The deep history in the atlas is written that way. Options 2 and 3 are new characters the story has been refusing.
+**What was chosen.** Option 1. The old keeper kept the light. He did not raise the tower.
 
 ### j. Which puzzles to keep
 
-Twelve are written in [quests.md](quests.md). They are independent. Fyrskär has none, on purpose.
-
 1. **Keep all twelve.**
-2. **Keep nine.** Drop the east face (2), the fifth stone (4) and the turned shell (12). They are the thinnest.
-3. **Keep the ones that do not use night on Varärjag, and drop the stopped hole if PR #36 is rejected.** That cuts 9 and 11, and keeps the rest.
+2. **Keep nine.** Drop the east face, the fifth stone and the turned shell.
+3. **Drop the night scratch on Varärjag and the shell in the ring.**
 
-**Recommendation.** Option 1. If the list feels long, option 2 is the cut. Puzzle 9 should not be built unless the ring from PR #36 is accepted. It does not need its own ring.
+**What was chosen.** Option 1. The structure is canon. The hint wording is not. Fyrskär has no puzzle. That was part of the same decision.
 
-### k. The two puzzles that sit next to canon
+### k. The wet scratch and the neat heather
 
-The wet scratch on Varärjag, and the neat heather on Sylttoppen.
+1. **Keep both inside the twelve.** The scratch is a bird's foot, not a letter. The heather was not planted by the old keeper.
+2. **Cut both.**
+3. **Keep them as coins only,** with no picture in the lore.
 
-1. **Keep both as written.** The scratch is a bird's foot, not a letter. The heather was not planted by the old keeper. Neither one lights his lantern or lifts the veil.
-2. **Cut both.** Those two islands already have their canon. A puzzle there is one object too many.
-3. **Keep them as coins only.** No toes pointing north, and no line about the wind.
-
-**Recommendation.** Option 1. The fences are the point. Option 3 is the fallback if the toes feel like a clue he left.
+**What was chosen.** Option 1. They are puzzles 11 and 7.
 
 ### l. The deep history
 
-Five eras are sketched in the atlas: before the lighthouse, the building, the old keeper's years, the dark after the lens, and now. The decided facts are repeated. The gaps stay gaps.
+1. **Five eras.** Builders unnamed. Nothing older than about a hundred years.
+2. **A named age before the tower.**
+3. **No deep history.** The island entries are enough.
 
-1. **Accept that shape.** Builders unnamed. No first people. No date older than the hundred years.
-2. **Ask for a named age before the tower.** A people, a year, a founder.
-3. **Don't keep a deep history.** The island entries are enough.
+**What was chosen.** Option 1. The hundred years are the years the beam swept into the cave. "Always", in the lighthouse sentence, is that span.
 
-**Recommendation.** Option 1. Option 2 is the kind of name this story has been leaving open on purpose.
+### Where the troll came from
 
-## 16. Contradictions found while writing the atlas
+**Not decided.** Section 4 still holds it. The atlas calls Trollö the sleeper and stops there. Do not write an origin into [world.md](world.md) from this section.
 
-Found by reading [world.md](world.md), the other story files and the game. Nothing in this section was corrected. [world.md](world.md) was not edited. The game was not edited. Each one is a mismatch to fix later, or to leave.
+## 16. Mismatches
 
-**Recommendation for the set.** Leave them in this branch. A later docs pass can correct the stale sentences. Do not change the game to match a stale sentence. The options under each item are the same three, so they are written once:
-
-1. **Note it here and leave the files.** Recommended for this branch.
-2. **Correct the story file in a later pass.** Right for the stale sentences. Not done here, because this pass was told to flag them.
-3. **Change the game so the stale sentence becomes true.** Not recommended. The game is ahead of those sentences.
-
-### a. The keeper's sign and the fogkin warning
-
-[world.md](world.md) says William removed the night warning from the sign, and that the warning is now one toast, `fogWarn`. Later in the same file it says the keeper's sign already warns of fogkins at night, from the first day on Hemskär. `homeText` in `js/sprak.js` is only the welcome and the theft. The toast is `fogWarn`, the first time `night() > 0.3`. The toast is the one in the game.
-
-### b. Sylttoppen strings
-
-[world.md](world.md) says there is no Sylttoppen string in `js/sprak.js`. The keys `syltburk`, `tjVaktar`, `tjFlyger` and `tjFlock` are in that file. The same section of the bible says the beats are in the game (`js/sylttoppen.js`). The "no string" sentence is the stale one.
-
-### c. The nest, and what `die` does
-
-[world.md](world.md) says the choice is in the game (`js/krabban.js`) and, later, that there is no nest in the game today and the upper room holds only the crab. The nest is `S.bo`. Slay calls `krabbDod`, which places it. Picking it up is `taLinsen`.
-
-The same pages, and section 11 above, still say that at 0 health `skada` calls `die`, that `die` drops the lens and sets `g.fl.boss`. In the game, `skada` calls `krabbStilla` when the boss reaches 0. `die` runs only if the keeper chooses Slay. That `die` pays the coins, the kill and the 60 xp, and then calls `krabbDod`. It does not drop a `lins`, and it does not set `g.fl.boss`. `taLinsen` sets the flag. Spare sets the flag itself and puts the lens in the bag.
-
-[quests.md](quests.md), in the colour for goal 9, still says the game ends the walk with "Gammelkrabban är besegrad!" That toast is still in `js/sprak.js` as `bossDown`. The choice does not show it.
-
-Section 11's warning about a `lins` drop flying to the keeper is still true of `js/simulering.js`. The nest is not built as that drop. The warning matters if someone implements it that way later.
-
-### d. The jar's mark
-
-Canon says the lid bears the keeper's mark. The inspect line says so. Section 13b still has the picture undecided. `S.syltburk` in `js/pixelkonst.js` is a tied cloth, and the comment says the mark is not decided, so the lid is only tied. The player is told about a mark the sprite does not draw. The decision stays 13b. This is the mismatch between the line and the drawing, not a new question.
-
-### e. The flock's numbers
-
-Section 13e says health, coins and xp for the six are not decided, and not to invent them. `FOE.tjader` in `js/sylttoppen.js` is 6 health, 6 xp and 1 to 3 coins. [world.md](world.md) records those numbers as a choice the code made until William and Cristian say otherwise, and says they do not scale with the day. The spawn helper `svar()` is applied to fogkins and spiders, not to `tjader`, so the "does not scale" sentence matches the code. The open question and the code do not match. The decision stays 13e.
-
-### f. Stale lines in characters.md and intro.md
-
-[characters.md](characters.md) says the jar, the old capercaillie and the flock are not in the game yet. They are in `js/sylttoppen.js`.
-
-The same file says it is not decided whether the longship stays. Section 8, [intro.md](dialogue/intro.md) and [world.md](world.md) say it sails away and is not saved. `js/intro.js` does that.
-
-The same file says the game has not caught up with the crab, and that the fight still ends on "Gammelkrabban är besegrad!" See (c). The choice is in `js/krabban.js`.
-
-[intro.md](dialogue/intro.md) still says the Hemskär toast and the sleep overlay's Zzz are hardcoded. Section 5 records that they were moved. The keys are `hemToast` and `sleepZ`.
-
-The stage in that file says play begins on the gravel path. The "in the game" section of the same file says the keeper walks up from the jetty. The jetty is `KAJ` in `js/varld.js`, and the walk is what the intro plays.
-
-### g. `use.fyr` and `use.vaktare`
-
-[world.md](world.md) and section 9a cite `use.fyr` for the old keeper's prompt. The lighthouse is `fyr`. The seated keeper is `vaktare`. Both keys are the words "Undersök" / "Inspect", so the word on screen is right. The key name in the docs is wrong for his object. `use.vaktare` is the one his inspect uses.
-
-### h. "Fog wisps" and "fogkins"
-
-The player-facing name is dimlingar / fogkins. The English line for Iron guard, in `js/sprak.js`, says the thralls hit "fog wisps". One creature, two English names.
-
-### i. PR #36 and the words "the only memory"
-
-On `main`, [world.md](world.md), [quests.md](quests.md), [characters.md](characters.md) and the top of this file say the spared crab at the tower is the only memory of the choice, and that Slay leaves no later trace. PR #36 revises that. The crab is the visible reminder. One whisper on Skvallerskär, once, for the branch the keeper chose, is the spoken echo, and it is Slay's later trace. That PR is open. It is not in `world.md` on `main`.
-
-The atlas follows PR #36 for Skvallerskär and does not change those sentences. Until that PR is merged or rejected, the bible and the atlas disagree on this one point. If the PR is rejected, the Skvallerskär entry in the atlas and puzzle 9 should be rewritten. They should not be copied into [world.md](world.md) from here.
-
-### j. Already written down, not opened again
-
-These were found again and left where they were. Section 5: `PLAN.md` still says you sleep in the longhouse, and the cottage is where sleep happens. Goals 4 and 5 ask for more than their checks. Section 11, as updated by (c): a `lins` drop would still fly. Section 12: `p.thin` is not saved, so unbought islands draw full fog again after a reload. The win text says the light is seen on every island and that the fogkins are gone. Varärjag is the deliberate exception, and the lines were left on purpose.
-
-`PLAN.md` still says the playable journey has 8 buildings. `BLD` in `js/data.js` has more. That is the plan drifting, not a story decision.
-
-The spelling Trolö is not in the game. The island is Trollö.
+A separate cleanup handles the mismatches between the story files and the game. They are not corrected in this decision, and they are not listed here.
