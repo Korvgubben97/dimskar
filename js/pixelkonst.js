@@ -324,17 +324,21 @@ S.syltburk=spr(28,20,q=>{
   q.e(14,15,13,4.5,'#8d8f96').e(13,13.5,11,3,'#a4a6ac').p('#c3c5ca',6,12,9,11,18,11).p('#6d8a4e',2,17,3,18,24,18,25,17);
   q.r(10,4,8,9,'#cfe3e6').r(11,5,6,7,'#b3283a').r(11,5,2,6,'#d1495b').p('#7c1525',15,10,16,8,13,9).p('#f6fbfb',16,5,16,6);
   q.r(9,2,10,3,'#e8dcc0').r(9,4,10,1,'#c9b896').r(13,1,2,1,'#c9b896').p('#9a8a6a',10,3,17,3)});
-/* muspekaren: ett snidat drakhuvud i trä som pekar snett uppåt vänster, nostippen är där man klickar */
-const MUSDRAKE=spr(16,16,q=>{const tr='#a86d40',lj='#c98a52',mk='#7a4b34',vit='#f2ead8';
-  q.t(12,16,16,11,9,9,tr).t(16,16,12,16,16,11,tr);// halsen
-  q.e(10,10,3.6,3.6,tr);// skallen
-  q.t(0,0,11,5,7,8,tr);// överkäken
-  q.t(1,5,9,8,5,12,mk).t(2,6,8,9,5,11,tr);// underkäken, gapet öppet mot nosen
-  q.t(9,6,11,0,12,7,lj).t(12,7,16,2,14,10,lj).t(13,11,16,8,16,13,lj);// kammen, tre taggar bakåt
-  q.p(lj,1,1,2,1,3,2,4,2,5,3,6,3,7,4);// ljus kant på nosen
-  q.p(vit,2,3,4,4,6,6,3,7,5,8).p('#d9433b',4,6);// tänder och tunga
-  q.p('#2c2230',2,1).p(mk,11,12,13,14,10,13);// näsborre och ådring
-  q.p('#f6bd2e',8,5).p('#2c2230',9,5,8,4,9,3,10,3)});// ögat och ögonbrynet
-function musPekare(){const c=document.createElement('canvas'),k=2;c.width=MUSDRAKE.width*k;c.height=MUSDRAKE.height*k;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(MUSDRAKE,0,0,c.width,c.height);
-  const s=document.createElement('style');s.textContent=`html,body,canvas,button,a,label,[data-a],[data-tab]{cursor:url(${c.toDataURL()}) 2 2,auto!important}`;document.head.append(s)}
+/* muspekaren: ett litet drakhuvud snidat i trä, i profil som en långskeppsstäv. Formen ritas som en mask,
+   och sedan får varje bit trä sin färg: ljus kant uppåt, skugga nedåt, ådring, och inskurna detaljer. */
+const MUSDRAKE=(()=>{const W=20,H=18,
+  inne=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&(
+    (y>=3&&y<=6&&x>=1&&x<=11)||(y==2&&x>=3&&x<=10)||(x==1&&y==2)||  // överkäken med uppvikt nostipp
+    (y>=8&&y<=9&&x>=3&&x<=10)||(x==2&&y==8)||                        // underkäken
+    (y==7&&(x==3||x==5||x==7||x>=9))||                                // tänderna och käkleden
+    ((x-13)**2/21+(y-6)**2/17<=1)||                                   // huvudet
+    (y>=9&&y<=17&&abs(x-13-(y-9)*.75)<=2.4)||                         // halsen i en båge
+    [[16,1],[17,0],[18,0],[18,1],[19,9],[19,12],[20,14]].some(([a,b])=>a==x&&b==y)), // horn och kam
+  ristat=new Set(['11,3','12,2','13,3','12,4','2,4','10,6','9,6','8,6','14,11','15,13','16,15','13,12','14,14','15,16']);
+  return spr(W,H,q=>{for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!inne(x,y))continue;
+    let c=!inne(x,y-1)?'#dca36b':(!inne(x,y+1)||!inne(x+1,y))?'#7f4a26':((x*2+y*3)%7==0?'#a0652f':'#b5763f');
+    if(ristat.has(x+','+y))c='#5e3418';if(y==7&&x<9)c='#e6c493';
+    q.p(c,x,y)}
+    q.p('#f0c47a',12,3)})})();// ögat: en inskuren ring med ljus mitt
+function musPekare(){const s=document.createElement('style');s.textContent=`html,body,canvas,button,a,label,[data-a],[data-tab]{cursor:url(${MUSDRAKE.toDataURL()}) 2 3,auto!important}`;document.head.append(s)}
 musPekare();
