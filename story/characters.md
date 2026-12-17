@@ -1,6 +1,6 @@
 # Characters
 
-People and creatures the story keeps. The Viking keeper, the troll, the Old Crab, the fogkins, the ducks, the crabs, the bats, the spiders and the iron thralls are already in the game. The old keeper is new canon. He is already drawn on Varärjag, in a keeper's clothes, with an unlit lantern in his lap (`vaktare`). The chief is new canon and stays off screen. The veil over Varärjag, and the first-step thought, are not on screen yet. The longship is a thing in the opening, not a person. No one has a conversation yet. What they "say" is a sign, a toast or a one-line pop, quoted in [world.md](world.md). The first-step thought on Varärjag is in [dialogue/islands.md](dialogue/islands.md). The wording there is a proposal. The intro cards are narration, in [dialogue/intro.md](dialogue/intro.md). The lines for the end of the fight with the Old Crab are in [dialogue/old-crab.md](dialogue/old-crab.md). The crab does not speak there. The crab at the foot of the tower on Fyrskär is canon, on the spare branch, once the lighthouse is lit. Its inspect line is proposed wording. The sentences for the thoughts and the claw marks are proposed wording for beats William already decided.
+People and creatures the story keeps. The Viking keeper, the troll, the Old Crab, the fogkins, the ducks, the crabs, the bats, the spiders and the iron thralls are already in the game. The old keeper is new canon. He is already drawn on Varärjag, in a keeper's clothes, with an unlit lantern in his lap (`vaktare`). The chief is new canon and stays off screen. The veil over Varärjag and the first-step thought are in the game. The jar on Sylttoppen, the old capercaillie and the flock of six are new canon, and they are not in the game yet. The longship is a thing in the opening, not a person. No one has a conversation yet. What they "say" is a sign, a toast or a one-line pop, quoted in [world.md](world.md). The first-step thought on Varärjag, and the Sylttoppen lines, are in [dialogue/islands.md](dialogue/islands.md). The wording there is a proposal. The intro cards are narration, in [dialogue/intro.md](dialogue/intro.md). The lines for the end of the fight with the Old Crab are in [dialogue/old-crab.md](dialogue/old-crab.md). The crab does not speak there. The crab at the foot of the tower on Fyrskär is canon, on the spare branch, once the lighthouse is lit. Its inspect line is proposed wording. The sentences for the thoughts and the claw marks are proposed wording for beats William already decided.
 
 Names that belong to skills (Thor, the valkyrie, Fenrir, Völund, Jarl, Midas) are powers, not characters.
 
@@ -27,6 +27,8 @@ Looking at him, the prompt is "Undersök" / "Inspect". William approved the line
 | Han sitter mot stenen med lyktan i knät. Dimman fann honom. | He sits against the stone with the lantern in his lap. The fog found him. |
 
 The secret chest under the granite boulder on that island holds his belongings. The toast and the 25 skärv and 3 amber stay as the game has them. He is already in view before that boulder breaks. The rock and the boulder are two stones.
+
+Sylttoppen was where he picked lingonberries every autumn. A forgotten jar of lingonberry jam sits on a flat stone there, with his mark on the lid, once the island can be walked. What the mark depicts is open. The capercaillie that waits by the jar is below. The full place is in [world.md](world.md), under **Sylttoppen**.
 
 The keeper's sign can be read as a board left on his island. The words do not say that, and the words stay as they are.
 
@@ -88,6 +90,32 @@ Dimlingar / fogkins. No single names. Small, pale, dark-eyed, and they come at n
 ## Ducks
 
 Five ducks on Kvackholmen, in two plumages: a green head, and a brown one (`js/djur.js`, `js/pixelkonst.js`). They have no name and no text. They sit among the reeds, quack when the keeper comes close, and flee to the water. When it is quiet they swim back. They are not kept in the save. They are there again each time the game starts.
+
+## The capercaillie
+
+**New canon (William, 2026-12-17).** Tjädern / the capercaillie. No personal name. Not in the game yet. It lives on Sylttoppen, the old keeper's lingonberry spot, and it stays close to the jar of lingonberry jam on the flat stone. The full place is in [world.md](world.md), under **Sylttoppen**. The lines are in [dialogue/islands.md](dialogue/islands.md). The words are a proposal.
+
+It is a big black bird. The brow is red, as red as the lingonberries (`#e23b3b`). It struts among the lingonberry bushes, as if it were still waiting for the old keeper to come back and share. It does not speak. Looking at it, the prompt is "Undersök" / "Inspect", and the toast is the hero's thought.
+
+| Swedish | English |
+| --- | --- |
+| Tjädern vaktar burken. Den kanske väntar på någon. | The capercaillie guards the jar. Perhaps it's waiting for someone. |
+
+Decided by William on 2026-12-17: it does not flee. The ducks run. This bird steps aside when the keeper comes close, and it stays near the jar.
+
+Decided the same day: the keeper can hit it. It does not fight back. It drops nothing. One hit, and it flies away. The old bird itself does not return. That absence is remembered in the save. The proposed thought as it goes:
+
+| Swedish | English |
+| --- | --- |
+| Tjädern flyger bort. Burken står ensam nu. | The capercaillie flies away. The jar stands alone now. |
+
+**The flock. Decided by William on 2026-12-17.** After a random 1 to 5 in-game days, six capercaillies settle on Sylttoppen. They are hostile. They attack the keeper on that island, and they gather around the jar. They can be defeated, and they return the next day, so the island never fully forgives. They are not the old bird. The old one stays gone. No personal names. They do not speak. The proposed line, once, when the keeper first finds them:
+
+| Swedish | English |
+| --- | --- |
+| Tjädrarna har kommit. De glömmer inte. | The capercaillies have come. They don't forget. |
+
+Whether that line is a first-visit toast or a morning toast is open in [open-questions.md](open-questions.md). The 1 to 5 days, and the return the next day, use `g.dag`, the day counter in `js/spara.js`. Health, coins and xp for the six are not decided. The old bird's one hit is not a fight.
 
 ## Crabs
 
