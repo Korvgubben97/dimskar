@@ -1,40 +1,22 @@
 # The old keeper
 
-**PROPOSAL.** Not canon. William and Cristian have not approved these lines. Do not add them to the game until one is chosen.
+The inspect line is canon, decided by William on 2026-12-17. Not on screen yet. The game does not read this file. A line here reaches the player only after it is also written into the game.
 
-The canon is elsewhere. He had already disappeared before the lens was stolen, the tower stood untended, he got lost in the fog and died on Varärjag, and the secret chest holds his belongings. That telling is in [world.md](../world.md). The toast "Något gömde sig under stenen!" / "Something was hiding under the stone!" stays, and so do the 25 skärv and the 3 amber.
+He has no personal name, and he does not speak. This is what the player reads when they look at him. The prompt is "Undersök" / "Inspect" (`js/sprak.js`, `use.fyr`). The full telling, and the drawing, are in [world.md](../world.md).
 
-The game does not read this file. He has no personal name, and he does not speak. A line here is what the player might read. Each one is about two short lines. Island names stay Swedish in both languages.
+Draw him gently: a skeleton in a keeper's clothes, sitting against a rock, not a bare skeleton. The lantern in his lap is unlit, dark, with no glow. It stays in the picture. It is not the lighthouse lens, and it is not the lantern the player crafts.
 
-The decision these lines belong to is [open-questions.md](../open-questions.md), sections 9 and 10.
-
-## Inspecting the skeleton
-
-One of these, if an inspect prompt is added. The drawing is him sitting against a rock with his lantern in his lap. The prompt word can be the one the lighthouse already uses: "Undersök" / "Inspect".
-
-### Option A — recommended
+## The line
 
 | Swedish | English |
 | --- | --- |
 | Han sitter mot stenen med lyktan i knät. Dimman fann honom. | He sits against the stone with the lantern in his lap. The fog found him. |
 
-### Option B
-
-| Swedish | English |
-| --- | --- |
-| Lyktan ligger i hans knä. Han satte sig på Varärjag och kom inte längre. | The lantern lies in his lap. He sat down on Varärjag and got no further. |
-
-### Option C
-
-| Swedish | English |
-| --- | --- |
-| Det ser ut som om han slumrade till mot stenen. Lyktan ligger kvar i knät. | It looks as if he nodded off against the stone. The lantern is still in his lap. |
-
-Option C is the softest, and it can be misread. The troll on Trollö is the one who sleeps.
+Two other inspect lines were set aside the same day. They are history in [open-questions.md](../open-questions.md), section 9a. They are not to be used.
 
 ## A page in the chest
 
-**PROPOSAL.** Only if a hint is wanted. Not extra loot. The page would be a line in his belongings, not a speech, and not a change to the coins or the amber. It does not name the crab, the lens, Nypö or the theft. He was already lost before the light was stolen, so the page does not say the lighthouse had gone dark.
+**PROPOSAL.** Not canon. Only if a hint is wanted. Not extra loot. The page would be a line in his belongings, not a speech, and not a change to the coins or the amber. It does not name the crab, the lens, Nypö or the theft. He was already lost before the light was stolen, so the page does not say the lighthouse had gone dark.
 
 | Swedish | English |
 | --- | --- |
@@ -42,7 +24,7 @@ Option C is the softest, and it can be misread. The troll on Trollö is the one 
 
 ## A nod when the lighthouse is lit
 
-**PROPOSAL.** Only if the win text should remember him later. Not for the keeper's sign. One extra sentence beside the win text. It names Varärjag, which the win text already covers as one of every island.
+**PROPOSAL.** Not canon. Only if the win text should remember him later. Not for the keeper's sign. One extra sentence beside the win text. It names Varärjag, which the win text already covers as one of every island.
 
 | Swedish | English |
 | --- | --- |

@@ -4,4 +4,4 @@ When a character is given lines, they go in a file here as a table with Swedish 
 
 The opening cards for a new game are in [intro.md](intro.md). William approved them on 2026-12-17. Card 4 was revised the same day to name hövdingen / the chief. They are narration on a black screen, not a character speaking, and they do not name who stole the lens.
 
-[old-keeper.md](old-keeper.md) holds proposed lines for the old keeper on Varärjag: an inspect text, a possible page in his chest, and a possible nod when the lighthouse is lit. They are marked PROPOSAL. They are not approved, and they are not to be added until William and Cristian say so.
+[old-keeper.md](old-keeper.md) holds the approved inspect line for the old keeper on Varärjag. William approved it on 2026-12-17. The same file keeps a possible page in his chest, and a possible nod when the lighthouse is lit. Those two are marked PROPOSAL, and they are not to be added until William and Cristian say so.

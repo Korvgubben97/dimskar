@@ -1,6 +1,6 @@
 # Characters
 
-People and creatures the story keeps. The Viking keeper, the troll, the Old Crab, the fogkins, the ducks, the crabs, the bats, the spiders and the iron thralls are already in the game. The old keeper and the chief are new canon, and neither is in the game yet. The old keeper is to be drawn on Varärjag. The chief stays off screen. The longship is a thing in the opening, not a person. No one has a conversation yet. What they "say" is a sign, a toast or a one-line pop, quoted in [world.md](world.md). The intro cards are narration, in [dialogue/intro.md](dialogue/intro.md).
+People and creatures the story keeps. The Viking keeper, the troll, the Old Crab, the fogkins, the ducks, the crabs, the bats, the spiders and the iron thralls are already in the game. The old keeper and the chief are new canon, and neither is in the game yet. The old keeper is to be drawn on Varärjag, in a keeper's clothes, with an unlit lantern in his lap. The chief stays off screen. The longship is a thing in the opening, not a person. No one has a conversation yet. What they "say" is a sign, a toast or a one-line pop, quoted in [world.md](world.md). The intro cards are narration, in [dialogue/intro.md](dialogue/intro.md).
 
 Names that belong to skills (Thor, the valkyrie, Fenrir, Völund, Jarl, Midas) are powers, not characters.
 
@@ -18,9 +18,15 @@ In the game today a new journey still sets them down on the gravel path by the c
 
 He had already disappeared before the lens was stolen. The tower on Fyrskär stood with no one to tend it. That is how the lonely Old Crab could climb it in the night. He and the crab never meet. The crab stays lonely, and the theft stays the taking of a lens. The full telling is in [world.md](world.md).
 
-He got lost in the fog and died on Varärjag. The island's name means roughly "where am I". His skeleton rests there. It is drawn gently: he sits against a rock, and his lantern is in his lap. The picture is quiet. The lantern stays in that picture. It is not the lens, and it is not the lantern the player crafts. The secret chest under the granite boulder on that island holds his belongings. The toast and the 25 skärv and 3 amber stay as the game has them.
+He got lost in the fog and died on Varärjag. The island's name means roughly "where am I". His skeleton rests there. Draw him gently: he sits against a rock in a keeper's clothes, not a bare skeleton. The picture is quiet. The lantern in his lap is unlit, dark, with no glow. It stays in that picture. It is not the lens, and it is not the lantern the player crafts.
 
-He has no approved lines. The inspect text, and whether the player sees him before the boulder breaks, are proposals in [open-questions.md](open-questions.md) and [dialogue/old-keeper.md](dialogue/old-keeper.md).
+Looking at him, the prompt is "Undersök" / "Inspect". William approved the line on 2026-12-17. The words are in [dialogue/old-keeper.md](dialogue/old-keeper.md).
+
+| Swedish | English |
+| --- | --- |
+| Han sitter mot stenen med lyktan i knät. Dimman fann honom. | He sits against the stone with the lantern in his lap. The fog found him. |
+
+The secret chest under the granite boulder on that island holds his belongings. The toast and the 25 skärv and 3 amber stay as the game has them. Whether the player sees him before the boulder breaks is still open, in [open-questions.md](open-questions.md).
 
 The keeper's sign can be read as a board left on his island. The words do not say that, and the words stay as they are.
 

@@ -1,6 +1,6 @@
 # Open questions
 
-Decisions waiting for William and Cristian. Nothing in this file is canon. Canon is [world.md](world.md): the text already in the game, plus what William decided on 2026-12-17. That is the fog and the crab, the arrival (a new keeper by longship, the old keeper's cottage, and the five intro cards), and, later the same day, the chief and the old keeper's rest. Hövdingen sent the new keeper. The old keeper had already vanished, and he rests on Varärjag. Questions that were open and are now decided are marked below, and the options are kept as history. The longship, the skeleton's words, and the other proposals are questions here, not canon.
+Decisions waiting for William and Cristian. Nothing in this file is canon. Canon is [world.md](world.md): the text already in the game, plus what William decided on 2026-12-17. That is the fog and the crab, the arrival (a new keeper by longship, the old keeper's cottage, and the five intro cards), and, later the same day, the chief and the old keeper's rest. Hövdingen sent the new keeper. The old keeper had already vanished, and he rests on Varärjag. Questions that were open and are now decided are marked below, and the options are kept as history. The inspect line on Varärjag is decided and lives in [world.md](world.md). Still open here: the longship, when the figure is visible, a page in the chest, whether the chief appears, and a later nod in the win text.
 
 Each question has options and a recommendation. This branch does not change the game.
 
@@ -189,33 +189,35 @@ For the opening, the ship lies at anchor off Hemskär while the keeper steps ash
 
 **Recommendation.** Option 2. The ship is the door, and the cottage is the home. Letting it go keeps the Trade fleet line as the only ship the player hears about later, and a save that skipped the intro has no sprite left on the water to explain. The fade-in still needs the ship at anchor. Option 2 only asks that it not still be the landmark of every later hour. Option 1 is the picture to pick if a boat at anchor should be part of Hemskär itself. It is a larger thing to draw, and it sits in the view for the whole game.
 
-## 9. The old keeper on Varärjag — still to decide
+## 9. The old keeper on Varärjag
 
-Proposal only. Not canon. The rest is already canon, in [world.md](world.md): he disappeared before the theft, the tower stood untended, he died on Varärjag, he sits against a rock with his lantern in his lap, and the secret chest holds his belongings. The toast and the 25 skärv and 3 amber stay. The lines under (a) and (c), and the win-text line in section 10, are written out in [dialogue/old-keeper.md](dialogue/old-keeper.md), marked PROPOSAL. The chief's message under (d) is only here.
+The inspect line is canon. Visibility, a hint, and the chief are still open. The rest of his story is already canon, in [world.md](world.md): he disappeared before the theft, the tower stood untended, he died on Varärjag, and he sits against a rock in a keeper's clothes, with an unlit lantern in his lap. The secret chest holds his belongings. The toast and the 25 skärv and 3 amber stay. The approved line is in [dialogue/old-keeper.md](dialogue/old-keeper.md). The page and the win-text line there are still marked PROPOSAL. The chief's message under (d) is only here.
 
 ### a. The inspect text
 
-When the player looks at the skeleton, one short text, about two lines, in both languages. Gentle, a little melancholic. He has no name. The prompt word can be the one the lighthouse already uses: "Undersök" / "Inspect" (`js/sprak.js`, `use.fyr`). What follows is the open part.
+**Decided by William on 2026-12-17.** Canon lives in [world.md](world.md) and in [dialogue/old-keeper.md](dialogue/old-keeper.md). Looking at him, the prompt is "Undersök" / "Inspect" (`js/sprak.js`, `use.fyr`), and the line is:
 
-1. **The drawing, then the fog.** What you see, and then that the fog found him. Recommended.
+| Swedish | English |
+| --- | --- |
+| Han sitter mot stenen med lyktan i knät. Dimman fann honom. | He sits against the stone with the lantern in his lap. The fog found him. |
 
-   | Swedish | English |
-   | --- | --- |
-   | Han sitter mot stenen med lyktan i knät. Dimman fann honom. | He sits against the stone with the lantern in his lap. The fog found him. |
+The two lines below were the other options. They are history. They are not a second canon.
 
-2. **The island's name.** Varärjag stays Swedish in English. The line says he got no further.
+1. **The island's name.** Varärjag stays Swedish in English. The line says he got no further. Not chosen.
 
    | Swedish | English |
    | --- | --- |
    | Lyktan ligger i hans knä. Han satte sig på Varärjag och kom inte längre. | The lantern lies in his lap. He sat down on Varärjag and got no further. |
 
-3. **A kind sleep.** Quieter, and easy to misread: the troll on Trollö is also asleep, and this man is not.
+2. **A kind sleep.** Quieter, and easy to misread: the troll on Trollö is also asleep, and this man is not. Not chosen.
 
    | Swedish | English |
    | --- | --- |
    | Det ser ut som om han slumrade till mot stenen. Lyktan ligger kvar i knät. | It looks as if he nodded off against the stone. The lantern is still in his lap. |
 
-**Recommendation.** Option 1. It matches the drawing William asked for, and it stops. It does not say "died", and it does not make him another sleeper. Option 2 is the one to pick if the island's name should be heard in the line. Option 3 is the softest, and it sits too close to the troll. None of the three says the chest is his. That meaning can stay a quiet fact of the place, unless (c) adds a page.
+**Recommendation at the time.** The chosen line. It matches the drawing, and it stops. It does not say "died", and it does not make him another sleeper. The island-name line was there if the name should be heard. The sleep line is the softest, and it sits too close to the troll. None of the three lines that were on the table says the chest is his. That meaning can stay a quiet fact of the place, unless (c) adds a page.
+
+**What was chosen.** The first line that was on the table, word for word: "Han sitter mot stenen med lyktan i knät. Dimman fann honom." / "He sits against the stone with the lantern in his lap. The fog found him." The other two were not chosen.
 
 ### b. When the skeleton is visible
 
@@ -238,9 +240,9 @@ The player can reach Varärjag before the cave on Nypö. A hint here has to leav
    | --- | --- |
    | Jag gick ut för att se till öarna. Kommer jag inte hem, får fyren vänta. | I went out to look in on the islands. If I do not come home, the lighthouse will have to wait. |
 
-3. **The lantern is the only hint.** No page, and no sentence beyond the inspect line. A dark lantern in a keeper's lap. Players who have read the sign already know a lens was stolen. They may decide he took it, or that he died hunting the thief. This option leaves that gap.
+3. **The picture is the only hint.** No page, and no sentence beyond the inspect line, which is now canon. The lantern is unlit in that drawing, so a dark lantern is no longer a choice of its own. Players who have read the sign already know a lens was stolen. They may decide he took it, or that he died hunting the thief. This option leaves that gap.
 
-**Recommendation.** Option 2, held until an inspect line is chosen, so the island does not gain two new sentences at once. The page says the lighthouse would have to wait, which is the empty tower, and it does not open the cave. The coins and the amber do not change. If Varärjag should stay a place with no writing, choose option 1. Option 3 leaves the gap, and a player can fill it with a theft he did not commit.
+**Recommendation.** Option 2, if a thread is wanted. The inspect line is already chosen, so this page would be a second sentence on the island. It says the lighthouse would have to wait, which is the empty tower, and it does not open the cave. The coins and the amber do not change. If Varärjag should stay with only the inspect line, choose option 1. Option 3 leaves the gap, and a player can fill it with a theft he did not commit.
 
 ### d. Should the chief ever appear?
 
@@ -264,7 +266,7 @@ Proposal only. Not canon. Not part of the decision above.
 The win text and the keeper's sign were written before this. Both still fit. The sign welcomes you and tells the theft. The win text says you have woken Dimskär, and that the light can be seen on every island (`js/sprak.js`, `winText`, `homeText`). Neither says that a keeper was lost.
 
 1. **Leave both texts.** The skeleton on Varärjag is the nod. The sign stays a welcome. The win stays the hopeful end.
-2. **One sentence on the win text, later,** once the inspect line is approved. Not on the sign. The sign is already the longest story text in the game. The line names the island and adds nothing the win text does not already say about every island.
+2. **One sentence on the win text, later.** The inspect line is approved, so this can be looked at on its own. Not on the sign. The sign is already the longest story text in the game. The line names the island and adds nothing the win text does not already say about every island.
 
    | Swedish | English |
    | --- | --- |

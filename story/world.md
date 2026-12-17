@@ -4,7 +4,7 @@ This file is the lore bible, and it holds canon only. Proposals, unused options 
 
 Island names and the word Dimskär stay Swedish in both languages. Player-facing lines are quoted as they stand in the code, Swedish and English side by side.
 
-Two layers are marked below. **Existing in-game canon** is what the game already says and does. **New canon** is what William decided on 2026-12-17, and it is not on screen yet. The first decision is the fog and the crab. The second, under the same heading, is the arrival: the hero is the keeper who has just been sent, comes by longship, and finds the old keeper's cottage. The third, still under that heading, is the chief and the old keeper's rest: hövdingen sent the new keeper, and the old keeper was already gone, lost in the fog, and rests on Varärjag. The new layer adds motive, history and the opening. It does not replace the lines the player can already read.
+Two layers are marked below. **Existing in-game canon** is what the game already says and does. **New canon** is what William decided on 2026-12-17, and it is not on screen yet. The first decision is the fog and the crab. The second, under the same heading, is the arrival: the hero is the keeper who has just been sent, comes by longship, and finds the old keeper's cottage. The third, still under that heading, is the chief and the old keeper's rest: hövdingen sent the new keeper, and the old keeper was already gone, lost in the fog, and rests on Varärjag. Later the same day the inspect line was approved, and the drawing was set: a skeleton in a keeper's clothes, with an unlit lantern in his lap. The new layer adds motive, history and the opening. It does not replace the lines the player can already read.
 
 ## Existing in-game canon
 
@@ -225,17 +225,26 @@ The old keeper had already disappeared before the lens was stolen. No one was le
 
 He got lost in the fog and died on Varärjag. The island's name is already the phrase "var är jag" written as one word, above. It means roughly "where am I". The fog that took him is the one the sea has always breathed out. The beam pushes it back and then sweeps on, so a keeper can lose the way while the lighthouse still works. The thick dark after the theft came later. He was already gone when it settled.
 
-His skeleton rests on Varärjag. He is drawn gently: he sits against a rock, and his lantern is in his lap. The picture is quiet. Nothing in the drawing is there to startle. He has no personal name. The lantern stays in the drawing, in his lap. It is the one he carried. It is not the lighthouse lens, and it is not the lantern the player crafts (`js/data.js`, `lykta`). It does not drop.
+His skeleton rests on Varärjag. He is drawn gently, and he still wears a keeper's clothes. He is not a bare skeleton. He sits against a rock. The lantern in his lap is unlit: dark, no glow. The picture is quiet. Nothing in the drawing is there to startle. He has no personal name. The lantern stays in the drawing. It is the one he carried. It is not the lighthouse lens, and it is not the lantern the player crafts (`js/data.js`, `lykta`). It does not drop.
+
+Looking at him uses the prompt "Undersök" / "Inspect" (`js/sprak.js`, `use.fyr`). William approved the line on 2026-12-17. The words are in [dialogue/old-keeper.md](dialogue/old-keeper.md).
+
+| Swedish | English |
+| --- | --- |
+| Han sitter mot stenen med lyktan i knät. Dimman fann honom. | He sits against the stone with the lantern in his lap. The fog found him. |
+
+For the developer: draw that clothed skeleton on Varärjag, lantern unlit in his lap. The inspect prompt is "Undersök" / "Inspect", and it shows the line above in the language the player already chose. Do not change the chest toast or the 25 skärv and 3 amber.
 
 The secret chest on Varärjag holds his belongings. The game already has the chest, and this decision does not change what it pays or what it says. The boulder over it is the one in the island table: three times the health of ordinary granite, chest id `hem2`, 25 skärv and 3 amber. Breaking the boulder still says "Något gömde sig under stenen!" / "Something was hiding under the stone!" What is new is whose things they were.
 
-The rock he sits against and the boulder over the chest are not said to be the same stone. Where the figure stands, and the words a player reads when they look at him, are not chosen yet. A hint toward the crab or the lens, any later word from the chief, and a nod in the win text or on the keeper's sign are not chosen either. All of that is in [open-questions.md](open-questions.md). Proposed lines, marked as proposals, are in [dialogue/old-keeper.md](dialogue/old-keeper.md).
+The rock he sits against and the boulder over the chest are not said to be the same stone. Where the figure stands is not chosen yet: whether he is visible as soon as Varärjag can be walked, or only after the boulder breaks. A hint toward the crab or the lens, any later word from the chief, and a nod in the win text or on the keeper's sign are not chosen either. All of that is in [open-questions.md](open-questions.md). The page and the nod, still proposals, are in [dialogue/old-keeper.md](dialogue/old-keeper.md).
 
 How this sits on what the game already says:
 
 - The intro is not in the game yet. When it is added, card 4 is the chief's line above, in both languages. Cards 1, 2, 3 and 5 are untouched. The cards still name no thief, and they still leave the old keeper, Varärjag and the crab for later.
 - The keeper's sign still fits a keeper who has just stepped ashore. It still does not say who sent them. The chief is named on the card, and not on the sign.
 - The Old Crab's telling gains one cause. The tower stood untended because the old keeper was already gone. The hundred years of the beam, the lonely climb, the shell braziers and the lens in the cave are unchanged.
-- The chest toast and the drop stay. The game still does not say that the things were his. That meaning lives here until a line is approved.
+- The inspect line is not in the game yet. When it is added, the prompt is "Undersök" / "Inspect" and the sentence is the pair above, in both languages. The sprite is a skeleton in a keeper's clothes, with an unlit lantern in his lap.
+- The chest toast and the drop stay. The game still does not say, in the toast, that the things were his. The inspect line is the sentence that tells who is sitting there.
 
 Option C under the theft, in [open-questions.md](open-questions.md), once gave this chest to a lost sailor. That telling was not chosen. The chest is the old keeper's.
