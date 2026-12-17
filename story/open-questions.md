@@ -143,6 +143,8 @@ The arrival canon keeps the Hemskär toast as the beat after the keeper steps as
 2. When the intro cards are added to `js/sprak.js`, send the toast and the Zzz through `tr` as well, with the same text in both languages. No new wording. Then no player-facing string is left raw.
 3. Replace Zzz with a word. That would be a new line. The letters already carry the sleep.
 
+**Done (2026-12-17): option 2.** The toast is `hemToast` and the overlay is `sleepZ` in `js/sprak.js`.
+
 **Recommendation.** Option 1 until the intro is built. Option 2 is the tidy step on the day the five cards become `tr` keys: same words, both languages, nothing new said.
 
 ## 6. What happened to the old keeper
@@ -171,7 +173,7 @@ The cards say "Du har skickats för att ta reda på vad som hänt." / "You have 
 
 ## 8. Does the longship stay?
 
-Proposal only. Not canon.
+**Decided (William, 2026-12-17): option 2.** The ship sails away once the keeper is ashore and is not saved. Built in `js/intro.js`. The text below is kept as the record.
 
 For the opening, the ship lies at anchor off Hemskär while the keeper steps ashore. After that step, nothing is decided. This is not the Trade fleet toast "Ett skepp" / "A ship".
 

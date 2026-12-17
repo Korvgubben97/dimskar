@@ -30,7 +30,8 @@ The keeper's sign on Hemskär is titled Fyrvaktarens skylt / The keeper's sign. 
 | Swedish | English |
 | --- | --- |
 | Välkommen till Hemskär. Stora fyren i söder slocknade när linsen stals, och sedan dess ligger dimman tät. | Welcome to Hemskär. The Great Lighthouse in the south went dark when its lens was stolen, and the fog has lain thick ever since. |
-| Köp öar från Karta. Broar byggs av sig själva. Vakta dig för dimlingar om natten. | Buy islands from the Map. Bridges build themselves. Beware of fogkins at night. |
+
+The sign used to carry a second line of help (buy islands from the Map, bridges build themselves, beware of fogkins at night). William removed it on 2026-12-17, so the sign is only the welcome and the history. The fogkin warning now comes once, as a toast on the first evening: "Dimman tätnar. Vakta dig för dimlingar." / "The fog thickens. Beware of fogkins." (`fogWarn`, flag `dimvarn`).
 
 The sign welcomes "you". It does not say that the keeper used to live on Hemskär, and it does not say who stole the lens.
 
@@ -206,7 +207,7 @@ What now reads oddly, and is left as it stands:
 
 - Under **The keeper**, above, a new journey "starts on Hemskär, on the gravel path by the cottage". That is what `home` and `fresh` in `js/spara.js` still do. Under this canon the gravel path is where play begins after the step ashore, not the first image. The paragraph is unchanged.
 - The Hemskär row in the island table says "Where you start. The cottage". The cottage is now the old keeper's. The row still lists what stands there. "Where you start" is the code's spawn. The row is unchanged.
-- The first toast is the bare word Hemskär, from `msg('Hemskär')` in `js/start.js`. It is not a `tr` key. Island names stay Swedish in English, so the word itself is already right in both languages. It is still a raw string, unlike every other toast. The sleep overlay is the letters Zzz, hardcoded in `index.html` (`#sov`), and those letters are not a `tr` key either. Both are recorded in [open-questions.md](open-questions.md). The Hemskär toast remains the beat after the keeper steps ashore.
-- "Ett skepp" / "A ship" (`js/sprak.js`, `ship`) is the Trade fleet message about coins. It is not this longship. The longship is not a character. Whether it stays at anchor after the arrival is open.
+- The first toast is the word Hemskär, now the `tr` key `hemToast` (same word in both languages). The sleep overlay's Zzz is the key `sleepZ`. The Hemskär toast remains the beat after the keeper steps ashore.
+- "Ett skepp" / "A ship" (`js/sprak.js`, `ship`) is the Trade fleet message about coins. It is not this longship. The longship is not a character. It sails away into the fog once the keeper is ashore, and it is not kept in the save (William, 2026-12-17).
 - The page description, the README and the title Fyrvaktarens skylt / The keeper's sign still speak of one lighthouse keeper, and they never say that this one was sent, or that another keeper had the cottage first. That is still true of the hero. It does not yet tell the arrival. The sign's title can be read as the old keeper's board. The words do not say so, and they are not changed here.
 - `PLAN.md` still says you sleep in the longhouse. The cottage is now also the old keeper's home, and the sprite comment still calls that building a longhouse (`js/pixelkonst.js`, `STUGA`). The mismatch was already flagged in [open-questions.md](open-questions.md). This decision does not move the bed.

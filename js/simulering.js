@@ -19,6 +19,7 @@ function step(dt){
     if(d.t>.4&&l<9){if(has('ekorre'))xp(1);if(d.k=='skarv'){g.c++;ton(1100,.06,.06,'triangle',1500)}else{let n=1;if(has('tvilling')&&d.k!='lins'&&random()<.2){n=2;pop(P.x,P.y-34,tr('doubled'),'#ffc04a');ton(1200,.12,.08,'triangle',1800)}gain(d.k,n);ton(700+random()*120,.05,.05,'triangle',1000)}const q=fl.find(f=>f.k==d.k&&f.t<.6);if(q){q.n++;q.t=min(q.t,.2);q.s='+'+q.n+' '+(q.k=='skarv'?tr('coins',q.n):q.nm)}else{const nm=d.k=='skarv'?tr('coins',1):NAME[d.k].toLowerCase();fl.push({x:P.x,y:P.y-24-fl.filter(f=>f.k&&f.t<.5).length*7,s:'+1 '+nm,nm,k:d.k,n:1,c:d.k=='skarv'?'#ffe36b':'#fff',t:0})}dirty=1;return false}return true});
   fx=fx.filter(f=>{f.t-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=(f.g??220)*dt;return f.t>0});fl=fl.filter(f=>(f.t+=dt)<1.3);
   foes(dt);kombon(dt);djur(dt);byggnader(dt);leaveCheck();
+  if(!g.fl.dimvarn&&M==over&&night()>.3){g.fl.dimvarn=1;msg(tr("fogWarn"))}
   const q=QU[g.q];if(q[1]()){g.c+=q[2];g.q++;if(q[2]){msg(tr('goalDone',q[2]));tune([659,784,988])}dirty=1}
   if((saveT+=dt)>12){saveT=0;save()}
 }

@@ -34,6 +34,7 @@ Spelet sparas i webbläsaren. En sparning från webbversionen följer inte med h
 | `js/inmatning.js` | Tangentbord, mus och pekskärm |
 | `js/simulering.js` | Det som händer varje ögonblick: rörelse, tillväxt, fiender |
 | `js/ritning.js` | Ritar världen, mörkret och dimman |
+| `js/intro.js` | Introt för en ny resa: texten som skrivs fram, långskeppet och steget i land |
 | `js/start.js` | Mätare, spelloop, uppstart och sparplatserna på startskärmen |
 
 Filerna laddas i den ordning som står i `index.html`. Behåll den ordningen.

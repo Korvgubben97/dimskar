@@ -18,7 +18,7 @@ function render(){
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=key(x,y);
     if(M.tile[k]==2){const a=x*TS-view.x,b=y*TS-view.y,v=(x>0&&M.tile[k-1])||(x<M.w-1&&M.tile[k+1])?0:1;X.fillStyle='#173038';X.fillRect(a,b+14,16,4);for(let i=0;i<4;i++){X.fillStyle=i%2?'#b97c4b':'#c98a52';v?X.fillRect(a+1,b+i*4,14,3):X.fillRect(a+i*4,b+1,3,14);X.fillStyle='#7a4b34';v?X.fillRect(a+1,b+i*4+3,14,1):X.fillRect(a+i*4+3,b+1,1,14)}}
     const o=M.obj.get(k);if(o&&!o.ref)L.push([(y+o.w)*TS-(o.t=='odl'?14:o.t=='ut'?99:0),o])}
-  for(const d of drops)L.push([d.y,d,1]);for(const e of M.en)L.push([e.y+2,e,2]);if(M==over)for(const a of ankor)L.push([a.y+2,a,4]);if(M==over&&kompis)L.push([kompis.y+2,kompis,5]);if(M==over)for(const t of allaTralar())L.push([t.y+2,t,6]);L.push([P.y+2,P,3]);L.sort((a,b)=>a[0]-b[0]);
+  for(const d of drops)L.push([d.y,d,1]);for(const e of M.en)L.push([e.y+2,e,2]);if(M==over)for(const a of ankor)L.push([a.y+2,a,4]);if(M==over&&kompis)L.push([kompis.y+2,kompis,5]);if(M==over&&skeppet)L.push([skeppet.y,skeppet,6]);if(M==over)for(const t of allaTralar())L.push([t.y+2,t,6]);L.push([P.y+2,P,3]);L.sort((a,b)=>a[0]-b[0]);
   const tg=!panel&&!build&&started?target():null;
   for(const[,o,k]of L){
     if(!k){const cx=(o.x+o.w/2)*TS+(o.sh>0?sin(o.sh*70)*1.5:0),by=(o.y+o.w)*TS;let s=S[o.t];if(o.t=='odl')s=s[o.gr];else if(o.t=='nat')s=s[o.n>0?1:0];else if(o.t=='kista')s=s[o.open?1:0];else if(o.t=='runa')s=s[o.n][g.fl.runes||g.fl.rs?.includes(o.n)?1:0];else if(o.t=='fyr')s=s[g.fl.win?1:0];else if(o.t=='skal')s=s[o.on?1:0];else if(o.t=='bikupa')s=s[o.h>0?1:0];else if(o.t=='stuga')s=STUGA[night()>.15?1:0];else if(o.t=='brunn')s=BRUNN;else if(o.t=='troll')s=o.sten?TROLLSTEN:TROLL[night()>.3&&floor(time/1.1)%2?1:0];else if(o.t=='grind'&&o.open)continue;
@@ -28,6 +28,7 @@ function render(){
     else if(k==1){shad(o.x,o.y+1,3);sp(I[o.k],o.x,o.y+2-o.z-(o.t>.8?abs(sin(o.t*4))*2:0))}
     else if(k==4)ritaAnka(o);
     else if(k==5)ritaKompis(o);
+    else if(k==6)ritaSkepp(o);
     else if(k==6)ritaTral(o);
     else if(k==2){const f=floor(o.b*6)%2;if(o.t=='boss'||o.t=='troll')shad(o.x,o.y,20);else shad(o.x,o.y+1,6);const fly=o.t=='dimling'||o.t=='fladdra';sp(o.t=='troll'?(o.lyft?TROLLV.argLyft:TROLLV.arg[floor(o.b*3)%2]):S[o.t][f],o.x,o.y+3-(fly?5+sin(o.b*4)*2:0)-(o.hopp||0),o.f,o.hit>0,o.t=='dimling'?.88:1);if(o.hp<FOE[o.t].hp){const w=o.t=='boss'||o.t=='troll'?40:14;X.fillStyle=INK;X.fillRect(round(o.x-view.x-w/2),round(o.y-view.y+5),w,3);X.fillStyle='#e2463a';X.fillRect(round(o.x-view.x-w/2)+1,round(o.y-view.y+6),max(0,round((w-2)*o.hp/FOE[o.t].hp)),1)}}
     else{shad(P.x,P.y,6);if(P.inv>0&&floor(time*14)%2)continue;const fr=floor(P.an)%4,sw=P.sw>0?1-P.sw/.3:-1,T=g.eq?.hand&&time-(P.vap??-9)<1.5?vapenBild(g.eq.hand):TOOL[g.tool],dr=()=>{X.save();X.translate(round(P.x-view.x)+(P.d==2?(P.f?-5:5):P.d?-5:5),round(P.y-view.y)-7);const m=P.d==2?(P.f?-1:1):1;X.scale(m,1);X.rotate(sw>=0?-1.5+min(1,sw*1.8)*2.6:.35);X.drawImage(T,-1,-13);X.restore()};if(P.d==1)dr();sp(klassfigur(klass(),utseende())[P.d][fr],P.x,P.y+2,P.d==2&&P.f);if(P.d!=1)dr()}
