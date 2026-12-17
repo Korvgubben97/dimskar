@@ -43,7 +43,8 @@ const kFig={},kUrl={};
 const klassfigur=(i,u)=>{const k=i+(u?JSON.stringify(u):'');return kFig[k]??=i<0&&!u?HJALTE:figurer(...(KFARG[i]||[,,]),u)},klassbild=i=>kUrl[i]??=klassfigur(i)[0][0].toDataURL();
 function draw(){
   let t='',h='';const p=panel;if(!p||p=='info')return;if(p=='kunskap'){yggRita();return}
-  if(p=='bygg'){t=tr('nav.bygg');h=Object.entries(BLD).map(([k,b])=>{const l=b.sk&&!has(b.sk);return`<div class="row">${bimg(k)}<div><b>${b.n}</b><small>${l?tr('unlockWith'):b.t}</small>${cost(bKost(b.c))}</div><div class="acts"><button data-a="build" data-k="${k}" ${l||!can(bKost(b.c))||M!=over?'disabled':''}>${tr('place')}</button></div></div>`}).join('')}
+  /* Bygg: flikar överst, en per kategori plus Alla */
+  if(p=='bygg'){t=tr('nav.bygg');h=`<div class="flikar" role="tablist">${['alla',...KATER].map(k=>`<button role="tab" data-a="flik" data-k="${k}" aria-selected="${k==byggFlik}">${tr('kat')[k]}</button>`).join('')}</div>`+Object.entries(BLD).filter(([k])=>byggFlik=='alla'||BKAT[k]==byggFlik).map(([k,b])=>{const l=b.sk&&!has(b.sk);return`<div class="row">${bimg(k)}<div><b>${b.n}</b><small>${l?tr('unlockWith'):b.t}</small>${cost(bKost(b.c))}</div><div class="acts"><button data-a="build" data-k="${k}" ${l||!can(bKost(b.c))||M!=over?'disabled':''}>${tr('place')}</button></div></div>`}).join('')}
   if(p=='vaska'){t=tr('nav.vaska');const a=Object.keys(NAME).filter(k=>count(k));h=dockaHtml()+`<p>${tr('tool')}<b>${tr('tools')[g.tool]}</b></p>`+(a.length?'<div class="inv">'+a.map(k=>`<div>${img(k)}<b>${count(k)}</b>${NAME[k]}${FOOD[k]?`<button data-a="eat" data-k="${k}">${tr('eat',matork(k))}</button>`:''}</div>`).join('')+'</div>':`<p>${tr('bagEmpty')}</p>`)}
   if(p=='karta'){t=tr('nav.karta');const c=landCost(),he=plotAt(floor((M==over?P.x:g.x)/TS),floor((M==over?P.y:g.y)/TS));const lm=landMat();h=`<p>${tr('mapText',g.c)}</p><div class="nasta"><span>${tr('nextIsle',c)}</span>${cost(lm)}</div><div class="map">`+[...ISL].map((k,i)=>{const q=plots[i];if(!q)return'<span class="sea"></span>';if(owned(q))return`<span class="own ${q==he?'here':''} ${mapPick==i?'pick':''}" data-a="isle" data-k="${i}">${islePic(q)}<b class="nm">${q.n}</b></span>`;if(adj(q))return`<button data-a="land" data-k="${i}" aria-label="${tr('fog')}, ${tr('cost',c)}" ${g.c<c||!can(lm)?'disabled':''}>${islePic(q)}<span>${tr('cost',c)}</span></button>`;return`<span class="fog">${tr('fog')}</span>`}).join('')+`</div><p class="mapname">${plots[mapPick]&&owned(plots[mapPick])?`<b>${plots[mapPick].n}</b>`:tr('tapIsle')}</p>`}
   if(p=='meny'){t=tr('nav.meny');h=`<div class="lang" role="group" aria-label="Språk / Language" style="margin-bottom:14px">${langButtons('data-a="lang" data-k="$"')}</div><p>${tr('menuSave')}</p><p>${tr('menuKeys')}</p><div class="acts" style="justify-content:flex-start"><button data-a="mute">${tr(mute?'soundOn':'soundOff')}</button><button data-a="wipe">${tr(wipe?'wipeSure':'wipe')}</button><button data-a="hem">${tr('toStart')}</button></div>`}
@@ -58,7 +59,7 @@ function draw(){
     /* rivning frågar först: Är du säker? */
     if(BLD[p.t])h+=rivFraga==p?`<div class="rivfraga" role="alert"><p>${tr('razeSure',BLD[p.t].n)}</p><div class="acts"><button data-a="rivJa" class="riv">${tr('razeYes')}</button><button data-a="rivNej">${tr('razeNo')}</button></div></div>`:`<button data-a="raze" class="riv">${tr('raze')}</button>`}
   $('ph').textContent=t;if(h!=html||$('pb').dataset.p!=t){$('pb').innerHTML=h;html=h;$('pb').dataset.p=t}}
-let wipe=0,rivFraga=null;
+let wipe=0,rivFraga=null,byggFlik='alla';
 $('panel').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const k=b.dataset.k,n=+b.dataset.n,a=b.dataset.a;if(a!='wipe')wipe=0;
   if(a=='close')return close();if(a=='build'){build=k;close();hint(tr(touch?'placeTouch':'placeMouse'));return}if(a=='eat')eat(k);if(a=='isle')mapPick=+k;if(a=='land'){buy(plots[k]);close();return}
   if(a=='uppgr'){const o=panel,l=o.lv||1,c=NIVA[o.t]?.[l-1];if(c&&can(c)){pay(c);o.lv=l+1;msg(tr('upgraded',BLD[o.t].n,o.lv));tune([392,523,659,784,1047]);bits((o.x+1)*TS,o.y*TS,'#ffd65c',18);xp(8)}}
@@ -70,6 +71,7 @@ $('panel').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)re
   if(a=='tool'){const r=REC[panel.t][k];pay(r.c);g.tool=r.tool;msg(r.n+'!');tune([523,784,1047])}
   if(a=='ta')taLager(panel,[k]);if(a=='taAllt')taLager(panel,Object.keys(panel.inv||{}));
   if(a=='raze'){rivFraga=panel;ton(200,.08,.08,'square',140)}if(a=='rivNej')rivFraga=null;
+  if(a=='flik'){byggFlik=k;$('pb').scrollTop=0}
   if(a=='rivJa'&&rivFraga==panel){rivFraga=null;const o=panel,c=BLD[o.t].c;taLager(o,Object.keys(o.inv||{}));for(const r of(o.q||[]))for(const[i,m]of Object.entries(REC[o.t][r].c))g.inv[i]=count(i)+m;for(const i in c)g.inv[i]=count(i)+floor(c[i]/2);rem(over,o);close();dirty=1;return}
   if(a=='win'){pay(FYR);g.fl.win=1;g.day=.8;over.en=[];close();msg(tr('winMsg'));tune([392,523,659,784,1047,1319]);for(const p of plots)if(p&&!owned(p))p.thin=1;save();const m=round(g.t/60);setTimeout(()=>show(tr('winTitle'),tr('winText',m,g.lv,g.own.length,g.st.kills||0)),3500)}
   dirty=1;draw()};

@@ -254,3 +254,8 @@ img.i{width:28px;height:28px;image-rendering:pixelated;vertical-align:middle;fle
 /* hjärtana får plats bredvid knutbandet, och mätarplankan klipps inte */
 #hp{padding-right:54px}
 @media(max-width:560px){#stat{background:var(--tra) 0 0/128px 40px}#hp{padding-right:0}}
+/* flikar i Bygg: en per kategori. Raden stannar överst när man scrollar */
+.flikar{position:sticky;top:-20px;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin:-20px -16px 6px;padding:12px 16px 10px;background:#ecd9b0;border-bottom:3px double #8a5a33}
+.flikar button{min-height:38px;padding:4px 12px;font-size:15px}
+.flikar button[aria-selected=true]{background:linear-gradient(#ffe08a,#d9a441);color:var(--brun);text-shadow:0 1px 0 #fff4c8;border-color:var(--brun);box-shadow:inset 0 0 0 2px #fff4c888}
+@media(max-width:560px){.flikar{flex-wrap:nowrap;overflow-x:auto;margin:-20px -16px 6px;scrollbar-width:none}.flikar button{flex:none;font-size:14px}}
