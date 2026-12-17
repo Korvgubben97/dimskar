@@ -1,6 +1,6 @@
 /* ========== RITNING ========== */
 const X=cv.getContext('2d'),OC=$('o'),Y=OC.getContext('2d'),dk=document.createElement('canvas'),K=dk.getContext('2d');let Z=3,dpr=1,VW=0,VH=0;
-function size(){dpr=min(devicePixelRatio||1,2);const w=innerWidth,h=innerHeight;Z=max(2,round(min(w/300,h/205)*2)/2);if(Z*dpr%1)Z=max(2,floor(Z));VW=ceil(w/Z);VH=ceil(h/Z);cv.width=dk.width=VW;cv.height=dk.height=VH;cv.style.width=VW*Z+'px';cv.style.height=VH*Z+'px';OC.width=w*dpr;OC.height=h*dpr;X.imageSmoothingEnabled=false}
+function size(){dpr=min(devicePixelRatio||1,2);const w=innerWidth,h=innerHeight;Z=max(2,round(min(w/300,h/205)*2)/2);if(Z*dpr%1)Z=max(2,floor(Z*dpr)/dpr);VW=ceil(w/Z);VH=ceil(h/Z);cv.width=dk.width=VW;cv.height=dk.height=VH;cv.style.width=VW*Z+'px';cv.style.height=VH*Z+'px';OC.width=w*dpr;OC.height=h*dpr;X.imageSmoothingEnabled=false}
 addEventListener('resize',size);
 const white={};const flash=s=>white[s.__id??=random()]??=tint(s,'#fff');
 function sp(s,cx,by,f=0,hit=0,a=1){const x=round(cx-s.width/2-view.x),y=round(by-s.height-view.y);if(x>VW||y>VH||x<-s.width||y<-s.height)return;const i=hit?flash(s):s;X.globalAlpha=a;if(f){X.save();X.translate(x+s.width,y);X.scale(-1,1);X.drawImage(i,0,0);X.restore()}else X.drawImage(i,x,y);X.globalAlpha=1}
