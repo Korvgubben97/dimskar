@@ -339,3 +339,5 @@ const MUSDRAKE=(()=>{const W=15,H=23,
     q.p('#f0c47a',10,19).p('#e6c493',13,21)})})();
 function musPekare(){const s=document.createElement('style');s.textContent=`html,body,canvas,button,a,label,[data-a],[data-tab]{cursor:url(${MUSDRAKE.toDataURL()}) 1 1,auto!important}`;document.head.append(s)}
 musPekare();
+/* bilden av vägen i Bygg-menyn: en grusruta */
+S.vag=spr(16,16,q=>{q.r(1,1,14,14,'#cdb07c').r(1,1,14,1,'#e6d2a6').r(1,14,14,1,'#a8895a');for(const[x,y]of[[4,4],[10,6],[6,10],[12,11],[3,12],[9,2]])q.p('#a8895a',x,y).p('#e6d2a6',x+1,y)});

@@ -19,7 +19,7 @@ const EN_DATA={
     rokeri:['Smokehouse','Cooks food that gives lots of energy.'],
     odl:['Planter box','Grows potatoes again and again.'],
     lykta:['Lantern','Keeps fogkins away and makes the island grow faster.'],
-    brygga:['Jetty','A walkable tile over water.'],
+    brygga:['Jetty','A walkable tile over water.'],vag:['Road','A gravel road. You walk faster on it.'],
     vedbod:['Woodshed','Trees on this island give 1 extra wood.'],stenbod:["Stonecutter's hut",'Stone, ore and coal on this island give 1 extra.'],langhus:['Longhouse','+1 heart. Stand close and your energy refills by itself.'],
     runverk:['Rune workshop','Wakes an iron thrall that chops trees and stone on the island and carries it to the storehouse. The workshop itself holds 20 items.'],bikupa:['Beehive','The bees make honey on their own. Honey sells well and becomes mead in the smokehouse.'],
     utkikstorn:['Lookout tower','Shows where ore, amber and chests are on the islands around.'],bastu:['Sauna','Stand close and you heal one heart at a time.'],forrad:['Storehouse','The iron thralls leave what they chop and slay here. Open it and take what you want.']},

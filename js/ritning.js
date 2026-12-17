@@ -17,7 +17,7 @@ function render(){
   const x0=max(0,floor(view.x/TS)-2),x1=min(M.w-1,floor((view.x+VW)/TS)+2),y0=max(0,floor(view.y/TS)-1),y1=min(M.h-1,floor((view.y+VH)/TS)+5),L=[];
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=key(x,y);
     if(M.tile[k]==2){const a=x*TS-view.x,b=y*TS-view.y,v=(x>0&&M.tile[k-1])||(x<M.w-1&&M.tile[k+1])?0:1;X.fillStyle='#173038';X.fillRect(a,b+14,16,4);for(let i=0;i<4;i++){X.fillStyle=i%2?'#b97c4b':'#c98a52';v?X.fillRect(a+1,b+i*4,14,3):X.fillRect(a+i*4,b+1,3,14);X.fillStyle='#7a4b34';v?X.fillRect(a+1,b+i*4+3,14,1):X.fillRect(a+i*4+3,b+1,1,14)}}
-    const o=M.obj.get(k);if(o&&!o.ref)L.push([(y+o.w)*TS-(o.t=='odl'?14:o.t=='ut'?99:0),o])}
+    const o=M.obj.get(k);if(o?.t=='vag'){ritaVag(x,y);continue}if(o&&!o.ref)L.push([(y+o.w)*TS-(o.t=='odl'?14:o.t=='ut'?99:0),o])}
   for(const d of drops)L.push([d.y,d,1]);for(const e of M.en)L.push([e.y+2,e,2]);if(M==over)for(const a of ankor)L.push([a.y+2,a,4]);if(M==over&&kompis)L.push([kompis.y+2,kompis,5]);if(M==over&&skeppet)L.push([skeppet.y,skeppet,6]);if(M==over)for(const t of allaTralar())L.push([t.y+2,t,7]);L.push([P.y+2,P,3]);L.sort((a,b)=>a[0]-b[0]);
   const tg=!panel&&!build&&started?target():null;
   for(const[,o,k]of L){
@@ -61,5 +61,5 @@ function render(){
     Y.globalAlpha=a;Y.lineWidth=6;Y.strokeStyle=INK;Y.strokeText(s,x,y);Y.fillStyle=c;Y.fillText(s,x,y);Y.globalAlpha=1};
   if(started){if(M==over)for(const p of plots)if(p&&!owned(p)&&adj(p)){tx(p.n.replace(/\u00ad/g,''),(p.x+.5)*PW*TS,(p.y+.47)*PH*TS,'#fff',24);tx(tr('cost',landCost()),(p.x+.5)*PW*TS,(p.y+.47)*PH*TS+26/Z,g.c>=landCost()?'#ffe36b':'#d6e4e4',19)}
     for(const f of fl)tx(f.s,f.x,f.y-f.t*12,f.c,17,min(1,(1.3-f.t)*3));
-    if(!panel&&!build){const o=scan(o=>USE[o.t]&&!(o.t=='kista'&&o.open)&&!(o.t=='bo'&&o.tom)&&!['odl','nat','lykta'].includes(o.t),2.1);const tj=!o&&tjaderNara();if(tj)tx((touch?'':'E  ')+tr('use.syltburk'),tj.x,tj.y+14,'#ffe36b',17);if(o)tx((touch?'':'E  ')+tr(o.t=='troll'&&!o.sten&&count('svamp')?'use.trollMat':'use.'+o.t),(o.x+o.w/2)*TS,(o.y+o.w)*TS+14,'#ffe36b',17)}}
+    if(!panel&&!build){const o=scan(o=>USE[o.t]&&!(o.t=='kista'&&o.open)&&!(o.t=='bo'&&o.tom)&&!['odl','nat','lykta','vag'].includes(o.t),2.1);const tj=!o&&tjaderNara();if(tj)tx((touch?'':'E  ')+tr('use.syltburk'),tj.x,tj.y+14,'#ffe36b',17);if(o)tx((touch?'':'E  ')+tr(o.t=='troll'&&!o.sten&&count('svamp')?'use.trollMat':'use.'+o.t),(o.x+o.w/2)*TS,(o.y+o.w)*TS+14,'#ffe36b',17)}}
 }
