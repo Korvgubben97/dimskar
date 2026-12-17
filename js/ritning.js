@@ -5,6 +5,9 @@ addEventListener('resize',size);
 const white={};const flash=s=>white[s.__id??=random()]??=tint(s,'#fff');
 function sp(s,cx,by,f=0,hit=0,a=1){const x=round(cx-s.width/2-view.x),y=round(by-s.height-view.y);if(x>VW||y>VH||x<-s.width||y<-s.height)return;const i=hit?flash(s):s;X.globalAlpha=a;if(f){X.save();X.translate(x+s.width,y);X.scale(-1,1);X.drawImage(i,0,0);X.restore()}else X.drawImage(i,x,y);X.globalAlpha=1}
 const shad=(x,y,r)=>{X.fillStyle='#0f2a3440';const a=round(x-view.x),b=round(y-view.y);X.fillRect(a-r,b-1,r*2,3);X.fillRect(a-r+1,b-2,r*2-2,5)};
+/* gul siluett av verktyget för glöden vid tajmningshugg, görs en gång per bild */
+const gulCache=new WeakMap();
+function gulSiluett(T){let c=gulCache.get(T);if(!c){c=document.createElement('canvas');c.width=T.width;c.height=T.height;const k=c.getContext('2d');k.drawImage(T,0,0);k.globalCompositeOperation='source-in';k.fillStyle='#ffe36b';k.fillRect(0,0,c.width,c.height);gulCache.set(T,c)}return c}
 function render(){
   const sx=shake&&!calm?round(R(-2,2)):0,sy=shake&&!calm?round(R(-2,2)):0;
   /* Kameran räknas från spelarens avrundade läge. Annars avrundas spelaren och kameran åt olika håll och spelaren skakar när den går. */
@@ -31,7 +34,7 @@ function render(){
     else if(k==6)ritaSkepp(o);
     else if(k==7)ritaTral(o);
     else if(k==2){const f=floor(o.b*6)%2;if(o.t=='boss'||o.t=='troll')shad(o.x,o.y,20);else shad(o.x,o.y+1,o.t=='dimvarg'?11:6);const fly=o.t=='dimling'||o.t=='fladdra';sp(o.t=='troll'?(o.lyft?TROLLV.argLyft:TROLLV.arg[floor(o.b*3)%2]):S[o.t][o.t=='dimvarg'&&(o.st=='k'||o.st=='z')?2:o.t=='dimvarg'&&o.st=='l'?0:f],o.x,o.y+3-(fly?5+sin(o.b*4)*2:0)-(o.hopp||0),o.f,o.hit>0,o.t=='dimling'?.88:o.st=='bort'?max(.2,min(1,o.cd/2)):1);if(o.t=='boss'&&o.ger==1){const ly=o.y+4+sin(time*5);X.fillStyle='#bff4ff40';X.beginPath();X.arc(round(o.x-view.x),round(ly-6-view.y),10+sin(time*3)*1.5,0,7);X.fill();sp(I.lins,o.x,ly)}if(o.hp<(o.mx||FOE[o.t].hp)&&!o.still){const w=o.t=='boss'||o.t=='troll'?40:o.t=='dimvarg'?22:14;X.fillStyle=INK;X.fillRect(round(o.x-view.x-w/2),round(o.y-view.y+5),w,3);X.fillStyle='#e2463a';X.fillRect(round(o.x-view.x-w/2)+1,round(o.y-view.y+6),max(0,round((w-2)*o.hp/(o.mx||FOE[o.t].hp))),1)}}
-    else{shad(P.x,P.y,6);if(P.inv>0&&floor(time*14)%2)continue;const fr=floor(P.an)%4,sw=P.sw>0?1-P.sw/.3:-1,T=g.eq?.hand&&time-(P.vap??-9)<1.5?vapenBild(g.eq.hand):TOOL[g.tool],dr=()=>{X.save();X.translate(round(P.x-view.x)+(P.d==2?(P.f?-5:5):P.d?-5:5),round(P.y-view.y)-7);const m=P.d==2?(P.f?-1:1):1;X.scale(m,1);X.rotate(sw>=0?-1.5+min(1,sw*1.8)*2.6:.35);X.drawImage(T,-1,-13);X.restore()};if(P.d==1)dr();sp(klassfigur(klass(),utseende())[P.d][fr],P.x,P.y+2,P.d==2&&P.f);if(P.d!=1)dr()}
+    else{shad(P.x,P.y,6);if(P.inv>0&&floor(time*14)%2)continue;const fr=floor(P.an)%4,sw=P.sw>0?1-P.sw/.3:-1,T=g.eq?.hand&&time-(P.vap??-9)<1.5?vapenBild(g.eq.hand):TOOL[g.tool],dr=()=>{X.save();X.translate(round(P.x-view.x)+(P.d==2?(P.f?-5:5):P.d?-5:5),round(P.y-view.y)-7);const m=P.d==2?(P.f?-1:1):1;X.scale(m,1);X.rotate(sw>=0?-1.5+min(1,sw*1.8)*2.6:.35);if(P.fon>0&&P.sw<=0&&!(mouse.down||keys[' ']||bs)){const S=gulSiluett(T);for(const[a,b]of[[-2,-13],[0,-13],[-1,-14],[-1,-12]])X.drawImage(S,a,b)}X.drawImage(T,-1,-13);X.restore()};if(P.d==1)dr();sp(klassfigur(klass(),utseende())[P.d][fr],P.x,P.y+2,P.d==2&&P.f);if(P.d!=1)dr()}
   }
   if(M==over)ritaFlykt();
   for(const b of M==cave?cave.pr:[])sp(S.bubbla,b.x,b.y+4);
@@ -57,6 +60,8 @@ function render(){
   if(M==over)for(const o of over.obj.values())if(!o.ref&&o.q?.length&&REC[o.t]){const r=REC[o.t][o.q[0]];if(!r?.s)continue;const x=round((o.x+o.w/2)*TS-view.x)-11,y=round((o.y+o.w)*TS-view.y)+2;if(x<-24||y<-6||x>VW||y>VH)continue;
     const fw=floor(20*cl((o.tm||0)/r.s,0,1));X.fillStyle=INK;X.fillRect(x,y,22,5);X.fillStyle='#2b1d27';X.fillRect(x+1,y+1,20,3);
     if(fw>0){X.fillStyle='#e8652b';X.fillRect(x+1,y+1,fw,3);X.fillStyle='#ff9d5c';X.fillRect(x+1,y+1,fw,1);X.fillStyle='#b4431c';X.fillRect(x+1,y+3,fw,1)}}
+  /* Flyt: en liten gul bar ovanför spelaren som krymper från 10 s till 0 */
+  if(P?.flyt>0){const x=round(P.x-view.x)-6,y=round(P.y-view.y)-24;X.fillStyle=INK;X.fillRect(x-1,y-1,14,4);X.fillStyle='#ffe36b';X.fillRect(x,y,ceil(12*min(1,P.flyt/10)),2)}
   /* text i full upplösning */
   Y.setTransform(dpr,0,0,dpr,0,0);Y.clearRect(0,0,innerWidth,innerHeight);Y.textAlign='center';Y.lineJoin='round';
   /* text i världen: mörk halvgenomskinlig platta bakom och tjock kontur, så att den syns ovanpå figurer. Hålls innanför skärmkanterna */
