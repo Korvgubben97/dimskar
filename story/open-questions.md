@@ -1,6 +1,6 @@
 # Open questions
 
-Decisions waiting for William and Cristian. Nothing in this file is canon. Canon is [world.md](world.md): the text already in the game, plus what William decided on 2026-12-17. That is the fog and the crab, and the arrival: a new keeper sent by longship, the old keeper's cottage, and the five intro cards. What happened to the old keeper, who did the sending, and whether the longship stays are questions here, not canon.
+Decisions waiting for William and Cristian. Nothing in this file is canon. Canon is [world.md](world.md): the text already in the game, plus what William decided on 2026-12-17. That is the fog and the crab, the arrival (a new keeper by longship, the old keeper's cottage, and the five intro cards), and, later the same day, the chief and the old keeper's rest. Hövdingen sent the new keeper. The old keeper had already vanished, and he rests on Varärjag. Questions that were open and are now decided are marked below, and the options are kept as history. The inspect line on Varärjag is decided and lives in [world.md](world.md). Still open here: the longship, when the figure is visible, a page in the chest, whether the chief appears, and a later nod in the win text.
 
 Each question has options and a recommendation. This branch does not change the game.
 
@@ -12,7 +12,7 @@ On 2026-12-17 William chose the telling in [world.md](world.md): the lonely crab
 
 **C. A lost sailor took it.** A lost sailor took the lens to light the way home, wrecked off Nypö, and the crab dragged the lens into its cave. The hidden chest on Varärjag holds the sailor's belongings.
 
-**Recommendation.** Leave B and C as archive. The chosen telling already explains the lens, the fogkins and the braziers with one lonely act. B makes the fogkins thieves, which fights "scraps of fog that come alive in the dark". C adds a sailor who is not in the game, and gives the Varärjag chest a story the game does not tell. If a chest story is wanted later, it should be its own decision, not a revival of C.
+**Recommendation.** Leave B and C as archive. The chosen telling already explains the lens, the fogkins and the braziers with one lonely act. B makes the fogkins thieves, which fights "scraps of fog that come alive in the dark". C adds a sailor who is not in the game, and it gave the Varärjag chest to that sailor. The chest's story was decided later the same day, and it is not C: the chest holds the old keeper's belongings. See [world.md](world.md). C stays archive.
 
 ## 2. A line in the cave, and what happens to the Old Crab
 
@@ -69,7 +69,7 @@ The sign says "Någon har ristat i träet" / "Someone has carved into the wood."
 2. Decide it was an earlier keeper, and say so on the sign.
 3. Invent a named carver.
 
-**Recommendation.** Option 1. A named carver would be a new character. The old keeper in the arrival canon is absent, has no name, and is not this carver unless that is decided later. The goal already points at Klurskär. The sign can stay a board with an order on it.
+**Recommendation.** Option 1. A named carver would be a new character. The old keeper rests on Varärjag, has no name, and is not this carver unless that is decided later. The goal already points at Klurskär. The sign can stay a board with an order on it.
 
 ### Where did the troll come from?
 
@@ -149,27 +149,35 @@ The arrival canon keeps the Hemskär toast as the beat after the keeper steps as
 
 ## 6. What happened to the old keeper
 
-Proposal only. Not canon.
+**Decided by William on 2026-12-17.** Canon lives in [world.md](world.md), under **The old keeper and the chief**. He had already disappeared before the lens was stolen. The tower stood untended, which is how the lonely Old Crab could climb it. He got lost in the fog and died on Varärjag. His skeleton rests there, sitting against a rock with his lantern in his lap, drawn gently. The secret chest on that island holds his belongings. The toast and the reward stay.
 
-The cottage on Hemskär was theirs. They are not in the game, and the intro cards do not mention them. The Old Crab took the lens because it wanted a light of its own. It is lonely, not evil. A fate for the old keeper has to leave that telling alone.
+The notes below are the proposal as it stood. They are history. They are not a second canon.
+
+The cottage on Hemskär was his. He now sits on Varärjag in the game, and the intro cards do not mention him. The Old Crab took the lens because it wanted a light of its own. It is lonely. A fate for the old keeper had to leave that telling alone.
 
 1. **The post was already empty.** They had set the work down and left the cottage, and the welcome on the sign is what they left for the next keeper. The tower stood with no one to tend it, which is how a lonely crab could climb it in the night. The house is quiet. Nothing says they died.
 2. **They took a boat when the light died.** The beam went out, the fog came in, and they went to fetch help. They have not come back. The cottage is as they left it. The crab never meets them in this telling. A lit tower might yet be seen by them, and this option does not promise that they return. A return would be a new beat, and it is not part of the option.
 3. **They rowed to Fyrskär, and the fog closed behind them.** This would not say they died. It would say the way back was lost. It puts a person on the lighthouse island, which has no such trace in the game, and it sets the crab's night beside a keeper's night.
 
-**Recommendation.** Option 1. It fits the crab: the tower was untended, and the theft is still the taking of a lamp. It fits the tone: the empty cottage is the melancholy, and the new keeper, sent to light the tower, is the hope. Option 2 is the sadder telling, if a missing keeper is wanted later. The goals never ask the player to search for anyone, so option 2 should not be chosen just to make a rescue. Option 3 asks Fyrskär to remember a person the game does not show.
+**Recommendation at the time.** Option 1. It fits the crab: the tower was untended, and the theft is still the taking of a lamp. It fits the tone: the empty cottage is the melancholy, and the new keeper, sent to light the tower, is the hope. Option 2 is the sadder telling, if a missing keeper is wanted later. The goals never ask the player to search for anyone, so option 2 should not be chosen just to make a rescue. Option 3 asks Fyrskär to remember a person the game does not show.
+
+**What was chosen.** The untended tower from option 1, which is how the crab could climb. He did not go for help (option 2), and he is not lost on the way back from Fyrskär (option 3). The decision goes further than option 1, which had said nothing of a death: he died, and he rests on Varärjag. The crab still never meets him.
 
 ## 7. Who sent the new keeper
 
-Proposal only. Not canon.
+**Decided by William on 2026-12-17.** Canon lives in [world.md](world.md), under **The old keeper and the chief**. Hövdingen / the chief sent the new keeper. He has no personal name. Card 4 names him. He is not on screen.
 
-The cards say "Du har skickats för att ta reda på vad som hänt." / "You have been sent to find out what happened." They name no sender. The approved cards stay as they are, whichever option is chosen.
+The notes below are the proposal as it stood. They are history. The line that said the approved cards would stay, whichever option was chosen, belongs to that history. Card 4 was changed.
+
+The cards then said "Du har skickats för att ta reda på vad som hänt." / "You have been sent to find out what happened." They named no sender. The question assumed the approved cards would stay as they were.
 
 1. **Leave the sender unnamed.** No jarl, no town, no letter. Someone hoped the light could come back, and sent a keeper. The fog hides the hand that sent them, as the cards hide the hand that took the lens.
 2. **The inner coast, and no person's name.** The harbours that still have light sent a new keeper, because the outer light had gone. It is a place, not a character, and the game does not show it. It would want a line of its own later, and not a sixth card.
 3. **Name a sender.** A jarl, a guild of keepers, or the old keeper. The first two are new characters. The old keeper as sender only works if they left to fetch help (question 6, option 2), and choosing it would decide that question too.
 
-**Recommendation.** Option 1. The five cards were approved without a name, and they are enough. A named sender is a character this story does not need. If a warmer source is wanted later, option 2 adds a coast and still no person, and it leaves question 6 free.
+**Recommendation at the time.** Option 1. The five cards were approved without a name, and they are enough. A named sender is a character this story does not need. If a warmer source is wanted later, option 2 adds a coast and still no person, and it leaves question 6 free.
+
+**What was chosen.** An office, and no personal name: hövdingen / the chief. That is nearer to option 3 than to option 1, and it is not a named jarl, not a guild, and not the old keeper. He stays off the islands. Option 2's inner coast was not chosen. Card 4 was changed so the intro says it. The words are in [dialogue/intro.md](dialogue/intro.md).
 
 ## 8. Does the longship stay?
 
@@ -182,3 +190,90 @@ For the opening, the ship lies at anchor off Hemskär while the keeper steps ash
 3. **It stays until the Great Lighthouse is lit, and then it leaves.** A second beat at the end. The ship would have to live in the save from the first night until the last.
 
 **Recommendation.** Option 2. The ship is the door, and the cottage is the home. Letting it go keeps the Trade fleet line as the only ship the player hears about later, and a save that skipped the intro has no sprite left on the water to explain. The fade-in still needs the ship at anchor. Option 2 only asks that it not still be the landmark of every later hour. Option 1 is the picture to pick if a boat at anchor should be part of Hemskär itself. It is a larger thing to draw, and it sits in the view for the whole game.
+
+## 9. The old keeper on Varärjag
+
+The inspect line is canon. Visibility, a hint, and the chief are still open. The rest of his story is already canon, in [world.md](world.md): he disappeared before the theft, the tower stood untended, he died on Varärjag, and he sits against a rock in a keeper's clothes, with an unlit lantern in his lap. The secret chest holds his belongings. The toast and the 25 skärv and 3 amber stay. The approved line is in [dialogue/old-keeper.md](dialogue/old-keeper.md). The page and the win-text line there are still marked PROPOSAL. The chief's message under (d) is only here.
+
+### a. The inspect text
+
+**Decided by William on 2026-12-17.** Canon lives in [world.md](world.md) and in [dialogue/old-keeper.md](dialogue/old-keeper.md). Looking at him, the prompt is "Undersök" / "Inspect" (`js/sprak.js`, `use.fyr`), and the line is:
+
+| Swedish | English |
+| --- | --- |
+| Han sitter mot stenen med lyktan i knät. Dimman fann honom. | He sits against the stone with the lantern in his lap. The fog found him. |
+
+The two lines below were the other options. They are history. They are not a second canon.
+
+1. **The island's name.** Varärjag stays Swedish in English. The line says he got no further. Not chosen.
+
+   | Swedish | English |
+   | --- | --- |
+   | Lyktan ligger i hans knä. Han satte sig på Varärjag och kom inte längre. | The lantern lies in his lap. He sat down on Varärjag and got no further. |
+
+2. **A kind sleep.** Quieter, and easy to misread: the troll on Trollö is also asleep, and this man is not. Not chosen.
+
+   | Swedish | English |
+   | --- | --- |
+   | Det ser ut som om han slumrade till mot stenen. Lyktan ligger kvar i knät. | It looks as if he nodded off against the stone. The lantern is still in his lap. |
+
+**Recommendation at the time.** The chosen line. It matches the drawing, and it stops. It does not say "died", and it does not make him another sleeper. The island-name line was there if the name should be heard. The sleep line is the softest, and it sits too close to the troll. None of the three lines that were on the table says the chest is his. That meaning can stay a quiet fact of the place, unless (c) adds a page.
+
+**What was chosen.** The first line that was on the table, word for word: "Han sitter mot stenen med lyktan i knät. Dimman fann honom." / "He sits against the stone with the lantern in his lap. The fog found him." The other two were not chosen.
+
+### b. When the skeleton is visible
+
+Varärjag can be walked once it is bought. The boulder is a granite node at a fixed tile (`js/varld.js`, island `v`). The canon names a rock he sits against, and a boulder over the chest, and it does not say they are the same stone.
+
+1. **Visible as soon as the island can be walked.** He sits against a rock of his own, apart from the boulder. The boulder still hides only the chest. Two finds: a quiet figure, and then his belongings.
+2. **Only after the boulder breaks.** He appears with the chest. The toast stays "Något gömde sig under stenen!" / "Something was hiding under the stone!", and it would then play over a body as well as a chest.
+3. **Visible as soon as the island can be walked, seated against the secret boulder.** One stone does both jobs. Breaking it has to leave him where he sits, or the drawing changes when the chest opens.
+
+**Recommendation.** Option 1. The picture stays still, and the smash stays a small surprise about belongings. The toast was not written for a grave, and option 2 would make it land on one. Option 3 is tidier on a small island, and it is the one to pick if the rock and the boulder should be the same stone. That needs a drawing that does not shove him aside when the boulder breaks.
+
+### c. A hint toward the crab or the lens
+
+The player can reach Varärjag before the cave on Nypö. A hint here has to leave the crab, the lens and the theft for the cave. It also has to leave the order of events alone: he was already lost before the lens was stolen, so a page must not say the light was already gone.
+
+1. **No hint.** Varärjag is where he rests. The lantern and the fog do the work. The goals already point the lens to Nypö.
+2. **One page among his belongings.** Not extra loot. The chest still pays 25 skärv and 3 amber, and the toast stays. The page is a line in the chest, not a speech. It names no crab, no lens, no Nypö and no theft.
+
+   | Swedish | English |
+   | --- | --- |
+   | Jag gick ut för att se till öarna. Kommer jag inte hem, får fyren vänta. | I went out to look in on the islands. If I do not come home, the lighthouse will have to wait. |
+
+3. **The picture is the only hint.** No page, and no sentence beyond the inspect line, which is now canon. The lantern is unlit in that drawing, so a dark lantern is no longer a choice of its own. Players who have read the sign already know a lens was stolen. They may decide he took it, or that he died hunting the thief. This option leaves that gap.
+
+**Recommendation.** Option 2, if a thread is wanted. The inspect line is already chosen, so this page would be a second sentence on the island. It says the lighthouse would have to wait, which is the empty tower, and it does not open the cave. The coins and the amber do not change. If Varärjag should stay with only the inspect line, choose option 1. Option 3 leaves the gap, and a player can fill it with a theft he did not commit.
+
+### d. Should the chief ever appear?
+
+Card 4 is the whole of him today. He has no personal name and no sprite.
+
+1. **Keep him off screen.** No portrait, no landing, no voice after the cards. Recommended.
+2. **One message when the lighthouse is lit.** Still no sprite. A line beside the win text, not a sixth intro card.
+
+   | Swedish | English |
+   | --- | --- |
+   | Hövdingen har sett ljuset. Du har gjort det du skickades för. | The chief has seen the light. You have done what you were sent to do. |
+
+3. **He comes to Hemskär once the light is back.** A person on the island, and a new sprite. A larger scene, and it pulls on the longship question if he needs a ship.
+
+**Recommendation.** Option 1. Keep him off screen. The islands already hold the new keeper, the old keeper's rest, the troll and the crab. The chief is the reason you were sent, and the card has said it. A message at the end can be looked at when the win text is opened again (see below). He should not step ashore.
+
+## 10. A nod to the old keeper, later
+
+Proposal only. Not canon. Not part of the decision above.
+
+The win text and the keeper's sign were written before this. Both still fit. The sign welcomes you and tells the theft. The win text says you have woken Dimskär, and that the light can be seen on every island (`js/sprak.js`, `winText`, `homeText`). Neither says that a keeper was lost.
+
+1. **Leave both texts.** The skeleton on Varärjag is the nod. The sign stays a welcome. The win stays the hopeful end.
+2. **One sentence on the win text, later.** The inspect line is approved, so this can be looked at on its own. Not on the sign. The sign is already the longest story text in the game. The line names the island and adds nothing the win text does not already say about every island.
+
+   | Swedish | English |
+   | --- | --- |
+   | Ljuset når även Varärjag. | The light reaches Varärjag too. |
+
+3. **A sentence on the keeper's sign as well,** so Hemskär tells his fate before the player can walk Varärjag.
+
+**Recommendation.** Option 1 for now. Option 2 is the one to pick if the ending should remember him. Option 3 tells the grave on the first island, and the sign was left as it stands on purpose.
