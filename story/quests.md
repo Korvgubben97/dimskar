@@ -1,6 +1,6 @@
 # Quests
 
-The eleven goals, in order. The tracker shows one at a time. Swedish is `QU` in `js/data.js`. English is `EN_DATA.QU` in `js/sprak.js`. The words below are those strings. No new quests.
+The eleven goals, in order. The tracker shows one at a time. Swedish is `QU` in `js/data.js`. English is `EN_DATA.QU` in `js/sprak.js`. The words below are those strings. No new tracker goals. A proposal for optional puzzles is at the end of this file. Those are not goals.
 
 On a touch screen, goal 1 replaces its second sentence with "Håll ned Slå." / "Hold Hit." (`js/sprak.js`, `holdTouch`; `js/start.js`).
 
@@ -41,3 +41,262 @@ The goal sentences stay as they are. This is colour for anyone writing around th
 **Goal 9.** The words only ask the keeper to find the lens in the cave on Nypö. Under the new canon the lens is there because the beam of the Great Lighthouse swept into that cave every night and gave the Old Crab no rest. It first tried a softer light with the shell braziers. That failed. Only then did it climb the tower and take the lens. In the dark it grew lonely. The tower was empty that night because the old keeper was already lost in the fog. He does not meet the crab. A page in his chest, the claw marks, and two thoughts after the choice are how the keeper learns this. The thoughts do not play before the buttons. On Spare they follow the line that the crab lets go of the lens. On Slay they play when the lens is picked up from the nest, after the line about the shells. Walking in is walking into someone's only lamp, and the reason for that lamp is not said until the choice is already made. Spare, and it lets go of the lens and creeps away: the lens is given, the goal completes, and the crab pays nothing. Slay, and the crab is gone, and the lens is left among the shells in the nest: the goal completes when that lens is picked up, and Slay pays the 60 skärv. The melancholy is that the light has to go back to the tower, and that what the crab wanted was a light that didn't hurt. The game still ends the walk with the line that the Old Crab is defeated. That line is what the code says today. The new canon replaces it.
 
 **Goal 10.** The words ask the keeper to repair the Great Lighthouse on Fyrskär. Under the new canon that repair puts back the beam that has always pushed the fog back. Dimskär lies where the sea breathes out fog, and fogkins are scraps of that fog, alive in the dark. Lighting the tower is the hopeful end the start screen already promises: the archipelago wakes, the fogkins are gone, and the light can be seen on every island. Two exceptions, William, 2026-12-17. A thin veil stays over Varärjag, the one place the light never quite reaches, where the old keeper sits, and it never lifts. Fogkins still come there at night, many more than on any other island, and after the light it is the one island where they come. The win sentence is not rewritten. See [world.md](world.md). The lens the crab took, after the braziers failed, is the lens that pushes the living fog back. It does not clear Varärjag. A spared crab sitting at the foot of that tower afterwards is canon, and it is the only memory of the choice. It is not an epilogue line.
+
+## PROPOSAL: puzzles of the archipelago
+
+**Proposal only.** William decides which of these exist. They are not goals. The eleven sentences above stay as they are. Nothing here is added to `QU`. None of them is required to light the lighthouse. None of them is a new tracker entry. The places are in [archipelago.md](archipelago.md).
+
+Fyrskär has no puzzle. Goal 10 is the repair, and the spared crab at the foot of the tower is a picture, not a riddle.
+
+Each puzzle can be solved without a guide, and without solving any other puzzle. A hint may point at another island. The reward does not wait for that other island. Rewards are modest: a few skärv, a little amber, ore, coal, glass, lingonberries, or a line of lore. No new item keys. Pay with `gain` or with `g.c`, not with a chest. The chest ids `rk`, `troll` and `hem2` stay what they are.
+
+A new field on `g.fl` is enough for each one. Absence means not solved, so an old save still loads. Do not rename the save key `dimskar-2`.
+
+The hint is a toast or a line on the thing itself, in the language the player already chose. Each hint is meant to stay within about two short lines on screen. The Swedish and the English are the same hint.
+
+Sound, where a puzzle has any, is `ton()` in code. Not a recorded voice.
+
+### 1. The warm hour
+
+**Islands.** Glitterbyxan.
+
+**Kind.** Environmental. The copper dusk the game already draws.
+
+**Setup.** A seam of amber lies in the open sand. It looks like ordinary pale ground until the sky goes copper. That tint is already in `js/ritning.js`: `g.day` from 0.5 to 0.72. Sleep sets `g.day` to 0.05, so sleeping skips the hour. The keeper has to be on the island in the evening, awake.
+
+**Solution.** Stand on Glitterbyxan while the sky is copper and use "Undersök" / "Inspect" on the seam. It can be done on any later evening. The first copper hour the keeper spends on the island may also toast that something glints, once, so the hour is not silent.
+
+**Reward.** 1 amber, once. Lore, in the same toast: the stone kept a little of the day. It does not mention the lens.
+
+**Hint.**
+
+| Swedish | English |
+| --- | --- |
+| Stanna till kvällen. När himlen blir kopparfärgad, se på sanden. | Stay until evening. When the sky goes copper, look at the sand. |
+
+**What the developer would need.** New. A small object, not a `barn` node, so it does not ask for an iron pick and it does not respawn. "Undersök" / "Inspect", a toast, `gain('barnsten', 1)` once. The hour is the existing `g.day` test. No new clock. A flag on `g.fl`.
+
+### 2. The east face
+
+**Islands.** Gruvliga skäret. The pale seam faces Sylttoppen, which is the neighbour to the east.
+
+**Kind.** Observation. Direction, not a clock. There is no short dawn window in the game. `night()` is 0 for most of the day, so "only at dawn" would be a system the game does not have.
+
+**Setup.** A fixed grey rock on the east side of the island. The cut on its east face is paler than the rest. From the west it looks like any other rock.
+
+**Solution.** Stand east of the rock, toward Sylttoppen, and inspect it. One press. Walking up from the west and inspecting does not pay. The prompt can stay hidden until the keeper is on the east side, which is the fairness: the pale cut is what they walked toward.
+
+**Reward.** 4 iron ore, once. The toast can say the seam was cut for a tower. It does not say who carried it.
+
+**Hint.**
+
+| Swedish | English |
+| --- | --- |
+| Järnet på östra sidan är ljusare. Stå öster om stenen. | The iron on the east side is paler. Stand east of the stone. |
+
+**What the developer would need.** New. One rock object, not a secret boulder and not a `jarn` node that respawns. Inspect from the east side only. `gain('malm', 4)` once. No new time of day. A flag on `g.fl`.
+
+### 3. The same lashing
+
+**Islands.** Hemskär and Skrothögen.
+
+**Kind.** Cross-island observation.
+
+**Setup.** The well on Hemskär has no use in the game today. A reed is tied around the bucket in a plain lashing. One rib of a wreck on Skrothögen wears the same lashing, in old rope. It is a mend. It is not the keeper's mark, and the shape is not one of the four runes. The text does not say "fyrkant".
+
+**Solution.** Inspect the bucket and inspect the rib, in either order. The first toast says the same knot is somewhere else. The second pays. Inspecting the same end twice says you have already seen that one.
+
+**Reward.** 20 skärv, once, on the second end. No loot on the first.
+
+**Hint.** On the well, and on the rib. Each is the hint for the other.
+
+| Swedish | English |
+| --- | --- |
+| Samma knut är bunden någonstans på ett vrak. | The same knot is tied somewhere on a wreck. |
+| Samma knut sitter på hinken hemma. | The same knot is on the bucket at home. |
+
+**What the developer would need.** New, on top of two existing places. The well (`brunn`) is not in `USE`. Give it "Undersök" / "Inspect". The rib is a new object on Skrothögen, clear of ore nodes. Two flags, or one count. Coins into `g.c`. The repeat line: "Du har redan sett den här knuten." / "You have already seen this knot."
+
+### 4. The stone left out
+
+**Islands.** Klurskär.
+
+**Kind.** Observation, beside the rune puzzle. It does not solve goal 8, and it does not change it.
+
+**Setup.** A fifth stone sits outside the circle of four. It has no shape. The four are trekant, ring, fyrkant and kryss, and their order is already on the sign on Skvallerskär.
+
+**Solution.** Inspect the fifth stone. The first line says it was never part of the riddle. Inspect again and a hollow underneath pays. Hitting it does nothing to `g.fl.rs`.
+
+**Reward.** 15 skärv, once, on the second inspect.
+
+**Hint.**
+
+| Swedish | English |
+| --- | --- |
+| Stenen utanför ringen har ingen runa. Se under den. | The stone outside the ring has no rune. Look under it. |
+
+**What the developer would need.** New object. It must not be type `runa`. `HITTABLE` treats a `runa` as a press while `g.fl.runes` is unset, and a stray press would darken the real order. "Undersök" / "Inspect", twice. Coins once. A flag on `g.fl`. The existing chest and `ORDER` stay as they are.
+
+### 5. The spiral in the sand
+
+**Islands.** Sandlådan.
+
+**Kind.** Creatures, and the day counter `g.dag`.
+
+**Setup.** Buying Sandlådan already brings two small crabs. A tipped wooden box sits in the sand. If a day passes and the keeper has not killed a crab on this island during that day, the morning sand holds a spiral.
+
+**Solution.** Leave the crabs alone, then sleep or wait until `g.dag` increases. Inspect the spiral. Killing a crab on Sandlådan spoils that day only. The next calm day works. A kill on Nypö does not count. Crabs may wander off. The puzzle asks that they not be hit. It does not ask that one still be standing on a tile at midnight.
+
+**Reward.** 1 glass, once. Sand and coal already make glass at the forge. A found piece is the modest version.
+
+**Hint.**
+
+| Swedish | English |
+| --- | --- |
+| Låt krabborna vara. Se på sanden i morgon. | Leave the crabs be. Look at the sand tomorrow. |
+
+**What the developer would need.** The crabs, the buy spawn and `g.dag` exist. `g.dag` increases when `g.day` wraps and when the keeper sleeps. New: the box, the spiral, a flag set to today's `g.dag` when a `krabba` dies on Sandlådan (`plotAt`), and a check on both day-advance paths. `gain('glas', 1)` once. Do not add a tide. The game has none.
+
+### 6. The sixth shape
+
+**Islands.** Kvackholmen.
+
+**Kind.** Creatures. Observation of the ducks that are already here.
+
+**Setup.** Five ducks sit in the reeds, quack, flee to the water inside 70 pixels, and swim back when the keeper is 150 pixels away (`SKRAMS` and `LUGN` in `js/djur.js`). They are afraid of feet. They are not given a fear of fog. A stone duck sits at the edge of the reeds. It does not hatch and it does not quack.
+
+**Solution.** Step back until all five are sitting (`st=='sitt'`). That sets a flag, even though walking in afterwards scares them again. Then inspect the stone duck. The flag does not expire, so the keeper is not asked to inspect from outside the scare radius.
+
+**Reward.** 15 skärv, once. The toast can say they don't mind the fog. It should not say they don't mind the keeper. The code says they do.
+
+**Hint.**
+
+| Swedish | English |
+| --- | --- |
+| Gå undan tills alla fem sitter. Den sjätte rör sig inte. | Step back until all five are sitting. The sixth one doesn't move. |
+
+**What the developer would need.** Duck states exist, and they are not saved. New: the stone duck, a check that all five are `sitt` while the keeper is at least `LUGN` away, a flag on `g.fl`, inspect, coins once. Do not give the ducks lines. Do not make them stop fleeing.
+
+### 7. The neat heather
+
+**Islands.** Sylttoppen.
+
+**Kind.** Creatures, as neighbours to the ring. The ring itself is a thing you look at.
+
+**Setup.** Heather is already painted at random on Sylttoppen and on Skvallerskär. That paint is not this puzzle. A small ring of the same flowers (`#b05c9c`, `#cb7cb4`) is placed by hand near the jar, not on the flat stone. It is too neat to be the paint. The old capercaillie is nearby because it stays by the jar. The ring is not a garden the old keeper planted. The six hostile birds are not required, and they are not the lock.
+
+**Solution.** Inspect the middle of the ring. It works while the old bird is still there, and it still works after the flock has come. Hitting the old bird does not close it.
+
+**Reward.** 8 lingonberries, once. They are food the keeper can already eat.
+
+**Hint.**
+
+| Swedish | English |
+| --- | --- |
+| En ring av ljung som vinden inte har rört. Se i mitten. | A ring of heather the wind didn't stir. Look in the middle. |
+
+**What the developer would need.** New placed flowers. Do not test the random paint in `js/varld.js`. "Undersök" / "Inspect". `gain('lingon', 8)` once. Do not move the jar, and do not change `g.fl.tjader`. The flock may make the walk annoying. The inspect still has to work during it. A flag on `g.fl`.
+
+### 8. Behind the warning
+
+**Islands.** Trollö.
+
+**Kind.** Night. `night()`, the same night the troll already snores in.
+
+**Setup.** The warning sign already says not to wake the stone. The front of the sign stays that line. The back of the board has only scratches, and a few coins in a crack. It is not a story of where the troll came from.
+
+**Solution.** At night, `night() > 0.3`, walk around the sign and read the back. Daytime shows nothing extra. The back still pays if the troll has become a friend or has turned to stone. The snore is atmosphere. The keeper does not have to count snores.
+
+**Reward.** 10 skärv, once.
+
+**Hint.**
+
+| Swedish | English |
+| --- | --- |
+| På natten, gå runt varningsskylten. | At night, walk around the warning sign. |
+
+**What the developer would need.** The sign and `night()` exist. The listen lines and the snore exist (`night() > 0.3` in `js/trollo.js` and `js/djur.js`). New: a second face, or a second prompt on the same sign, only while `night() > 0.3`. "Läs" / "Read" fits a sign better than "Undersök" / "Inspect". Coins once. Do not wake the troll from this prompt. Do not write an origin. A flag on `g.fl`.
+
+### 9. The stopped hole
+
+**Islands.** Skvallerskär, with a nudge toward Sandlådan. The nudge is a toast after the puzzle, not a second lock.
+
+**Kind.** Sound. It uses the ring from [PR #36](https://github.com/Korvgubben97/dimskar/pull/36). It does not add a whisper.
+
+**Setup.** One hollow stone, the one toward the open sea, has a pale shell wedged in it. The wind cannot get through that hole. The weathered sign stays where it is (`o('k', 8, 4)`). The shell is not a rune and not a mineable stone.
+
+**Solution.** Inspect the plugged stone. The shell comes loose, a short whistle plays, and the toast pays. Do this once. It does not spend the day's whisper, if that proposal from PR #36 is taken, and it does not play at night only. The fog does not speak.
+
+**Reward.** 8 skärv, once. The toast may say the sand to the west is counting. That points at puzzle 5. Puzzle 5 does not require this toast.
+
+**Hint.**
+
+| Swedish | English |
+| --- | --- |
+| Ett skal täpper till en sten. Vinden vill igenom. | A shell stops one stone. The wind wants through. |
+
+**What the developer would need.** The ring is not on `main`. It is the proposal in PR #36. This puzzle waits on that ring. New, inside it: one shell, inspect, `ton()` for a whistle, coins once. Do not name a raiser. Do not add a whisper to the table in `story/dialogue/skvallerskar.md`. Do not gate it on `night()`. Do not make the stone a granite node. A flag on `g.fl`. If the ring is turned down, drop this puzzle. Do not build a ring only for the shell.
+
+### 10. Three bells
+
+**Islands.** Skrothögen.
+
+**Kind.** Sound, and the eye. The bells are different sizes, so the lowest is the one you can see.
+
+**Setup.** Three wreck ribs, each with a bell. The biggest bell is the lowest. No boat name is written on any rib. One rib may also wear the lashing from puzzle 3. That lashing is not the bell order.
+
+**Solution.** Ring them from biggest to smallest. A wrong bell starts the three over, with a dull sound, and the runes on Klurskär are not touched. The right three opens a dry locker in the middle rib.
+
+**Reward.** 20 skärv and 2 coal, once.
+
+**Hint.**
+
+| Swedish | English |
+| --- | --- |
+| Tre klockor. Den största först. | Three bells. The biggest one first. |
+
+**What the developer would need.** New. Three bells, sizes drawn so the order is visible, `ton()` at three pitches. A small order list on `g.fl`, cleared on a mistake. The toast for a mistake: "De tystnar." / "They fall quiet." The locker pays with `gain('kol', 2)` and coins. It is not a `kista`, so it cannot take the pay of `rk`, `troll` or `hem2`. Do not put a name on the ribs.
+
+### 11. The wet scratch
+
+**Islands.** Varärjag.
+
+**Kind.** Night, and the fog that is already thickest here.
+
+**Setup.** Beside the old keeper's rock, not on his lantern and not on the boulder over the chest, the damp holds a bird's foot. Three toes. It is not writing. He does not speak. The scratch is not a quest, and it does not lift the veil or light the lantern.
+
+**Solution.** Come at night, `night() > 0.6`, and inspect the scratch while no lit lantern is close. The distance is the one that already pushes fogkins off a lantern, 84 pixels in `js/simulering.js`. A lit lantern dries the reading. Step away from it, or don't place one. Fogkins are not required. They only spawn from level 2, and a puzzle that needed a fight would not be the cozy one. After the lighthouse is lit the night still works here, because this is the island where the dark was not cancelled.
+
+**Reward.** 10 skärv, once. The toast can say the toes point north. It must not say the old keeper wrote it, and it must not say the light reaches Varärjag.
+
+**Hint.**
+
+| Swedish | English |
+| --- | --- |
+| Kom på natten och tänd ingen lykta. Repan syns när stenen är våt. | Come at night and light no lantern. The scratch shows when the stone is wet. |
+
+**What the developer would need.** `night()`, the veil and the lantern radius exist. New: a scratch object, its own type, not `vaktare`, or the inspect would show his line. Show it only when `night() > 0.6` and no `lykta` on Varärjag is within 84 pixels. Coins once. Do not add a quest that lights his lantern. Do not change the veil, the chest toast, or the 25 skärv and 3 amber. A flag on `g.fl`.
+
+### 12. The turned shell
+
+**Islands.** Nypö. The line mentions softer sand. It does not require Sandlådan.
+
+**Kind.** Observation. The small crabs' shore, not the Old Crab's rooms.
+
+**Setup.** Three shells are set in the rock above the cave mouth. Two open outward. One is turned the wrong way. They are not the four braziers in the middle room, not the nest in the upper room, and not a gate.
+
+**Solution.** Inspect the shell that sits the wrong way. It turns. The other two are only there to be compared. Nothing toggles a neighbour. The cave does not open or close.
+
+**Reward.** 10 skärv, once. The toast: the small ones left for softer sand. It does not name the Old Crab, the lens, or the beam.
+
+**Hint.**
+
+| Swedish | English |
+| --- | --- |
+| Tre skal över grottan. Ett sitter felvänt. | Three shells above the cave. One sits turned the wrong way. |
+
+**What the developer would need.** New shells at the cave mouth on Nypö, outside `caveSet`. Not type `skal`. Those four already toggle. "Undersök" / "Inspect" on the turned one only. Coins once. Do not call `gates()`. A flag on `g.fl`.
+
+### If the set is cut
+
+The thinnest three, if a shorter list is wanted, are 2, 4 and 12. They are fair, and they are also the easiest to lose without hurting the atlas. Puzzle 9 goes away on its own if the ring in PR #36 is not accepted. The recommendation in [open-questions.md](open-questions.md) is to keep all twelve.
