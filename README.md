@@ -17,11 +17,11 @@ Spelet sparas i webbläsaren. En sparning från webbversionen följer inte med h
 | Fil | Innehåll |
 | --- | --- |
 | `index.html` | Sidan och menyernas struktur |
-| `css/style.css` | Färger, typsnitt och layout. Menyerna är snidat trä med järnbeslag och pergament |
+| `css/style.css` | Färger, typsnitt och layout. Alla menyer delar vikingapanelen (`.vik`, `.vhuvud`, `.vstang`): snidat trä med järnbeslag och pergament |
 | `js/bas.js` | Korta hjälpfunktioner |
 | `js/pixelkonst.js` | All grafik, ritad i kod, även menyernas trä, knutband, järnhörn och drakhuvuden |
 | `js/data.js` | Material, priser, öar, byggnader, recept, utrustning, klasser, kunskaper och mål |
-| `js/sprak.js` | Språkval och all text på svenska och engelska |
+| `js/sprak.js` | Språkval och all text på svenska och engelska. Här finns också `vikHuvud()`, huvudet som alla menyer delar |
 | `js/varld.js` | Öarnas form, grottan, kollision och var saker växer |
 | `js/spara.js` | Ny resa, spara och ladda, tre sparplatser |
 | `js/ljud.js` | Ljudeffekter och havsbrus |
