@@ -1,12 +1,16 @@
 # Open questions
 
-Decisions waiting for William and Cristian. Nothing in this file is canon. Canon is [world.md](world.md): the text already in the game, plus what William decided on 2026-12-17. That is the fog and the crab, the arrival (a new keeper by longship, the old keeper's cottage, and the five intro cards), and, later the same day, the chief and the old keeper's rest. Hövdingen sent the new keeper. The old keeper had already vanished, and he rests on Varärjag. Questions that were open and are now decided are marked below, and the options are kept as history. The inspect line on Varärjag is decided and lives in [world.md](world.md). The Old Crab's ending is decided too: when its health runs out it lies still, and the keeper chooses to spare it or to slay it. The two thoughts come after that choice. The motive was revised the same day: the beam swept into the cave and gave the crab no rest. The keeper learns it from a logbook page, claw marks in the brazier room, and those thoughts. The structure of the three clues is canon. The exact sentences are proposed wording, in the dialogue files. Still open here: when the figure on Varärjag is visible, whether the chief appears, and a later nod in the win text. The longship is already decided, in section 8. The page in the chest and the cave inscription are decided too, in 9c and 2b. Also still open, after the choice: the 60 skärv on both branches, whether the choice is remembered later, and whether the braziers came before the theft. A crab at the foot of the tower on Fyrskär is a proposal William called a maybe. It is not a decision. The veil on Varärjag is decided, in [world.md](world.md): the fog lies thickest there, the name comes from "var är jag?", and a thin veil stays after the lighthouse is lit. That veil is an exception to the waking of Dimskär. The wake lines are not rewritten. Still open in section 12: whether the veil keeps fogkins away (recommendation: yes, no fogkins, only the veil), and whether anything later lifts it (recommendation: leave it open; lighting the old keeper's lantern is a possible later quest, not a decision).
+Decisions waiting for William and Cristian. Nothing in this file is canon. Canon is [world.md](world.md): the text already in the game, plus what William decided on 2026-12-17. That is the fog and the crab, the arrival (a new keeper by longship, the old keeper's cottage, and the five intro cards), and, later the same day, the chief and the old keeper's rest. Hövdingen sent the new keeper. The old keeper had already vanished, and he rests on Varärjag. The Old Crab's ending is decided too: when its health runs out it lies still, and the keeper chooses to spare it or to slay it. The two thoughts come after that choice. The motive is the beam that gave no rest, then the shell braziers, which failed, then the lens, then loneliness in the dark. The keeper learns it from a logbook page, claw marks in the brazier room, and those thoughts. The structure of the three clues is canon. The exact sentences are proposed wording, in the dialogue files. The veil on Varärjag is decided: the fog lies thickest there, the name comes from "var är jag?", and a thin veil stays after the lighthouse is lit. That veil is an exception to the waking of Dimskär, and it never lifts. The wake lines are not rewritten.
+
+Later the same day he closed most of what this file still had open. Only Slay pays the crab's 60 skärv. Kaparbrev and the kill bonuses apply only on Slay. A spared crab sits at the foot of the tower on Fyrskär once the light is lit, and that is the only memory of the choice. The braziers came before the theft. The old keeper is visible as soon as Varärjag can be walked, against a rock of his own. The chief never appears, and the win text is left alone: the figure on Varärjag is the nod. Many more fogkins come on Varärjag at night than on any other island, before the light and after it, and after the light that island is the one place they still come. That is a second exception. Questions that were open and are now decided are marked below, and the options are kept as history.
+
+Still open: the hint on the keeper's sign (section 3; William skipped it, so it stays as it was), the small lore in section 4, and the developer inconsistencies in section 5 and section 11. The coins and the kill bonuses are no longer part of section 11. They are decided in 2c. Proposed wording is still not locked: the logbook page, the claw marks, the two thoughts, the first step onto Varärjag, and the inspect line for the crab at the tower. The pictures and the beats those lines belong to are canon.
 
 Each question has options and a recommendation. This branch does not change the game.
 
 ## 1. Two tellings of the theft that were not chosen
 
-On 2026-12-17 William chose the telling in [world.md](world.md): the crab climbed the tower and took the lens. Later the same day he replaced the motive. Every night the beam swept into the cave on Nypö and gave the crab no rest, so it took the lens. In the dark it grew lonely. The shell braziers are its attempts at a softer light, one that didn't hurt. It is not evil. The first wording is not canon. Those sentences are kept here so they are not written into the game. The span of a hundred years was in that first wording, and the later decision did not change the span.
+On 2026-12-17 William chose the telling in [world.md](world.md): the crab climbed the tower and took the lens. Later the same day he replaced the motive. Every night the beam swept into the cave on Nypö and gave the crab no rest. It tried a softer light with the shell braziers first. That failed, and only then did it take the lens. In the dark it grew lonely. It is not evil. The order is 2f. The first wording is not canon. Those sentences are kept here so they are not written into the game. The span of a hundred years was in that first wording, and the later decision did not change the span. The archived line about "earlier attempts to make its own light" is still not the sentence to use.
 
 | Swedish | English |
 | --- | --- |
@@ -59,7 +63,7 @@ What the meeting becomes:
 
 **Recommendation at the time.** Add the one-line inscription (middle room or upper room, where the braziers or the crab are), and choose option 2. The story says the crab is lonely and wanted a light. The defeat toast is the line that still ends the meeting as a victory over an enemy. Sparing it keeps the fight, the lens and the goal, and lets the crab keep its cave. A second follower (option 3) is a larger game, and it is not needed to make the ending kind.
 
-**What was chosen.** A choice, not a single ending. The fight still happens, and at 0 health the crab lies still. Spare and Slay are both canon, so option 1 was not chosen. Spare is the kind ending from option 2, with one difference: the crab does not stay in the upper room. It creeps away. Option 3 was not chosen. The crab is not a follower. The inscription was decided later the same day, in the next section: there is no written line. The 60 skärv, and any later memory of the choice, were not decided either. The two thoughts come after the branch line, in both branches. On Slay they play when the lens is picked up, after the nest line.
+**What was chosen.** A choice, not a single ending. The fight still happens, and at 0 health the crab lies still. Spare and Slay are both canon, so option 1 was not chosen. Spare is the kind ending from option 2, with one difference: the crab does not stay in the upper room. It creeps away. Option 3 was not chosen. The crab is not a follower. The inscription was decided later the same day, in the next section: there is no written line. The 60 skärv and the later memory of the choice were decided later the same day, in 2c, 2d and 2e. The two thoughts come after the branch line, in both branches. On Slay they play when the lens is picked up, after the nest line.
 
 ## 2b. The inscription in the brazier room
 
@@ -75,19 +79,29 @@ The notes above, in section 2, that recommended this inscription are history.
 
 ## 2f. Did the braziers come before the theft?
 
-The new motive says the four shell braziers are the crab's attempts at a softer light, one that didn't hurt. The first wording called them earlier attempts, before the lens was taken. The later wording does not say earlier, and it does not say they were made in the dark after the theft.
+**Decided by William on 2026-12-17.** Option 2, and one step further: the attempt failed. The beam gave the crab no rest. It first tried to make a softer light of its own with the four shell braziers. That failed. Only then did it take the lens. In the dark it grew lonely. Canon lives in [world.md](world.md), under **The fog and the crab**. The player-facing sentence stays "De fyra brasorna av skal är dess försök att göra ett mjukare ljus, ett som inte gjorde ont." / "The four shell braziers are its attempts at a softer light, one that didn't hurt." The archived line about "earlier attempts to make its own light" is not brought back.
+
+The notes below are the question as it stood. They are history. They are not a second canon.
+
+The new motive says the four shell braziers are the crab's attempts at a softer light, one that didn't hurt. The first wording called them earlier attempts, before the lens was taken. The later wording, at the time of this question, did not say earlier, and it did not say they were made in the dark after the theft.
 
 1. **Leave the order unstated.** The player sees the marks and the thoughts. Neither dates the braziers.
 2. **They are earlier.** The crab tried a softer light first, and then took the lens.
 3. **They come after.** The lens is gone from the tower, the dark settles, and the braziers are the softer light it tries to make then.
 
-**Recommendation.** Option 1. The decision replaced the word "earlier" and did not put a new order in its place. Writing "before" or "after" into the game would choose for William.
+**Recommendation at the time.** Option 1. The decision replaced the word "earlier" and did not put a new order in its place. Writing "before" or "after" into the game would choose for William.
+
+**What was chosen.** Option 2. The braziers came before the theft, and the attempt failed. Option 1 and option 3 were not chosen.
 
 ## 2c. Do both branches pay the 60 skärv?
 
-Proposal only. Not canon. Awaiting William and Cristian.
+**Decided by William on 2026-12-17.** Option 2. Only the Slay branch pays the 60 skärv. Spare pays nothing. The lens is still given on Spare, and goal 9 still completes on Spare. Canon lives in [world.md](world.md), under **The 60 skärv**.
 
-In the game today the crab's drop is 60 skärv. `FOE.boss.c` is `[60,60]` in `js/varld.js`, and `die` in `js/handelser.js` pays that many coins when the crab is removed. Kaparbrev multiplies that pay by 2, 3 or 4 (`V('kapare',[2,3,4],1)`). The new canon does not say whether Spare, Slay, or both, still pay it.
+For the developer: pay the 60 only on Slay. `FOE.boss.c` is `[60,60]` in `js/varld.js`, and `die` in `js/handelser.js` pays it when the crab is removed. Do not pay it on Spare. Kaparbrev multiplies a coin drop by 2, 3 or 4 (`V('kapare',[2,3,4],1)`). It applies only on Slay, to that 60. It does not invent coins on Spare. Kill bonuses apply only on Slay, because Spare leaves the crab alive: the kill count (`g.st.kills`), the on-kill skills `die` may grant (mead energy, berserker rage, a bloodthirst heart), and the 60 xp (`FOE.boss.xp`). Goal 9's own 80 skärv is not this drop. It still pays on both branches when the goal completes.
+
+The notes below are the proposal as it stood. They are history. They are not a second canon.
+
+In the game today the crab's drop is 60 skärv on the old defeat, whichever way the fight used to end. The new canon, at the time of this question, did not say whether Spare, Slay, or both, still pay it.
 
 Goal 9's own pay is a different 80 skärv (`QU` in `js/data.js`). That 80 already pays when the goal completes, which under the new canon is the nest pickup or the spare. It is not this question.
 
@@ -95,23 +109,33 @@ Goal 9's own pay is a different 80 skärv (`QU` in `js/data.js`). That 80 alread
 2. **Only Slay pays the 60.** The coins were a kill reward. Spare gives the lens and no coins.
 3. **Neither branch pays the 60.** The lens, and the goal's 80, are the reward. The coins belonged to the old defeat.
 
-**Recommendation.** Option 1. The same 60 on both branches, so neither choice is punished. Pay it as the same number on both buttons. If Kaparbrev should still apply, it has to apply to both, or Slay pays more and Spare is the poorer button. A flat 60 on each branch is the simple reading of "the same reward".
+**Recommendation at the time.** Option 1. The same 60 on both branches, so neither choice is punished. Pay it as the same number on both buttons. If Kaparbrev should still apply, it has to apply to both, or Slay pays more and Spare is the poorer button. A flat 60 on each branch is the simple reading of "the same reward".
+
+**What was chosen.** Option 2. Only Slay pays the 60. Spare pays nothing. Kaparbrev and the kill bonuses follow Slay, and they do not follow Spare.
 
 ## 2d. Is the choice remembered later?
 
-Proposal only. Not canon. Awaiting William and Cristian.
+**Decided by William on 2026-12-17.** Option 1, together with 2e. The spared crab at the foot of the tower on Fyrskär, after the lighthouse is lit, is the only place the choice is remembered. No epilogue line. No change to the win text. No line on the keeper's sign. Slay leaves no later trace. Canon lives in [world.md](world.md) and in [dialogue/old-crab.md](dialogue/old-crab.md).
 
-The decision says what happens in the cave. It does not say that a later scene, a win line, or an epilogue mentions which button was pressed.
+The notes below are the proposal as it stood. They are history. They are not a second canon.
+
+The decision, at the time of this question, said what happens in the cave. It did not yet say that a later scene remembers which button was pressed.
 
 1. **Only the crab at the tower, and nothing else.** No epilogue line, no change to the win text, no line on the keeper's sign. The one later picture, if it is wanted, is the proposal in the next section: the spared crab at the foot of the tower on Fyrskär. Slay leaves no later trace.
 2. **An epilogue line as well,** on the win text or after it, naming which choice was made.
 3. **Remember nothing.** The cave is the whole of the choice. The tower stays empty of crabs either way.
 
-**Recommendation.** Option 1. Only the Fyrskär crab, and nothing else. The cave has already said the thing. A second sentence at the end would repeat it. Option 3 is the one to pick if even that crab should stay a maybe that never lands. The crab itself still needs its own yes. It is not canon just because this recommendation points at it.
+**Recommendation at the time.** Option 1. Only the Fyrskär crab, and nothing else. The cave has already said the thing. A second sentence at the end would repeat it. Option 3 is the one to pick if even that crab should stay a maybe that never lands. The crab itself still needs its own yes. It is not canon just because this recommendation points at it.
+
+**What was chosen.** Option 1, and the crab in 2e got its yes the same day. No epilogue. Slay leaves no trace.
 
 ## 2e. The crab at the foot of the tower
 
-**PROPOSAL.** Not canon. William said maybe. Awaiting William and Cristian.
+**Decided by William on 2026-12-17.** The picture is canon. It is no longer a maybe. Only the spare branch, and only after the Great Lighthouse is lit. The Old Crab sits at the foot of the tower on Fyrskär. It is harmless. It does not fight, and it does not follow. Before the lighthouse is lit, a spared crab has crept away. It is not already waiting on Fyrskär. The prompt is "Undersök" / "Inspect". The inspect line below stays proposed wording. William has not locked the commas. The words are in [dialogue/old-crab.md](dialogue/old-crab.md).
+
+For the developer: draw the crab at the foot of the tower on Fyrskär only on the spare branch, and only once `g.fl.win` is set. Do not draw it on Slay.
+
+The notes below are the proposal as it stood. They are history, except the inspect line, which is still the proposed wording for the canon picture.
 
 Only the spare branch, and only after the Great Lighthouse is lit. The Old Crab sits at the foot of the tower on Fyrskär. It is harmless. It does not fight, and it does not follow. Inspecting it, with "Undersök" / "Inspect", shows:
 
@@ -119,9 +143,11 @@ Only the spare branch, and only after the Great Lighthouse is lit. The Old Crab 
 | --- | --- |
 | Gammelkrabban tittar upp mot ljuset. | The Old Crab looks up at the light. |
 
-The words are also in [dialogue/old-crab.md](dialogue/old-crab.md), under the same proposal mark. Before the lighthouse is lit, the canon only says that a spared crab creeps away. It does not say that it is already waiting on Fyrskär.
+The words were marked as a proposal. That mark now applies only to the commas. The picture is decided.
 
-**Recommendation.** Yes, if any later picture is wanted. It is the picture named in 2d, and it should be the only one. It is a small, quiet end for the spare branch: the crab has a light again, and the light is the tower's, not a stolen lens. It needs a yes of its own. Until that yes, do not draw it.
+**Recommendation at the time.** Yes, if any later picture is wanted. It is the picture named in 2d, and it should be the only one. It is a small, quiet end for the spare branch: the crab has a light again, and the light is the tower's, not a stolen lens. It needs a yes of its own. Until that yes, do not draw it.
+
+**What was chosen.** Yes. Draw it, on the spare branch, after the light. It is the only later picture. The inspect line stays a proposal.
 
 ## 3. A hint on the keeper's sign
 
@@ -236,7 +262,7 @@ The arrival canon keeps the Hemskär toast as the beat after the keeper steps as
 
 ## 6. What happened to the old keeper
 
-**Decided by William on 2026-12-17.** Canon lives in [world.md](world.md), under **The old keeper and the chief**. He had already disappeared before the lens was stolen. The tower stood untended, which is how the Old Crab could climb it. The reason it climbed was decided later the same day: the beam swept into the cave and gave it no rest. He got lost in the fog and died on Varärjag. His skeleton rests there, sitting against a rock with his lantern in his lap, drawn gently. The secret chest on that island holds his belongings, and a logbook page. The toast and the reward stay.
+**Decided by William on 2026-12-17.** Canon lives in [world.md](world.md), under **The old keeper and the chief**. He had already disappeared before the lens was stolen. The tower stood untended, which is how the Old Crab could climb it. The reason it climbed was decided later the same day: the beam swept into the cave and gave it no rest, it tried the shell braziers first, that failed, and only then did it take the lens (2f). He got lost in the fog and died on Varärjag. His skeleton rests there, sitting against a rock with his lantern in his lap, drawn gently. The secret chest on that island holds his belongings, and a logbook page. The toast and the reward stay.
 
 The notes below are the proposal as it stood. They are history. They are not a second canon.
 
@@ -280,7 +306,7 @@ For the opening, the ship lies at anchor off Hemskär while the keeper steps ash
 
 ## 9. The old keeper on Varärjag
 
-The inspect line is canon. Visibility and the chief are still open. The logbook page is decided, in (c). The rest of his story is already canon, in [world.md](world.md): he disappeared before the theft, the tower stood untended, he died on Varärjag, and he sits against a rock in a keeper's clothes, with an unlit lantern in his lap. The name, the thickest fog, and the veil that stays are canon too, under **Varärjag, where the fog lies thickest**. The secret chest holds his belongings and the page. The toast and the 25 skärv and 3 amber stay. The approved inspect line, and the proposed page, are in [dialogue/old-keeper.md](dialogue/old-keeper.md). The win-text line there is still marked PROPOSAL, and it now contradicts the veil. Do not add it. See section 10. The chief's message under (d) is only here.
+The inspect line is canon. Visibility is decided, in (b): he is in view as soon as Varärjag can be walked, against a rock of his own. The chief is decided, in (d): he never appears. The logbook page is decided, in (c). The rest of his story is already canon, in [world.md](world.md): he disappeared before the theft, the tower stood untended, he died on Varärjag, and he sits against a rock in a keeper's clothes, with an unlit lantern in his lap. The name, the thickest fog, and the veil that stays are canon too, under **Varärjag, where the fog lies thickest**. The veil never lifts. The secret chest holds his belongings and the page. The toast and the 25 skärv and 3 amber stay. The approved inspect line, and the proposed page, are in [dialogue/old-keeper.md](dialogue/old-keeper.md). The win-text line there is not used. Section 10 chose option 1. The chief's message under (d) is history, and it is not to be used.
 
 ### a. The inspect text
 
@@ -310,13 +336,19 @@ The two lines below were the other options. They are history. They are not a sec
 
 ### b. When the skeleton is visible
 
-Varärjag can be walked once it is bought. The boulder is a granite node at a fixed tile (`js/varld.js`, island `v`). The canon names a rock he sits against, and a boulder over the chest, and it does not say they are the same stone.
+**Decided by William on 2026-12-17.** Option 1. He is visible as soon as Varärjag can be walked. He sits against a rock of his own, apart from the boulder that hides the chest. The game already draws him that way (`js/varld.js`: the boulder is `inP` of island `v` at 4, 4, and `vaktare` is placed from `inP(V,10,8)`). Keep that. Do not hide him until the boulder breaks, and do not seat him on the boulder.
+
+The notes below are the question as it stood. They are history. They are not a second canon.
+
+Varärjag can be walked once it is bought. The boulder is a granite node at a fixed tile (`js/varld.js`, island `v`). The canon names a rock he sits against, and a boulder over the chest.
 
 1. **Visible as soon as the island can be walked.** He sits against a rock of his own, apart from the boulder. The boulder still hides only the chest. Two finds: a quiet figure, and then his belongings.
 2. **Only after the boulder breaks.** He appears with the chest. The toast stays "Något gömde sig under stenen!" / "Something was hiding under the stone!", and it would then play over a body as well as a chest.
 3. **Visible as soon as the island can be walked, seated against the secret boulder.** One stone does both jobs. Breaking it has to leave him where he sits, or the drawing changes when the chest opens.
 
-**Recommendation.** Option 1. The picture stays still, and the smash stays a small surprise about belongings. The toast was not written for a grave, and option 2 would make it land on one. Option 3 is tidier on a small island, and it is the one to pick if the rock and the boulder should be the same stone. That needs a drawing that does not shove him aside when the boulder breaks.
+**Recommendation at the time.** Option 1. The picture stays still, and the smash stays a small surprise about belongings. The toast was not written for a grave, and option 2 would make it land on one. Option 3 is tidier on a small island, and it is the one to pick if the rock and the boulder should be the same stone. That needs a drawing that does not shove him aside when the boulder breaks.
+
+**What was chosen.** Option 1. He is visible from the first step onto the island, against his own rock. Options 2 and 3 were not chosen.
 
 ### c. A hint toward the crab or the lens
 
@@ -347,7 +379,11 @@ The player can reach Varärjag before the cave on Nypö. A hint here had to leav
 
 ### d. Should the chief ever appear?
 
-Card 4 is the whole of him today. He has no personal name and no sprite.
+**Decided by William on 2026-12-17.** Option 1, and it is permanent. He never appears. No portrait, no landing, and no message when the lighthouse is lit. Card 4 is the whole of him. The line in option 2 is not to be used. Canon lives in [world.md](world.md), under **The old keeper and the chief**.
+
+The notes below are the proposal as it stood. They are history. They are not a second canon.
+
+Card 4 is the whole of him. He has no personal name and no sprite.
 
 1. **Keep him off screen.** No portrait, no landing, no voice after the cards. Recommended.
 2. **One message when the lighthouse is lit.** Still no sprite. A line beside the win text, not a sixth intro card.
@@ -358,11 +394,15 @@ Card 4 is the whole of him today. He has no personal name and no sprite.
 
 3. **He comes to Hemskär once the light is back.** A person on the island, and a new sprite. A larger scene, and it pulls on the longship question if he needs a ship.
 
-**Recommendation.** Option 1. Keep him off screen. The islands already hold the new keeper, the old keeper's rest, the troll and the crab. The chief is the reason you were sent, and the card has said it. A message at the end can be looked at when the win text is opened again (see below). He should not step ashore.
+**Recommendation at the time.** Option 1. Keep him off screen. The islands already hold the new keeper, the old keeper's rest, the troll and the crab. The chief is the reason you were sent, and the card has said it. A message at the end can be looked at when the win text is opened again (see below). He should not step ashore.
+
+**What was chosen.** Option 1, for good. No message at the end. Options 2 and 3 were not chosen. Section 10 follows from this: the win text stays, and the figure on Varärjag is the nod.
 
 ## 10. A nod to the old keeper, later
 
-Proposal only. Not canon. Not part of the decision above.
+**Decided by William on 2026-12-17.** Option 1. It follows from 9d: the chief never sends a message, and nothing else is added at the end. The figure on Varärjag is the nod. The win text stays. The keeper's sign stays. Option 2's sentence is not used. It says the light reaches Varärjag, and the veil says it does not. Option 3 was not chosen.
+
+The notes below are the proposal as it stood. They are history. They are not a second canon.
 
 The win text and the keeper's sign were written before this. Both still fit. The sign welcomes you and tells the theft. The win text says you have woken Dimskär, and that the light can be seen on every island (`js/sprak.js`, `winText`, `homeText`). Neither says that a keeper was lost.
 
@@ -375,9 +415,11 @@ The win text and the keeper's sign were written before this. Both still fit. The
 
 3. **A sentence on the keeper's sign as well,** so Hemskär tells his fate before the player can walk Varärjag.
 
-**Recommendation.** Option 1. The figure on Varärjag is the nod, and the win text stays. Option 2's sentence cannot be used: it says the light reaches Varärjag, and the veil says it does not. A later nod would need a new sentence. Option 3 tells the grave on the first island, and the sign was left as it stands on purpose.
+**Recommendation at the time.** Option 1. The figure on Varärjag is the nod, and the win text stays. Option 2's sentence cannot be used: it says the light reaches Varärjag, and the veil says it does not. Option 3 tells the grave on the first island, and the sign was left as it stands on purpose.
 
-**Contradiction, 2026-12-17.** Option 2's sentence, "Ljuset når även Varärjag." / "The light reaches Varärjag too.", now says the opposite of the veil William approved the same day. A thin veil stays on Varärjag. It is the one place the light never quite reaches. Do not add option 2. Option 1 still fits: the figure on Varärjag is the nod, and the win text stays. See section 12 and [world.md](world.md).
+**What was chosen.** Option 1. The figure on Varärjag is the nod. The win text and the sign stay. Option 2 is not used, both because the veil says the light does not reach Varärjag and because 9d leaves the ending without a new sentence. Option 3 was not chosen.
+
+**Contradiction, kept so the line is not used.** Option 2's sentence, "Ljuset når även Varärjag." / "The light reaches Varärjag too.", says the opposite of the veil. Do not add it.
 
 ## 11. Where the code contradicts the choice
 
@@ -401,37 +443,51 @@ A save that already has `g.fl.boss` finished the meeting the old way: the crab i
 
 ### `die` pays more than the toast
 
-At 0 health, `skada` calls `die` (`js/handelser.js`). Before the boss block, `die` removes the foe, drops the coins, adds one to `g.st.kills`, may grant mead energy, berserker rage and a bloodthirst heart, and grants 60 xp (`FOE.boss.xp`). The boss block then clears `cave.pr`, drops the lens, sets the flag and shows `bossDown`. The new canon replaces that whole moment with the crab lying still. It says what happens to the crab, the lens and goal 9. It does not say whether the 60 xp, the kill, or those on-kill skills still happen, or on which branch. The coins are question 2c.
+At 0 health, `skada` calls `die` (`js/handelser.js`). Before the boss block, `die` removes the foe, drops the coins, adds one to `g.st.kills`, may grant mead energy, berserker rage and a bloodthirst heart, and grants 60 xp (`FOE.boss.xp`). The boss block then clears `cave.pr`, drops the lens, sets the flag and shows `bossDown`. The new canon replaces that whole moment with the crab lying still. The coins, Kaparbrev, the kill count, the on-kill skills and the 60 xp are decided in 2c: Slay only. Spare gets none of them. That replaces the recommendation below that paid the 60 xp before the buttons.
 
 While the crab lies still it must not keep the fight going. Today the boss keeps moving, charging and shooting bubbles for as long as the keeper is in the upper room (`js/simulering.js`, `P.y < 10*TS`). Bubbles in `cave.pr` still hurt. `die` is what clears them.
 
 Walking out is also unsettled. Entering the cave calls `caveSet`, which builds the crab again whenever `g.fl.boss` is unset. A keeper who leaves the prompt without pressing a button would meet a crab at 46 health.
 
-**Recommendation.** Do not call `die` at 0 health. That call removes the crab and drops the lens before the choice. Give the 60 xp when health runs out, before the buttons, so the choice is not a tax on a level. Count the kill, and fire the on-kill skills, only on Slay, because Spare leaves the crab alive. Clear the bubbles when the crab lies still. If the keeper steps out before choosing, leave the crab lying still and show the same choice on the way back. Do not restore 46 health. None of this xp, kill or walk-away rule is canon until William and Cristian say so.
+**Recommendation.** Do not call `die` at 0 health. That call removes the crab and drops the lens before the choice. The 60 xp is a kill bonus, and 2c gives it only on Slay, not before the buttons. Count the kill, and fire the on-kill skills, only on Slay, because Spare leaves the crab alive. That part is now canon, in 2c. Clear the bubbles when the crab lies still. If the keeper steps out before choosing, leave the crab lying still and show the same choice on the way back. Do not restore 46 health. The bubbles and the walk-away are not canon until William and Cristian say so.
 
 ## 12. The veil on Varärjag
 
-The veil itself is canon, decided by William on 2026-12-17. Varärjag is where the fog lies thickest in all of Dimskär. The name comes from everyone who has stood there and asked "var är jag?". That is why the old keeper never found his way home. A thin veil stays over the island after the Great Lighthouse is lit, the one place the light never quite reaches, where he sits. It is an exception to "lighting the lighthouse wakes Dimskär". The wake lines are not rewritten. Canon lives in [world.md](world.md), under **Varärjag, where the fog lies thickest**. The first-step thought is canon as a toast. Its words are a proposal, in [dialogue/islands.md](dialogue/islands.md).
-
-These two questions are not decided. Awaiting William and Cristian.
+The veil itself is canon, decided by William on 2026-12-17. Varärjag is where the fog lies thickest in all of Dimskär. The name comes from everyone who has stood there and asked "var är jag?". That is why the old keeper never found his way home. A thin veil stays over the island after the Great Lighthouse is lit, the one place the light never quite reaches, where he sits. It is an exception to "lighting the lighthouse wakes Dimskär". The wake lines are not rewritten. Canon lives in [world.md](world.md), under **Varärjag, where the fog lies thickest**. The first-step thought is canon as a toast. Its words are a proposal, in [dialogue/islands.md](dialogue/islands.md). Both questions below are decided.
 
 ### a. Should the lingering veil keep fogkins away?
 
-The game already keeps fogkins away once the lighthouse shines, on every island (`js/simulering.js`, `!g.fl.win`). The veil is a new patch of fog on a woken archipelago. The question is whether that patch should bring them back.
+**Decided by William on 2026-12-17.** Fogkins do come out on Varärjag's veil after the lighthouse is lit. It is the one island that stays dangerous at night. This is a second exception. Fogkins otherwise stop once the lighthouse shines. The wake lines are not rewritten.
+
+The same decision goes further than the options below. Many more fogkins appear on Varärjag at night than on any other island, because the fog is thickest there. That is true before the lighthouse is lit, and after it. After the light, the other islands have none, and Varärjag still has the greater number.
+
+For the developer: `js/simulering.js` spawns fogkins only while `!g.fl.win`, near the keeper, cap `min(5,1+floor(g.own.length/2))`, chance `dt*.22`, from level 2, at night. That guard must not block Varärjag once `g.fl.win` is set. After the win, spawn them at night only on Varärjag. Before the win and after it, Varärjag at night uses a higher spawn rate and a higher count than any other island. Dawn, sleep and a lit lantern still clear the ones that are out. The win handler still empties `over.en` at the moment the light is lit. Later nights on Varärjag bring them back.
+
+The notes below are the question as it stood. They are history. They are not a second canon.
+
+The game already keeps fogkins away once the lighthouse shines, on every island (`js/simulering.js`, `!g.fl.win`). The veil is a new patch of fog on a woken archipelago. The question was whether that patch should bring them back.
 
 1. **No fogkins. Only the veil.** The light still keeps them away. Varärjag stays quiet. The veil is weather, not a hunting ground. The island stays cozy.
 2. **Fogkins can cross the veil.** The thickest fog is still a place they dare, even after the light. Night on Varärjag would be the one island that stays dangerous.
 3. **Same as the rest of Dimskär, and say nothing about the veil.** Fogkins follow the lighthouse, as they do today. The veil is not given a rule of its own. In play this matches option 1 until something else lets fogkins return.
 
-**Recommendation.** Option 1. No fogkins, only the veil. It stays cozy. The old keeper's island is a quiet place, and the decision that fogkins are gone when Dimskär wakes should not grow an exception of its own. Option 2 would make the grave a combat island, which this story has not asked for.
+**Recommendation at the time.** Option 1. No fogkins, only the veil. It stays cozy. The old keeper's island is a quiet place, and the decision that fogkins are gone when Dimskär wakes should not grow an exception of its own. Option 2 would make the grave a combat island, which this story has not asked for.
+
+**What was chosen.** Nearer to option 2 than to option 1, and more than option 2 asked. Fogkins come on the veil after the light, and Varärjag is the one island that stays dangerous at night. They also come there in greater numbers than anywhere else, before the light as well as after. Option 1 was not chosen. The cozy reading is history.
 
 ### b. Does anything later lift the veil?
+
+**Decided by William on 2026-12-17.** Option 3. The veil never lifts. It stays forever. No quest lights the old keeper's lantern. The lantern stays unlit in the drawing. It does not drop, and it does not glow.
+
+The notes below are the question as it stood. They are history. They are not a second canon.
 
 1. **Leave it open.** Nothing in the current story lifts the veil. It can stay for the whole game, or a later quest can lift it. Do not build a lift yet.
 2. **Lighting the old keeper's lantern lifts it.** The lantern in his lap is unlit. It is not the lens, and it is not the lantern the player crafts. It does not drop, and it does not glow. Lighting it would be a new quest, and a new use for a drawing that today only sits there.
 3. **The veil never lifts.** Varärjag keeps it. No later quest, and no use for the lantern beyond the picture.
 
-**Recommendation.** Option 1. Leave it open for now. A possible future quest, and lighting his lantern is the one to look at if that quest is wanted. Do not light the lantern, and do not promise the veil stays forever, until William and Cristian say so.
+**Recommendation at the time.** Option 1. Leave it open for now. A possible future quest, and lighting his lantern is the one to look at if that quest is wanted. Do not light the lantern, and do not promise the veil stays forever, until William and Cristian say so.
+
+**What was chosen.** Option 3. The veil stays. Option 2 is not a quest. Option 1 was not chosen.
 
 ### The thinner fog does not survive a reload
 

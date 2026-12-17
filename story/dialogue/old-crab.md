@@ -58,7 +58,7 @@ On Spare they follow the spare line. On Slay they follow the nest line, when the
 
 ## Claw marks in the brazier room
 
-Canon, William, 2026-12-17. The middle room has no written inscription. "Den ville bara ha lite ljus." / "It only wanted a little light." is not used. Around the shells are the crab's own claw marks, shaped like little suns. The prompt is "Undersök" / "Inspect". What it shows is the keeper's own thought.
+Canon, William, 2026-12-17. The middle room has no written inscription. "Den ville bara ha lite ljus." / "It only wanted a little light." is not used. Around the shells are the crab's own claw marks, shaped like little suns. The prompt is "Undersök" / "Inspect". What it shows is the keeper's own thought. The marks are the softer light it tried first. That attempt failed, and only then did it take the lens. The order is canon, in [world.md](../world.md). The inspect sentences stay a proposal.
 
 **Proposed wording.** That the marks are there, and that inspecting them shows a thought, is canon. These sentences are a proposal for the words.
 
@@ -68,7 +68,9 @@ Canon, William, 2026-12-17. The middle room has no written inscription. "Den vil
 
 ## At the foot of the tower
 
-**PROPOSAL.** Not canon. William said maybe. Only the spare branch, and only after the Great Lighthouse is lit. The Old Crab sits at the foot of the tower on Fyrskär. It is harmless. It does not fight, and it does not follow. The prompt is "Undersök" / "Inspect".
+Canon, decided by William on 2026-12-17. Only the spare branch, and only after the Great Lighthouse is lit. The Old Crab sits at the foot of the tower on Fyrskär. It is harmless. It does not fight, and it does not follow. It is not in the cave. This is the only place the choice is remembered. There is no epilogue line. Slay leaves no crab there. Before the light is lit, a spared crab has crept away. The prompt is "Undersök" / "Inspect".
+
+**Proposed wording.** That the crab sits there is canon. This sentence is a proposal, not a lock from William on the commas.
 
 | Swedish | English |
 | --- | --- |

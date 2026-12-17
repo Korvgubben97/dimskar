@@ -1,6 +1,6 @@
 # Characters
 
-People and creatures the story keeps. The Viking keeper, the troll, the Old Crab, the fogkins, the ducks, the crabs, the bats, the spiders and the iron thralls are already in the game. The old keeper is new canon. He is already drawn on Varärjag, in a keeper's clothes, with an unlit lantern in his lap (`vaktare`). The chief is new canon and stays off screen. The veil over Varärjag, and the first-step thought, are not on screen yet. The longship is a thing in the opening, not a person. No one has a conversation yet. What they "say" is a sign, a toast or a one-line pop, quoted in [world.md](world.md). The first-step thought on Varärjag is in [dialogue/islands.md](dialogue/islands.md). The wording there is a proposal. The intro cards are narration, in [dialogue/intro.md](dialogue/intro.md). The lines for the end of the fight with the Old Crab are in [dialogue/old-crab.md](dialogue/old-crab.md). The crab does not speak there. The crab at the tower is marked as a proposal. The sentences for the thoughts and the claw marks are proposed wording for beats William already decided.
+People and creatures the story keeps. The Viking keeper, the troll, the Old Crab, the fogkins, the ducks, the crabs, the bats, the spiders and the iron thralls are already in the game. The old keeper is new canon. He is already drawn on Varärjag, in a keeper's clothes, with an unlit lantern in his lap (`vaktare`). The chief is new canon and stays off screen. The veil over Varärjag, and the first-step thought, are not on screen yet. The longship is a thing in the opening, not a person. No one has a conversation yet. What they "say" is a sign, a toast or a one-line pop, quoted in [world.md](world.md). The first-step thought on Varärjag is in [dialogue/islands.md](dialogue/islands.md). The wording there is a proposal. The intro cards are narration, in [dialogue/intro.md](dialogue/intro.md). The lines for the end of the fight with the Old Crab are in [dialogue/old-crab.md](dialogue/old-crab.md). The crab does not speak there. The crab at the foot of the tower on Fyrskär is canon, on the spare branch, once the lighthouse is lit. Its inspect line is proposed wording. The sentences for the thoughts and the claw marks are proposed wording for beats William already decided.
 
 Names that belong to skills (Thor, the valkyrie, Fenrir, Völund, Jarl, Midas) are powers, not characters.
 
@@ -16,9 +16,9 @@ In the game today a new journey still sets them down on the gravel path by the c
 
 **New canon (William, 2026-12-17).** He kept the light before this hero. No personal name. The cottage on Hemskär was his. He is not on the intro cards. He sits on Varärjag in the game (`vaktare`).
 
-He had already disappeared before the lens was stolen. The tower on Fyrskär stood with no one to tend it. That is how the Old Crab could climb it in the night. He and the crab never meet. The crab took the lens because the beam swept into the cave and gave it no rest. In the dark it grew lonely. It is not evil. The full telling is in [world.md](world.md).
+He had already disappeared before the lens was stolen. The tower on Fyrskär stood with no one to tend it. That is how the Old Crab could climb it in the night. He and the crab never meet. The beam swept into the cave and gave the crab no rest. It tried a softer light with the shell braziers first. That failed, and only then did it take the lens. In the dark it grew lonely. It is not evil. The full telling is in [world.md](world.md).
 
-He got lost in the fog and died on Varärjag. The island's name means roughly "where am I". It comes from everyone who has stood there and asked "var är jag?". The fog lies thickest on Varärjag, and that is why he never found his way home. After the Great Lighthouse is lit, a thin veil stays over the island. It is the one place the light never quite reaches, and it is where he sits. That veil is an exception William approved on 2026-12-17. The wake lines are not rewritten. The full telling is in [world.md](world.md). His skeleton rests there. Draw him gently: he sits against a rock in a keeper's clothes, not a bare skeleton. The picture is quiet. The lantern in his lap is unlit, dark, with no glow. It stays in that picture. It is not the lens, and it is not the lantern the player crafts. Lighting it is not this decision. Whether a later quest could lift the veil that way is open, in [open-questions.md](open-questions.md).
+He got lost in the fog and died on Varärjag. The island's name means roughly "where am I". It comes from everyone who has stood there and asked "var är jag?". The fog lies thickest on Varärjag, and that is why he never found his way home. After the Great Lighthouse is lit, a thin veil stays over the island. It is the one place the light never quite reaches, and it is where he sits. That veil is an exception William approved on 2026-12-17. The wake lines are not rewritten. Decided later the same day: the veil never lifts. No quest lights the lantern. The full telling is in [world.md](world.md). His skeleton rests there. Draw him gently: he sits against a rock of his own, in a keeper's clothes, not a bare skeleton, and not against the boulder that hides the chest. He is visible as soon as Varärjag can be walked. The picture is quiet. The lantern in his lap is unlit, dark, with no glow. It stays in that picture. It is not the lens, and it is not the lantern the player crafts. It is never lit.
 
 Looking at him, the prompt is "Undersök" / "Inspect". William approved the line on 2026-12-17. The words are in [dialogue/old-keeper.md](dialogue/old-keeper.md).
 
@@ -26,7 +26,7 @@ Looking at him, the prompt is "Undersök" / "Inspect". William approved the line
 | --- | --- |
 | Han sitter mot stenen med lyktan i knät. Dimman fann honom. | He sits against the stone with the lantern in his lap. The fog found him. |
 
-The secret chest under the granite boulder on that island holds his belongings. The toast and the 25 skärv and 3 amber stay as the game has them. Whether the player sees him before the boulder breaks is still open, in [open-questions.md](open-questions.md).
+The secret chest under the granite boulder on that island holds his belongings. The toast and the 25 skärv and 3 amber stay as the game has them. He is already in view before that boulder breaks. The rock and the boulder are two stones.
 
 The keeper's sign can be read as a board left on his island. The words do not say that, and the words stay as they are.
 
@@ -34,7 +34,7 @@ The keeper's sign can be read as a board left on his island. The words do not sa
 
 **New canon (William, 2026-12-17).** Hövdingen / the chief. No personal name. He sent the new keeper to find out what happened, and to bring the light back. Card 4 of the intro says so. The words are in [dialogue/intro.md](dialogue/intro.md).
 
-He is absent. He has no sprite. He is not in the cottage, on the longship, or at the lighthouse, and he stands on no island. Whether he is ever seen, or ever sends a later message, is a proposal in [open-questions.md](open-questions.md). The recommendation there is to keep him off screen.
+He is absent. He has no sprite. He is not in the cottage, on the longship, or at the lighthouse, and he stands on no island. Decided by William on 2026-12-17: he never appears. He stays off screen permanently. No portrait, no landing, and no message when the light is lit. Card 4 is the whole of him.
 
 He is not the skill called Jarl (`js/data.js`, `SK` and `KOMBO`). Jarl is a power, not a person in the archipelago.
 
@@ -61,17 +61,21 @@ Nothing says where it came from. That question is open.
 
 Gammelkrabban / The Old Crab. It waits in the upper room of the crab cave on Nypö. A large crab, 46 health, and it never speaks. When the keeper comes in, the game says only its name. When it falls: "Gammelkrabban är besegrad!" / "The Old Crab is defeated!" The lighthouse lens and 60 skärv drop there (`js/varld.js`, `js/handelser.js`, `js/sprak.js`).
 
-**New canon (William, 2026-12-17).** Every night, for a hundred years, the beam of the Great Lighthouse swept into its cave on Nypö and gave it no rest, so it climbed the tower and took the lens. In the dark it grew lonely. It is not evil. The tower was untended, because the old keeper was already gone, which is how the climb was possible. It never meets him. The four shell braziers in the middle room are its attempts at a softer light, one that didn't hurt. The keeper learns this from three clues, and the two thoughts come after the choice. The full telling is in [world.md](world.md).
+**New canon (William, 2026-12-17).** Every night, for a hundred years, the beam of the Great Lighthouse swept into its cave on Nypö and gave it no rest. It first tried a softer light of its own, with the four shell braziers. That failed. Only then did it climb the tower and take the lens. In the dark it grew lonely. It is not evil. The tower was untended, because the old keeper was already gone, which is how the climb was possible. It never meets him. The keeper learns this from three clues, and the two thoughts come after the choice. The full telling is in [world.md](world.md).
 
 **New canon, the same day.** When its health runs out, it lies still and looks at the keeper. The keeper chooses "Skona" / "Spare" or "Döda" / "Slay". The lines are in [dialogue/old-crab.md](dialogue/old-crab.md).
 
-Spare: it lives. It lets go of the lens and creeps away. The lens is given, and goal 9 completes. It does not stay in the upper room, and it does not come back to the fight.
+Spare: it lives. It lets go of the lens and creeps away. The lens is given, and goal 9 completes. It pays no skärv. It does not stay in the upper room, and it does not come back to the fight.
 
-Slay: it is gone. The lens is not dropped by the crab. It lies in the nest in the upper room, among the shells. "Linsen ligger bland skalen i boet." / "The lens lies among the shells in its nest." Picking it up gives the lens and completes goal 9. The crab disappearing does not, on its own, complete the goal.
+Slay: it is gone. The lens is not dropped by the crab. It lies in the nest in the upper room, among the shells. "Linsen ligger bland skalen i boet." / "The lens lies among the shells in its nest." Picking it up gives the lens and completes goal 9. The crab disappearing does not, on its own, complete the goal. Slay pays the crab's 60 skärv. Kaparbrev and the kill bonuses apply only on this branch.
 
-The game has not caught up. The fight still ends on "Gammelkrabban är besegrad!" / "The Old Crab is defeated!", with the lens and 60 skärv on the ground. Whether both branches pay that 60, and whether the choice is remembered later, are open in [open-questions.md](open-questions.md). The brazier room has no written line. It has the crab's claw marks, and the proposed inspect words are in the dialogue file. The crab still never speaks. The thoughts after the choice are the keeper's.
+The game has not caught up. The fight still ends on "Gammelkrabban är besegrad!" / "The Old Crab is defeated!", with the lens and 60 skärv on the ground. The brazier room has no written line. It has the crab's claw marks, and the proposed inspect words are in the dialogue file. The crab still never speaks. The thoughts after the choice are the keeper's.
 
-**PROPOSAL, not canon.** William said maybe. Only if the crab was spared, and only after the Great Lighthouse is lit: it sits at the foot of the tower on Fyrskär, and it is harmless. Inspecting it shows "Gammelkrabban tittar upp mot ljuset." / "The Old Crab looks up at the light." It is not a follower, and it is not in the cave. The prompt would be "Undersök" / "Inspect", the same word as the old keeper and the lighthouse (`js/sprak.js`, `use.vaktare`, `use.fyr`).
+**New canon, the same day.** Only if the crab was spared, and only after the Great Lighthouse is lit: it sits at the foot of the tower on Fyrskär, and it is harmless. It does not fight, and it does not follow. It is not in the cave. This is the only place the choice is remembered. There is no epilogue line. Slay leaves no crab there. The prompt is "Undersök" / "Inspect", the same word as the old keeper and the lighthouse (`js/sprak.js`, `use.vaktare`, `use.fyr`). The picture is canon. The inspect line is proposed wording.
+
+| Swedish | English |
+| --- | --- |
+| Gammelkrabban tittar upp mot ljuset. | The Old Crab looks up at the light. |
 
 The small crabs on the shore and in the lower room are separate creatures. They have no name.
 
@@ -79,7 +83,7 @@ The small crabs on the shore and in the lower room are separate creatures. They 
 
 Dimlingar / fogkins. No single names. Small, pale, dark-eyed, and they come at night out of doors while the Great Lighthouse is dark (`js/pixelkonst.js`, `js/simulering.js`). They come toward the keeper. Lanterns drive them off. Dawn unravels them. When the lighthouse shines they are gone, and the game says they no longer dare to come.
 
-**New canon (William, 2026-12-17).** They are scraps of fog that come alive in the dark. Dimskär is where the sea breathes that fog out, and the lighthouse is what has always pushed it back. They are not a people, and they did not steal the lens. A thin veil stays on Varärjag after the light. Whether that veil should keep them away anyway is open. The recommendation is yes: no fogkins, only the veil, so the island stays cozy. See [open-questions.md](open-questions.md).
+**New canon (William, 2026-12-17).** They are scraps of fog that come alive in the dark. Dimskär is where the sea breathes that fog out, and the lighthouse is what has always pushed it back. They are not a people, and they did not steal the lens. Many more of them come on Varärjag at night than on any other island, because the fog lies thickest there, both before the lighthouse is lit and after it. After the light, Varärjag is the one island where they still come. That is a second exception. Everywhere else, they stop when the lighthouse shines. The wake lines are not rewritten.
 
 ## Ducks
 
