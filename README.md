@@ -31,6 +31,7 @@ Spelet sparas i webbläsaren. En sparning från webbversionen följer inte med h
 | `js/djur.js` | Ankorna på Kvackholmen och det snarkande trollet på Trollö |
 | `js/trollo.js` | Trollö: striden mot trollet, kistan under det, trollet som vän och spindlarna |
 | `js/krabban.js` | Gammelkrabbans val (skona eller döda), boet med linsen, klorepor i grottan och krabban vid fyren |
+| `js/sylttoppen.js` | Sylttoppen: burken med lingonsylt, den gamla tjädern och flocken med sex tjädrar |
 | `js/byggnader.js` | Byggnader som gör något själva: runverkstadens järnträlar, förrådshuset de lämnar saker i, bikupan, bastun och utkikstornet |
 | `js/paneler.js` | Bygg, Väska, Kunskap, Karta, Meny och verkstäder |
 | `js/inmatning.js` | Tangentbord, mus och pekskärm |

@@ -20,6 +20,7 @@ Den här filen visar vad som är klart och vad som kommer härnäst. Varning: de
 - Ett intro för en ny resa: fem kort som skrivs fram en bokstav i taget, sedan glider ett långskepp in vid Hemskär, skeppet lägger till vid en liten brygga, fyrvaktaren går stigen upp och skeppet seglar bort i dimman. Den gamle fyrvaktaren sitter på Varärjag med en släckt lykta i knät (Undersök). Skylten på Hemskär är bara välkomsten, och första kvällen varnar spelet för dimlingar. På kartan är öar du inte äger gråa och utan namn
 - Dagräknare: "Dag 3" under skärven och en hälsning varje morgon. Varje ny dag blir nattens fiender (dimlingar och spindlar) 1 % fler, snabbare och tåligare
 - Gammelkrabban: när den har slut på liv väljer man att skona eller döda den. Dödas den ligger linsen kvar i boet; skonas den sitter den vid fyren när ljuset är tänt. Klorepor som små solar vid skalen. På Varärjag ligger dimman tätast och dimlingarna är flest, och en tunn slöja ligger kvar där för alltid
+- Sylttoppen: en glömd burk lingonsylt på en flat sten och en gammal tjäder som vaktar den. Slår man tjädern flyger den bort för alltid, och efter 1 till 5 dagar kommer sex arga tjädrar som återvänder varje dag. Muspekaren är ett snidat drakhuvud i trä
 
 ## Idéer härnäst
 

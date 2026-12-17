@@ -91,6 +91,8 @@ function nyaPlatser(){
   for(const i of STIG){const o=at(i%WW,floor(i/WW),over);if(o&&NODE[o.t])rem(over,o)}
   /* skogen på Trollö är trolltallar, också i sparningar från innan de fanns */
   for(const o of over.obj.values())if(o.t=='tall'&&plotAt(o.x,o.y)==T&&random()<.8){o.t='trolltall';o.hp=NODE.trolltall.hp*o.hp/NODE.tall.hp}
+  /* Sylttoppen: burken med lingonsylt på sin flata sten */
+  const Ls=plots.find(p=>p?.k=='l');if(Ls)lagg(Ls,...inP(Ls,8,6).map(round),{t:'syltburk',id:'syltburk'},2);
   krabbVidFyren()}
 /* skonades Gammelkrabban sitter den vid foten av fyren på Fyrskär när ljuset är tänt */
 function krabbVidFyren(){const Z=plots.find(p=>p?.k=='z');if(Z&&g.fl?.krabba=='skona'&&g.fl?.win)laggPlats(Z,...inP(Z,8,5).map(round),{t:'gkrabba',id:'gkrabba'},2)}

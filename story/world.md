@@ -342,7 +342,7 @@ For the developer: do not edit the win lines. On Varärjag, draw a thicker fog t
 
 ### Sylttoppen
 
-Decided by William on 2026-12-17. This is canon. It is not on screen yet. The lines are in [dialogue/islands.md](dialogue/islands.md). That the beats happen is canon. The sentences are a proposal. William has not locked the commas.
+Decided by William on 2026-12-17. This is canon. In the game since 2026-12-17 (`js/sylttoppen.js`), with the proposed lines. Choices made in the code until William and Cristian say otherwise: the lid shows no mark, only a tied cloth; the flock line plays the first time the keeper is on Sylttoppen with the flock there; each of the six has 6 health, gives 1 to 3 coins and 6 xp, hurts like the other foes, and does not scale with the day. The lines are in [dialogue/islands.md](dialogue/islands.md). That the beats happen is canon. The sentences are a proposal. William has not locked the commas.
 
 Sylttoppen was the old keeper's lingonberry spot. He picked berries there every autumn. The island is the one in the table: key `l`, north of Hemskär. Lingonberries grow there, with some granite, birch and reed. The ground is the green in `DEF`. Heather flowers are painted on that green, the same flowers as on Skvallerskär. The flowers are not the ground colour.
 
