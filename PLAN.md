@@ -7,7 +7,7 @@ Den här filen visar vad som är klart och vad som kommer härnäst. Varning: de
 - Spelbar resa från första vedträet till tänd fyr: 13 öar, 8 byggnader, rungåta, grotta med boss, natt och dag
 - Svenska och engelska
 - Vikingen som spelfigur
-- Fyra klasser med tolv kunskaper var: fyra milstolpar och en legendarisk kraft per klass, och sexton kombinationer
+- Fem klasser med tolv kunskaper var: fyra milstolpar och en legendarisk kraft per klass, och sexton kombinationer
 - Femte klassen Runmästare gör järnträlarna snabbare och starkare. Trälarna arbetar 20 sekunder och vilar 5, och den legendariska kunskapen tar bort vilan
 - Kunskapsträdet Yggdrasil: ett gemensamt träd i helskärm med dra och zoom, kunskaper i tre steg, små noder med bonusar och broar mellan klasserna
 - Tre sparplatser
