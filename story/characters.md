@@ -1,6 +1,6 @@
 # Characters
 
-People and creatures the story keeps. The Viking keeper, the troll, the Old Crab, the fogkins, the ducks, the crabs, the bats, the spiders and the iron thralls are already in the game. The old keeper is new canon, and is not on screen. The longship is a thing in the opening, not a person. No one has a conversation yet. What they "say" is a sign, a toast or a one-line pop, quoted in [world.md](world.md). The intro cards are narration, in [dialogue/intro.md](dialogue/intro.md).
+People and creatures the story keeps. The Viking keeper, the troll, the Old Crab, the fogkins, the ducks, the crabs, the bats, the spiders and the iron thralls are already in the game. The old keeper and the chief are new canon, and neither is in the game yet. The old keeper is to be drawn on Varärjag. The chief stays off screen. The longship is a thing in the opening, not a person. No one has a conversation yet. What they "say" is a sign, a toast or a one-line pop, quoted in [world.md](world.md). The intro cards are narration, in [dialogue/intro.md](dialogue/intro.md).
 
 Names that belong to skills (Thor, the valkyrie, Fenrir, Völund, Jarl, Midas) are powers, not characters.
 
@@ -8,17 +8,29 @@ Names that belong to skills (Thor, the valkyrie, Fenrir, Völund, Jarl, Midas) a
 
 A little Viking lighthouse keeper with a horned helmet, a red beard and, at the start, a blue tunic. No personal name. The class they have trained most recolours the tunic: Berserker red, Ranger green, Smith brown, Merchant purple (`js/data.js`, `KFARG`).
 
-**New canon (William, 2026-12-17).** They are the keeper who has just been sent. They come to find out what happened to the stolen lens, and to light the Great Lighthouse again. They arrive on a longship anchored off Hemskär and step ashore. The cards are in [dialogue/intro.md](dialogue/intro.md). Who sent them is open, in [open-questions.md](open-questions.md).
+**New canon (William, 2026-12-17).** They are the keeper who has just been sent. The chief sent them. They come to find out what happened to the stolen lens, and to light the Great Lighthouse again. They arrive on a longship anchored off Hemskär and step ashore. The cards are in [dialogue/intro.md](dialogue/intro.md). The chief has his own entry below. The old keeper, whose cottage this is, rests on Varärjag.
 
 In the game today a new journey still sets them down on the gravel path by the cottage, already standing (`js/spara.js`, `home`). They sleep in that cottage. The page description, the README and the title of the keeper's sign already treat them as the lighthouse keeper (`index.html`, `README.md`, `js/sprak.js`). The sign welcomes "you" and tells no past life, which still fits a keeper who has just arrived.
 
 ## The old keeper
 
-**New canon (William, 2026-12-17).** An absent figure. Not in the game, and not on the intro cards. No personal name, and no lines. The cottage on Hemskär was theirs. The hero is the keeper sent after the light went out.
+**New canon (William, 2026-12-17).** He kept the light before this hero. No personal name. The cottage on Hemskär was his. He is not on the intro cards, and he is not in the game yet.
 
-Where they went is not decided. Nothing here says they died, and nothing here says the Old Crab met them. The crab stays lonely, not evil, and the theft stays the taking of a lens. The options are in [open-questions.md](open-questions.md).
+He had already disappeared before the lens was stolen. The tower on Fyrskär stood with no one to tend it. That is how the lonely Old Crab could climb it in the night. He and the crab never meet. The crab stays lonely, and the theft stays the taking of a lens. The full telling is in [world.md](world.md).
 
-The keeper's sign can be read as a board left on their island. The words do not say that, and the words stay as they are.
+He got lost in the fog and died on Varärjag. The island's name means roughly "where am I". His skeleton rests there. It is drawn gently: he sits against a rock, and his lantern is in his lap. The picture is quiet. The lantern stays in that picture. It is not the lens, and it is not the lantern the player crafts. The secret chest under the granite boulder on that island holds his belongings. The toast and the 25 skärv and 3 amber stay as the game has them.
+
+He has no approved lines. The inspect text, and whether the player sees him before the boulder breaks, are proposals in [open-questions.md](open-questions.md) and [dialogue/old-keeper.md](dialogue/old-keeper.md).
+
+The keeper's sign can be read as a board left on his island. The words do not say that, and the words stay as they are.
+
+## The chief
+
+**New canon (William, 2026-12-17).** Hövdingen / the chief. No personal name. He sent the new keeper to find out what happened, and to bring the light back. Card 4 of the intro says so. The words are in [dialogue/intro.md](dialogue/intro.md).
+
+He is absent. He has no sprite. He is not in the cottage, on the longship, or at the lighthouse, and he stands on no island. Whether he is ever seen, or ever sends a later message, is a proposal in [open-questions.md](open-questions.md). The recommendation there is to keep him off screen.
+
+He is not the skill called Jarl (`js/data.js`, `SK` and `KOMBO`). Jarl is a power, not a person in the archipelago.
 
 ## The longship
 

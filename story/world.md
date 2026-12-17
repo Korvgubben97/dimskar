@@ -4,7 +4,7 @@ This file is the lore bible, and it holds canon only. Proposals, unused options 
 
 Island names and the word Dimskär stay Swedish in both languages. Player-facing lines are quoted as they stand in the code, Swedish and English side by side.
 
-Two layers are marked below. **Existing in-game canon** is what the game already says and does. **New canon** is what William decided on 2026-12-17, and it is not on screen yet. The first decision is the fog and the crab. The second, under the same heading, is the arrival: the hero is the keeper who has just been sent, comes by longship, and finds the old keeper's cottage. The new layer adds motive, history and the opening. It does not replace the lines the player can already read.
+Two layers are marked below. **Existing in-game canon** is what the game already says and does. **New canon** is what William decided on 2026-12-17, and it is not on screen yet. The first decision is the fog and the crab. The second, under the same heading, is the arrival: the hero is the keeper who has just been sent, comes by longship, and finds the old keeper's cottage. The third, still under that heading, is the chief and the old keeper's rest: hövdingen sent the new keeper, and the old keeper was already gone, lost in the fog, and rests on Varärjag. The new layer adds motive, history and the opening. It does not replace the lines the player can already read.
 
 ## Existing in-game canon
 
@@ -72,7 +72,7 @@ What grows is the mix in `DEF` (`js/data.js`). The counts there are the mix, not
 | Hemskär | 2, 2 | Where you start. The cottage, the well, the gravel path, the keeper's sign. Birch, granite, lingonberries and a little reed. The centre. |
 | Sandlådan | 3, 2 | Sand, with a little reed and granite. Buying it brings two small crabs. East of Hemskär. |
 | Skvallerskär | 4, 2 | The weathered sign with the rune order. Amber, iron ore and birch, and heather flowers. The east edge. |
-| Varärjag | 1, 3 | Pines, lingonberries and granite. One granite boulder hides a chest. The game gives that chest no story. Breaking the boulder says "Något gömde sig under stenen!" / "Something was hiding under the stone!" (`js/sprak.js`, `secret`; the boulder is `secret` on island `v` in `js/varld.js`). |
+| Varärjag | 1, 3 | Pines, lingonberries and granite. One granite boulder, with three times an ordinary boulder's health, hides a chest (`js/varld.js`, island `v`, `{t:'granit',hp:NODE.granit.hp*3,secret:1}`). Breaking it says "Något gömde sig under stenen!" / "Something was hiding under the stone!" (`js/sprak.js`, `secret`). The chest id is `hem2`. Opening it pays 25 skärv and 3 amber (`js/handelser.js`). The game gives that chest no story. Under the new canon it is the old keeper's belongings, and he rests on this island. |
 | Kvackholmen | 2, 3 | Reeds, birch and a little lingon. Five ducks. South of Hemskär, between Hemskär and Fyrskär. |
 | Skrothögen | 3, 3 | Iron ore, coal and granite. |
 | Fyrskär | 2, 4 | The Great Lighthouse. Granite, a little amber and reed. South of Hemskär, with Kvackholmen between them. |
@@ -182,13 +182,13 @@ Two other tellings of the theft were set aside on the same day. They are not can
 
 ### The arrival
 
-Decided by William on 2026-12-17, the same day as the fog and the crab. The five cards are the approved text, word for word, in [dialogue/intro.md](dialogue/intro.md).
+Decided by William on 2026-12-17, the same day as the fog and the crab. The five cards are the approved text, in [dialogue/intro.md](dialogue/intro.md). Card 4 was revised on 2026-12-17 to name the chief. The other four cards are the words first approved. Who sent the keeper, and where the old keeper went, are canon under **The old keeper and the chief** below.
 
-The hero is the new lighthouse keeper. They have been sent to the archipelago to find out what happened to the stolen lens, and to light the Great Lighthouse again. A new game opens on a black screen. The cards play. The screen then fades in on a Viking longship at anchor off Hemskär, and the keeper steps ashore. Who sent them is not decided. Where the old keeper went is not decided. Both sit in [open-questions.md](open-questions.md).
+The hero is the new lighthouse keeper. The chief sent them to the archipelago to find out what happened to the stolen lens, and to light the Great Lighthouse again. A new game opens on a black screen. The cards play. The screen then fades in on a Viking longship at anchor off Hemskär, and the keeper steps ashore.
 
-The cottage on Hemskär was the old keeper's cottage. No keeper is there to meet the one who has just arrived. The hall is still the furnished building the game already draws: dragon heads, shields by the door, a smoke hole. What is empty is the post, not the sprite. The new keeper sleeps there, which the game already allows.
+The cottage on Hemskär was the old keeper's cottage. He is already gone when the new keeper steps ashore. No one is there to meet them. The hall is still the furnished building the game already draws: dragon heads, shields by the door, a smoke hole. What is empty is the post, not the sprite. The new keeper sleeps there, which the game already allows.
 
-The cards say that someone stole the lens. They name no thief. The Old Crab is still found in the cave on Nypö. The intro does not mention the crab, the cave or Nypö.
+The cards say that someone stole the lens. They name no thief. Card 4 names the chief, and no card names the old keeper. The Old Crab is still found in the cave on Nypö. The intro does not mention the crab, the cave, Nypö or Varärjag.
 
 A journey that has already begun does not go back to the ship. The opening is for a new game. The code already keeps the first toast for that moment (`js/start.js`, `go`, only when `!g.q && !g.t`).
 
@@ -208,5 +208,34 @@ What now reads oddly, and is left as it stands:
 - The Hemskär row in the island table says "Where you start. The cottage". The cottage is now the old keeper's. The row still lists what stands there. "Where you start" is the code's spawn. The row is unchanged.
 - The first toast is the bare word Hemskär, from `msg('Hemskär')` in `js/start.js`. It is not a `tr` key. Island names stay Swedish in English, so the word itself is already right in both languages. It is still a raw string, unlike every other toast. The sleep overlay is the letters Zzz, hardcoded in `index.html` (`#sov`), and those letters are not a `tr` key either. Both are recorded in [open-questions.md](open-questions.md). The Hemskär toast remains the beat after the keeper steps ashore.
 - "Ett skepp" / "A ship" (`js/sprak.js`, `ship`) is the Trade fleet message about coins. It is not this longship. The longship is not a character. Whether it stays at anchor after the arrival is open.
-- The page description, the README and the title Fyrvaktarens skylt / The keeper's sign still speak of one lighthouse keeper, and they never say that this one was sent, or that another keeper had the cottage first. That is still true of the hero. It does not yet tell the arrival. The sign's title can be read as the old keeper's board. The words do not say so, and they are not changed here.
+- The page description, the README and the title Fyrvaktarens skylt / The keeper's sign still speak of one lighthouse keeper. They never say that the chief sent this one, or that another keeper had the cottage and now rests on Varärjag. That is still true of the lines in the game. The cards, when they are added, are where the chief is named. The sign's title can be read as the old keeper's board. The words do not say so, and they are not changed here.
 - `PLAN.md` still says you sleep in the longhouse. The cottage is now also the old keeper's home, and the sprite comment still calls that building a longhouse (`js/pixelkonst.js`, `STUGA`). The mismatch was already flagged in [open-questions.md](open-questions.md). This decision does not move the bed.
+
+### The old keeper and the chief
+
+Decided by William on 2026-12-17, after the fog and the arrival. This is canon. It is not on screen yet.
+
+The Viking chief sent the new keeper. In Swedish he is hövdingen. He has no personal name. He stands on no island. This decision gives him no sprite. Card 4 of the intro is the line that names him. The other four cards stay as they were first approved. The words are in [dialogue/intro.md](dialogue/intro.md).
+
+| Swedish | English |
+| --- | --- |
+| Hövdingen har skickat dig för att ta reda på vad som hänt. | The chief has sent you to find out what happened. |
+
+The old keeper had already disappeared before the lens was stolen. No one was left to tend the tower on Fyrskär. That is how the lonely Old Crab could climb it. The crab's night is still the taking of a lamp, told under **The fog and the crab**. The crab did not meet him. The crab is still lonely.
+
+He got lost in the fog and died on Varärjag. The island's name is already the phrase "var är jag" written as one word, above. It means roughly "where am I". The fog that took him is the one the sea has always breathed out. The beam pushes it back and then sweeps on, so a keeper can lose the way while the lighthouse still works. The thick dark after the theft came later. He was already gone when it settled.
+
+His skeleton rests on Varärjag. He is drawn gently: he sits against a rock, and his lantern is in his lap. The picture is quiet. Nothing in the drawing is there to startle. He has no personal name. The lantern stays in the drawing, in his lap. It is the one he carried. It is not the lighthouse lens, and it is not the lantern the player crafts (`js/data.js`, `lykta`). It does not drop.
+
+The secret chest on Varärjag holds his belongings. The game already has the chest, and this decision does not change what it pays or what it says. The boulder over it is the one in the island table: three times the health of ordinary granite, chest id `hem2`, 25 skärv and 3 amber. Breaking the boulder still says "Något gömde sig under stenen!" / "Something was hiding under the stone!" What is new is whose things they were.
+
+The rock he sits against and the boulder over the chest are not said to be the same stone. Where the figure stands, and the words a player reads when they look at him, are not chosen yet. A hint toward the crab or the lens, any later word from the chief, and a nod in the win text or on the keeper's sign are not chosen either. All of that is in [open-questions.md](open-questions.md). Proposed lines, marked as proposals, are in [dialogue/old-keeper.md](dialogue/old-keeper.md).
+
+How this sits on what the game already says:
+
+- The intro is not in the game yet. When it is added, card 4 is the chief's line above, in both languages. Cards 1, 2, 3 and 5 are untouched. The cards still name no thief, and they still leave the old keeper, Varärjag and the crab for later.
+- The keeper's sign still fits a keeper who has just stepped ashore. It still does not say who sent them. The chief is named on the card, and not on the sign.
+- The Old Crab's telling gains one cause. The tower stood untended because the old keeper was already gone. The hundred years of the beam, the lonely climb, the shell braziers and the lens in the cave are unchanged.
+- The chest toast and the drop stay. The game still does not say that the things were his. That meaning lives here until a line is approved.
+
+Option C under the theft, in [open-questions.md](open-questions.md), once gave this chest to a lost sailor. That telling was not chosen. The chest is the old keeper's.
