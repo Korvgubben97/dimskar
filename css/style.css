@@ -243,3 +243,9 @@ img.i{width:28px;height:28px;image-rendering:pixelated;vertical-align:middle;fle
 .cost .ok{color:#2f7a2a}.cost .no{color:#b02c18}
 :is(.row,.niva,.lager,.inv div) .cost .ok{color:#a6ef86}
 :is(.row,.niva,.lager,.inv div) .cost .no{color:#ff9d8a}
+/* rivning är farligt: rödbrun knapp, och en fråga innan något rivs */
+#pb .riv{background:linear-gradient(#a8432f,#7a2a1c);color:#ffe3d6;border:3px solid #3a120b;border-bottom-width:5px;box-shadow:inset 0 0 0 2px #d06a4f88;text-shadow:0 2px 0 #3a120b;margin-top:8px}
+#pb .riv:hover:not(:disabled){background:linear-gradient(#c24e37,#8f3322);color:#fff}
+.rivfraga{margin-top:10px;padding:10px 14px;border:3px solid #7a2a1c;border-radius:6px;background:#f6d9c8}
+.rivfraga p{margin:0 0 8px!important;font-weight:700;color:#5a1a10!important}
+.rivfraga .acts{justify-content:flex-start}.rivfraga .riv{margin-top:0}

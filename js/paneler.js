@@ -9,7 +9,7 @@ function show(t,h){panel='info';$('ph').textContent=t;$('pb').innerHTML=h;$('pan
 const focusIn=()=>$('panel').querySelector('header button').focus({preventScroll:true});
 $('panel').insertAdjacentHTML('afterbegin',vikHuvud('ph','','data-a="close"'));
 function open(p){if(p=='kunskap'){if(panel)close();panel=p;clearIn();yggOppna();ton(600,.05,.06,'triangle');return}yggStang();const n=$('panel').hidden;panel=p;$('pb').scrollTop=0;draw();$('panel').hidden=false;clearIn();if(n)focusIn();ton(600,.05,.06,'triangle')}
-function close(){panel=null;$('panel').hidden=true;yggStang();document.activeElement?.blur?.()}
+function close(){panel=null;rivFraga=null;$('panel').hidden=true;yggStang();document.activeElement?.blur?.()}
 /* Firandet när man väljer en milstolpe eller legendarisk kunskap, eller väcker en kombination. Flera ställs i kö */
 let firaKo=[];
 function fira(q,ikoner,namn,text,farg,farg2){firaKo.push([q,ikoner,namn,text,farg,farg2]);if(firaKo.length==1)visaFira()}
@@ -55,9 +55,10 @@ function draw(){
     else if(p.t=='forrad'||p.t=='runverk')h=lagerHtml(p);
     else h=`<p>${BLD[p.t].t}</p>`;
     if(NIVA[p.t])h=nivaHtml(p)+h;
-    if(BLD[p.t])h+=`<button data-a="raze" class="riv">${tr('raze')}</button>`}
+    /* rivning frågar först: Är du säker? */
+    if(BLD[p.t])h+=rivFraga==p?`<div class="rivfraga" role="alert"><p>${tr('razeSure',BLD[p.t].n)}</p><div class="acts"><button data-a="rivJa" class="riv">${tr('razeYes')}</button><button data-a="rivNej">${tr('razeNo')}</button></div></div>`:`<button data-a="raze" class="riv">${tr('raze')}</button>`}
   $('ph').textContent=t;if(h!=html||$('pb').dataset.p!=t){$('pb').innerHTML=h;html=h;$('pb').dataset.p=t}}
-let wipe=0;
+let wipe=0,rivFraga=null;
 $('panel').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const k=b.dataset.k,n=+b.dataset.n,a=b.dataset.a;if(a!='wipe')wipe=0;
   if(a=='close')return close();if(a=='build'){build=k;close();hint(tr(touch?'placeTouch':'placeMouse'));return}if(a=='eat')eat(k);if(a=='isle')mapPick=+k;if(a=='land'){buy(plots[k]);close();return}
   if(a=='uppgr'){const o=panel,l=o.lv||1,c=NIVA[o.t]?.[l-1];if(c&&can(c)){pay(c);o.lv=l+1;msg(tr('upgraded',BLD[o.t].n,o.lv));tune([392,523,659,784,1047]);bits((o.x+1)*TS,o.y*TS,'#ffd65c',18);xp(8)}}
@@ -68,7 +69,8 @@ $('panel').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)re
   if(a=='make'){const r=REC[panel.t][k];for(let i=0;i<n&&can(r.c);i++){if(random()<V('atervinn',[.2,.3,.4])){msg(tr('free'));ton(1000,.15,.1,'triangle',1500)}else pay(r.c);(panel.q||=[]).push(+k)}ton(400,.08)}
   if(a=='tool'){const r=REC[panel.t][k];pay(r.c);g.tool=r.tool;msg(r.n+'!');tune([523,784,1047])}
   if(a=='ta')taLager(panel,[k]);if(a=='taAllt')taLager(panel,Object.keys(panel.inv||{}));
-  if(a=='raze'){const o=panel,c=BLD[o.t].c;taLager(o,Object.keys(o.inv||{}));for(const r of(o.q||[]))for(const[i,m]of Object.entries(REC[o.t][r].c))g.inv[i]=count(i)+m;for(const i in c)g.inv[i]=count(i)+floor(c[i]/2);rem(over,o);close();dirty=1;return}
+  if(a=='raze'){rivFraga=panel;ton(200,.08,.08,'square',140)}if(a=='rivNej')rivFraga=null;
+  if(a=='rivJa'&&rivFraga==panel){rivFraga=null;const o=panel,c=BLD[o.t].c;taLager(o,Object.keys(o.inv||{}));for(const r of(o.q||[]))for(const[i,m]of Object.entries(REC[o.t][r].c))g.inv[i]=count(i)+m;for(const i in c)g.inv[i]=count(i)+floor(c[i]/2);rem(over,o);close();dirty=1;return}
   if(a=='win'){pay(FYR);g.fl.win=1;g.day=.8;over.en=[];close();msg(tr('winMsg'));tune([392,523,659,784,1047,1319]);for(const p of plots)if(p&&!owned(p))p.thin=1;save();const m=round(g.t/60);setTimeout(()=>show(tr('winTitle'),tr('winText',m,g.lv,g.own.length,g.st.kills||0)),3500)}
   dirty=1;draw()};
 $('nav').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){build=null;panel==b.dataset.tab?close():open(b.dataset.tab)}};
