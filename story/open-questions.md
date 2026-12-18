@@ -153,11 +153,11 @@ The words were marked as a proposal. That mark now applies only to the commas. T
 
 ## 3. A hint on the keeper's sign
 
-The keeper's sign is the welcome on Hemskär (`js/sprak.js`, `homeText`). It already says the lens was stolen and that the fog has lain thick since. It does not say who took it, or that the sea breathes the fog.
+The keeper's sign is the welcome on Hemskär (`js/sprak.js`, `homeText`). It already says the lens was stolen and that the fog has lain thick since. It does not say who took it, or that the sea breathes the fog. The night warning is not on this sign. It is the toast `fogWarn`, once, on the first evening.
 
-Should it gain a line that hints at the new lore? Anything added should stay within about two lines on screen.
+Should it gain a line that hints at the new lore? Anything added should stay within about two lines on screen. This question is still open.
 
-1. **Leave the sign.** The welcome, the stolen lens, the fog and the night warning are enough. The crab's motive waits for the cave.
+1. **Leave the sign.** The welcome, the stolen lens and the fog are enough. The night warning is already the toast, not this sign. The crab's motive waits for the cave.
 2. **One fog line, with no thief in it.** Hints that the lighthouse is what holds the sea's fog back. Does not say who climbed the tower.
 
    | Swedish | English |
@@ -218,7 +218,7 @@ Swedish always says skärv, even for one (`js/sprak.js`, `coins`). English says 
 
 ## 5. Inconsistencies for the developer
 
-Found while checking the story against the code. Story text should follow the code until these are fixed. Fixing them means editing `PLAN.md`, `index.html` or `js/`, which this branch does not do. The hardcoded Hemskär toast and the Zzz overlay are at the end of this section. The thinner fog after a win is not restored when a save loads. That note sits in section 12, beside the veil, because the veil on Varärjag must not copy `p.thin`.
+Found while checking the story against the code. Story text should follow the code until these are fixed. Fixing them means editing `PLAN.md`, `index.html` or `js/`, which this branch does not do. The Hemskär toast and the Zzz overlay, now `tr` keys, are at the end of this section. The thinner fog after a win is not restored when a save loads. That note sits in section 12, beside the veil, because the veil on Varärjag must not copy `p.thin`.
 
 ### You sleep in the cottage
 
@@ -246,21 +246,23 @@ The same pattern, found with them: goal 1 completes if a workbench already exist
 
 ### The word Hemskär, and the letters Zzz
 
-Already known, and still true. Both are hardcoded, and neither goes through `tr`.
+**Done (2026-12-17): option 2.** Both go through `tr`. The toast is `hemToast` and the overlay is `sleepZ` in `js/sprak.js`. `js/start.js` and `js/intro.js` call `msg(tr('hemToast'))`. `#sov` in `index.html` is `<span data-t="sleepZ">Zzz</span>`, and `applyLang` writes `tr('sleepZ')` into every `data-t`. The English strings are the same words. The line after waking is still "God morgon!" / "Good morning!" (`morning`).
 
-The first toast of a new game is the Swedish word Hemskär, passed straight to `msg` in `js/start.js` (`go`: `if(!g.q&&!g.t)msg('Hemskär')`). It is not a key in `js/sprak.js`. Island names stay Swedish in English, so the word itself is the right word in both languages. It is still outside `tr`, unlike every other toast.
+The notes below are the question as it stood.
 
-The sleep overlay is the letters Zzz, written in `index.html` (`#sov`). They are not a `tr` key. The line after waking is translated ("God morgon!" / "Good morning!", `morning`). The Zzz is not.
-
-The arrival canon keeps the Hemskär toast as the beat after the keeper steps ashore. It does not ask for a new sentence.
+The first toast of a new game is the word Hemskär. Island names stay Swedish in English, so the word itself is the right word in both languages. The arrival canon keeps that toast as the beat after the keeper steps ashore. It does not ask for a new sentence.
 
 1. Leave both as they are. Hemskär is an island name, and Zzz reads in either language.
 2. When the intro cards are added to `js/sprak.js`, send the toast and the Zzz through `tr` as well, with the same text in both languages. No new wording. Then no player-facing string is left raw.
 3. Replace Zzz with a word. That would be a new line. The letters already carry the sleep.
 
-**Done (2026-12-17): option 2.** The toast is `hemToast` and the overlay is `sleepZ` in `js/sprak.js`.
+**Recommendation at the time.** Option 1 until the intro is built. Option 2 is the tidy step on the day the five cards become `tr` keys: same words, both languages, nothing new said.
 
-**Recommendation.** Option 1 until the intro is built. Option 2 is the tidy step on the day the five cards become `tr` keys: same words, both languages, nothing new said.
+**What was chosen.** Option 2. It is in the game.
+
+### English says "fog wisps"
+
+For the developer. Do not edit this from `story/`. In `js/sprak.js`, the English for Iron guard (Runemaster; Swedish Järnvakten, `tralvakt`) says "Iron thralls hit fog wisps and crabs that come close to them." The Swedish says "dimlingar". Story files call them fogkins. Please change that English string to "fogkins". No other wording.
 
 ## 6. What happened to the old keeper
 
@@ -312,7 +314,7 @@ The inspect line is canon. Visibility is decided, in (b): he is in view as soon 
 
 ### a. The inspect text
 
-**Decided by William on 2026-12-17.** Canon lives in [world.md](world.md) and in [dialogue/old-keeper.md](dialogue/old-keeper.md). Looking at him, the prompt is "Undersök" / "Inspect" (`js/sprak.js`, `use.fyr`), and the line is:
+**Decided by William on 2026-12-17.** Canon lives in [world.md](world.md) and in [dialogue/old-keeper.md](dialogue/old-keeper.md). Looking at him, the prompt is "Undersök" / "Inspect" (`js/sprak.js`, `use.vaktare`). The line is the key `vaktare`. The lighthouse prompt is `use.fyr`, a different key with the same words. The line is:
 
 | Swedish | English |
 | --- | --- |
@@ -425,33 +427,41 @@ The win text and the keeper's sign were written before this. Both still fit. The
 
 ## 11. Where the code contradicts the choice
 
-Found while reading the cave against the decision in [world.md](world.md). These are not a reason to change that canon. The choice, both branches, and the nest stay as William wrote them. The code has not caught up, and this branch does not edit `js/`. Section 5 is the other kind of mismatch, where the story should follow the code. This section is the reverse.
+Found while reading the cave against the decision in [world.md](world.md). These are not a reason to change that canon. The choice, both branches, and the nest stay as William wrote them. The choice is in the game (`js/krabban.js`): at 0 health the crab lies still, Spare gives the lens, and Slay leaves it in the nest. The notes below were written against the old `die` path. What the game does now is marked on each one. This branch does not edit `js/`. Section 5 is the other kind of mismatch, where the story should follow the code.
 
 ### A lens drop flies to the keeper
+
+**In the game.** The fight does not drop the lens. Spare calls `gain('lins', 1)`. Slay places an object `bo`, and `taLinsen` calls `gain`. The fly rule below is still in `js/simulering.js` for any `lins` drop. The crab fight does not make one.
 
 `js/simulering.js` sends every drop with `d.k=='lins'` to the keeper after a short wait, so the lens cannot be left in the cave. The comment there says so. Slay in the new canon leaves the lens in the nest until the keeper picks it up, and the line "Linsen ligger bland skalen i boet." / "The lens lies among the shells in its nest." is what they read there. A nest built as `dropIt('lins', ...)` would fly away, and that line would not be read.
 
 The lens in both branches is the existing item. The key is `lins`. The Swedish name is Fyrlins, and the English name is Lighthouse lens (`js/data.js`, `js/sprak.js`). There is no item key `fyrlins`. The lighthouse repair asks for `lins` (`FYR` in `js/handelser.js`).
 
-**Recommendation.** Keep the canon. Make the nest something the keeper can look at and then take, not a `lins` drop. Spare can put the lens straight into the bag, since that branch gives it.
+**Recommendation.** Keep the canon. Make the nest something the keeper can look at and then take, not a `lins` drop. Spare can put the lens straight into the bag, since that branch gives it. This is what the game does.
 
 ### `g.fl.boss` does two jobs
 
-`die` sets `g.fl.boss` at the same moment as the lens drop (`js/handelser.js`). `caveSet` places the crab only when that flag is unset (`js/varld.js`). Goal 9's check is the flag itself (`()=>g.fl.boss` in `js/data.js`). On Slay the crab is gone at once, and the goal waits until the nest is picked up. Setting the old flag at the moment of the choice would complete the goal too early.
+**In the game.** Slay sets `g.fl.krabba` to `doda` in `krabbDod` and does not set `g.fl.boss` until the nest is taken (`taLinsen`). Spare sets `g.fl.krabba` to `skona` and `g.fl.boss`, and gives the lens. `caveSet` skips the crab when either flag is set. Goal 9 is still `g.fl.boss`. A save with `g.fl.boss` and no `g.fl.krabba` is still the old ending.
+
+The note below is how the code stood when this was written. `die` was described as setting `g.fl.boss` at the lens drop. That is not what `krabbDod` does.
+
+`caveSet` places the crab only when `g.fl.boss` and `g.fl.krabba` are both unset (`js/varld.js`). Goal 9's check is `g.fl.boss` (`()=>g.fl.boss` in `js/data.js`). On Slay the crab is gone at once, and the goal waits until the nest is picked up. Setting the goal's flag at the moment of the choice would complete the goal too early.
 
 A save that already has `g.fl.boss` finished the meeting the old way: the crab is gone, the lens was dropped, and the goal may already have moved on. The choice is for a fight that has not ended. The flag is stored inside `g`, which is the save (`js/spara.js`). Do not rename it.
 
-**Recommendation.** Keep the canon. On Slay, remember that the crab is gone without using the goal's check to do it. Complete goal 9 when the lens is picked up, or when the crab is spared. Leave old saves that already have the flag on the old ending.
+**Recommendation.** Keep the canon. On Slay, remember that the crab is gone without using the goal's check to do it. Complete goal 9 when the lens is picked up, or when the crab is spared. Leave old saves that already have the flag on the old ending. This is what the game does. `g.fl.krabba` is the flag that remembers the crab is gone.
 
 ### `die` pays more than the toast
 
-At 0 health, `skada` calls `die` (`js/handelser.js`). Before the boss block, `die` removes the foe, drops the coins, adds one to `g.st.kills`, may grant mead energy, berserker rage and a bloodthirst heart, and grants 60 xp (`FOE.boss.xp`). The boss block then clears `cave.pr`, drops the lens, sets the flag and shows `bossDown`. The new canon replaces that whole moment with the crab lying still. The coins, Kaparbrev, the kill count, the on-kill skills and the 60 xp are decided in 2c: Slay only. Spare gets none of them. That replaces the recommendation below that paid the 60 xp before the buttons.
+**In the game.** At 0 health, `skada` calls `krabbStilla`, not `die`. The crab stops (`e.still`), bubbles are cleared (`cave.pr=[]`), and walking away inside the cave asks again (`krabbTick`). Slay is what calls `die`: the coins, the kill, the on-kill skills and 60 xp, then `krabbDod`, which does not drop the lens, does not set `g.fl.boss` and does not show `bossDown`. Spare does not call `die`.
 
-While the crab lies still it must not keep the fight going. Today the boss keeps moving, charging and shooting bubbles for as long as the keeper is in the upper room (`js/simulering.js`, `P.y < 10*TS`). Bubbles in `cave.pr` still hurt. `die` is what clears them.
+Leaving the cave before a button is pressed still rebuilds a crab at 46 health. Entering calls `caveSet`, and neither flag is set until the choice. That is a remaining gap. It is not a new question.
 
-Walking out is also unsettled. Entering the cave calls `caveSet`, which builds the crab again whenever `g.fl.boss` is unset. A keeper who leaves the prompt without pressing a button would meet a crab at 46 health.
+The note below is how the code stood when this was written.
 
-**Recommendation.** Do not call `die` at 0 health. That call removes the crab and drops the lens before the choice. The 60 xp is a kill bonus, and 2c gives it only on Slay, not before the buttons. Count the kill, and fire the on-kill skills, only on Slay, because Spare leaves the crab alive. That part is now canon, in 2c. Clear the bubbles when the crab lies still. If the keeper steps out before choosing, leave the crab lying still and show the same choice on the way back. Do not restore 46 health. The bubbles and the walk-away are not canon until William and Cristian say so.
+The coins, Kaparbrev, the kill count, the on-kill skills and the 60 xp are decided in 2c: Slay only. Spare gets none of them. That replaces the recommendation below that paid the 60 xp before the buttons.
+
+**Recommendation.** Do not call `die` at 0 health. That call removes the crab and drops the lens before the choice. The 60 xp is a kill bonus, and 2c gives it only on Slay, not before the buttons. Count the kill, and fire the on-kill skills, only on Slay, because Spare leaves the crab alive. That part is now canon, in 2c. Clear the bubbles when the crab lies still. If the keeper steps out before choosing, leave the crab lying still and show the same choice on the way back. Do not restore 46 health. Inside the cave, this is what the game does. Leaving the cave still rebuilds the crab, as noted above. The bubbles and the walk-away inside the room are in the game. They were not a separate decision from William.
 
 ## 12. The veil on Varärjag
 
@@ -499,7 +509,7 @@ The veil on Varärjag has to be drawn from the island and from `g.fl.win`, and a
 
 ## 13. Sylttoppen
 
-The place is canon, decided by William on 2026-12-17. It lives in [world.md](world.md), under **Sylttoppen**, and the lines live in [dialogue/islands.md](dialogue/islands.md). Sylttoppen was the old keeper's lingonberry spot. He picked berries there every autumn. Once the island can be walked, a forgotten jar of lingonberry jam sits on a flat stone, with the keeper's mark on the lid. An old capercaillie waits by the jar. It does not speak. The sentences are proposals. The beats are canon.
+The place is canon, decided by William on 2026-12-17. It lives in [world.md](world.md), under **Sylttoppen**, and the lines live in [dialogue/islands.md](dialogue/islands.md). Sylttoppen was the old keeper's lingonberry spot. He picked berries there every autumn. Once the island can be walked, a forgotten jar of lingonberry jam sits on a flat stone. The line says the lid has the keeper's mark. The sprite does not show one. That is (b). An old capercaillie waits by the jar. It does not speak. The sentences are proposals. The beats are canon.
 
 The jar questions below are still open. The bird questions are decided. The options are kept as history.
 
@@ -519,13 +529,23 @@ The jar is not an item. `NAME` and `FOOD` (`js/data.js`) have lingonberries (`li
 
 Proposal only. Not canon. Awaiting William and Cristian.
 
+The line in the game says the lid has the keeper's mark (`js/sprak.js`, `syltburk`): "En burk lingonsylt med fyrvaktarens märke." / "A jar of lingonberry jam with the keeper's mark." The sprite is a tied cloth and shows no mark (`js/pixelkonst.js`, `S.syltburk`). The comment there says the lid is only tied because the mark is not decided. This question is which of those the game should follow. It is not decided here.
+
+1. **A mark on the cloth knot.** The sprite stays a tied cloth. A small keeper's mark is drawn on the knot. The line stays.
+2. **Change the text to the cloth.** The line no longer says the lid has a mark. It says the jar is tied with a cloth. The sprite stays as it is.
+3. **A small lighthouse on the sprite.** The line stays. The sprite gains a small lighthouse mark.
+
+**Recommendation.** Option 3, drawn on the cloth knot, so the tied cloth stays. The line already says the mark is there. A lighthouse was the earlier recommendation for the device, below, and it does not need a new symbol. Option 2 would rewrite a line that is already in both languages. Option 1 still needs a shape.
+
+The notes below are the question as it stood, when the lid was assumed to show a mark and the cloth had not been drawn. They are history. They are not a second canon.
+
 The lid has his mark. The canon does not say what is drawn.
 
 1. **A small lighthouse,** drawn on the lid. The same small lighthouse could later sit on his logbook page and on the cottage, if that is wanted. It is not drawn there yet.
 2. **A rune.** One of the four shapes on Klurskär, or a mark of its own.
 3. **Leave it undescribed.** The line says "the keeper's mark" and the picture does not show a device.
 
-**Recommendation.** Option 1. A small lighthouse gives the developer something to draw, and it can recur later without a new symbol. A rune sits too close to the stones on Klurskär, which are a puzzle of their own. An undescribed mark leaves the lid blank.
+**Recommendation at the time.** Option 1. A small lighthouse gives the developer something to draw, and it can recur later without a new symbol. A rune sits too close to the stones on Klurskär, which are a puzzle of their own. An undescribed mark leaves the lid blank.
 
 ### c. Does the old capercaillie flee, or stay?
 
@@ -599,13 +619,13 @@ The jar:
 
 **What was chosen.** Option 1.
 
-Health, coins and xp for the six are not decided. Do not invent them here. The old bird drops nothing, and its one hit is not this fight.
+**Implemented, not a new decision.** Health, coins and xp are in the game (`js/sylttoppen.js`, `FOE.tjader`): 6 health, 6 xp, and 1 to 3 skärv (`c:[1,3]`). They do not scale with the day. These are the values the code uses. They were not chosen in this file. The question of inventing different numbers is closed on those values. The old bird (`FOE.gtjader`) has 1 health, 0 xp and drops nothing, and its one hit is not this fight.
 
 ### f. When does the flock's line play?
 
 Proposal only. Not canon. Awaiting William and Cristian.
 
-The words are a proposal: "Tjädrarna har kommit. De glömmer inte." / "The capercaillies have come. They don't forget." Two ways to show them were named.
+The words are a proposal: "Tjädrarna har kommit. De glömmer inte." / "The capercaillies have come. They don't forget." Two ways to show them were named. In the game the line is a first-visit toast (`g.fl.tjSett` in `js/sylttoppen.js`). Whether that should be a morning toast instead is still open.
 
 1. **A first-visit toast.** The first time the keeper is on Sylttoppen after the six have settled. If the keeper is already standing there when the days run out, the toast plays then. It plays once.
 2. **A morning toast.** On the morning they arrive, wherever the keeper woke. It plays once, and it can be read on Hemskär before the birds are seen.

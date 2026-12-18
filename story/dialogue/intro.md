@@ -12,7 +12,7 @@ This is narration, not a character speaking. It says that someone stole the lens
 
 A new game, after "Ny resa" / "New journey". The start screen goes away. The screen is black, and the five cards come one after another. The black then fades, and the view comes up on a Viking longship at anchor in the water off Hemskär. The keeper steps from the ship onto the shore.
 
-Play begins where a new game already places them, on the gravel path by the cottage (`js/spara.js`, `home`). The toast that already fires then is the word Hemskär (`js/start.js`, `go`, only when `!g.q && !g.t`). That toast is still a hardcoded Swedish word. Island names stay Swedish in English. The sleep overlay's "Zzz" is hardcoded too. Both are noted in [open-questions.md](../open-questions.md).
+Play begins where a new game already places them, on the gravel path by the cottage (`js/spara.js`, `home`), after the step ashore. The toast is the word Hemskär, the `tr` key `hemToast` (`js/sprak.js`). Island names stay Swedish in English, and the English string is the same word. The sleep overlay's "Zzz" is the `tr` key `sleepZ`, on `#sov` in `index.html` (`data-t="sleepZ"`). Both are recorded as done in [open-questions.md](../open-questions.md), section 5.
 
 A save that has already begun does not play the cards and does not show the step ashore. It enters the game as it does today.
 
