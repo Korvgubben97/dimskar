@@ -72,6 +72,7 @@ const adj=p=>plots.some(q=>q&&owned(q)&&abs(q.x-p.x)+abs(q.y-p.y)==1);
 function spawn(p,n=1){const tot=Object.values(p.c).reduce((a,b)=>a+b,0);let c=0;for(let y=0;y<PH;y++)for(let x=0;x<PW;x++){const o=over.obj.get((p.y*PH+y)*WW+p.x*PW+x);if(o&&NODE[o.t])c++}
   for(let a=0;a<n*8&&n>0;a++){if(c>=tot*1.25*OS*OS*(p.k=='t'?1.3:1))return;const x=p.x*PW+RI(1,PW-2),y=p.y*PH+RI(1,PH-2);if(land[y*WW+x]!=1||over.obj.has(y*WW+x)||STIG.has(y*WW+x))continue;const mx=abs(x-(p.x*PW+MX))<1||abs(y-(p.y*PH+MY))<1;if(mx&&random()<.85)continue;if(P&&M==over&&hypot(P.x/TS-x-.5,P.y/TS-y-.5)<1.6)continue;
     let r=random()*tot,k;for(k in p.c)if((r-=p.c[k])<0)break;put(over,x,y,{t:k,hp:NODE[k].hp,born:time});c++;n--}}
+/* broar mellan mitten av två öar. Byggs inte längre när man köper en ö (spelaren bygger bryggor själv), men testerna använder den */
 function bridge(p){for(const q of plots)if(q&&owned(q)&&abs(q.x-p.x)+abs(q.y-p.y)==1){let x=p.x*PW+MX,y=p.y*PH+MY;const X=q.x*PW+MX,Y=q.y*PH+MY;while(x!=X||y!=Y){x+=sign(X-x);y+=sign(Y-y);if(!over.tile[y*WW+x])over.tile[y*WW+x]=2}}}
 function fixed(){const pl=k=>plots.find(p=>p?.k==k),o=(k,dx,dy,ob,w=1)=>{const p=pl(k),[x,y]=inP(p,dx,dy).map(round);for(let j=0;j<w;j++)for(let i=0;i<w;i++)over.tile[(y+j)*WW+x+i]||=1;return put(over,x,y,ob,w)};
   o('d',6,3,{t:'grotta'},2);o('z',6,3,{t:'fyr'},2);/* runorna står tätt runt kistan, hur stor ön än är */[0,1,2,3].forEach(n=>o('s',7+([4,6,9,11][n]-7)/OS,5+([5,3,3,5][n]-5)/OS,{t:'runa',n}));o('s',7,5,{t:'kista',id:'rk',lock:1});o('k',8,4,{t:'skylt',id:'runor'});o('H',9,5,{t:'skylt',id:'hem'});o('v',4,4,{t:'granit',hp:NODE.granit.hp*3,secret:1});nyaPlatser()}
@@ -99,7 +100,7 @@ function krabbVidFyren(){const Z=plots.find(p=>p?.k=='z');if(Z&&g.fl?.krabba=='s
 function caveSet(){cave.obj.clear();cave.en=[];cave.pr=[];put(cave,10,27,{t:'ut'});put(cave,10,18,{t:'grind',id:1,open:g.fl.g1});put(cave,10,10,{t:'grind',id:2,open:g.fl.g2});[7,9,11,13].forEach((x,n)=>put(cave,x,13,{t:'skal',n,on:!!g.fl.g2||n==1}));
   if(!g.fl.g1)for(const[t,x,y]of[['krabba',5,21],['krabba',15,21],['fladdra',8,20],['fladdra',13,20],['krabba',10,20]])foe(cave,t,x*TS+8,y*TS+8);if(!g.fl.boss&&!g.fl.krabba)foe(cave,'boss',10.5*TS,5*TS);krabbGrotta()}
 const FOE={krabba:{hp:4,sp:24,xp:4,c:[1,3]},dimling:{hp:4,sp:25,xp:5,c:[2,4],fly:1},fladdra:{hp:3,sp:44,xp:4,c:[1,3],fly:1},boss:{hp:46,sp:20,xp:60,c:[60,60]}};
-function foe(m,t,x,y){m.en.push({t,x,y,hp:FOE[t].hp*(m==over&&(t=='dimling'||t=='spindel'||t=='dimvarg')?svar():1),kx:0,ky:0,cd:R(.5,2),a:R(0,6),hit:0,st:'w',b:random()*9})}
+function foe(m,t,x,y){m.en.push({t,x,y,hp:FOE[t].hp*(m==over&&(t=='dimling'||t=='spindel'||t=='dimvarg')?hpSvar():1),kx:0,ky:0,cd:R(.5,2),a:R(0,6),hit:0,st:'w',b:random()*9});const e=m.en.at(-1);e.mx=e.hp}
 /* vägar: grusrutor som spelaren bygger. De ritas på marken, kopplas ihop med grannar
    och med stigen på Hemskär, och man går 30 % fortare på dem (och på stigen) */
 const vagRuta=(x,y)=>{const i=y*WW+x,o=over.obj.get(i);return STIG.has(i)||o?.t=='vag'};

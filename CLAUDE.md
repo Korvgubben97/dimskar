@@ -36,7 +36,9 @@ Dimskär is a cozy 2D pixel-art game: a little Viking lighthouse keeper buys fog
 - Building categories (Cristian, 2026-12-17): the Build menu has tabs, All plus one per category: Production (workbench, forge, smokehouse, rune workshop), Farming and food (planter box, fishing net, beehive), Trade and storage (trading post, storehouse), Home and bonus (woodshed, stonecutter's hut, longhouse, sauna) and Island (jetty, lantern, lookout tower). The categories live in `BKAT` in `js/data.js`; give every new building one.
 
 - Harder gathering (William, 2026-12-16): on top of the halved drops above, trees and stones have a little more health (birch 5, pine 7, troll pine 16, granite 6, iron 10, coal 8, amber 18), and islands grow back every 5 to 8 seconds (it was 3.2 to 5). Troll wood sells for 30.
+- Build your own bridges (William, 2026-12-17): buying an island no longer builds a bridge to it. The player builds jetty tiles across the water (Build, Island tab), and a jetty tile costs 1 wood (it was 3). Bridges in old saves stay. Iron thralls walk only on land and jetties and find their way along them.
 - Days and difficulty (William, 2026-12-17): the game counts days ("Dag 3" under the coins, and a toast each morning). Each new day makes the night enemies, fogkins and the spiders on Trollö, 1% more: more of them at once, quicker to appear, and more health. No cap. Skills, gathering and prices do not scale. Saves from before the counter guess the day from play time.
+- Harder after the win (William, 2026-12-17): once the lighthouse is lit, the health of the night enemies (fogkins, spiders, fog wolves) grows 10% for each new day instead of 1%. How many come and how often still grows 1% a day. Saves that already won start counting from the day they are loaded.
 
 ## Not decided yet: ask, don't assume
 - How William and Cristian split work and review changes (branches, pull requests and so on).

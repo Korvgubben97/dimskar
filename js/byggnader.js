@@ -12,8 +12,22 @@ const allaTralar=()=>[...tralar.values()].flat();
 const mitt=o=>[(o.x+o.w/2)*TS,(o.y+o.w/2)*TS],kvar=o=>over.obj.get(key(o.x,o.y,over))==o;
 /* förråd: förrådshuset och runverkstadens egen lilla plats */
 const lagerMax=o=>o.t=='forrad'?FORRAD[(o.lv||1)-1]:VERKLAGER,lagerN=o=>Object.values(o.inv||{}).reduce((a,b)=>a+b,0),lagerPlats=o=>lagerMax(o)-lagerN(o);
+/* Öarna hänger ihop med bryggor som spelaren bygger själv. En träl går bara på land och bryggor på öar som är dina.
+   Går det inte rakt fram letar den upp en väg ruta för ruta (bredden först) och följer den. */
+const gangbar=i=>i>=0&&i<WW*WH&&over.tile[i]>0&&owned(plots[pIdx(i%WW,floor(i/WW))]),ruta=(x,y)=>floor(y/TS)*WW+floor(x/TS),
+  grannar=j=>{const x=j%WW;return[x>0?j-1:-1,x<WW-1?j+1:-1,j-WW,j+WW]};
+/* vilka rutor som hänger ihop, räknas om när du köper en ö eller bygger en brygga */
+let delNyckel='',delar=null;
+function landDelar(){let n=0;for(const t of over.tile)if(t==2)n++;const k=g.own.length+':'+n;if(k==delNyckel)return delar;delNyckel=k;delar=new Int32Array(WW*WH).fill(-1);let c=0;
+  for(let i=0;i<WW*WH;i++)if(delar[i]<0&&gangbar(i)){const ko=[i];delar[i]=c;while(ko.length)for(const q of grannar(ko.pop()))if(gangbar(q)&&delar[q]<0){delar[q]=c;ko.push(q)}c++}return delar}
+const nasbar=(ax,ay,bx,by)=>{const d=landDelar(),a=d[ruta(ax,ay)];return a>=0&&a==d[ruta(bx,by)]};
+/* går det att gå rakt fram utan att kliva i vattnet? */
+const rakt=(ax,ay,bx,by)=>{const l=hypot(bx-ax,by-ay),n=ceil(l/6);for(let k=1;k<n;k++)if(!gangbar(ruta(ax+(bx-ax)*k/n,ay+(by-ay)*k/n)))return false;return true};
+function tralStig(ax,ay,bx,by){const s=ruta(ax,ay),m=ruta(bx,by);if(!gangbar(m))return null;const fr=new Int32Array(WW*WH).fill(-1);fr[s]=s;const ko=[s];let h=0;
+  while(h<ko.length){const j=ko[h++];if(j==m)break;for(const q of grannar(j))if(gangbar(q)&&fr[q]<0){fr[q]=j;ko.push(q)}}if(fr[m]<0)return null;
+  const v=[];for(let j=m;j!=s;j=fr[j])v.push([(j%WW+.5)*TS,(floor(j/WW)+.5)*TS]);return v.reverse()}
 function lagerFor(t,hem){const p=plotAt(hem.x,hem.y);let b=null,bl=1e9;
-  for(const o of over.obj.values()){if(o.ref||o.t!='forrad'||lagerPlats(o)<=0)continue;const q=plotAt(o.x,o.y);if(!q||!p||max(abs(q.x-p.x),abs(q.y-p.y))>1)continue;const[x,y]=mitt(o),l=hypot(x-t.x,y-t.y);if(l<bl){bl=l;b=o}}
+  for(const o of over.obj.values()){if(o.ref||o.t!='forrad'||lagerPlats(o)<=0)continue;const q=plotAt(o.x,o.y);if(!q||!p||max(abs(q.x-p.x),abs(q.y-p.y))>1||q!=p&&!nasbar(...mitt(hem),...mitt(o)))continue;const[x,y]=mitt(o),l=hypot(x-t.x,y-t.y);if(l<bl){bl=l;b=o}}
   return b||(lagerPlats(hem)>0?hem:null)}
 /* trälarnas värden med Runmästarens kunskaper och små noder */
 const tralFart=()=>TRALFART*(1+V('oljad',[.15,.25,.35])+yBonus('tfart')),tralBar=()=>V('barkorg',[8,10,12],TRALBAR)*(has('runsand')?2:1),
@@ -39,7 +53,11 @@ function tral(t,hem,dt){
   /* vila: står still och laddar batterierna. Evig gnista tar bort vilan */
   if(t.vila>0){if(has('evig'))t.vila=0;else{t.vila-=dt;if(t.vila<=0){t.akt=tralAkt();ton(880,.08,.05,'triangle',1320)}return}}
   if(!has('evig')&&(t.akt-=dt)<=0){t.vila=tralVila();ton(300,.2,.05,'sine',150);return}
-  const ga=(x,y,nara)=>{const dx=x-t.x,dy=y-t.y,l=hypot(dx,dy);if(l<=nara)return true;const s=min(l,tralFart()*dt);t.x+=dx/l*s;t.y+=dy/l*s;t.f=dx<0;t.b+=dt;return false};
+  /* rakt fram om det går, annars längs en stig över land och bryggor. Finns ingen väg står trälen still */
+  const ga=(x,y,nara)=>{let mx=x,my=y,stig=0;
+    if(!rakt(t.x,t.y,x,y)){const m=ruta(x,y);if(t.stigMal!=m||!t.stig){if((t.stigT=(t.stigT||0)-dt)>0)return false;t.stigT=.5;t.stigMal=m;t.stig=tralStig(t.x,t.y,x,y)}
+      if(!t.stig)return false;while(t.stig.length&&hypot(t.stig[0][0]-t.x,t.stig[0][1]-t.y)<2)t.stig.shift();if(t.stig.length){[mx,my]=t.stig[0];stig=1}}else t.stig=null;
+    const dx=mx-t.x,dy=my-t.y,l=hypot(dx,dy);if(!stig&&l<=nara)return true;if(l<.01)return false;const s=min(l,tralFart()*dt);t.x+=dx/l*s;t.y+=dy/l*s;t.f=dx<0;t.b+=dt;return false};
   /* ingen sak att plocka och inget att hugga: gå hem med det den bär */
   /* Järnvakten: slå fiender som kommer nära */
   if(has('tralvakt')){const e=over.en.find(e=>tralFiende(e)&&hypot(e.x-t.x,e.y-t.y)<70);if(e){if(ga(e.x,e.y,12)&&t.cd<=0){t.cd=.8;t.hugg=time;skada(e,2+tralSlag(),t.x,t.y)}return}}
