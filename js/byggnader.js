@@ -6,7 +6,7 @@
    Bikupans honung sparas i o.h (0 till BIHONUNG).
    Trälarna lämnar det de bär i närmaste förrådshus med plats (på samma ö eller en ö bredvid), annars i runverkstaden.
    Det som ligger i ett förråd sparas i o.inv. När allt är fullt står trälarna vid verkstaden och väntar. */
-const TRALFART=34,TRALBAR=6,TRALSLAG=1,TRALAKT=20,TRALVILA=5,BIHONUNG=3,BITID=25,BASTUTID=4,UTKIK=2; /* px/s, hur mycket en träl bär, sekunder mellan slagen, mest honung i en kupa, sekunder per honung, sekunder per hjärta i bastun, hur många öar bort tornet ser */
+const TRALFART=34,TRALBAR=6,TRALSLAG=1,TRALAKT=20,TRALVILA=5,BIHONUNG=3,BITID=40,BASTUTID=4,UTKIK=2; /* px/s, hur mycket en träl bär, sekunder mellan slagen, mest honung i en kupa, sekunder per honung, sekunder per hjärta i bastun, hur många öar bort tornet ser */
 const tralar=new Map(),hugger=new WeakMap();let fulltSagt=-99;   /* hugger: vilken träl som har tagit ett träd eller en sten, så att två inte går till samma (sparas inte) */
 const allaTralar=()=>[...tralar.values()].flat();
 const mitt=o=>[(o.x+o.w/2)*TS,(o.y+o.w/2)*TS],kvar=o=>over.obj.get(key(o.x,o.y,over))==o;

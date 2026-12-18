@@ -1,6 +1,6 @@
 # Quests
 
-The eleven goals, in order. The tracker shows one at a time. Swedish is `QU` in `js/data.js`. English is `EN_DATA.QU` in `js/sprak.js`. The words below are those strings. No new tracker goals. Twelve optional puzzles at the end of this file were accepted by William on 2026-12-17. Their structure is canon. They are not goals. The hint lines are still a proposal.
+The eleven goals, in order. The tracker shows one at a time. Swedish is `QU` in `js/data.js`. English is `EN_DATA.QU` in `js/sprak.js`. The words below are those strings. No new tracker goals. Twelve optional puzzles at the end of this file were accepted by William on 2026-12-17. Their structure is canon. They are not goals. The hint lines are still a proposal. A payoff that would lead on from them is a proposal after the twelve. It is not part of that decision.
 
 On a touch screen, goal 1 replaces its second sentence with "Håll ned Slå." / "Hold Hit." (`js/sprak.js`, `holdTouch`; `js/start.js`).
 
@@ -298,3 +298,100 @@ Sound, where a puzzle has any, is `ton()` in code. Not a recorded voice.
 | Tre skal över grottan. Ett sitter felvänt. | Three shells above the cave. One sits turned the wrong way. |
 
 **What the developer would need.** New shells at the cave mouth on Nypö, outside `caveSet`. Not type `skal`. Those four already toggle. "Undersök" / "Inspect" on the turned one only. Coins once. Do not call `gates()`. A flag on `g.fl`.
+
+## PROPOSAL: what the twelve puzzles lead to
+
+**Proposal only.** Not canon. William decides. The twelve structures above stay as he accepted them on 2026-12-17, including their loot. This section adds a reason to finish them. It does not replace that loot. The lines are in [dialogue/puzzle-payoff.md](dialogue/puzzle-payoff.md). The decisions are in [open-questions.md](open-questions.md), section 17.
+
+### The mix
+
+Each solved puzzle still pays what it already pays. It also pays one carved token, an öbit. Two puzzles also leave a small perk. The perks stay small.
+
+| Puzzle | Island | Loot already decided | Token, cut from that island | Perk, if this proposal is taken |
+| --- | --- | --- | --- | --- |
+| 1 | Glitterbyxan | 1 amber | A warm amber chip. Not a piece of the lens. | None. The amber is enough. |
+| 2 | Gruvliga skäret | 4 iron ore | A pale iron chip from the east seam. No carrier's name. | None. No faster mining. |
+| 3 | Hemskär | 20 skärv | A twist of reed from the bucket lashing. | None. |
+| 4 | Klurskär | 15 skärv | A smooth birch bit with no shape cut in it. | The empty cups are visible here. |
+| 5 | Sandlådan | 1 glass | A round grain of sand. | That grain is the crab's gift, once, on the morning of the spiral. Not a gift every day. |
+| 6 | Kvackholmen | 15 skärv | A short reed stem. | They still startle. They come back sooner. |
+| 7 | Sylttoppen | 8 lingon | A twig of heather wood. He did not plant it. | The flock is unchanged. |
+| 8 | Trollö | 10 skärv | A pine chip from a troll-pine, not from the sleeper's back. | The troll's origin stays untold. |
+| 9 | Skvallerskär | 8 skärv | The shell that was stopping the stone, drilled so it can sit in a cup. | No new whisper is required. No raiser is named. |
+| 10 | Skrothögen | 20 skärv and 2 coal | A disk of bell metal, with no clapper and no boat name. | The bells still ring. |
+| 11 | Varärjag | 10 skärv | A grey pebble. Not his lantern, not a page, not a bone. | The veil stays. The lantern stays dark. |
+| 12 | Nypö | 10 skärv | A small shore shell. Not a brazier and not the Old Crab. | The shore crabs stay ordinary. |
+
+Puzzle 3 and puzzle 10 are both near Skrothögen. Puzzle 3's token is the reed from Hemskär, so Skrothögen's own token is the bell metal. One puzzle, one token.
+
+### What to call a token
+
+Three names for the whole set. Each token would still be made of its island's material, so the twelve do not look alike. That difference is the recommendation: amber, iron, reed, birch, sand, reed again only as a thinner stem, heather wood, pine, shell, bell metal, grey pebble, shore shell. Reed appears twice, Hemskär's twisted and Kvackholmen's straight. They are not the same object.
+
+| Name | Swedish | English | Note |
+| --- | --- | --- | --- |
+| Recommended | Öbit | Isle bit | A piece of the island. It is not the coin. A skärv stays a coin. |
+| Alternative | Skärspån | Skerry shaving | A shaving. "Spån" is a wood word, and iron and shell are not wood. |
+| Alternative | Holmbit | Holm bit | A piece of a holme. Close to Öbit, a little more geographic. |
+
+**Recommendation.** Öbit / Isle bit, and yes, each one looks like its island. They are not a stack of identical coins.
+
+### Where they sit
+
+The blank fifth stone on Klurskär stays blank. It is not a rune stone. It must not become type `runa`, and a press on it must not enter `g.fl.rs`. Puzzle 4 still pays its 15 skärv from the hollow under the stone. That hollow is the coin cache. It is not the token ring.
+
+Twelve cups are cut in the turf in a ring around the stone, a step out from it, clear of the four rune stones and the chest. The tokens sit in the cups. The face of the fifth stone never gains a shape. The cups are not rune stones.
+
+If William would rather have them in the stone, the safe version is round dimples in the side, under the blank face. The face stays unmarked. Holes in the face would read as a new rune puzzle. That version is not recommended.
+
+### How the keeper learns
+
+The cups are there as soon as Klurskär can be walked, empty. Inspecting an empty cup gives the empty-cup thought, once. That is the early hint. It does not depend on Skvallerskär.
+
+The first token, from whichever puzzle is solved first, plays the other thought, once. It names Klurskär. If that first puzzle is the blank stone itself, the keeper is already standing there, and the thought still fits.
+
+A whisper on Skvallerskär is a spare, not the path. It is only worth adding if the hearing proposal in section 14 is accepted. The line does not name who raised the stones and does not repeat the rune order. The recommendation is to leave the whispers as they are and let the cups and the first token do the teaching.
+
+### Milestones
+
+Two small beats, then the finale. Not all-or-nothing, and not a fourth reward piled on the ending.
+
+**4 tokens.** The seated bits give one soft tick (`ton()`). The stone stays blank. The thought plays once. No loot.
+
+**8 tokens.** The filled cups warm. The light is in the bits, not in the face of the stone. The rune-light on the four stones is a different drawing and must not be reused here. The thought plays once. 10 skärv, once.
+
+**12 tokens.** The whole-ring thought plays once. Then the finale. The 12th beat is not a separate purse on top of the finale's own gift.
+
+### Finale
+
+Three endings. Only one would be built. All three leave the stone blank, name no builder, name no raiser of the Skvallerskär stones, do not bring the chief, do not bring the old keeper back, and do not date anything before the hundred years. The fog stays the sea's breath. The veil on Varärjag stays.
+
+**1. The shelf.** Recommended. When the twelfth bit sits, the water beside Klurskär draws back once and leaves a shelf of stone in the sea to the east. That cell of the map is already sea (`ISL`, east of key `s`). The shelf is a few walkable tiles, the same kind of extra ground as the jetty on Hemskär. It is not a fourteenth island. It is not added to `ISL` or `DEF`. It is not Vilseskär and not Kråkskär. Those names stay in the plan only, unless William later chooses one in section 4. The shelf stays. There is no tide cycle in the game, and this proposal does not add one. "Drew back once" is the story of that morning. Standing on the shelf plays the shelf thought. The gift is the place. No chest and no relic.
+
+**2. The bowl.** The ground beside the stone, not its face, opens a small bowl the archipelago kept. Inside: warmth and a mix, 1 amber and 15 skärv, and no letter. The bowl thought plays once. The stone does not open. This is the "something kept" ending without a door in the blank face.
+
+**3. The evening.** On the next copper hour (`g.day` from about 0.5 to 0.72, the tint already drawn in `js/ritning.js`), the twelve bits shine, each in its own colour, for that one hour, once. Sleep sets `g.day` to 0.05, so sleeping skips the hour. The keeper has to be awake for it. The evening thought plays when it begins. Varärjag's pebble shines low and grey. It does not claim the light reaches that island. The lighthouse is not repaired by this, and a dark tower stays dark. No new ground.
+
+**Recommendation.** The shelf. The puzzles lead to a place you can walk to. It does not change the count of 13 islands in the win text, and it does not spend the unused names.
+
+### Bringing them, and the counter
+
+The bits are not items in the bag. They have no sell price, and they cannot be dropped in the sea. A solved puzzle sets a flag. Inspecting the cups seats every flag that is set and not yet seated. The keeper "brought" them by solving the puzzle and walking to Klurskär.
+
+One list on `g.fl` is enough, twelve ids, absence meaning none. The count is how many distinct ids are seated, not a number that can be raised twice. Do not rename the save key `dimskar-2`. Old saves with no list have zero bits. The twelve puzzle flags already decided stay the record of the solve. The list is only the seating.
+
+### What the developer would need
+
+Already in the game, and enough for most of this: "Undersök" / "Inspect", toasts (`msg`), `g.fl`, `ton()`, the copper tint, the twelve puzzle flags, and duck distances `SKRAMS` (70) and `LUGN` (150) in `js/djur.js`.
+
+New, if the proposal is taken:
+
+- A ring of cups around the fifth stone, not type `runa`, not overlapping the four stones or the chest. The stone's own inspect stays puzzle 4.
+- Twelve small drawings, one per material, shown only in a filled cup.
+- The list on `g.fl`, the two milestone flags, and the finale flag.
+- The duck perk: after puzzle 6, keep the startle and shorten the distance before they swim back. Do not delete the flee. The atlas says they fear feet.
+- The shelf, only for finale 1: extra walkable tiles in the sea east of Klurskär, drawn when twelve bits are seated, not a new island key.
+- The bowl, only for finale 2: one object beside the stone.
+- The evening glow, only for finale 3: a tint on the filled cups during one copper hour.
+
+The lookout tower shows ore, amber and chests. It does not need to show bits or cups.

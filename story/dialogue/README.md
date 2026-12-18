@@ -10,4 +10,6 @@ The opening cards for a new game are in [intro.md](intro.md). William approved t
 
 [skvallerskar.md](skvallerskar.md) holds the whispers for the ring of hollow stones on Skvallerskär. That the ring stands there, that only the wind speaks through it, and that nobody knows who raised the stones, is canon (William, 2026-12-17). The same day he decided one spoken echo of the crab choice, once, for the branch the keeper chose. Those two sentences are proposed wording. The other lines are proposals. No person speaks them. The wind does. The fog does not.
 
+[puzzle-payoff.md](puzzle-payoff.md) holds proposed thoughts for a payoff on the twelve puzzles. Nothing in that file is canon. The blank stone on Klurskär stays blank. The system is in [quests.md](../quests.md).
+
 [old-crab.md](old-crab.md) holds the lines for the end of the fight with the Old Crab. William decided them on 2026-12-17. The crab does not speak. The keeper chooses Spare or Slay, and the two thoughts come after that choice, in both branches. The file also holds the claw marks in the brazier room. There is no written inscription. The sentences for the thoughts and the claw marks are proposed wording. The spared crab at the foot of the tower on Fyrskär, once the lighthouse is lit, is the visible reminder. The inspect line there is proposed wording. The spoken echo is the whisper on Skvallerskär.
