@@ -30,6 +30,8 @@ The secret chest under the granite boulder on that island holds his belongings. 
 
 Sylttoppen was where he picked lingonberries every autumn. A forgotten jar of lingonberry jam sits on a flat stone there, with his mark on the lid, once the island can be walked. What the mark depicts is open. The capercaillie that waits by the jar is below. The full place is in [world.md](world.md), under **Sylttoppen**.
 
+**PROPOSED, 2026-12-29.** The mark is a little lighthouse, on the cloth knot. The same mark is cut at the bottom of notches by the cottage door on Hemskär, one notch for every night. The keeper's sign stays untouched. The lines are in [dialogue/clues.md](dialogue/clues.md). PR #40 also touches the jar sentence above.
+
 The keeper's sign can be read as a board left on his island. The words do not say that, and the words stay as they are.
 
 ## The chief
@@ -39,6 +41,8 @@ The keeper's sign can be read as a board left on his island. The words do not sa
 He is absent. He has no sprite. He is not in the cottage, on the longship, or at the lighthouse, and he stands on no island. Decided by William on 2026-12-17: he never appears. He stays off screen permanently. No portrait, no landing, and no message when the light is lit. Card 4 is the whole of him.
 
 He is not the skill called Jarl (`js/data.js`, `SK` and `KOMBO`). Jarl is a power, not a person in the archipelago.
+
+**PROPOSED, 2026-12-29.** After the light, the new keeper writes a logbook page that answers what happened to the lens. Spare and Slay use different words. The chief still never appears. The pages are in [dialogue/ending.md](dialogue/ending.md).
 
 ## The longship
 
@@ -81,11 +85,23 @@ The game has not caught up. The fight still ends on "Gammelkrabban är besegrad!
 
 The small crabs on the shore and in the lower room are separate creatures. They have no name.
 
+**PROPOSED, 2026-12-29.** After the choice, the brazier room can be inspected again. The thoughts say the shells are older than the empty tower, and that their light was not enough. On Slay, the empty stone at the foot of the tower is one small picture. The lines are in [dialogue/clues.md](dialogue/clues.md). The crab still never speaks.
+
 ## Fogkins
 
 Dimlingar / fogkins. No single names. Small, pale, dark-eyed, and they come at night out of doors while the Great Lighthouse is dark (`js/pixelkonst.js`, `js/simulering.js`). They come toward the keeper. Lanterns drive them off. Dawn unravels them. When the lighthouse shines they are gone, and the game says they no longer dare to come.
 
 **New canon (William, 2026-12-17).** They are scraps of fog that come alive in the dark. Dimskär is where the sea breathes that fog out, and the lighthouse is what has always pushed it back. They are not a people, and they did not steal the lens. Many more of them come on Varärjag at night than on any other island, because the fog lies thickest there, both before the lighthouse is lit and after it. After the light, Varärjag is the one island where they still come. That is a second exception. Everywhere else, they stop when the lighthouse shines. The wake lines are not rewritten.
+
+## Fog wolves
+
+Dimvarg / fog wolf. In the game (`js/dimvarg.js`). They hunt at night once four islands are owned, counting Hemskär. The first howl says something bigger hunts tonight. They shy from lanterns and fade at dawn. They still hunt after the lighthouse is lit.
+
+**PROPOSED, William.** The fog that the light drives off has to go somewhere, and the wolves come with it. They also hunt between the sweeps. The thought is in [dialogue/clues.md](dialogue/clues.md).
+
+## Danish raiders
+
+**PROPOSED.** Not in `js/` on `main`. Sailors, not monsters. They come after the light, for the lens, because the lit tower can be seen far out at sea. They never land on Hemskär, Fyrskär or Varärjag. Beaten men flee to their ships. The fifth camp is led by their captain, skepparen. The lines are in [dialogue/raiders.md](dialogue/raiders.md). Endless landings are still a possible design change.
 
 ## Ducks
 
@@ -134,6 +150,8 @@ Spiders on Trollö, by day and by night, with more of them after dark (`js/troll
 Järnträl / iron thrall. Machines in the shape of a Viking, built of steel and rusty copper: horned helmet, braided beard, glowing blue eyes, runes (`js/pixelkonst.js`, the `tral` sprite). They are not people.
 
 A rune workshop wakes them. One works at the first level of the workshop, two at the second, three at the third. They chop trees and stone on that island and carry the load home (`js/data.js`, `runverk`; `js/byggnader.js`). The player is told: "Väcker en järnträl som hugger träd och sten på ön och bär hem det åt dig." / "Wakes an iron thrall that chops trees and stone on the island and carries it home for you." When one delivers, the pop is "Järnträlen bar hem …" / "The iron thrall brought home …" (`js/sprak.js`). They are not saved. They wake again beside their workshop each time the game starts.
+
+**PROPOSED, 2026-12-29.** Where they come from stays unsaid. One inspect line says the runes on them are older than the workshop. The line is in [dialogue/clues.md](dialogue/clues.md). An alternative is in [open-questions.md](open-questions.md). PR #40 updates the storehouse wording in this paragraph. This proposal does not depend on that cleanup.
 
 ## The wind on Skvallerskär
 

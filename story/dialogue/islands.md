@@ -1,67 +1,124 @@
 # Islands
 
-Island lines, Swedish and English side by side. A line should stay within about two short lines on screen. The game does not read this file. A line here reaches the player only after it is also written into the game.
+Island lines, Swedish and English side by side. About two short lines on screen. The game does not read this file.
 
-## Varärjag
+This file holds first-arrival thoughts and, where it fits, one line after the light. The old keeper's trail find on each island is in [keeper-trail.md](keeper-trail.md), and is not repeated here. Puzzle carvings are in [carvings.md](carvings.md). Existing game lines stay unless a note says they clash.
 
-The first step onto Varärjag is canon, decided by William on 2026-12-17. In the game since 2026-12-17 (`js/sprak.js`, `varTanke`), with the proposed wording below.
+Island names stay Swedish. Arrival thoughts are toasts, once. After-light lines are toasts, once, the first time the keeper is on that island after the light.
 
-The keeper does not speak it aloud. It is the hero's thought, shown as a toast the first time they step onto Varärjag. It plays once, in the language already chosen on the start screen. It is not the buy toast "[name] stiger ur dimman" / "[name] rises from the fog". The island name Varärjag stays Swedish in both languages, and it is not in the thought. The Swedish question is the one the island is named for.
+**PROPOSED.** William can veto.
 
-The two sentences together are about two short lines on screen.
+## Glitterbyxan
 
-**Proposed wording.** That the toast plays, once, on the first step, is canon. These sentences are a proposal, not a lock from William on the commas. The English is the proposer's translation of the same thought.
+| When | Swedish | English |
+| --- | --- | --- |
+| Arrival | Sanden är blek. Något i den har hållit kvar dagen. | The sand is pale. Something in it has kept the day. |
+| After the light | Kvällen blir kopparfärgad än. Sömmen kan glimma. | Evening still turns copper. The seam can still glint. |
 
-| Swedish | English |
-| --- | --- |
-| Dimman ligger tätare här. Var är jag? | The fog lies thicker here. Where am I? |
+## Gruvliga skäret
 
-The fog on the island is canon, in [world.md](../world.md), under **Varärjag, where the fog lies thickest**. Varärjag is where the fog lies thickest in all of Dimskär. A thin veil stays after the Great Lighthouse is lit, the one place the light never quite reaches, where the old keeper sits. That is an exception to the waking of Dimskär. The wake lines are not rewritten. Those facts are not extra toasts.
-
-The old keeper does not say this. His inspect line stays in [old-keeper.md](old-keeper.md). His lantern stays unlit. Decided by William on 2026-12-17: the veil never lifts, and no quest lights the lantern. At night, many more fogkins come here than on any other island, before the lighthouse is lit and after it. After the light, this is the one island where they still come. That is canon in [world.md](../world.md). It is not another toast.
+| When | Swedish | English |
+| --- | --- | --- |
+| Arrival | Här är tyst. Hammarna har slutat för länge sedan. | It is quiet here. The hammers stopped long ago. |
+| After the light | Stenbrottet vaknar inte av sig självt. | The quarry does not wake by itself. |
 
 ## Sylttoppen
 
-New canon, decided by William on 2026-12-17. In the game since 2026-12-17 (`js/sylttoppen.js`, lines in `js/sprak.js`). The beats below are canon. The sentences are a proposal, not a lock from William on the commas. The full telling is in [world.md](../world.md), under **Sylttoppen**. Island names stay Swedish in both languages.
-
-The jar and the old capercaillie are there once Sylttoppen is bought and can be walked. The prompt on the jar, and the prompt on the bird, is "Undersök" / "Inspect". The keeper does not speak these lines aloud. The jar line and the bird's line are toasts, the same kind as the old keeper's inspect. The bird does not speak.
-
-### The jar
-
-A forgotten jar of lingonberry jam on a flat stone. The lid has the keeper's mark. What the mark looks like is open, in [open-questions.md](../open-questions.md).
-
-**Proposed wording.** That the jar is there, and that inspecting it shows a line, is canon.
+Existing jar, bird, fly-away and flock lines stay. Proposed jar change, only if the old-keeper mark is accepted:
 
 | Swedish | English |
 | --- | --- |
-| En burk lingonsylt med fyrvaktarens märke. Han hann aldrig hämta den. | A jar of lingonberry jam with the keeper's mark. He never came back for it. |
+| En burk lingonsylt med den gamle fyrvaktarens märke. Han hann aldrig hämta den. | A jar of lingonberry jam with the old keeper's mark. He never came back for it. |
 
-### The old capercaillie
+| When | Swedish | English |
+| --- | --- | --- |
+| Arrival | Lingon mellan stenarna. Någon plockade här varje höst. | Lingonberries among the stones. Someone picked here every autumn. |
+| After the light | Ljuset hämtar inte burken. Den står kvar. | The light does not fetch the jar. It stays. |
 
-Tjädern / the capercaillie. No personal name. A big black bird with a red brow, as red as the lingonberries. It struts among the bushes and stays close to the jar. It steps aside when the keeper comes close. It does not flee, and it does not speak.
+## Klurskär
 
-**Proposed wording.** That inspecting it shows the hero's thought is canon.
+Existing lock and rune toasts stay.
 
-| Swedish | English |
-| --- | --- |
-| Tjädern vaktar burken. Den kanske väntar på någon. | The capercaillie guards the jar. Perhaps it's waiting for someone. |
+| When | Swedish | English |
+| --- | --- | --- |
+| Arrival | Fyra stenar runt en kista. Svaret står nog någon annanstans. | Four stones around a chest. The answer is probably somewhere else. |
+| After the light | Kistan står som du lämnade den. Stenarna tiger. | The chest stands as you left it. The stones are silent. |
 
-### When it flies away
+## Nypö
 
-Decided by William on 2026-12-17. One hit, and the old bird flies away. It does not fight back. It drops nothing. It does not return. The jar stays on the stone.
+| When | Swedish | English |
+| --- | --- | --- |
+| Arrival | Grottan gapar i berget. Små krabbor går på stranden. | The cave opens in the rock. Small crabs walk the shore. |
+| After the light | Grottan är fortfarande en grotta. Stranden är tystare. | The cave is still a cave. The shore is quieter. |
 
-**Proposed wording.** The fly-away is canon. This thought is a proposal for that moment.
+## Trollö
 
-| Swedish | English |
-| --- | --- |
-| Tjädern flyger bort. Burken står ensam nu. | The capercaillie flies away. The jar stands alone now. |
+Origin stays open. Existing sign and troll lines stay.
 
-### When the flock arrives
+| When | Swedish | English |
+| --- | --- | --- |
+| Arrival | Skogen är tät. Något stort sover under mossan. | The forest is thick. Something large sleeps under the moss. |
+| After the light | Ljuset väcker inte stenen. Skogen sover som förut. | The light does not wake the stone. The forest sleeps as before. |
 
-Decided by William on 2026-12-17. After a random 1 to 5 in-game days, six hostile capercaillies settle on Sylttoppen. They attack the keeper on that island. They gather around the jar. They can be defeated, and they return the next day. The six are not the old bird.
+## Hemskär
 
-**Proposed wording.** That a line plays once, when the keeper first finds them, is the proposal's moment. Two ways were named, and neither is locked: the first time the keeper is on Sylttoppen after the flock has settled, or a morning toast. The recommendation is the first visit, in [open-questions.md](../open-questions.md).
+The keeper's sign stays.
 
-| Swedish | English |
-| --- | --- |
-| Tjädrarna har kommit. De glömmer inte. | The capercaillies have come. They don't forget. |
+| When | Swedish | English |
+| --- | --- | --- |
+| Arrival | Stugan står tom. Sängen är ändå en säng. | The cottage stands empty. The bed is still a bed. |
+| After the light | Stugan är fortfarande där du sover. | The cottage is still where you sleep. |
+
+## Sandlådan
+
+| When | Swedish | English |
+| --- | --- | --- |
+| Arrival | Sanden ger efter. Små krabbor övar sig i den. | The sand gives way. Small crabs practise in it. |
+| After the light | Krabborna stannar. Sanden syns bara bättre. | The crabs stay. The sand is only easier to see. |
+
+## Skvallerskär
+
+The weathered sign stays. Only the wind speaks.
+
+| When | Swedish | English |
+| --- | --- | --- |
+| Arrival | Vinden kommer över öppet vatten. Något viskar i den. | The wind comes over open water. Something whispers in it. |
+| After the light | Vinden slutar inte. Dimman talar fortfarande inte. | The wind does not stop. The fog still does not speak. |
+
+## Varärjag
+
+Keep the first-step thought and the old keeper's inspect line.
+
+| When | Swedish | English |
+| --- | --- | --- |
+| Arrival | Dimman ligger tätare här. Var är jag? | The fog lies thicker here. Where am I? |
+| After the light | Slöjan ligger kvar. Hans lykta är fortfarande släckt. | The veil remains. His lantern is still unlit. |
+
+## Kvackholmen
+
+Ducks stay silent. The only road from Hemskär to Fyrskär crosses here.
+
+| When | Swedish | English |
+| --- | --- | --- |
+| Arrival | Vass och ankor. De springer när jag går nära. | Reeds and ducks. They run when I walk close. |
+| After the light | De flyr fortfarande mina fötter. Dimman skrämde dem aldrig. | They still flee my feet. The fog never frightened them. |
+
+## Skrothögen
+
+| When | Swedish | English |
+| --- | --- | --- |
+| Arrival | Revben av vrak. Inga namn på träet. | Ribs of wrecks. No names on the wood. |
+| After the light | De mörka åren är över. Revbenen är bara revben. | The dark years are over. The ribs are only ribs. |
+
+## Fyrskär
+
+| When | Swedish | English |
+| --- | --- | --- |
+| Arrival, light still dark | Tornet står mörkt. Sockeln är sprucken. | The tower stands dark. The base is cracked. |
+| After the light | Fyren lyser. Dimman viker, men inte överallt. | The lighthouse shines. The fog gives way, but not everywhere. |
+
+`fyrLit` today says the fogkins no longer dare to come here. That clashes with Varärjag. The proposed replacement is the after-light line above, and the win text in [ending.md](ending.md).
+
+## What the developer would need
+
+One arrival flag and one after-light flag per island on `g.fl`. Absence means not shown. Do not rename `dimskar-2`. Trail objects are listed in [keeper-trail.md](keeper-trail.md).

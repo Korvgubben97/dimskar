@@ -507,6 +507,8 @@ Key `a`. South of Hemskär, north of Fyrskär, between them. Bright green (`#86b
 
 A stone duck sits at the edge of the reeds. It does not hatch and it does not quack. It is puzzle 6. Neighbours: Hemskär north, Fyrskär south, Varärjag west, Skrothögen east. The only road from home to the tower passes this quacking. After the light they still flee the keeper. No toast is added for them when the tower is lit.
 
+**William, updated brief.** Kvackholmen is the only way from home to the lighthouse. The old keeper's daily walk to the light went across this island. That walk is a proposed trail piece in [dialogue/keeper-trail.md](dialogue/keeper-trail.md). The ducks still have no lines.
+
 ### Skrothögen
 
 Key `m`. Dusty mauve ground (`#a39096`, `#b3a1a4`, `#8f7d85`). Iron ore, coal and granite. Kvackholmen is to the west. Sandlådan is to the north. South and east are sea.
@@ -522,3 +524,31 @@ Already decided. The south edge. Only Kvackholmen to the north. The Great Lighth
 ### What the developer draws
 
 The new places are the seam on Glitterbyxan, the east face on Gruvliga skäret, the blank stone on Klurskär, the three shells above the cave on Nypö, the back of the sign on Trollö, the lashing on the well and on one rib, the tipped box on Sandlådan, the shell in the ring on Skvallerskär, the scratch on Varärjag, the stone duck on Kvackholmen, and the three bells on Skrothögen. How each one is solved, what it pays, and which of today's mechanics it uses, are in [quests.md](quests.md). The hint sentences there are a proposal. Do not rename `dimskar-2`. A new field on `g.fl` is enough for each puzzle. Absence means not solved.
+
+## PROPOSED canon (writer, 2026-12-29, under William's delegation)
+
+Not locked. William can veto. Until he accepts a point, the locked sentences above still stand. This section does not silently rewrite them. The clashes are also in [open-questions.md](open-questions.md).
+
+**The ending may get new lines.** This overrides the 2026-12-17 decision that there is no epilogue and that the win text stays. The sequence is in [quests.md](quests.md) and [dialogue/ending.md](dialogue/ending.md). The chief still never appears. The old keeper's lantern stays unlit. The beam slides past the veil on Varärjag. "Ljuset når även Varärjag." / "The light reaches Varärjag too." is still not used.
+
+**Hemskär trace.** The keeper's sign stays untouched. Notches by the cottage door, one for every night, with a little carved lighthouse at the bottom. The same mark is on the jar at Sylttoppen, drawn on the cloth knot. The jar line then says the old keeper's mark.
+
+**Fog wolves.** They are in the game and were not in this bible. William's reason: the fog that the light drives off has to go somewhere, and the wolves come with it. They also hunt in the dark between the beam's sweeps. They still hunt after the light.
+
+**Win text.** The current win text says the fogkins are gone. That contradicts Varärjag, and fog wolves still hunt. A corrected text is proposed in [dialogue/ending.md](dialogue/ending.md). `fyrLit` has the same clash.
+
+**No part two.** There is no second light, no voyage and no new islands. The story closes on these thirteen islands. After the raiders sail home, the beam passes over the woken islands and the keeper is at home in the cottage.
+
+**The old keeper's trail.** One small find on each island. Proposed in [dialogue/keeper-trail.md](dialogue/keeper-trail.md). He stays unnamed. He died on Varärjag before the theft. He never met the crab. His lantern is never lit.
+
+**Raiders.** After the light, Danish raiders come for the lens. Proposed story in [dialogue/raiders.md](dialogue/raiders.md). The trial mechanics are recorded there. They are not in `js/` on `main`.
+
+**Puzzle carvings.** Two carvings on other islands replace the old direct hints. Proposed in [dialogue/carvings.md](dialogue/carvings.md). The twelve puzzles are not in `js/` on `main`.
+
+**Iron thralls.** Origin unsaid. One line may say the runes are older than the workshop.
+
+**Island lines.** Arrival thoughts and after-light lines are in [dialogue/islands.md](dialogue/islands.md). They do not decide Trollö's origin.
+
+**Logbook page.** The page in the Varärjag chest is already canon as a find. It is still not in the game. When it is added, it is a page panel, not a 2.4 s toast.
+
+**Clue trail, braziers after the choice, Klurskär cloth, Slay's empty stone.** Proposed in [dialogue/clues.md](dialogue/clues.md). The crab still never speaks. The reason still lands after the choice.

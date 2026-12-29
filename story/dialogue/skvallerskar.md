@@ -55,6 +55,12 @@ The Varärjag line is not "Ljuset når även Varärjag." / "The light reaches Va
 
 The Nypö line is a hint toward the cave. It is not one of the three clues. It does not say that the beam gave no rest, that the shell braziers failed, or that the crab grew lonely. "Den ville bara ha lite ljus." / "It only wanted a little light." is not used.
 
+**PROPOSED, 2026-12-29.** One further whisper, while the lens is still missing, if this hearing is taken. It does not name who burned the shells. It is in [clues.md](clues.md).
+
+| Swedish | English |
+| --- | --- |
+| Någon viskar om skal som brunnit. Inte om vem som bar dem. | Someone whispers about shells that burned. Not about who carried them. |
+
 ## The spoken echo of the crab
 
 **Decided by William on 2026-12-17.** One whisper, once, for the branch the keeper chose. Spare is not praised. Slay is not scolded. Neither line says the crab sits at the tower. That picture stays on Fyrskär, and only after the light, and only on Spare. The tower crab is the visible reminder. These lines are the spoken one. There is no epilogue, and the win text does not change.

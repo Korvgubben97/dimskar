@@ -6,6 +6,8 @@ Later the same day he closed most of what this file still had open. Only Slay pa
 
 Later the same day he accepted the atlas. The themes, the five eras and all twelve puzzles are decided, in section 15. Canon lives in [world.md](world.md), under **The archipelago**, and the puzzle structure lives in [quests.md](quests.md). Trollö's origin was not part of that decision. It stays in section 4.
 
+**Updated brief.** Section 18 now holds the one-story pass: keeper trail, raiders, carvings, and no part two. Still open: Trollö's origin, endless landings versus a last camp, Vilseskär and Kråkskär, and the other items already listed below.
+
 Still open: the hint on the keeper's sign (section 3; William skipped it, so it stays as it was), the small lore in section 4, including where the troll came from, and the developer inconsistencies in section 5 and section 11. The coins and the kill bonuses are no longer part of section 11. They are decided in 2c. On Sylttoppen, still open: whether the jar can be taken, what the keeper's mark looks like, and whether the flock's line is a first-visit toast or a morning toast (section 13). The day count is decided, in 13g: the counter is `g.dag`, and the capercaillie countdown and the flock's return use it. On Skvallerskär, still open (section 14): how a whisper is heard, whether a wind direction picks the line, and whether one whisper plays once after the light, with no loot. The recommendation is still to inspect in the ring, once per `g.dag`, with no wind compass. Who raised the stones, the fog at night, and the crab echo are decided. Proposed wording is still not locked: the logbook page, the claw marks, the two thoughts, the first step onto Varärjag, the inspect line for the crab at the tower, the four Sylttoppen lines, the two crab whispers, the other Skvallerskär lines, and the twelve puzzle hints. The ring, the stones' secret, the wind as the only voice, the fact of the two echoes, the island themes, the deep history and the puzzle structures are canon. The hint sentences are not. A payoff for the twelve puzzles is a proposal in section 17. It is not canon.
 
 Each question has options and a recommendation. This branch does not change the game.
@@ -188,13 +190,13 @@ The sign says "Någon har ristat i träet" / "Someone has carved into the wood."
 
 ### Where did the troll come from?
 
-The troll sleeps on Trollö. Moss, lichen and a small pine grow on it (`js/pixelkonst.js`). No line says how it got there.
+The troll sleeps on Trollö. Moss, lichen and a small pine grow on it (`js/pixelkonst.js`). No line says how it got there. **Still open, 2026-12-29.** The island lines in [dialogue/islands.md](dialogue/islands.md) are mood only. They do not choose an origin.
 
 1. Leave the origin untold. The age is already in the picture.
 2. It lay down on Trollö long ago, and the pines grew over it. Still no journey and no name.
 3. Give it a home it walked away from, or a reason it sleeps.
 
-**Recommendation.** Option 1. Option 2 is safe if a line is wanted later, because it only says what the moss already shows. Option 3 needs a decision of its own.
+**Recommendation.** Option 1. Option 2 is safe if a line is wanted later, because it only says what the moss already shows. Option 3 needs a decision of its own. The arrival thought proposed on 2026-12-29 follows option 1.
 
 ### What is a skärv?
 
@@ -916,3 +918,56 @@ Giving the shelf the name Vilseskär or Kråkskär would decide section 4. Do no
 3. **One stack, `öbit`, from 1 to 12.** They look the same in the bag.
 
 **Recommendation.** Option 1. The different look is on the ground at Klurskär. Option 3 throws away (b).
+
+## 18. Updated brief: one story, no part two
+
+Proposal only, except where a line is already canon. William can veto. The earlier "A light answers" hook is withdrawn. There is no second light, no voyage and no new islands.
+
+Write-up: [dialogue/ending.md](dialogue/ending.md), [dialogue/keeper-trail.md](dialogue/keeper-trail.md), [dialogue/raiders.md](dialogue/raiders.md), [dialogue/carvings.md](dialogue/carvings.md), [dialogue/islands.md](dialogue/islands.md).
+
+### Answered here, as proposals
+
+- One story across the thirteen islands. The old keeper's trail ties them together. It ends on Varärjag. The veil stays. He is no longer forgotten.
+- Fog wolves: the fog the light drives off has to go somewhere, and the wolves come with it. They also hunt between the sweeps.
+- Two endings. The light answers what happened to the lens. Sending the raiders home answers who looks after the light now.
+- Closing image: the beam over the woken islands, and the keeper at home in the cottage.
+- Puzzle hints become two carvings on other islands.
+- Kvackholmen is the only way from home to the lighthouse. His daily walk went there.
+- Jar mark, logbook page panel, and the chief answered by the keeper's page, from the earlier pass, still proposed.
+
+### Still open
+
+- Trollö's origin. Section 4. The trail line decides nothing about it.
+- Endless raider landings, or a fifth camp that is the last. The trial uses a last camp so the story can close. Endless landings remain a possible design change.
+- Vilseskär and Kråkskär. Section 4. Unused. Not a part two.
+- The keeper's sign hint. Section 3.
+- Whether the jar can be taken. Section 13a.
+- Skvallerskär hearing. Section 14.
+- Puzzle payoff. Section 17.
+- How many hollow stones stand on Skvallerskär. Canon says not four. The carving draft said five.
+
+### Contradictions flagged
+
+1. **Win text and `fyrLit`.** They say the fogkins are gone. Fogkins still come on Varärjag. Fog wolves still hunt after the light.
+2. **Win text and the veil.** The light is said to be seen on every island. The veil never lifts. The beam slides past it. "Ljuset når även Varärjag." is still unused.
+3. **Braziers.** One brazier is already lit, and all four burn after the second gate. Thoughts do not call them cold.
+4. **No-epilogue decision.** New ending lines contradict 2026-12-17. Flagged.
+5. **Jar mark versus sprite.** The line says a mark. The sprite is a tied cloth.
+6. **Goal 11 never completes.**
+7. **Logbook page** is canon and not in the game.
+8. **Puzzles and raiders are not in `js/` on `main`.** William's brief says the puzzles and the raider trial are built. This checkout does not contain them. Carvings were checked against the canon puzzle structures and against duck, night and copper-hour code that does exist.
+9. **Klurskär carving.** The draft says knock three times. Canon says inspect and look under. The stone stays blank and is not a rune.
+10. **Kvackholmen carving.** The draft says five can fly, and feel beneath the sixth. Ducks run and swim. They do not fly. Canon solution is to look at the stone duck.
+11. **Trollö carving.** The draft says read from the north. Canon says walk around the sign at night.
+12. **Skvallerskär carving.** The draft says five hollow stones, and the one closest to the sunrise. The count is not five in canon. The blocked stone is the one toward the open sea.
+13. **Bell carving.** The draft rings five times. Canon rings biggest, middle, smallest.
+14. **Earlier part-two hook.** Removed. It contradicted "one story, no new islands."
+15. **`PLAN.md` still says sleep in the longhouse.** Section 5.
+
+### Closed if William accepts
+
+- No part two.
+- The keeper trail as the thread.
+- Fog-wolf reason.
+- Raiders as the second ending, if the fifth camp stays the last.
+- Carvings instead of direct puzzle hints.

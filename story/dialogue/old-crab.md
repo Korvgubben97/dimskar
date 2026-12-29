@@ -77,3 +77,13 @@ Canon, decided by William on 2026-12-17. Only the spare branch, and only after t
 | Swedish | English |
 | --- | --- |
 | Gammelkrabban tittar upp mot ljuset. | The Old Crab looks up at the light. |
+
+## After the choice: the braziers again
+
+**PROPOSED, 2026-12-29.** The two thoughts still come first, after the branch. Then, if the keeper inspects the shell braziers again, two further thoughts say the shells are older than the empty tower, and that the light in them was not enough. The crab does not speak. The lines are in [clues.md](clues.md). They do not play before the buttons.
+
+The game leaves one brazier already burning, and all four burn once the second gate is open. A line that called them cold would fight that drawing. That clash is flagged in [open-questions.md](../open-questions.md).
+
+## Slay, at the tower
+
+**PROPOSED, 2026-12-29.** Slay still draws no crab at the foot of the tower. One small picture may be added: the stone there is empty. The optional inspect line is in [clues.md](clues.md). The whisper on Skvallerskär stays the spoken trace.
