@@ -37,7 +37,7 @@ Cristian och William väljer ordningen. Inget av detta är beslutat.
 - [ ] Musik och ljud: egen stämning på varje ö, tydligare ljud när krafterna slår till, volymkontroll
 - [ ] Egna händelser på Vilseskär och Kråkskär
 - [ ] En andra grotta med nytt pussel och ny boss
-- [ ] Något mer att sträva efter när fyren är tänd: bygg ett långskepp i fem steg och segla till en ny grotta (förslag 2026-12-29)
+- [ ] Något mer att sträva efter när fyren är tänd, på öarna som redan finns (William, 2026-12-29: ingen resa ut till havs). Förslag: väck varje ö i tre steg med en egen bonus, fler våningar under grottan på Nypö med en ny boss, och dimnätter då en ö måste försvaras
 
 ## Väntar
 
