@@ -131,13 +131,13 @@ Do not add a body, a grave, or a second whisper.
 
 They are in the game (`js/dimvarg.js`, `dimvarg`) and not yet in [world.md](../world.md). They hunt at night once the keeper owns four islands, counting Hemskär. They still hunt after the lighthouse is lit. `vargar` does not check `g.fl.win`.
 
-**PROPOSED reason.** They are fog that has grown big and hungry. They hunt in the dark between the beam's sweeps, because the light pushes the fog back and cannot catch all of it.
+**PROPOSED reason, William.** The fog that the light drives off has to go somewhere, and the wolves come with it. They also hunt in the dark between the beam's sweeps.
 
 The first time a fog wolf is seen after the light, a thought. A toast is enough. The howl line already in the game stays: "Ett ylande ekar genom dimman. Något större jagar i natt." / "A howl echoes through the fog. Something bigger hunts tonight."
 
 | Swedish | English |
 | --- | --- |
-| Dimvargen jagar i mörkret mellan svepen. Ljuset tar inte all dimma. | The fog wolf hunts in the dark between the sweeps. The light does not take all the fog. |
+| Dimman ljuset driver bort måste ta vägen någonstans. Vargen kommer med den. | The fog the light drives off has to go somewhere. The wolf comes with it. |
 
 ## Iron thralls
 

@@ -68,15 +68,25 @@ Goal 8's chest on Klurskär still pays 40 skärv and 6 amber. **Recommended addi
 2. The ending remembers the crab (Spare or Slay), the troll (asleep, friend, or stone), and the old keeper (found or not found).
 3. The keeper writes the next page in the logbook, answering the chief. Spare and Slay use different words. The chief stays off screen.
 4. The win box uses the corrected text, if that correction is accepted. Then free play. A new last goal points at the isle bits and the blank stone on Klurskär.
-5. The last picture: far out at sea a second light blinks back, then goes dark. No name.
+5. Play continues. The next morning the raiders show. There is no second light and no new island.
 
-The puzzle finale, if taken, is still the unnamed shelf east of Klurskär. Öbit / Isle bit stays the recommended name. Both stay proposals, in the section below.
+## PROPOSED: the old keeper's trail
+
+One small find on each of the thirteen islands. Structure and lines: [dialogue/keeper-trail.md](dialogue/keeper-trail.md). Missed pieces can still be found after the light. The trail ends beside him on Varärjag. The veil stays.
+
+## PROPOSED: the raiders
+
+After the light, five camps, then they sail home. Mechanics recorded, story proposed: [dialogue/raiders.md](dialogue/raiders.md). The second ending is the closing image in [dialogue/ending.md](dialogue/ending.md): the beam over the woken islands, and the keeper at home in the cottage.
+
+## PROPOSED: puzzle carvings
+
+The trial gives no direct hints. Two carvings on other islands lead to each solution. Lines: [dialogue/carvings.md](dialogue/carvings.md). The old hint tables below are replaced by those pairs. The puzzle structures stay. The puzzles are not in `js/` on `main`.
 
 ## The twelve puzzles
 
 **Decided by William on 2026-12-17.** All twelve are kept. The structure of each one is canon: the island, the setup, the solution and the reward. They are not goals. The eleven sentences above stay as they are. Nothing here is added to `QU`. None of them is required to light the lighthouse. The places are in [world.md](world.md), under **The archipelago**.
 
-**Proposed wording.** The hint tables below are a proposal. William has not locked the commas. The same is true of any toast named inside a puzzle that is not already a line in the game.
+**Proposed wording.** The hint tables below are the old direct hints. They are replaced, as a proposal, by the carving pairs in [dialogue/carvings.md](dialogue/carvings.md). The structures stay. William has not locked the commas.
 
 Fyrskär has no puzzle. Goal 10 is the repair, and the spared crab at the foot of the tower is a picture, not a riddle.
 

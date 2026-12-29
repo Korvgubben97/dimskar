@@ -95,9 +95,13 @@ Dimlingar / fogkins. No single names. Small, pale, dark-eyed, and they come at n
 
 ## Fog wolves
 
-Dimvarg / fog wolf. In the game (`js/dimvarg.js`), not yet in [world.md](../world.md) as lore. They hunt at night once four islands are owned, counting Hemskär. The first howl says something bigger hunts tonight. They shy from lanterns and fade at dawn. They still hunt after the lighthouse is lit.
+Dimvarg / fog wolf. In the game (`js/dimvarg.js`). They hunt at night once four islands are owned, counting Hemskär. The first howl says something bigger hunts tonight. They shy from lanterns and fade at dawn. They still hunt after the lighthouse is lit.
 
-**PROPOSED, 2026-12-29.** They are fog that has grown big and hungry. They hunt in the dark between the beam's sweeps, because the light pushes the fog back and cannot catch all of it. The thought is in [dialogue/clues.md](dialogue/clues.md).
+**PROPOSED, William.** The fog that the light drives off has to go somewhere, and the wolves come with it. They also hunt between the sweeps. The thought is in [dialogue/clues.md](dialogue/clues.md).
+
+## Danish raiders
+
+**PROPOSED.** Not in `js/` on `main`. Sailors, not monsters. They come after the light, for the lens, because the lit tower can be seen far out at sea. They never land on Hemskär, Fyrskär or Varärjag. Beaten men flee to their ships. The fifth camp is led by their captain, skepparen. The lines are in [dialogue/raiders.md](dialogue/raiders.md). Endless landings are still a possible design change.
 
 ## Ducks
 

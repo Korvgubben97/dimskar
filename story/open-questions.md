@@ -6,7 +6,7 @@ Later the same day he closed most of what this file still had open. Only Slay pa
 
 Later the same day he accepted the atlas. The themes, the five eras and all twelve puzzles are decided, in section 15. Canon lives in [world.md](world.md), under **The archipelago**, and the puzzle structure lives in [quests.md](quests.md). Trollö's origin was not part of that decision. It stays in section 4.
 
-**2026-12-29, writer under William's delegation.** Proposed ending, clues, fog wolves, Hemskär notches, and island lines are in section 18. They are not canon until he accepts them. Still open after that pass: Trollö's origin, Vilseskär and Kråkskär, the keeper's sign hint, and the other items already listed below.
+**Updated brief.** Section 18 now holds the one-story pass: keeper trail, raiders, carvings, and no part two. Still open: Trollö's origin, endless landings versus a last camp, Vilseskär and Kråkskär, and the other items already listed below.
 
 Still open: the hint on the keeper's sign (section 3; William skipped it, so it stays as it was), the small lore in section 4, including where the troll came from, and the developer inconsistencies in section 5 and section 11. The coins and the kill bonuses are no longer part of section 11. They are decided in 2c. On Sylttoppen, still open: whether the jar can be taken, what the keeper's mark looks like, and whether the flock's line is a first-visit toast or a morning toast (section 13). The day count is decided, in 13g: the counter is `g.dag`, and the capercaillie countdown and the flock's return use it. On Skvallerskär, still open (section 14): how a whisper is heard, whether a wind direction picks the line, and whether one whisper plays once after the light, with no loot. The recommendation is still to inspect in the ring, once per `g.dag`, with no wind compass. Who raised the stones, the fog at night, and the crab echo are decided. Proposed wording is still not locked: the logbook page, the claw marks, the two thoughts, the first step onto Varärjag, the inspect line for the crab at the tower, the four Sylttoppen lines, the two crab whispers, the other Skvallerskär lines, and the twelve puzzle hints. The ring, the stones' secret, the wind as the only voice, the fact of the two echoes, the island themes, the deep history and the puzzle structures are canon. The hint sentences are not. A payoff for the twelve puzzles is a proposal in section 17. It is not canon.
 
@@ -919,49 +919,55 @@ Giving the shelf the name Vilseskär or Kråkskär would decide section 4. Do no
 
 **Recommendation.** Option 1. The different look is on the ground at Klurskär. Option 3 throws away (b).
 
-## 18. Ending, clues and island lines (writer, 2026-12-29)
+## 18. Updated brief: one story, no part two
 
-Proposal only. William delegated the open decisions and can veto. Nothing here is locked. The write-up is in [dialogue/ending.md](dialogue/ending.md), [dialogue/clues.md](dialogue/clues.md) and [dialogue/islands.md](dialogue/islands.md).
+Proposal only, except where a line is already canon. William can veto. The earlier "A light answers" hook is withdrawn. There is no second light, no voyage and no new islands.
 
-### What this pass answers, as proposals
+Write-up: [dialogue/ending.md](dialogue/ending.md), [dialogue/keeper-trail.md](dialogue/keeper-trail.md), [dialogue/raiders.md](dialogue/raiders.md), [dialogue/carvings.md](dialogue/carvings.md), [dialogue/islands.md](dialogue/islands.md).
 
-- The ending may get new lines. This overrides the 2026-12-17 "no epilogue, win text unchanged" decision if accepted. Until then, sections 2d and 10 still describe what William last decided.
-- The logbook page is shown as a page panel, not a 2.4 s toast.
-- The jar mark: a little lighthouse on the cloth knot. Same mark on the Hemskär notches. This is the answer offered to section 13b and to PR #40's open jar question. The jar line then says the old keeper's mark.
-- Fog wolves stay after the light, with a reason.
-- Klurskär chest: recommended addition is a polishing cloth with the little lighthouse. Alternative: a short note, "Putsade linsen i våras." / "I cleaned the lens this spring." Recommendation: the cloth. Smaller, and it reuses the mark.
-- Iron thralls: recommended line, the runes are older than the workshop. Alternative: leave them with no line at all. Recommendation: the one line. It names no maker.
-- Goal 11 can become a pointer to the isle bits. Öbit / Isle bit and the unnamed shelf stay the recommended puzzle finale from section 17.
-- Island arrival, inspect and after-light lines for all thirteen islands.
+### Answered here, as proposals
+
+- One story across the thirteen islands. The old keeper's trail ties them together. It ends on Varärjag. The veil stays. He is no longer forgotten.
+- Fog wolves: the fog the light drives off has to go somewhere, and the wolves come with it. They also hunt between the sweeps.
+- Two endings. The light answers what happened to the lens. Sending the raiders home answers who looks after the light now.
+- Closing image: the beam over the woken islands, and the keeper at home in the cottage.
+- Puzzle hints become two carvings on other islands.
+- Kvackholmen is the only way from home to the lighthouse. His daily walk went there.
+- Jar mark, logbook page panel, and the chief answered by the keeper's page, from the earlier pass, still proposed.
 
 ### Still open
 
-- Trollö's origin. Section 4.
-- Vilseskär and Kråkskär. Section 4. The second light at the end is not either of those names.
-- The keeper's sign hint. Section 3. The sign stays untouched.
+- Trollö's origin. Section 4. The trail line decides nothing about it.
+- Endless raider landings, or a fifth camp that is the last. The trial uses a last camp so the story can close. Endless landings remain a possible design change.
+- Vilseskär and Kråkskär. Section 4. Unused. Not a part two.
+- The keeper's sign hint. Section 3.
 - Whether the jar can be taken. Section 13a.
 - Skvallerskär hearing. Section 14.
-- Puzzle payoff details William has not accepted. Section 17.
+- Puzzle payoff. Section 17.
+- How many hollow stones stand on Skvallerskär. Canon says not four. The carving draft said five.
 
 ### Contradictions flagged
 
-1. **Win text and `fyrLit`.** They say the fogkins are gone. Fogkins still come on Varärjag after the light. Fog wolves (`js/dimvarg.js`) also hunt after the light, because `vargar` never checks `g.fl.win`. Proposed corrected texts are in [dialogue/ending.md](dialogue/ending.md).
-2. **Win text and the veil.** "The light can be seen on every island" sits beside a veil that never lifts. Already known. The proposed ending picture lets the beam slide past the veil. It does not add "Ljuset når även Varärjag."
-3. **Braziers "cold".** The brief asked for cold shell braziers after the choice. In the game one brazier is already alight, and all four burn once the second gate opens (`caveSet`). The proposed thoughts say the shells are old and their light was not enough. They do not say cold.
-4. **Earlier no-epilogue decision.** Adding ending lines contradicts William's 2026-12-17 choice. Flagged, not silently overwritten in the locked canon paragraphs.
-5. **Jar line versus sprite.** The line says the lid has a mark. The sprite is a tied cloth with no mark. PR #40 records this. The proposal draws the lighthouse on the knot.
-6. **Goal 11 never completes.** `()=>0` in `js/data.js`. The proposed last goal gives free play a pointer. It still need not lock the game.
-7. **Logbook page.** Canon says the page is in the chest. The game chest pays coins and amber and shows no page.
-8. **Fog wolves missing from the old bible.** They exist in the game and in `PLAN.md`. This pass adds them as proposed lore.
-9. **Most islands have no story text.** The atlas themes never reach the player. The island lines are the proposal for that gap.
-10. **`PLAN.md` still says sleep in the longhouse.** Already in section 5. Not changed here.
+1. **Win text and `fyrLit`.** They say the fogkins are gone. Fogkins still come on Varärjag. Fog wolves still hunt after the light.
+2. **Win text and the veil.** The light is said to be seen on every island. The veil never lifts. The beam slides past it. "Ljuset når även Varärjag." is still unused.
+3. **Braziers.** One brazier is already lit, and all four burn after the second gate. Thoughts do not call them cold.
+4. **No-epilogue decision.** New ending lines contradict 2026-12-17. Flagged.
+5. **Jar mark versus sprite.** The line says a mark. The sprite is a tied cloth.
+6. **Goal 11 never completes.**
+7. **Logbook page** is canon and not in the game.
+8. **Puzzles and raiders are not in `js/` on `main`.** William's brief says the puzzles and the raider trial are built. This checkout does not contain them. Carvings were checked against the canon puzzle structures and against duck, night and copper-hour code that does exist.
+9. **Klurskär carving.** The draft says knock three times. Canon says inspect and look under. The stone stays blank and is not a rune.
+10. **Kvackholmen carving.** The draft says five can fly, and feel beneath the sixth. Ducks run and swim. They do not fly. Canon solution is to look at the stone duck.
+11. **Trollö carving.** The draft says read from the north. Canon says walk around the sign at night.
+12. **Skvallerskär carving.** The draft says five hollow stones, and the one closest to the sunrise. The count is not five in canon. The blocked stone is the one toward the open sea.
+13. **Bell carving.** The draft rings five times. Canon rings biggest, middle, smallest.
+14. **Earlier part-two hook.** Removed. It contradicted "one story, no new islands."
+15. **`PLAN.md` still says sleep in the longhouse.** Section 5.
 
-### Closed by this proposal, if William accepts
+### Closed if William accepts
 
-- How the Varärjag page is shown: a page panel.
-- What the keeper's mark looks like: a little lighthouse, on the cloth knot, and on the cottage door.
-- Why fog wolves remain after the light.
-- What free play is for after the win: isle bits, whispers, the blank stone.
-- How the chief is answered without appearing: the keeper's next logbook page.
-
-If he vetoes, these stay open, and the older decisions stand.
+- No part two.
+- The keeper trail as the thread.
+- Fog-wolf reason.
+- Raiders as the second ending, if the fifth camp stays the last.
+- Carvings instead of direct puzzle hints.

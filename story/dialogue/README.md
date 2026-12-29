@@ -16,4 +16,10 @@ The opening cards for a new game are in [intro.md](intro.md). William approved t
 
 [clues.md](clues.md) holds proposed traces from 2026-12-29: the Hemskär notches, the three clues along the building goals, the braziers after the choice, the cloth in the Klurskär chest, the empty stone on Slay, the fog wolves, and the iron thralls. Nothing in that file is locked.
 
-[ending.md](ending.md) holds the proposed ending from the same day: the beam over known places, the remembering, the keeper's page for the chief, a corrected win text, a new last goal, and the second light far out at sea. It overrides the earlier "no epilogue, win text unchanged" decision only if William accepts it.
+[ending.md](ending.md) holds the two proposed endings. Lighting the lighthouse keeps the beam, the memories and the keeper's page. After the raiders sail home, the closing image is the beam over the woken islands and the keeper at home in the cottage. There is no second light and no part two.
+
+[keeper-trail.md](keeper-trail.md) holds one proposed trail find on each of the thirteen islands.
+
+[raiders.md](raiders.md) holds the proposed raider lines, and records the trial mechanics.
+
+[carvings.md](carvings.md) holds the proposed puzzle carvings, two on other islands for each puzzle.

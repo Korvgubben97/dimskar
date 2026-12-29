@@ -507,6 +507,8 @@ Key `a`. South of Hemskär, north of Fyrskär, between them. Bright green (`#86b
 
 A stone duck sits at the edge of the reeds. It does not hatch and it does not quack. It is puzzle 6. Neighbours: Hemskär north, Fyrskär south, Varärjag west, Skrothögen east. The only road from home to the tower passes this quacking. After the light they still flee the keeper. No toast is added for them when the tower is lit.
 
+**William, updated brief.** Kvackholmen is the only way from home to the lighthouse. The old keeper's daily walk to the light went across this island. That walk is a proposed trail piece in [dialogue/keeper-trail.md](dialogue/keeper-trail.md). The ducks still have no lines.
+
 ### Skrothögen
 
 Key `m`. Dusty mauve ground (`#a39096`, `#b3a1a4`, `#8f7d85`). Iron ore, coal and granite. Kvackholmen is to the west. Sandlådan is to the north. South and east are sea.
@@ -531,15 +533,21 @@ Not locked. William can veto. Until he accepts a point, the locked sentences abo
 
 **Hemskär trace.** The keeper's sign stays untouched. Notches by the cottage door, one for every night, with a little carved lighthouse at the bottom. The same mark is on the jar at Sylttoppen, drawn on the cloth knot. The jar line then says the old keeper's mark.
 
-**Fog wolves.** They are in the game and were not in this bible. Proposed: they are fog that has grown big and hungry. They hunt in the dark between the beam's sweeps, because the light pushes the fog back and cannot catch all of it. They still hunt after the light.
+**Fog wolves.** They are in the game and were not in this bible. William's reason: the fog that the light drives off has to go somewhere, and the wolves come with it. They also hunt in the dark between the beam's sweeps. They still hunt after the light.
 
 **Win text.** The current win text says the fogkins are gone. That contradicts Varärjag, and fog wolves still hunt. A corrected text is proposed in [dialogue/ending.md](dialogue/ending.md). `fyrLit` has the same clash.
 
-**A light answers.** As the final image, far out at sea a second light blinks back, then goes dark. No name. Nothing explained. Not a new island.
+**No part two.** There is no second light, no voyage and no new islands. The story closes on these thirteen islands. After the raiders sail home, the beam passes over the woken islands and the keeper is at home in the cottage.
+
+**The old keeper's trail.** One small find on each island. Proposed in [dialogue/keeper-trail.md](dialogue/keeper-trail.md). He stays unnamed. He died on Varärjag before the theft. He never met the crab. His lantern is never lit.
+
+**Raiders.** After the light, Danish raiders come for the lens. Proposed story in [dialogue/raiders.md](dialogue/raiders.md). The trial mechanics are recorded there. They are not in `js/` on `main`.
+
+**Puzzle carvings.** Two carvings on other islands replace the old direct hints. Proposed in [dialogue/carvings.md](dialogue/carvings.md). The twelve puzzles are not in `js/` on `main`.
 
 **Iron thralls.** Origin unsaid. One line may say the runes are older than the workshop.
 
-**Island lines.** Most islands have no story text in the game. Proposed arrival thoughts, inspect lines and after-light lines are in [dialogue/islands.md](dialogue/islands.md). They carry the atlas themes. They do not decide Trollö's origin.
+**Island lines.** Arrival thoughts and after-light lines are in [dialogue/islands.md](dialogue/islands.md). They do not decide Trollö's origin.
 
 **Logbook page.** The page in the Varärjag chest is already canon as a find. It is still not in the game. When it is added, it is a page panel, not a 2.4 s toast.
 
