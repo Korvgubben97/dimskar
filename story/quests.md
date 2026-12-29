@@ -44,6 +44,8 @@ The goal sentences stay as they are. This is colour for anyone writing around th
 
 ## The twelve puzzles
 
+**In the game since 2026-12-29** (`js/hemligheter.js`), with the hint lines below. The ring of cups and the bowl from the proposal at the end of this file are in too, without separate tokens in the bag. William left that choice to Claude, so it can still change.
+
 **Decided by William on 2026-12-17.** All twelve are kept. The structure of each one is canon: the island, the setup, the solution and the reward. They are not goals. The eleven sentences above stay as they are. Nothing here is added to `QU`. None of them is required to light the lighthouse. The places are in [world.md](world.md), under **The archipelago**.
 
 **Proposed wording.** The hint tables below are a proposal. William has not locked the commas. The same is true of any toast named inside a puzzle that is not already a line in the game.

@@ -6,9 +6,9 @@
 FOE.dimvarg={hp:16,sp:34,xp:18,c:[5,8]};
 const vargOK=()=>g.own.length>=4;
 function vargar(dt){if(M!=over||!vargOK()||night()<=.6)return;const antal=over.en.filter(e=>e.t=='dimvarg').length,tak=round(min(3,1+floor((g.own.length-4)/3))*svar());
-  if(antal>=tak||random()>=dt*.05*svar())return;
+  if(antal>=tak||random()>=dt*(jakt()?.08:.05)*svar())return;
   for(let f=0;f<8;f++){const a=R(0,6.3),x=P.x+cos(a)*170,y=P.y+sin(a)*130;if(!over.tile[key(floor(x/TS),floor(y/TS),over)]||blocked(x,y,5))continue;
-    foe(over,'dimvarg',x,y);ton(300,.5,.07,'sine',520);ton(520,.9,.06,'sine',260,.5);if(!g.fl.varg){g.fl.varg=1;msg(tr('vargYl'))}return}}
+    foe(over,'dimvarg',x,y);ton(300,.5,.07,'sine',520);ton(520,.9,.06,'sine',260,.5);if(g.fl.win&&!g.fl.vargKvar){g.fl.vargKvar=g.fl.varg=1;msg(tr('vargKvar'))}if(!g.fl.varg){g.fl.varg=1;msg(tr('vargYl'))}return}}
 /* w: smyger runt dig, k: kryper ihop och morrar, l: språnget, z: hämtar andan efter språnget */
 function vargAI(e,dt,dx,dy,l,lam,n){const f=FOE.dimvarg;
   if(n<.1){if(e.st!='bort'){e.st='bort';e.cd=4}const r=hypot(e.x-P.x,e.y-P.y)||1;return[(e.x-P.x)/r*f.sp,(e.y-P.y)/r*f.sp]}

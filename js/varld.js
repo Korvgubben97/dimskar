@@ -47,7 +47,7 @@ const key=(x,y,m=M)=>y*m.w+x;
 const put=(m,x,y,o,w=1)=>{o.x=x;o.y=y;o.w=w;m.obj.set(key(x,y,m),o);for(let j=0;j<w;j++)for(let i=0;i<w;i++)if(i||j)m.obj.set(key(x+i,y+j,m),{ref:o});return o};
 const at=(x,y,m=M)=>{const o=m.obj.get(key(x,y,m));return o?.ref||o};
 const rem=(m,o)=>{for(let j=0;j<o.w;j++)for(let i=0;i<o.w;i++)m.obj.delete(key(o.x+i,o.y+j,m))};
-const owned=p=>p&&g.own.includes(p.i),SOLID=o=>o&&(NODE[o.t]?NODE[o.t].s:!['odl','brygga','ut','klor','vag'].includes(o.t)&&!(o.t=='grind'&&o.open));
+const owned=p=>p&&g.own.includes(p.i),SOLID=o=>o&&(NODE[o.t]?NODE[o.t].s:!['odl','brygga','ut','klor','vag','hemg'].includes(o.t)&&!(o.t=='grind'&&o.open));
 function solid(tx,ty){if(tx<0||ty<0||tx>=M.w||ty>=M.h||!M.tile[key(tx,ty)])return true;if(M==over&&!owned(plotAt(tx,ty)))return true;return SOLID(at(tx,ty))}
 const blocked=(x,y,r=4)=>solid(floor((x-r)/TS),floor((y-3)/TS))||solid(floor((x+r)/TS),floor((y-3)/TS))||solid(floor((x-r)/TS),floor((y+1)/TS))||solid(floor((x+r)/TS),floor((y+1)/TS));
 /* rk: hur många steg spelaren har i en kunskap (0 = inte tagen). V: värdet för det steget, eller b om kunskapen saknas */
@@ -62,7 +62,7 @@ function klass(){let b=-1,m=0;SK.forEach((c,i)=>{const ids=c.slice(1).map(k=>k[0
 /* finns det en milstolpe eller legendarisk kunskap att välja just nu? */
 /* en milstolpe eller den legendariska går att ta nu (yggdrasil.js) */
 const storVantar=()=>g.sp>0&&Object.values(YN).some(n=>n.rang&&yNas(n.id));
-const maxHp=()=>5+(V('seg',[2,3,4]))+utr('hj')+(finns('langhus')?1:0),need=()=>round(12*1.16**(g.lv-1)),landCost=()=>round((LAND[g.own.length-1]||999)*(V('prutare',[.9,.85,.8],1)));
+const maxHp=()=>5+(V('seg',[2,3,4]))+utr('hj')+(finns('langhus')?1:0)+(g.fl.hemHel?2:0),need=()=>round(12*1.16**(g.lv-1)),landCost=()=>round((LAND[g.own.length-1]||999)*(V('prutare',[.9,.85,.8],1)));
 /* materialet nästa ö kostar. Det man aldrig har fått tag i byts mot granit, så att man inte kan fastna */
 const landMat=()=>{const m={};for(const[k,v]of Object.entries(LANDMAT[g.own.length-1]||{})){const q=['tackjarn','glas','barnsten'].includes(k)&&!g.st[k]?'granit':k,n=ceil(v*(q!=k?3:1)*(V('prutare',[.9,.85,.8],1)));m[q]=(m[q]||0)+n}return m};
 /* finns det en byggnad av sorten t, på ön p eller någonstans? */
@@ -94,13 +94,13 @@ function nyaPlatser(){
   for(const o of over.obj.values())if(o.t=='tall'&&plotAt(o.x,o.y)==T&&random()<.8){o.t='trolltall';o.hp=NODE.trolltall.hp*o.hp/NODE.tall.hp}
   /* Sylttoppen: burken med lingonsylt på sin flata sten */
   const Ls=plots.find(p=>p?.k=='l');if(Ls)lagg(Ls,...inP(Ls,8,6).map(round),{t:'syltburk',id:'syltburk'},2);
-  krabbVidFyren()}
+  hemPlatser();krabbVidFyren()}
 /* skonades Gammelkrabban sitter den vid foten av fyren på Fyrskär när ljuset är tänt */
 function krabbVidFyren(){const Z=plots.find(p=>p?.k=='z');if(Z&&g.fl?.krabba=='skona'&&g.fl?.win)laggPlats(Z,...inP(Z,8,5).map(round),{t:'gkrabba',id:'gkrabba'},2)}
 function caveSet(){cave.obj.clear();cave.en=[];cave.pr=[];put(cave,10,27,{t:'ut'});put(cave,10,18,{t:'grind',id:1,open:g.fl.g1});put(cave,10,10,{t:'grind',id:2,open:g.fl.g2});[7,9,11,13].forEach((x,n)=>put(cave,x,13,{t:'skal',n,on:!!g.fl.g2||n==1}));
   if(!g.fl.g1)for(const[t,x,y]of[['krabba',5,21],['krabba',15,21],['fladdra',8,20],['fladdra',13,20],['krabba',10,20]])foe(cave,t,x*TS+8,y*TS+8);if(!g.fl.boss&&!g.fl.krabba)foe(cave,'boss',10.5*TS,5*TS);krabbGrotta()}
-const FOE={krabba:{hp:4,sp:24,xp:4,c:[1,3]},dimling:{hp:4,sp:25,xp:5,c:[2,4],fly:1},fladdra:{hp:3,sp:44,xp:4,c:[1,3],fly:1},boss:{hp:46,sp:20,xp:60,c:[60,60]}};
-function foe(m,t,x,y){m.en.push({t,x,y,hp:FOE[t].hp*(m==over&&(t=='dimling'||t=='spindel'||t=='dimvarg')?hpSvar():1),kx:0,ky:0,cd:R(.5,2),a:R(0,6),hit:0,st:'w',b:random()*9});const e=m.en.at(-1);e.mx=e.hp}
+const FOE={krabba:{hp:4,sp:24,xp:4,c:[1,3]},dimling:{hp:4,sp:25,xp:5,c:[2,4],fly:1},fladdra:{hp:3,sp:44,xp:4,c:[1,3],fly:1},boss:{hp:60,sp:20,xp:60,c:[60,60]}};
+function foe(m,t,x,y){m.en.push({t,x,y,hp:FOE[t].hp*(m==over&&(t=='dimling'||t=='spindel'||t=='dimvarg')?hpSvar()*oSvar():1),kx:0,ky:0,cd:R(.5,2),a:R(0,6),hit:0,st:'w',b:random()*9});const e=m.en.at(-1);e.mx=e.hp}
 /* vägar: grusrutor som spelaren bygger. De ritas på marken, kopplas ihop med grannar
    och med stigen på Hemskär, och man går 30 % fortare på dem (och på stigen) */
 const vagRuta=(x,y)=>{const i=y*WW+x,o=over.obj.get(i);return STIG.has(i)||o?.t=='vag'};
