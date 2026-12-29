@@ -2,7 +2,7 @@
    William, 2026-12-29: danska vikingar dyker upp på öarna och bygger egna läger.
    De kommer bara när fyren är tänd (g.fl.win), och aldrig till Hemskär, Fyrskär eller Varärjag (DANINTE).
    Ett läger växer varje morgon: steg 1 tält och eld, steg 2 palissad och fler män, steg 3 fana och en skeppare.
-   Varje morgon tar lägret lite skärv. När alla i lägret är slagna flyr de till skeppet, och spelaren får tillbaka allt plus byte.
+   Varje morgon tar lägret lite skärv. De dör när de blir slagna (förut flydde de, och William undrade varför de inte dog). När alla i lägret är döda får spelaren tillbaka allt plus byte.
    De river aldrig det spelaren har byggt. Läger DANSISTA är det sista: det är störst, och sedan seglar de hem.
    Sätt DANSISTA till 0 om de ska fortsätta komma för alltid.
    Sparas i g.fl.dan: l = lägren [{k ö, x, y elden, n steg, kvar män, sk skepparen kvar, byt skärv de tagit, sist}],
@@ -12,7 +12,7 @@ const DANSISTA=5,DANMAX=2,DANINTE='Hzv',DANMAN=[0,3,5,6],DANSTJAL=40,DANSYN=105;
 Object.assign(FOE,{dan:{hp:100,sp:46,xp:35,c:[5,9]},danb:{hp:70,sp:42,xp:35,c:[5,9]},dans:{hp:900,sp:40,xp:300,c:[40,60]}});
 const danLage=()=>g.fl.dan??={l:[],s:0,vila:0},danLager=()=>g.fl?.dan?.l||[],danPaO=p=>danLager().find(L=>L.k==p?.k);
 const danar=e=>e.t=='dan'||e.t=='danb'||e.t=='dans',danStark=()=>1+.2*(g.fl.dan?.s||0);
-let danPil=[],danStart=0,danKo=[];
+let danPil=[],danFallna=[],danStart=0,danKo=[];
 
 /* ---------- lägret: var det står och hur det växer. Rutor räknat från elden: [steg, sak, x, y, storlek] ---------- */
 const DANBYGG=[[1,'eld',0,0,1],[1,'talt',-3,-2,2],[2,'talt2',2,-2,2],[2,'pal',-4,-3,1],[2,'pal',-3,-3,1],[2,'pal',-2,-3,1],[2,'pal',2,-3,1],[2,'pal',3,-3,1],[2,'pal',4,-3,1],[2,'pal',-4,-2,1],[2,'pal',4,-2,1],[3,'fana',0,-3,1],[3,'pal',-4,-1,1],[3,'pal',4,-1,1],[3,'tunna',-2,1,1],[3,'tunna',2,1,1]];
@@ -49,8 +49,8 @@ function danAI(e,dt,dx,dy,l){const f=FOE[e.t],L=e.lag,cx=(L.x+.5)*TS,cy=(L.y+1)*
   if(e.t=='danb'){if(e.cd<0&&l<150){e.st='k';e.cd=.6;e.dx=dx/l;e.dy=dy/l;return[0,0]}const v=l<70?-1:l>115?1:0,s=sin(e.b)*.5;return[(dx/l*v-dy/l*s)*f.sp,(dy/l*v+dx/l*s)*f.sp]}
   if(l<(chef?64:40)&&e.cd<0){e.st='k';e.cd=chef?.65:.45;e.dx=dx/l;e.dy=dy/l;ton(170,.2,.06,'square',220);return[0,0]}
   if(l<24)return[0,0];const s=sin(e.b*1.3+e.hx)*.45;return[(dx/l-dy/l*s)*f.sp,(dy/l+dx/l*s)*f.sp]}
-/* en slagen man flyr. När den sista är borta är lägret ditt */
-function danDog(e){if(e.borta)return;e.borta=1;const L=e.lag;pop(e.x,e.y-24,tr('danFlyr'),'#cfe8ff');if(e.t=='dans')L.sk=0;else L.kvar=max(0,L.kvar-1);if(L.kvar||L.sk){save();return}
+/* en slagen man faller och bleknar bort. När den sista är död är lägret ditt */
+function danDog(e){if(e.borta)return;e.borta=1;const L=e.lag;pop(e.x,e.y-24,tr('danDod'),'#ffb5a8');danFallna.push({x:e.x,y:e.y,t:1.8,typ:e.t,f:P.x<e.x});ton(130,.3,.12,'sawtooth',50);if(e.t=='dans')L.sk=0;else L.kvar=max(0,L.kvar-1);if(L.kvar||L.sk){save();return}
   const d=danLage(),x=(L.x+.5)*TS,y=(L.y+.5)*TS,bonus=round(120*L.n*danStark());d.l=d.l.filter(q=>q!=L);d.s++;danRiv(L);danPil=[];g.c+=L.byt;
   for(let i=0;i<min(60,bonus/5);i++)dropIt('skarv',x,y);g.c+=max(0,bonus-floor(min(60,bonus/5)));for(let i=L.n;i--;)dropIt(pick(['barnsten','tackjarn','mjod']),x,y);
   xp(60*L.n);shake=.4;ringar.push({x,y,t:0,r:90,c:'255,227,107'});tune([392,523,659,784,1047]);danKo.push(tr('danVann',danNamn(L),L.byt+bonus));
@@ -65,6 +65,7 @@ function danTick(dt){if(!g.fl.win||M!=over)return;const d=danLage();
   if(!d.l.length&&!d.s&&!d.slut&&(danStart+=dt)>20){danStart=0;if(danLanda(1))d.vila=2}
   if(danKo.length&&time-msgTid>3){const s=danKo.shift();msg(s);ton(150,.7,.1,'sawtooth',155)}
   for(const L of d.l)if(hypot((L.x+.5)*TS-P.x,(L.y+.5)*TS-P.y)<420)danUt(L);
+  danFallna=danFallna.filter(q=>(q.t-=dt)>0);
   danPil=danPil.filter(b=>{b.t-=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;if(hypot(P.x-b.x,P.y-6-b.y)<8){hurt(1,b.x,b.y);return false}const o=at(floor(b.x/TS),floor((b.y+8)/TS),over);return b.t>0&&!(o&&SOLID(o)&&o.t!='danl')})}
 
 /* ---------- bilderna: samma figur som spelaren, i rött, vitt och svart ---------- */
@@ -84,6 +85,8 @@ S.danl={talt:taltBild('#f2ead8','#a8262e'),talt2:taltBild('#e4d8bd','#6b1f2a'),
   fana:spr(20,40,q=>q.r(2,0,2,40,'#7a4b34').r(2,0,1,40,'#a86d40').t(4,2,20,2,4,18,'#a8262e').r(4,2,15,2,'#e0a93a').p('#15121a',7,7,8,6,9,6,10,7,8,8,9,8,7,9,6,8,11,6,9,9).r(1,37,4,3,'#6d6070')),
   tunna:spr(14,16,q=>q.e(7,4,5.4,2.4,'#a86d40').r(1,4,12,10,'#8f5a36').e(7,13,5.6,2.4,'#7a4b34').on().r(0,6,14,2,'#5c6470').r(0,11,14,2,'#5c6470').r(3,3,2,12,'#b97c4b').off())};
 const danlBild=o=>o.id=='eld'?S.danl.eld[floor(time*6)%2]:S.danl[o.id];
+/* den som dött ligger kvar en stund */
+function ritaDanFallna(){for(const q of danFallna){const s=danFig(q.typ)[0][0],k=q.typ=='dans'?1.5:1,a=1-min(1,(1.8-q.t)*6);X.save();X.globalAlpha=min(1,q.t);X.translate(round(q.x-view.x),round(q.y-view.y));X.rotate((q.f?1:-1)*PI/2*(1-a));X.drawImage(s,-s.width/2*k,-s.height*k+(1-a)*8,s.width*k,s.height*k);X.restore()}}
 function ritaDanPil(){for(const b of danPil){const l=hypot(b.vx,b.vy),x=b.x-view.x,y=b.y-view.y;for(const[c,w]of[[INK,3],['#f2ead8',1]]){X.strokeStyle=c;X.lineWidth=w;X.beginPath();X.moveTo(x-b.vx/l*5,y-b.vy/l*5);X.lineTo(x+b.vx/l*5,y+b.vy/l*5);X.stroke()}}}
 /* mål och karta */
 const danText=()=>{const d=g.fl.dan,n=d?.l.length;return d?.slut||!n?'':'. '+tr('danMal',n,d.l.map(danNamn).join(', '))};
