@@ -56,7 +56,7 @@ const has=s=>g.sk.includes(s),rk=id=>has(id)?min(3,g.rk?.[id]||1):0,V=(id,a,b=0)
 /* slagets kraft: hackan, Mästersmed, Runsmed (en per sak man har på sig) och Guldfeber. Bärsärkargång dubblar */
 const raseri=()=>has('bersark')&&time-(P.rus??-99)<6,kraft=()=>([1,2,4][g.tool]+(has('mastare')?1:0)+(vack('g')>=3?2:0)+(has('runsmed')?Object.values(g.eq||{}).filter(Boolean).length:0)+(has('guldfeber')?min(5,floor(g.c/100)):0))*(raseri()?2:1),matork=k=>round(FOOD[k][0]*(V('matglad',[1.5,1.75,2],1))*(1+utr('mat')));
 /* utrustning: summan av bonusen b över allt vikingen har på sig. vkraft = skada mot fiender, med vapnet */
-const hardat=(b,v)=>has('hardat')?(b=='hj'?ceil(v*V('hardat',[1.5,1.75,2])):v*V('hardat',[1.5,1.75,2])):v,utr=b=>{let s=yBonus(b);for(const p in g.eq||{})s+=hardat(b,UTR[g.eq[p]]?.b[b]||0);return s},vkraft=()=>kraft()+utr('skada');
+const hardat=(b,v)=>has('hardat')?(b=='hj'?ceil(v*V('hardat',[1.5,1.75,2])):v*V('hardat',[1.5,1.75,2])):v,utr=b=>{let s=yBonus(b)+vackBonus(b);for(const p in g.eq||{})s+=hardat(b,UTR[g.eq[p]]?.b[b]||0);return s},vkraft=()=>kraft()+utr('skada');
 /* spelarens klass = den man har valt flest kunskaper i. Vid lika vinner den man började med. -1 = ingen än */
 function klass(){let b=-1,m=0;SK.forEach((c,i)=>{const ids=c.slice(1).map(k=>k[0]),n=ids.filter(has).length,f=g.sk.findIndex(s=>ids.includes(s));if(n>m||n&&n==m&&f<g.sk.findIndex(s=>SK[b].slice(1).some(k=>k[0]==s))){m=n;b=i}});return b}
 /* finns det en milstolpe eller legendarisk kunskap att välja just nu? */

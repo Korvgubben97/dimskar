@@ -120,6 +120,9 @@ const UTR={
  vasskappa:{n:'Vasskappa',p:'mantel',w:'slojd',c:{vass:12,rep:2},b:{fart:.1},f:'#b7a557'},
  naverskor:{n:'Näverskor',p:'skor',w:'slojd',c:{ved:6,vass:6,rep:1},b:{fart:.1},f:'#c9a77a'},
  lingonband:{n:'Lingonband',p:'amulett',w:'slojd',c:{lingon:10,rep:2},b:{mat:.3},f:'#d8433a'},
+ /* ligger i danernas läger och går inte att tillverka (w saknas) */
+ danskold:{n:'Dansk sköld',p:'off',c:{},b:{skydd:.35,hj:1},f:'#f2ead8'},
+ danyxa:{n:'Skepparens yxa',p:'hand',c:{},b:{skada:9},f:'#d94a4a'},
  jarnsvard:{lv:2,n:'Järnsvärd',p:'hand',w:'assja',c:{tackjarn:4,ved:2},b:{skada:3},f:'#c9d6dd'},
  jarnskold:{lv:2,n:'Järnsköld',p:'off',w:'assja',c:{tackjarn:4,ved:4},b:{skydd:.3},f:'#8796a0'},
  jarnhjalm:{lv:2,n:'Järnhjälm',p:'hjalm',w:'assja',c:{tackjarn:3},b:{hj:1},f:'#7d8f9b'},

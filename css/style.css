@@ -69,11 +69,11 @@ img.i{width:28px;height:28px;image-rendering:pixelated;vertical-align:middle;fle
 .map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.map>*{aspect-ratio:1/.62;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:1.15;font-weight:700;padding:3px;overflow:hidden;min-height:0}.map .own{background:#8cc084}.map .here{outline:4px solid var(--red);outline-offset:-4px}.map .fog{background:#b9cfd0;color:#3c5a60}.map .sea{background:var(--sea)}
 /* öarna visas som bilder: gråa och utan namn tills de är köpta, i färg när de är dina */
 .map .isle{display:block;width:100%;height:100%;min-height:0;object-fit:cover;image-rendering:pixelated;border-radius:5px}
-.map>.own,.map>button{padding:0;position:relative}.mapname{display:none}
+.map>.own,.map>button{padding:0;position:relative}.mapname{margin:10px 0 0!important;text-align:center;min-height:2.9em}
 .map .nm,.map button span{position:absolute;left:2px;right:2px;bottom:2px;background:#143239d9;color:#fff;border-radius:4px;font-size:11px;padding:1px 0}
 .map button span{color:#ffd65c}.map button:disabled span{color:#d6e4e4}.map button .isle{filter:grayscale(1)}.map button:disabled .isle{opacity:.6}
 .map .pick{outline:3px solid #fff;outline-offset:-3px}.map .here.pick{outline-color:var(--red)}
-@media(max-width:560px){.map .nm{width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}.mapname{display:block;margin:10px 0 0!important;text-align:center;min-height:1.45em}}
+@media(max-width:560px){.map .nm{width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}}
 @media(max-width:560px){.map>*{font-size:12px}.nod{padding:4px 6px;gap:6px;font-size:14px}.trad{column-gap:10px;padding:0 12px;column-gap:22px;grid-auto-rows:116px}.nod{height:92px}.nod em,.nod img.i{width:22px}.nod em{font-size:24px}.nod small{font-size:13px;line-height:1.1}.prick{gap:2px}.prick i{width:6px;height:6px}.klasser{gap:5px}.klasser button{font-size:14px}.row{grid-template-columns:34px minmax(0,1fr)}.row .acts{grid-column:1/-1;justify-content:stretch}.row .acts button{flex:1}}
 #start{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
 #start h1{font-size:clamp(64px,15vw,150px);color:#fff;text-align:center;margin-top:6vh;text-shadow:0 6px 0 var(--ink),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 -4px 0 var(--ink)}
@@ -272,3 +272,6 @@ img.i{width:28px;height:28px;image-rendering:pixelated;vertical-align:middle;fle
 #dag{background:var(--tram) 0 0/128px 40px;border:2px solid var(--brun);box-shadow:inset 0 0 0 1px #8a5a33aa,0 3px 8px #0006;image-rendering:pixelated;color:var(--kram)}
 /* Gammelkrabbans val: två knappar sida vid sida */
 .krabbval{display:flex;gap:10px;justify-content:center;margin-top:12px}.krabbval button{min-width:110px}
+
+/* ristningarna från plankorna, under kartan */
+.ristning{font-style:italic;margin:6px 0!important;padding:6px 12px;border-left:4px solid #8a5a34}
