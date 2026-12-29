@@ -23,7 +23,8 @@ function djur(dt){
   trollSnark(dt);trollo(dt);if(M!=over)return;if(!ankor.length)skapaAnkor();
   for(const a of ankor){a.b+=dt;a.t-=dt;const d=hypot(P.x-a.x,P.y-a.y),simmar=vatten(a.x,a.y);
     if(a.st!='fly'&&a.st!='sim'&&d<SKRAMS&&owned(a.p)){const v=narVatten(a.x,a.y);if(v){a.st='fly';[a.tx,a.ty]=v;a.f=v[0]<a.x;if(started)kvack()}}
-    if(a.st=='sitt'&&a.t<0){a.st='ga';[a.tx,a.ty]=landNara(...vassHem(a.p),2.5);a.t=R(4,9)}
+    /* medan gåtan med stenankan pågår sitter de kvar, så att alla fem hinner sätta sig */
+    if(a.st=='sitt'&&a.t<0&&(g.fl.ankSitt||!g.fl.hh?.includes('anka'))){a.st='ga';[a.tx,a.ty]=landNara(...vassHem(a.p),2.5);a.t=R(4,9)}
     else if(a.st=='ga'){if(gaMot(a,a.tx,a.ty,12,dt)){a.st='sitt';a.t=R(3,8)}}
     else if(a.st=='fly'){if(gaMot(a,a.tx,a.ty,58,dt)||simmar&&vatten(a.tx,a.ty)&&hypot(a.tx-a.x,a.ty-a.y)<TS*.7){a.st='sim';a.t=R(5,8)}}
     else if(a.st=='sim'){

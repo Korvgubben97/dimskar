@@ -32,6 +32,9 @@ Spelet sparas i webbläsaren. En sparning från webbversionen följer inte med h
 | `js/trollo.js` | Trollö: striden mot trollet, kistan under det, trollet som vän och spindlarna |
 | `js/krabban.js` | Gammelkrabbans val (skona eller döda), boet med linsen, klorepor i grottan och krabban vid fyren |
 | `js/sylttoppen.js` | Sylttoppen: burken med lingonsylt, den gamla tjädern och flocken med sex tjädrar |
+| `js/hemligheter.js` | De tolv hemligheterna, en på varje ö utom Fyrskär, och kopparna runt den blanka stenen på Klurskär |
+| `js/vackning.js` | Väckningen av alla tretton öar: väckarstenen, tre steg per ö, kostnad, bonusar, morgongåvor och hur ön förändras (`VACK`) |
+| `js/danerna.js` | Danska vikingar efter att fyren tänts: lägren, männen, skepparen och bytet |
 | `js/dimvarg.js` | Dimvargen: en svårare nattfiende som kommer när du köpt tre öar |
 | `js/byggnader.js` | Byggnader som gör något själva: runverkstadens järnträlar, förrådshuset de lämnar saker i, bikupan, bastun och utkikstornet |
 | `js/paneler.js` | Bygg, Väska, Kunskap, Karta, Meny och verkstäder |
@@ -94,7 +97,7 @@ Spelet finns på svenska och engelska. Spelaren väljer SWE eller ENG på starts
 
 ## Testa
 
-`python3 tests/genomspel.py` låter en robot spela igenom hela spelet, och `python3 tests/kombinationer.py` provar kombinationerna. Installera först med `pip install playwright` och `playwright install chromium`.
+`python3 tests/genomspel.py` låter en robot spela igenom hela spelet, `python3 tests/kombinationer.py` provar kombinationerna och `python3 tests/hemligheter.py` provar hemligheterna, krabban och nätterna. Installera först med `pip install playwright` och `playwright install chromium`.
 
 ## Jobba tillsammans
 

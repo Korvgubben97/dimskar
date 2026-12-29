@@ -24,6 +24,12 @@ Den här filen visar vad som är klart och vad som kommer härnäst. Varning: de
 - Väg: en grusruta som byggs för 2 granit (Bygg, fliken Ö). Vägar kopplas ihop med varandra och med stigen, och man går 30 % fortare på dem
 - Egna broar: en köpt ö får ingen bro av sig själv. Man bygger bryggor över vattnet (1 ved per ruta). Järnträlarna hittar vägen längs land och bryggor
 - Dimvarg: en svårare nattfiende när man köpt tre öar (fyra med Hemskär). Den smyger i en ring, kryper ihop och morrar, och gör ett språng som tar 2 hjärtan. Efter språnget står den still och är lätt att slå. 16 i hälsa, 18 erfarenhet, 5–8 skärvor. 1 varg i taget, en till för var tredje ny ö (högst 3). Skyr lyktor, drar sig undan i gryningen och växer med dagarna som de andra nattfienderna
+- Tolv hemligheter, en på varje ö utom Fyrskär: små gåtor. Kopparna runt den blanka stenen på Klurskär fylls när de löses, och alla tolv ger 2 extra hjärtan. Efter vinsten visar målrutan hur många man hittat
+- Gammelkrabban är svårare: skalet stoppar alla slag, och man måste lura den att rusa in i väggen tre gånger. Nattens fiender får mer hälsa och ger mer ju fler öar man äger
+
+- Väckning av alla tretton öar: en sten på varje ö väcks i tre steg med skärv, material och utrustning. Varje steg förändrar ön och ger en egen bonus
+- Danska vikingar, på prov: när fyren är tänd landar de på öarna och bygger läger som växer varje morgon och tar skärv. Slår man lägret får man tillbaka allt. Det femte lägret är det sista
+- Svårare hemligheter: gåtorna säger inget om sig själva. Varje ledtråd är delad i två ristningar på andra öar, klockorna hänger isär och ringer en melodi på fem slag
 
 ## Idéer härnäst
 
@@ -35,7 +41,7 @@ Cristian och William väljer ordningen. Inget av detta är beslutat.
 - [ ] Musik och ljud: egen stämning på varje ö, tydligare ljud när krafterna slår till, volymkontroll
 - [ ] Egna händelser på Vilseskär och Kråkskär
 - [ ] En andra grotta med nytt pussel och ny boss
-- [ ] Något att sträva efter när fyren är tänd
+- [ ] Något mer att sträva efter när fyren är tänd, på öarna som redan finns (William, 2026-12-29: ingen resa ut till havs). Öarna kan väckas och danerna är på prov. Förslag härnäst: fler våningar under grottan på Nypö med en ny boss, och dimnätter då en ö måste försvaras
 
 ## Väntar
 
