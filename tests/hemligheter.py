@@ -26,7 +26,7 @@ with sync_playwright() as p:
     prova('samma knut','const c=g.c;sta("brunn");E();E();const a=hemLost("knut");sta("vrak");E();return[a,hemLost("knut"),g.c-c]',[False,True,20])
     prova('blanka stenen','const c=g.c;sta("femte");E();const a=hemLost("femte");E();return[a,hemLost("femte"),g.c-c,!!g.fl.rs?.length]',[False,True,15,False])
     prova('spiralen','g.dag=5;nyDag();delete g.fl.spiral;foe(over,"krabba",...(()=>{const o=sak("lada");return[(o.x+.5)*TS,(o.y+2)*TS]})());die(over.en.at(-1));nyDag();const a=!!g.fl.spiral;nyDag();const d=!!g.fl.spiral;sta("spiral",0,.6);E();return[a,d,hemLost("spiral"),g.inv.glas]',[False,True,True,1])
-    prova('stenankan','sta("anka");g.day=.2;vanta(8);E();const a=hemLost("anka");const p=hemPlot("a");[P.x,P.y]=inP(p,13,5).map(v=>v*TS);let n=0;while(!g.fl.ankSitt&&n++<120)vanta(1);sta("anka");E();return[a,!!g.fl.ankSitt,hemLost("anka")]',[False,True,True])
+    prova('stenankan','sta("anka");g.day=.2;vanta(8);E();const a=hemLost("anka");const p=hemPlot("a");[P.x,P.y]=inP(p,13,5).map(v=>v*TS);let n=0;while(!g.fl.ankSitt&&n++<400){/* simmar ankorna kvar nära spelaren går man till en annan sida av ön */if(n%30==0)[P.x,P.y]=inP(p,...[[4,9],[8,3],[13,5]][n/30%3|0]).map(v=>v*TS);vanta(1)}sta("anka");E();return[a,!!g.fl.ankSitt,hemLost("anka")]',[False,True,True])
     prova('ljungringen','sta("ljung",0,.2);E();return[hemLost("ljung"),g.inv.lingon]',[True,8])
     prova('baksidan','const o=[...over.obj.values()].find(o=>o.t=="skylt"&&o.id=="troll");const v=[];for(const[d,dy]of[[.3,-1],[.8,1.4],[.8,-1]]){g.day=d;P.x=(o.x+.5)*TS;P.y=(o.y+.5+dy)*TS;use(o);close();v.push(hemLost("baksida"))}return v',[False,False,True])
     prova('visselstenen','sta("hal0");E();return hemLost("hal")',True)
@@ -48,7 +48,7 @@ with sync_playwright() as p:
     # krabban: skalet håller, yr efter rusning, och tar minst tre omgångar även med de starkaste krafterna
     r=pg.evaluate('''()=>{const ut={};for(const[namn,u]of Object.entries({svag:{tool:1,sk:[],eq:{hand:'jarnsvard'}},stark:{tool:2,sk:['seg','slag','vrede','blixt','virvel','ragnarok','stormvind'],rk:{slag:3,seg:3},eq:{hand:'barnyxa'}}})){
       alla();Object.assign(g,{tool:u.tool,sk:u.sk,rk:u.rk||{},eq:u.eq});g.fl.g1=g.fl.g2=1;use([...over.obj.values()].find(o=>o.t=='grotta'));P.x=10.5*TS;P.y=9*TS;const e=M.en.find(e=>e.t=='boss');skada(e,99,P.x,P.y);const skal=e.hp;let yr=0,f='',n=0;
-      while(!e.still&&n++<18000){g.hp=9;const dx=e.x-P.x,dy=e.y-P.y,l=hypot(dx,dy);for(const k in keys)keys[k]=0;if(l>24){keys[dx>0?'d':'a']=1;keys[dy>0?'s':'w']=1}keys[' ']=l<36?1:0;tick(1/60);if(e.st=='d'&&f!='d')yr++;f=e.st}
+      while(!e.still&&n++<18000){g.hp=9;/* knuffas boten ut ur salen går den tillbaka genom dörren */const ute=P.y>9.9*TS,dx=(ute?10.5*TS:e.x)-P.x,dy=(ute&&abs(dx)>4?P.y:e.y)-P.y,l=hypot(dx,dy);for(const k in keys)keys[k]=0;if(l>24||ute){keys[dx>0?'d':'a']=1;keys[dy>0?'s':'w']=1}keys[' ']=l<36?1:0;tick(1/60);if(e.st=='d'&&f!='d')yr++;f=e.st}
       for(const k in keys)keys[k]=0;ut[namn]=[skal,yr,round(n/60),!!e.still];close()}return ut}''')
     for n in r: kolla('krabban, '+n+' spelare',r[n][0]==60 and r[n][1]>=3 and r[n][2]<120 and r[n][3],r[n])
     b.close()

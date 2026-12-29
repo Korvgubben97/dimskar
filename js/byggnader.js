@@ -82,7 +82,7 @@ function tral(t,hem,dt){
   t.cd=TRALSLAG;t.hugg=time;const o=t.mal,n=NODE[o.t];o.hp-=tralSlag();o.sh=.18;bits(x,y-4,COL[o.t]);ton(o.t=='bjork'||o.t=='tall'?190:320,.05,.06,'square',110);
   if(o.hp<=0){rem(over,o);t.mal=null;const bod={ved:finns('vedbod',p),granit:finns('stenbod',p)};bod.malm=bod.kol=bod.granit;
     const dubbelt=random()<V('trallycka',[.1,.2,.3]);if(dubbelt)pop(x,y-18,'×2','#6fe0ff');
-    for(const k in n.d){const c=(RI(...n.d[k])+(bod[k]&&!(o.t=='jarn'&&k=='granit')?1:0))*(dubbelt?2:1);for(let i=0;i<c;i++)dropIt(k,x,y)}bits(x,y-6,COL[o.t],12)}
+    for(const k in n.d){const c=(RI(...n.d[k])+(bod[k]&&!(o.t=='jarn'&&k=='granit')?1:0)+vackGer(p,k))*(dubbelt?2:1);for(let i=0;i<c;i++)dropIt(k,x,y)}bits(x,y-6,COL[o.t],12)}
 }
 
 /* yxbilden syns en kort stund efter varje hugg. Det trälen bär ligger på axeln, eller i kärran med Runkärra */

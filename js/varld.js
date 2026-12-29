@@ -54,7 +54,7 @@ const blocked=(x,y,r=4)=>solid(floor((x-r)/TS),floor((y-3)/TS))||solid(floor((x+
 const has=s=>g.sk.includes(s),rk=id=>has(id)?min(3,g.rk?.[id]||1):0,V=(id,a,b=0)=>rk(id)?a[rk(id)-1]:b,count=k=>g.inv[k]||0,can=c=>Object.keys(c).every(k=>count(k)>=c[k]),pay=c=>{for(const k in c)g.inv[k]-=c[k]};
 /* passiva kunskaper som används på flera ställen */
 /* slagets kraft: hackan, Mästersmed, Runsmed (en per sak man har på sig) och Guldfeber. Bärsärkargång dubblar */
-const raseri=()=>has('bersark')&&time-(P.rus??-99)<6,kraft=()=>([1,2,4][g.tool]+(has('mastare')?1:0)+(has('runsmed')?Object.values(g.eq||{}).filter(Boolean).length:0)+(has('guldfeber')?min(5,floor(g.c/100)):0))*(raseri()?2:1),matork=k=>round(FOOD[k][0]*(V('matglad',[1.5,1.75,2],1))*(1+utr('mat')));
+const raseri=()=>has('bersark')&&time-(P.rus??-99)<6,kraft=()=>([1,2,4][g.tool]+(has('mastare')?1:0)+(vack('g')>=3?2:0)+(has('runsmed')?Object.values(g.eq||{}).filter(Boolean).length:0)+(has('guldfeber')?min(5,floor(g.c/100)):0))*(raseri()?2:1),matork=k=>round(FOOD[k][0]*(V('matglad',[1.5,1.75,2],1))*(1+utr('mat')));
 /* utrustning: summan av bonusen b över allt vikingen har på sig. vkraft = skada mot fiender, med vapnet */
 const hardat=(b,v)=>has('hardat')?(b=='hj'?ceil(v*V('hardat',[1.5,1.75,2])):v*V('hardat',[1.5,1.75,2])):v,utr=b=>{let s=yBonus(b);for(const p in g.eq||{})s+=hardat(b,UTR[g.eq[p]]?.b[b]||0);return s},vkraft=()=>kraft()+utr('skada');
 /* spelarens klass = den man har valt flest kunskaper i. Vid lika vinner den man började med. -1 = ingen än */
@@ -62,7 +62,7 @@ function klass(){let b=-1,m=0;SK.forEach((c,i)=>{const ids=c.slice(1).map(k=>k[0
 /* finns det en milstolpe eller legendarisk kunskap att välja just nu? */
 /* en milstolpe eller den legendariska går att ta nu (yggdrasil.js) */
 const storVantar=()=>g.sp>0&&Object.values(YN).some(n=>n.rang&&yNas(n.id));
-const maxHp=()=>5+(V('seg',[2,3,4]))+utr('hj')+(finns('langhus')?1:0)+(g.fl.hemHel?2:0),need=()=>round(12*1.16**(g.lv-1)),landCost=()=>round((LAND[g.own.length-1]||999)*(V('prutare',[.9,.85,.8],1)));
+const maxHp=()=>5+(V('seg',[2,3,4]))+utr('hj')+(finns('langhus')?1:0)+(g.fl.hemHel?2:0)+(vack('r')>=3?3:0),need=()=>round(12*1.16**(g.lv-1)),landCost=()=>round((LAND[g.own.length-1]||999)*(V('prutare',[.9,.85,.8],1)));
 /* materialet nästa ö kostar. Det man aldrig har fått tag i byts mot granit, så att man inte kan fastna */
 const landMat=()=>{const m={};for(const[k,v]of Object.entries(LANDMAT[g.own.length-1]||{})){const q=['tackjarn','glas','barnsten'].includes(k)&&!g.st[k]?'granit':k,n=ceil(v*(q!=k?3:1)*(V('prutare',[.9,.85,.8],1)));m[q]=(m[q]||0)+n}return m};
 /* finns det en byggnad av sorten t, på ön p eller någonstans? */
@@ -94,7 +94,7 @@ function nyaPlatser(){
   for(const o of over.obj.values())if(o.t=='tall'&&plotAt(o.x,o.y)==T&&random()<.8){o.t='trolltall';o.hp=NODE.trolltall.hp*o.hp/NODE.tall.hp}
   /* Sylttoppen: burken med lingonsylt på sin flata sten */
   const Ls=plots.find(p=>p?.k=='l');if(Ls)lagg(Ls,...inP(Ls,8,6).map(round),{t:'syltburk',id:'syltburk'},2);
-  hemPlatser();krabbVidFyren()}
+  hemPlatser();vackPlatser();krabbVidFyren()}
 /* skonades Gammelkrabban sitter den vid foten av fyren på Fyrskär när ljuset är tänt */
 function krabbVidFyren(){const Z=plots.find(p=>p?.k=='z');if(Z&&g.fl?.krabba=='skona'&&g.fl?.win)laggPlats(Z,...inP(Z,8,5).map(round),{t:'gkrabba',id:'gkrabba'},2)}
 function caveSet(){cave.obj.clear();cave.en=[];cave.pr=[];put(cave,10,27,{t:'ut'});put(cave,10,18,{t:'grind',id:1,open:g.fl.g1});put(cave,10,10,{t:'grind',id:2,open:g.fl.g2});[7,9,11,13].forEach((x,n)=>put(cave,x,13,{t:'skal',n,on:!!g.fl.g2||n==1}));

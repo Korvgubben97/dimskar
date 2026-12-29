@@ -11,7 +11,7 @@ Dimskär is a cozy 2D pixel-art game: a little Viking lighthouse keeper buys fog
 - Levelling gives 2 points to spend in Yggdrasil (`js/yggdrasil.js`), one shared full-screen skill tree with the five classes (Berserker, Ranger, Smith, Merchant, Runemaster) around the world tree. All skills are passive. Each class has 12 skills plus small nodes with small bonuses along the paths, and bridges link the classes. Ordinary skills with numbers have 3 ranks (saved in `g.rk`; rank 1 is what the skill gave before). Slots 4, 5, 10 and 11 in each class are milestones and slot 12 is legendary: they get a special frame and a full-screen reveal, and should feel like a thrill. A node can be taken when it connects to something the player already has. The player sees the name and effect of a node once it can be reached (the first skill of every class from the start). Skills further down stay hidden ("?"). Two milestones can awaken a combination (`KOMBO`, `js/kombo.js`), which also stays secret until found. Players may mix classes; the one with most skills sets the title and the tunic colour.
 
 ## Testing
-- Run `python3 tests/genomspel.py` (a bot plays the whole game) `python3 tests/kombinationer.py` and `python3 tests/hemligheter.py` before every merge. They need `pip install playwright && playwright install chromium`.
+- Run `python3 tests/genomspel.py` (a bot plays the whole game) `python3 tests/kombinationer.py`, `python3 tests/hemligheter.py` and `python3 tests/vackning.py` before every merge. They need `pip install playwright && playwright install chromium`.
 - The tests drive the game through `window.__g`, which `js/start.js` exposes only when `window.__test` is set. Keep it when you refactor.
 - Old saves should keep working, so you can keep testing on your save. Don't rename skill ids, item keys or the save key `dimskar-2`, and add new things so that old saves still load.
 - If a change can't be made without breaking old saves, say so and ask before you make it. Say it again when the change is ready, so it can be called out when it is merged.
@@ -43,6 +43,9 @@ Dimskär is a cozy 2D pixel-art game: a little Viking lighthouse keeper buys fog
   - The twelve approved puzzles are in the game (`js/hemligheter.js`), with the hint lines from `story/quests.md`. The cups around the blank stone on Klurskär fill up as they are solved; all twelve give the bowl (1 amber, 15 coins and 2 extra hearts). They are not goals, but after the win the goal box shows how many are found.
   - The Old Crab's shell stops every hit. It only takes damage when it is dizzy from charging into a wall, and it takes at least three such rounds, however strong the player is.
   - Night enemies get 12% more health for each island after the fourth. From eight islands wolves come more often and their leap takes 3 hearts. Coins and experience from them grow with their health, up to four times.
+
+- Depth on the islands we have (William, 2026-12-29): no voyage out to sea, and no part two is needed. More depth goes on the 13 existing islands.
+  - Waking islands (`js/vackning.js`) is a trial on Kvackholmen, Gruvliga skäret and Glitterbyxan. The choice of islands, costs and bonuses is Claude's and can be changed. Ask William how it felt before adding more islands.
 
 ## Not decided yet: ask, don't assume
 - How William and Cristian split work and review changes (branches, pull requests and so on).

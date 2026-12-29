@@ -9,7 +9,7 @@ const hpSvar=()=>{const d=g.dag||1,w=g.fl.winDag;return w?1+.01*(w-1)+.1*max(0,d
 const oSvar=()=>1+.12*max(0,g.own.length-4),jakt=()=>g.own.length>=8,byte=e=>cl((e.mx||0)/FOE[e.t].hp,1,4);
 /* en ny dag: dagräknaren, ränta och handelsflotta. Används både när natten går av sig själv och när man sover.
    Ger texterna som ska visas */
-function nyDag(){hemDag(g.dag||1);g.dag=(g.dag||1)+1;dirty=1;const t=[tr('dayN',g.dag)],n=min(V('ranta',[40,60,80]),floor(g.c*V('ranta',[.05,.07,.09])));if(n){g.c+=n;t.push(tr('interest',n))}
+function nyDag(){hemDag(g.dag||1);vackDag();g.dag=(g.dag||1)+1;dirty=1;const t=[tr('dayN',g.dag)],n=min(V('ranta',[40,60,80]),floor(g.c*V('ranta',[.05,.07,.09])));if(n){g.c+=n;t.push(tr('interest',n))}
   if(has('handelsflotta')){const s=10*g.own.length*(harKombo('tvillingskepp')?2:1);g.c+=s;t.push(tr('ship',s));tune([392,523,659,784])}return t}
 const night=()=>{const d=g.day;return cl(min((d-.62)/.1,(1-d)/.08),0,1)};
 function step(dt){
@@ -29,7 +29,7 @@ function step(dt){
   const mag=V('magnet',[34,44,54],14);drops=drops.filter(d=>{d.t+=dt;d.z+=d.vz*dt;d.vz-=260*dt;if(d.z<0){d.z=0;d.vz=d.vz<-40?-d.vz*.4:0}d.vx*=.94;d.vy*=.94;const dx=P.x-d.x,dy=P.y-4-d.y,l=hypot(dx,dy)||1;if(d.t>.45&&(l<mag||d.k=='lins')){const s=d.k=='lins'?170:260;d.x+=dx/l*s*dt;d.y+=dy/l*s*dt}else{d.x+=d.vx*dt;d.y+=d.vy*dt}
     if(d.t>.4&&l<9){if(has('ekorre'))xp(V('ekorre',[1,2,3]));if(d.k=='skarv'){g.c++;ton(1100,.06,.06,'triangle',1500)}else{let n=1;if(has('tvilling')&&d.k!='lins'&&random()<.2){n=2;pop(P.x,P.y-34,tr('doubled'),'#ffc04a');ton(1200,.12,.08,'triangle',1800)}gain(d.k,n);ton(700+random()*120,.05,.05,'triangle',1000)}const q=fl.find(f=>f.k==d.k&&f.t<.6);if(q){q.n++;q.t=min(q.t,.2);q.s='+'+q.n+' '+(q.k=='skarv'?tr('coins',q.n):q.nm)}else{const nm=d.k=='skarv'?tr('coins',1):NAME[d.k].toLowerCase();fl.push({x:P.x,y:P.y-24-fl.filter(f=>f.k&&f.t<.5).length*7,s:'+1 '+nm,nm,k:d.k,n:1,c:d.k=='skarv'?'#ffe36b':'#fff',t:0})}dirty=1;return false}return true});
   fx=fx.filter(f=>{f.t-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=(f.g??220)*dt;return f.t>0});fl=fl.filter(f=>(f.t+=dt)<1.3);
-  foes(dt);kombon(dt);djur(dt);byggnader(dt);leaveCheck();krabbTick(dt);sylttopp(dt);vargar(dt);hemTick();
+  foes(dt);kombon(dt);djur(dt);byggnader(dt);leaveCheck();krabbTick(dt);sylttopp(dt);vargar(dt);hemTick();vackTick(dt);
   if(!g.fl.dimvarn&&M==over&&night()>.3){g.fl.dimvarn=1;msg(tr("fogWarn"))}
   if(!g.fl.vsteg&&M==over&&plotAt(floor(P.x/TS),floor(P.y/TS))?.k=='v'){g.fl.vsteg=1;tanke(['varTanke'])}
   /* tänds fyren innan alla mål är klara hoppar målrutan till det sista */

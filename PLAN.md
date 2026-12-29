@@ -27,6 +27,8 @@ Den här filen visar vad som är klart och vad som kommer härnäst. Varning: de
 - Tolv hemligheter, en på varje ö utom Fyrskär: små gåtor med en ledtråd när man kommer nära. Kopparna runt den blanka stenen på Klurskär fylls när de löses, och alla tolv ger 2 extra hjärtan. Efter vinsten visar målrutan hur många man hittat
 - Gammelkrabban är svårare: skalet stoppar alla slag, och man måste lura den att rusa in i väggen tre gånger. Nattens fiender får mer hälsa och ger mer ju fler öar man äger
 
+- Väckning av öar, på prov på Kvackholmen, Gruvliga skäret och Glitterbyxan: en sten på varje ö väcks i tre steg med skärv, material och utrustning. Varje steg förändrar ön och ger en egen bonus
+
 ## Idéer härnäst
 
 Cristian och William väljer ordningen. Inget av detta är beslutat.
@@ -37,7 +39,7 @@ Cristian och William väljer ordningen. Inget av detta är beslutat.
 - [ ] Musik och ljud: egen stämning på varje ö, tydligare ljud när krafterna slår till, volymkontroll
 - [ ] Egna händelser på Vilseskär och Kråkskär
 - [ ] En andra grotta med nytt pussel och ny boss
-- [ ] Något mer att sträva efter när fyren är tänd, på öarna som redan finns (William, 2026-12-29: ingen resa ut till havs). Förslag: väck varje ö i tre steg med en egen bonus, fler våningar under grottan på Nypö med en ny boss, och dimnätter då en ö måste försvaras
+- [ ] Något mer att sträva efter när fyren är tänd, på öarna som redan finns (William, 2026-12-29: ingen resa ut till havs). Tre öar kan väckas på prov. Förslag härnäst: väck resten av öarna, fler våningar under grottan på Nypö med en ny boss, och dimnätter då en ö måste försvaras
 
 ## Väntar
 

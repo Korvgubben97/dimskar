@@ -145,7 +145,7 @@ const sprURL={};
 
 /* Ankor på Kvackholmen. ANKA[sort][läge]: sort 0 = hane (grönt huvud), 1 = hona (brun).
    Lägen: 0 sitter, 1 och 2 springer (benen växlar), 3 simmar. Alla tittar åt höger. */
-const ANKA=[['#2f8a4c','#7a6a5a','#c9c0b0'],['#8a6440','#9a7550','#d8c3a0']].map(([hu,kr,bu])=>{
+const ANKA=[['#2f8a4c','#7a6a5a','#c9c0b0'],['#8a6440','#9a7550','#d8c3a0'],['#ffd65c','#f0b43a','#fff0b0']].map(([hu,kr,bu])=>{
   const kropp=(q,y)=>{q.e(6,y,5,2.6,kr).e(10,y-3.4,2.3,2.2,hu).r(12,y-3.6,2,1,'#f2a33a').p(INK,11,y-4.4).on().e(5,y+.6,4,1.4,bu).e(4,y-.6,2.6,1.2,'#5b4a3e').off();if(hu=='#2f8a4c')q.p('#f4f1e8',9,y-1.6,10,y-1.6)};
   return[spr(14,10,q=>kropp(q,7)),
     spr(14,10,q=>{q.r(4,6,1,3,'#f2a33a').r(8,7,1,2,'#f2a33a').r(3,8,2,1,'#f2a33a').r(8,8,2,1,'#f2a33a');kropp(q,4.5)}),
