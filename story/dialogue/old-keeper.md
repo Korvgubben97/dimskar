@@ -26,6 +26,8 @@ He wrote it while the lighthouse still worked. He had already disappeared before
 | --- | --- |
 | Ljuset når ända in i grottan på Nypö. Något där nere rör sig varje natt. | The beam reaches all the way into the cave on Nypö. Something down there stirs every night. |
 
+**PROPOSED showing, 2026-12-29.** The page is not in the game yet. When it is added, show it as a **page panel**, not as a 2.4 s toast. The chest pay and the boulder toast stay. See [clues.md](clues.md).
+
 Another page was proposed the same day and was not chosen. It is history in [open-questions.md](../open-questions.md), section 9c. It is not to be used.
 
 | Swedish | English |
@@ -41,3 +43,7 @@ Another page was proposed the same day and was not chosen. It is history in [ope
 | Swedish | English |
 | --- | --- |
 | Ljuset når även Varärjag. | The light reaches Varärjag too. |
+
+## The keeper's own page, after the light
+
+**PROPOSED, 2026-12-29.** After the lighthouse is lit, the new keeper writes the next page, answering the chief without bringing him on screen. Spare and Slay use different words. The pages are in [ending.md](ending.md). This does not change the inspect line, and it does not light the lantern.

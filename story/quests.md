@@ -32,6 +32,8 @@ A journey already saved does not play this beat. The keeper is already ashore, a
 | 10 | Laga Stora fyren på Fyrskär. | Repair the Great Lighthouse on Fyrskär. |
 | 11 | Skärgården lyser igen. Utforska fritt! | The archipelago shines again. Explore freely! |
 
+**PROPOSED, 2026-12-29.** Goal 11 never completes (`()=>0`). After the light, a new last goal may point at the twelve puzzles. The sentence is in [dialogue/ending.md](dialogue/ending.md). The eleven sentences above stay until William accepts that.
+
 Goal 8 is the stones on Klurskär. The carved order is on the sign on Skvallerskär. Proposed, not a new goal: the whispers in [dialogue/skvallerskar.md](dialogue/skvallerskar.md) do not change the eleven sentences, and they do not repeat that order. One of them, while the lens is still missing, points at the cave on Nypö. It does not say who took the lens, or why. The three clues still do that. Another, until the keeper has picked up coal, says the coal is not on Skvallerskär and that Gruvliga skäret mutters about it. Goal 5's check is still iron ore alone. In the game today, goal 9 completes when the Old Crab is defeated, and the lens drops at that moment (`g.fl.boss` in `js/data.js`, `die` in `js/handelser.js`). Under the new canon it completes in either of two ways: the keeper picks the lens up from the nest, after Slay, or the crab is spared and gives the lens. Slay alone does not complete it. The sentence in the table stays. Goal 10 completes when the lighthouse is lit. The repair spends the lens, 6 glass, 8 pig iron and 4 rope. The 80 skärv on goal 9 is this goal's own pay, and it pays when the goal completes, on either branch. The crab's 60 skärv are a separate drop. Decided by William on 2026-12-17: only Slay pays them. Spare pays nothing. Kaparbrev and the kill bonuses apply only on Slay. The 80 is not that drop.
 
 ## How the new lore colours goals 9 and 10
@@ -41,6 +43,34 @@ The goal sentences stay as they are. This is colour for anyone writing around th
 **Goal 9.** The words only ask the keeper to find the lens in the cave on Nypö. Under the new canon the lens is there because the beam of the Great Lighthouse swept into that cave every night and gave the Old Crab no rest. It first tried a softer light with the shell braziers. That failed. Only then did it climb the tower and take the lens. In the dark it grew lonely. The tower was empty that night because the old keeper was already lost in the fog. He does not meet the crab. A page in his chest, the claw marks, and two thoughts after the choice are how the keeper learns this. The thoughts do not play before the buttons. On Spare they follow the line that the crab lets go of the lens. On Slay they play when the lens is picked up from the nest, after the line about the shells. Walking in is walking into someone's only lamp, and the reason for that lamp is not said until the choice is already made. Spare, and it lets go of the lens and creeps away: the lens is given, the goal completes, and the crab pays nothing. Slay, and the crab is gone, and the lens is left among the shells in the nest: the goal completes when that lens is picked up, and Slay pays the 60 skärv. The melancholy is that the light has to go back to the tower, and that what the crab wanted was a light that didn't hurt. The game still ends the walk with the line that the Old Crab is defeated. That line is what the code says today. The new canon replaces it.
 
 **Goal 10.** The words ask the keeper to repair the Great Lighthouse on Fyrskär. Under the new canon that repair puts back the beam that has always pushed the fog back. Dimskär lies where the sea breathes out fog, and fogkins are scraps of that fog, alive in the dark. Lighting the tower is the hopeful end the start screen already promises: the archipelago wakes, the fogkins are gone, and the light can be seen on every island. Two exceptions, William, 2026-12-17. A thin veil stays over Varärjag, the one place the light never quite reaches, where the old keeper sits, and it never lifts. Fogkins still come there at night, many more than on any other island, and after the light it is the one island where they come. The win sentence is not rewritten. See [world.md](world.md). The lens the crab took, after the braziers failed, is the lens that pushes the living fog back. It does not clear Varärjag. A spared crab sitting at the foot of that tower afterwards is canon, and it is the visible reminder of the choice. The spoken echo is one whisper on Skvallerskär, once, for the branch the keeper chose. It is not an epilogue line.
+
+**Contradiction, kept visible.** The win text says the fogkins are gone. Fogkins still come on Varärjag, and fog wolves still hunt after the light. A corrected win text is proposed in [dialogue/ending.md](dialogue/ending.md). It is not canon until William accepts new ending lines.
+
+## PROPOSED: clues along goals 1 to 7
+
+**Proposal, 2026-12-29.** The seven sentences stay. Three small clues sit beside them. They raise a doubt. They do not name the thief. The lines are in [dialogue/clues.md](dialogue/clues.md).
+
+| Goal | Where | What the keeper can find |
+| --- | --- | --- |
+| 4 | The first island bought | Soot-blackened shells washed up on the shore. |
+| 6 | The forge, after 4 pig iron | Soot like the shore shells, or a blackened shell in the ash. |
+| 7 | Fyrskär, once the iron pick exists and the island can be walked | Shell grit in the empty lens frame. |
+
+A gossip whisper about burned shells is optional, and only if Skvallerskär can be heard. The Hemskär notches sit by the cottage door from the start. They are the old keeper's trace. The sign stays untouched.
+
+Goal 8's chest on Klurskär still pays 40 skärv and 6 amber. **Recommended addition:** a polishing cloth with the little lighthouse mark. The line is in [dialogue/clues.md](dialogue/clues.md). The other option is in [open-questions.md](open-questions.md).
+
+## PROPOSED: the ending
+
+**Proposal, 2026-12-29.** William's decision of 2026-12-17 left the win text unchanged and asked for no epilogue. This section is the writer's proposal under his later delegation. He can veto it. The lines are in [dialogue/ending.md](dialogue/ending.md). Toasts last about 2.4 s, so the ending uses panels and pages.
+
+1. After the repair, before the win box, the beam passes over the cottage on Hemskär, the troll on Trollö, the ducks on Kvackholmen, the jar on Sylttoppen, and last the old keeper in his veil on Varärjag. The beam slides past the veil. His lantern stays unlit.
+2. The ending remembers the crab (Spare or Slay), the troll (asleep, friend, or stone), and the old keeper (found or not found).
+3. The keeper writes the next page in the logbook, answering the chief. Spare and Slay use different words. The chief stays off screen.
+4. The win box uses the corrected text, if that correction is accepted. Then free play. A new last goal points at the isle bits and the blank stone on Klurskär.
+5. The last picture: far out at sea a second light blinks back, then goes dark. No name.
+
+The puzzle finale, if taken, is still the unnamed shelf east of Klurskär. Öbit / Isle bit stays the recommended name. Both stay proposals, in the section below.
 
 ## The twelve puzzles
 
@@ -373,6 +403,8 @@ Three endings. Only one would be built. All three leave the stone blank, name no
 **3. The evening.** On the next copper hour (`g.day` from about 0.5 to 0.72, the tint already drawn in `js/ritning.js`), the twelve bits shine, each in its own colour, for that one hour, once. Sleep sets `g.day` to 0.05, so sleeping skips the hour. The keeper has to be awake for it. The evening thought plays when it begins. Varärjag's pebble shines low and grey. It does not claim the light reaches that island. The lighthouse is not repaired by this, and a dark tower stays dark. No new ground.
 
 **Recommendation.** The shelf. The puzzles lead to a place you can walk to. It does not change the count of 13 islands in the win text, and it does not spend the unused names.
+
+**PROPOSED again, 2026-12-29.** The ending's new last goal points here. The sea draws back once east of Klurskär and leaves a walkable shelf for good, unnamed. The bits are called Öbit / Isle bit. Both stay proposals until William accepts them.
 
 ### Bringing them, and the counter
 

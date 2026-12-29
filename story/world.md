@@ -522,3 +522,25 @@ Already decided. The south edge. Only Kvackholmen to the north. The Great Lighth
 ### What the developer draws
 
 The new places are the seam on Glitterbyxan, the east face on Gruvliga skäret, the blank stone on Klurskär, the three shells above the cave on Nypö, the back of the sign on Trollö, the lashing on the well and on one rib, the tipped box on Sandlådan, the shell in the ring on Skvallerskär, the scratch on Varärjag, the stone duck on Kvackholmen, and the three bells on Skrothögen. How each one is solved, what it pays, and which of today's mechanics it uses, are in [quests.md](quests.md). The hint sentences there are a proposal. Do not rename `dimskar-2`. A new field on `g.fl` is enough for each puzzle. Absence means not solved.
+
+## PROPOSED canon (writer, 2026-12-29, under William's delegation)
+
+Not locked. William can veto. Until he accepts a point, the locked sentences above still stand. This section does not silently rewrite them. The clashes are also in [open-questions.md](open-questions.md).
+
+**The ending may get new lines.** This overrides the 2026-12-17 decision that there is no epilogue and that the win text stays. The sequence is in [quests.md](quests.md) and [dialogue/ending.md](dialogue/ending.md). The chief still never appears. The old keeper's lantern stays unlit. The beam slides past the veil on Varärjag. "Ljuset når även Varärjag." / "The light reaches Varärjag too." is still not used.
+
+**Hemskär trace.** The keeper's sign stays untouched. Notches by the cottage door, one for every night, with a little carved lighthouse at the bottom. The same mark is on the jar at Sylttoppen, drawn on the cloth knot. The jar line then says the old keeper's mark.
+
+**Fog wolves.** They are in the game and were not in this bible. Proposed: they are fog that has grown big and hungry. They hunt in the dark between the beam's sweeps, because the light pushes the fog back and cannot catch all of it. They still hunt after the light.
+
+**Win text.** The current win text says the fogkins are gone. That contradicts Varärjag, and fog wolves still hunt. A corrected text is proposed in [dialogue/ending.md](dialogue/ending.md). `fyrLit` has the same clash.
+
+**A light answers.** As the final image, far out at sea a second light blinks back, then goes dark. No name. Nothing explained. Not a new island.
+
+**Iron thralls.** Origin unsaid. One line may say the runes are older than the workshop.
+
+**Island lines.** Most islands have no story text in the game. Proposed arrival thoughts, inspect lines and after-light lines are in [dialogue/islands.md](dialogue/islands.md). They carry the atlas themes. They do not decide Trollö's origin.
+
+**Logbook page.** The page in the Varärjag chest is already canon as a find. It is still not in the game. When it is added, it is a page panel, not a 2.4 s toast.
+
+**Clue trail, braziers after the choice, Klurskär cloth, Slay's empty stone.** Proposed in [dialogue/clues.md](dialogue/clues.md). The crab still never speaks. The reason still lands after the choice.
